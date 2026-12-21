@@ -2,8 +2,7 @@
 <html lang="en-us">
 
 <head>
-    <link href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
+    {{>monaco-assets.mustache}}
     <style>
         html, body {
             margin: 0;
@@ -72,7 +71,9 @@
         ],
     };
 </script>
-<script>
+<script type="module">
+    import * as monaco from "monaco-editor";
+
     function getColor(type) {
         switch (type) {
             case "updated": return "#FFF59D";
@@ -102,14 +103,12 @@
 		}
 	}
 	// in case there is non "added" lines after the last added line
-	let last_green = right_actions.length - 1;
-	while (right_actions[last_green].type != "added") { --last_green; }
-	if (last_green < right_actions.length - 4) {
+	let last_green = right_actions.findLastIndex(action => action.type === "added");
+	if (last_green >= 0 && last_green < right_actions.length - 4) {
 		folds.push({start: last_green + 5, end: right_actions.length});
 	}
 
-    require.config({paths: {'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs'}});
-    require(['vs/editor/editor.main'], function () {
+    function renderReport() {
         monaco.languages.register({
             id: "cidiff",
         })
@@ -121,6 +120,7 @@
             value: ciDiff.right.join('\n'),
             minimap: {enabled: false},
             readOnly: true,
+            fullwidthCharacterWidth: 'twoCells',
             scrollBeyondLastLine: false,
             language: "cidiff",
             automaticLayout: true,
@@ -182,7 +182,8 @@
 
         let rightDecorations = rightEditor.createDecorationsCollection(mapToDecorations(right_actions));
 
-    });
+    }
+    renderReport();
 </script>
 </body>
 

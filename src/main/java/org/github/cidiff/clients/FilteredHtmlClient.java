@@ -5,13 +5,8 @@ import org.github.cidiff.Line;
 import org.github.cidiff.Options;
 import org.github.cidiff.Pair;
 
-import com.github.mustachejava.DefaultMustacheFactory;
-import com.github.mustachejava.Mustache;
-
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class FilteredHtmlClient extends AbstractDiffClient {
@@ -22,29 +17,18 @@ public class FilteredHtmlClient extends AbstractDiffClient {
 	
 	@Override
 	public void execute(Options options) {
-		DefaultMustacheFactory factory = new DefaultMustacheFactory();
-		Mustache mustache = factory.compile("filtered.mustache");
-		try {
-			BufferedWriter writer = new BufferedWriter(new FileWriter(options.htmlOutput()));
-			mustache.execute(writer, Map.of(
-				"left-lines", this.lines.left().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
-				"right-lines", this.lines.right().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
-				"right-actions", this.actions.right().stream().map(A::from).toList()
-			));
-			writer.close();
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
+		HtmlClient.writeReport("filtered.mustache", options, Map.of(
+				"left-lines", HtmlClient.scriptLines(this.lines.left()),
+				"right-lines", HtmlClient.scriptLines(this.lines.right()),
+				"right-actions", this.actions.right().stream().map(FilteredHtmlClient::actionData).toList()
+		));
 	}
 
-	private record A(String type, int left, int right) {
-		private static A from(Action action) {
-			return switch(action.type()) {
-				case ADDED -> new A(action.type().toString().toLowerCase(), -1, action.right().index());
-				case DELETED -> new A(action.type().toString().toLowerCase(), action.left().index(), -1);
-				default -> new A(action.type().toString().toLowerCase(), action.left().index(), action.right().index());
-			};
-		}
+	private static Map<String, Object> actionData(Action action) {
+		return Map.of(
+				"type", action.type().name().toLowerCase(Locale.ROOT),
+				"left", action.left() == null ? -1 : action.left().index(),
+				"right", action.right() == null ? -1 : action.right().index()
+		);
 	}
-
 }

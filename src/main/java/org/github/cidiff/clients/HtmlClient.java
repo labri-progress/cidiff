@@ -1,17 +1,20 @@
 package org.github.cidiff.clients;
 
 import com.github.mustachejava.DefaultMustacheFactory;
-import com.github.mustachejava.Mustache;
+import com.github.mustachejava.reflect.MapObjectHandler;
+import org.apache.commons.text.StringEscapeUtils;
 import org.github.cidiff.Action;
 import org.github.cidiff.Line;
 import org.github.cidiff.Options;
 import org.github.cidiff.Pair;
 import org.github.cidiff.Utils;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class HtmlClient extends AbstractDiffClient {
@@ -22,32 +25,36 @@ public class HtmlClient extends AbstractDiffClient {
 
 	@Override
 	public void execute(Options options) {
+		Pair.Free<Pair<List<Line>>, Pair<List<Action>>> aligned = Utils.alignLines(this.lines, this.actions);
+		this.lines = aligned.left();
+		this.actions = aligned.right();
+		writeReport("monaco.mustache", options, Map.of(
+				"left-lines", scriptLines(this.lines.left()),
+				"right-lines", scriptLines(this.lines.right()),
+				"left-actions", this.actions.left().stream().map(a -> actionData(a, true)).toList(),
+				"right-actions", this.actions.right().stream().map(a -> actionData(a, false)).toList()
+		));
+	}
+
+	static void writeReport(String template, Options options, Map<String, ?> data) {
 		DefaultMustacheFactory factory = new DefaultMustacheFactory();
-		Mustache mustache = factory.compile("monaco.mustache");
-		try {
-			BufferedWriter writer = new BufferedWriter(new FileWriter(options.htmlOutput()));
-			Pair.Free<Pair<List<Line>>, Pair<List<Action>>> p = Utils.alignLines(this.lines, this.actions);
-			this.lines = p.left();
-			this.actions = p.right();
-			mustache.execute(writer, Map.of(
-				// replace '\' by two '\', and the '"' by '\"' (escape the backslash and double quote)
-				// (I need to double escape the backslash in String#replaceAll, it is an escape character for both the string and the pattern D:)
-				"left-lines", this.lines.left().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
-				"right-lines", this.lines.right().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
-				"left-actions", this.actions.left().stream().map(a -> A.from(a, true)).toList(),
-				"right-actions", this.actions.right().stream().map(a -> A.from(a, false)).toList()
-			));
-			writer.close();
+		factory.setObjectHandler(new MapObjectHandler());
+		var mustache = factory.compile(template);
+		try (var writer = Files.newBufferedWriter(Path.of(options.htmlOutput()))) {
+			mustache.execute(writer, data);
 		} catch (IOException e) {
-			throw new RuntimeException(e);
+			throw new UncheckedIOException(e);
 		}
 	}
 
-	private record A(String type, int line) {
-		private static A from(Action action, boolean isLeft) {
-			return new A(action.type().toString().toLowerCase(), isLeft ? action.right().index() : action.left().index());
-		}
+	static List<String> scriptLines(List<Line> lines) {
+		// Hide '<' from the HTML parser while preserving the original text in JavaScript.
+		return lines.stream().map(Line::value).map(StringEscapeUtils::escapeJson)
+				.map(line -> line.replace("<", "\\u003c")).toList();
 	}
 
-
+	private static Map<String, Object> actionData(Action action, boolean isLeft) {
+		Line other = isLeft ? action.right() : action.left();
+		return Map.of("type", action.type().name().toLowerCase(Locale.ROOT), "line", other.index());
+	}
 }

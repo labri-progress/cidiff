@@ -1,0 +1,18 @@
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://esm.sh/monaco-editor@0.58.0?target=es2022&amp;css">
+<script type="importmap">
+    {
+        "imports": {
+            "monaco-editor": "https://esm.sh/monaco-editor@0.58.0?target=es2022&bundle",
+            "monaco-editor/worker": "https://esm.sh/monaco-editor@0.58.0/editor/editor.worker?target=es2022"
+        }
+    }
+</script>
+<script type="module">
+    const source = `import ${JSON.stringify(import.meta.resolve("monaco-editor/worker"))};`;
+    // Chromium rejects blob module workers in reports opened from disk.
+    const workerUrl = `data:text/javascript,${encodeURIComponent(source)}`;
+    globalThis.MonacoEnvironment = {
+        getWorker: () => new Worker(workerUrl, { type: "module", name: "editor" })
+    };
+</script>
