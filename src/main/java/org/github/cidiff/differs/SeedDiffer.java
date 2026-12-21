@@ -144,7 +144,7 @@ public class SeedDiffer implements LogDiffer {
 		boolean[] rightHasSeed = new boolean[rightLines.size()];
 		// step 1: setup 100% certainty seed: a line on the left is unique appears only once on the right
 
-		List<Pair<Line>> lcs = LCS.myers(leftLines, rightLines, (a, b) -> a.value().equals(b.value()));
+		List<Pair<Line>> lcs = LCS.myersByValue(leftLines, rightLines);
 		for (Pair<Line> pair : lcs) {
 			if (!leftHasSeed[pair.left().index()] && !rightHasSeed[pair.right().index()]) {
 				seeds.add(new Seed(pair.left().index(), pair.right().index(), 1));

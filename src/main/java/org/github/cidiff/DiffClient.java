@@ -3,6 +3,7 @@ package org.github.cidiff;
 import org.github.cidiff.clients.ConsoleClient;
 import org.github.cidiff.clients.FilteredHtmlClient;
 import org.github.cidiff.clients.JsonClient;
+import org.github.cidiff.clients.JsonReportClient;
 import org.github.cidiff.clients.MetricsClient;
 import org.github.cidiff.clients.HtmlClient;
 import org.github.cidiff.clients.SwingClient;
@@ -18,6 +19,7 @@ public interface DiffClient {
 	enum Type {
 		SWING(SwingClient::new),
 		JSON(JsonClient::new),
+		JSON_V1(JsonReportClient::new),
 		CONSOLE(ConsoleClient::new),
 		METRICS(MetricsClient::new),
 		HTML(HtmlClient::new),

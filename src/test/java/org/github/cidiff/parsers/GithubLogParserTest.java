@@ -3,13 +3,26 @@ package org.github.cidiff.parsers;
 import org.github.cidiff.Line;
 import org.github.cidiff.Options;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
-import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class GithubLogParserTest {
+
+	@Test
+	void removesBomAndTimestampWhilePreservingUnicodeLineSeparator(@TempDir Path tempDir) throws IOException {
+		String firstLine = "\uFEFF2021-10-19T13:45:43.6326799Z Set up\u2028job";
+		Path log = Files.writeString(tempDir.resolve("job.log"), firstLine + "\nDone\n");
+		Line first = new GithubLogParser().parse(log.toString(), new Options()).getFirst();
+		assertEquals("Set up\u2028job", first.value());
+		assertEquals(firstLine, first.raw());
+		assertEquals(1, first.lineNumber());
+	}
 
 	@Test
 	void parse() {

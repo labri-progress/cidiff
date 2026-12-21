@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 public final class Options {
 
-	public static final Option<DiffClient.Type> CLIENT = new Option<>("client", "The client to use to view the result: CONSOLE, METRICS, JSON, SWING, HTML, FILTERED_HTML", DiffClient.Type::valueOf);
+	public static final Option<DiffClient.Type> CLIENT = new Option<>("client", "The client to use to view the result: CONSOLE, METRICS, JSON, JSON_V1, SWING, HTML, FILTERED_HTML", DiffClient.Type::valueOf);
 	public static final Option<LogDiffer.Algorithm> DIFFER = new Option<>("differ", "The diff algorithm to use: BRUTE_FORCE, LCS, SEED, HASH", LogDiffer.Algorithm::valueOf);
 	public static final Option<LogParser.Type> PARSER = new Option<>("parser", "The parser to use before diffing: TRIMMING, GITHUB", LogParser.Type::valueOf);
 	public static final Option<Metric> METRIC = new Option<>("metric", "The string similarity metric to use: LOGSIM, EQUALITY", Metric::valueOf);
