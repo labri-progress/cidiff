@@ -12,7 +12,9 @@
 package org.github.cidiff;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiFunction;
 
 public final class LCS {
@@ -38,6 +40,35 @@ public final class LCS {
 	}
 
 	public static <T> List<Pair<T>> myers(final List<T> left, final List<T> right, BiFunction<T, T, Boolean> isEqual) {
+		return myersByIndex(left, right, (i, j) -> isEqual.apply(left.get(i), right.get(j)));
+	}
+
+	public static List<Pair<Line>> myersByValue(List<Line> left, List<Line> right) {
+		if (left.isEmpty() || right.isEmpty()) {
+			return new ArrayList<>();
+		}
+		// Share IDs between the two logs so Myers can compare integers without changing its alignment.
+		Map<String, Integer> ids = new HashMap<>();
+		int[] leftIds = lineIds(left, ids);
+		int[] rightIds = lineIds(right, ids);
+		return myersByIndex(left, right, (i, j) -> leftIds[i] == rightIds[j]);
+	}
+
+	private static int[] lineIds(List<Line> lines, Map<String, Integer> ids) {
+		int[] result = new int[lines.size()];
+		int index = 0;
+		for (Line line : lines) {
+			result[index++] = ids.computeIfAbsent(line.value(), value -> ids.size());
+		}
+		return result;
+	}
+
+	@FunctionalInterface
+	private interface IndexEquality {
+		boolean test(int left, int right);
+	}
+
+	private static <T> List<Pair<T>> myersByIndex(List<T> left, List<T> right, IndexEquality isEqual) {
 		final List<Pair<T>> lcs = new ArrayList<>();
 		final int[] vDown = new int[left.size() + right.size() + 2];
 		final int[] vUp = new int[left.size() + right.size() + 2];
@@ -170,9 +201,9 @@ public final class LCS {
 	private static <T> void buildScript(final List<T> left, final List<T> right,
 	                                    final int start1, final int end1, final int start2, final int end2,
 										final int[] vDown, final int[] vUp,
-	                                    final List<Pair<T>> script, BiFunction<T, T, Boolean> equator) {
+	                                    final List<Pair<T>> script, IndexEquality equator) {
 
-		final Snake middle = getMiddleSnake(left, right, start1, end1, start2, end2, vDown, vUp, equator);
+		final Snake middle = getMiddleSnake(start1, end1, start2, end2, vDown, vUp, equator);
 
 		if (middle == null
 				|| middle.start() == end1 && middle.diag() == end1 - end2
@@ -181,7 +212,7 @@ public final class LCS {
 			int i = start1;
 			int j = start2;
 			while (i < end1 || j < end2) {
-				if (i < end1 && j < end2 && equator.apply(left.get(i), right.get(j))) {
+				if (i < end1 && j < end2 && equator.test(i, j)) {
 					script.add(new Pair<>(left.get(i), right.get(j)));
 					++i;
 					++j;
@@ -229,10 +260,9 @@ public final class LCS {
 	 * @param end2   the end of the second sequence to be compared
 	 * @return the middle snake
 	 */
-	private static <T> Snake getMiddleSnake(final List<T> left, final List<T> right,
-	                                        final int start1, final int end1, final int start2, final int end2,
+	private static Snake getMiddleSnake(final int start1, final int end1, final int start2, final int end2,
 											final int[] vDown, final int[] vUp,
-	                                        BiFunction<T, T, Boolean> equator) {
+	                                        IndexEquality equator) {
 		// Myers Algorithm
 		// Initialisations
 		final int m = end1 - start1;
@@ -262,14 +292,14 @@ public final class LCS {
 				int x = vDown[i];
 				int y = x - start1 + start2 - k;
 
-				while (x < end1 && y < end2 && equator.apply(left.get(x), right.get(y))) {
+				while (x < end1 && y < end2 && equator.test(x, y)) {
 					vDown[i] = ++x;
 					++y;
 				}
 				// Second step
 				if (delta % 2 != 0 && delta - d <= k && k <= delta + d) {
 					if (vUp[i - delta] <= vDown[i]) { // NOPMD
-						return buildSnake(left, right, vUp[i - delta], k + start1 - start2, end1, end2, equator);
+						return buildSnake(vUp[i - delta], k + start1 - start2, end1, end2, equator);
 					}
 				}
 			}
@@ -288,14 +318,14 @@ public final class LCS {
 				int x = vUp[i] - 1;
 				int y = x - start1 + start2 - k;
 				while (x >= start1 && y >= start2
-						&& equator.apply(left.get(x), right.get(y))) {
+						&& equator.test(x, y)) {
 					vUp[i] = x--;
 					y--;
 				}
 				// Second step
 				if (delta % 2 == 0 && -d <= k && k <= d) {
 					if (vUp[i] <= vDown[i + delta]) { // NOPMD
-						return buildSnake(left, right, vUp[i], k + start1 - start2, end1, end2, equator);
+						return buildSnake(vUp[i], k + start1 - start2, end1, end2, equator);
 					}
 				}
 			}
@@ -315,12 +345,11 @@ public final class LCS {
 	 * @param end2  the value of the end of the second sequence to be compared
 	 * @return the snake built
 	 */
-	private static <T> Snake buildSnake(final List<T> left, final List<T> right,
-	                                    final int start, final int diag, final int end1, final int end2, BiFunction<T, T, Boolean> equator) {
+	private static Snake buildSnake(final int start, final int diag, final int end1, final int end2, IndexEquality equator) {
 		int end = start;
 		while (end - diag < end2
 				&& end < end1
-				&& equator.apply(left.get(end), right.get(end - diag))) {
+				&& equator.test(end, end - diag)) {
 			++end;
 		}
 		return new Snake(start, end, diag);

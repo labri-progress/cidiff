@@ -24,7 +24,7 @@ public final class LcsDiffer implements LogDiffer {
 
 		// Identify unchanged/updated lines
 		Metric metric = options.metric();
-		final List<Pair<Line>> lcs = LCS.myers(leftLines, rightLines, (a, b) -> a.value().equals(b.value()));
+		final List<Pair<Line>> lcs = LCS.myersByValue(leftLines, rightLines);
 		for (Pair<Line> pair : lcs) {
 			Action action = Action.unchanged(pair.left(), pair.right(), 1);
 			leftActions[pair.left().index()] = action;

@@ -5,8 +5,6 @@ import org.github.cidiff.Line;
 import org.github.cidiff.LogParser;
 import org.github.cidiff.Options;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,13 +16,11 @@ public final class TrimmingLogParser implements LogParser {
 
 	public List<Line> parse(String file, Options options) {
 		final List<Line> log = new ArrayList<>();
-		try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-			int lineNumber = 0;
-			for (String line; (line = br.readLine()) != null; ) {
+		try (LogLineReader reader = new LogLineReader(file)) {
+			for (String line; (line = reader.readLine()) != null; ) {
 				final String value = line.substring(Math.min(options.parserDefaultTrim(), line.length()));
 				if (!options.skipEmptyLines() || !value.isBlank()) {
-					log.add(new Line(lineNumber, line, value));
-					lineNumber++;
+					log.add(new Line(log.size(), reader.lineNumber(), line, value));
 				}
 			}
 		} catch (IOException e) {

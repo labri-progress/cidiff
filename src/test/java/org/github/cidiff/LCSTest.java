@@ -8,6 +8,14 @@ import java.util.function.BiFunction;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LCSTest {
+	@Test
+	void exactLineIdsPreserveMyersAlignmentWithRepeatedValuesAndHashCollisions() {
+		var left = List.of(new Line(0, "old prefix", "Aa"), new Line(1, "BB"), new Line(2, "Aa"));
+		var right = List.of(new Line(0, "new prefix", "Aa"), new Line(1, "Aa"));
+		var expected = LCS.myers(left, right, Line::hasSameValue);
+		assertEquals(List.of(new Pair<>(left.get(0), right.get(0)), new Pair<>(left.get(2), right.get(1))), expected);
+		assertEquals(expected, LCS.myersByValue(left, right));
+	}
 
 	void testLCS(BiFunction<List<String>, List<String>, List<Pair<String>>> lcsFunction) {
 		List<String> left = List.of("foo", "bar", "foo");
