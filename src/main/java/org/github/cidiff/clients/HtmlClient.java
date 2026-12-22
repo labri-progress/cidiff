@@ -2,15 +2,18 @@ package org.github.cidiff.clients;
 
 import com.github.mustachejava.DefaultMustacheFactory;
 import com.github.mustachejava.Mustache;
+import org.apache.commons.text.StringEscapeUtils;
 import org.github.cidiff.Action;
 import org.github.cidiff.Line;
 import org.github.cidiff.Options;
 import org.github.cidiff.Pair;
 import org.github.cidiff.Utils;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -22,25 +25,36 @@ public class HtmlClient extends AbstractDiffClient {
 
 	@Override
 	public void execute(Options options) {
-		DefaultMustacheFactory factory = new DefaultMustacheFactory();
-		Mustache mustache = factory.compile("monaco.mustache");
-		try {
-			BufferedWriter writer = new BufferedWriter(new FileWriter(options.htmlOutput()));
-			Pair.Free<Pair<List<Line>>, Pair<List<Action>>> p = Utils.alignLines(this.lines, this.actions);
-			this.lines = p.left();
-			this.actions = p.right();
-			mustache.execute(writer, Map.of(
-				// replace '\' by two '\', and the '"' by '\"' (escape the backslash and double quote)
-				// (I need to double escape the backslash in String#replaceAll, it is an escape character for both the string and the pattern D:)
-				"left-lines", this.lines.left().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
-				"right-lines", this.lines.right().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
+		Pair.Free<Pair<List<Line>>, Pair<List<Action>>> aligned = Utils.alignLines(this.lines, this.actions);
+		this.lines = aligned.left();
+		this.actions = aligned.right();
+		writeReport("monaco.mustache", options, Map.of(
+				"left-lines", scriptLines(this.lines.left()),
+				"right-lines", scriptLines(this.lines.right()),
 				"left-actions", this.actions.left().stream().map(a -> A.from(a, true)).toList(),
 				"right-actions", this.actions.right().stream().map(a -> A.from(a, false)).toList()
-			));
-			writer.close();
+		));
+	}
+
+	/**
+	 * Render a template to the output file set in the options.
+	 */
+	static void writeReport(String template, Options options, Map<String, Object> data) {
+		Mustache mustache = new DefaultMustacheFactory().compile(template);
+		try (Writer writer = Files.newBufferedWriter(Path.of(options.htmlOutput()))) {
+			mustache.execute(writer, data);
 		} catch (IOException e) {
-			throw new RuntimeException(e);
+			throw new UncheckedIOException(e);
 		}
+	}
+
+	/**
+	 * Escape the value of the lines so they can be written in a JavaScript string inside a script element.
+	 */
+	static List<String> scriptLines(List<Line> lines) {
+		// '<' is hidden from the HTML parser, otherwise a log containing "<!-- <script>" breaks the page
+		return lines.stream().map(Line::value).map(StringEscapeUtils::escapeJson)
+				.map(line -> line.replace("<", "\\u003c")).toList();
 	}
 
 	private record A(String type, int line) {
