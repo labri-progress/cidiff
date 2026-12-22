@@ -5,12 +5,6 @@ import org.github.cidiff.Line;
 import org.github.cidiff.Options;
 import org.github.cidiff.Pair;
 
-import com.github.mustachejava.DefaultMustacheFactory;
-import com.github.mustachejava.Mustache;
-
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -22,19 +16,11 @@ public class FilteredHtmlClient extends AbstractDiffClient {
 	
 	@Override
 	public void execute(Options options) {
-		DefaultMustacheFactory factory = new DefaultMustacheFactory();
-		Mustache mustache = factory.compile("filtered.mustache");
-		try {
-			BufferedWriter writer = new BufferedWriter(new FileWriter(options.htmlOutput()));
-			mustache.execute(writer, Map.of(
-				"left-lines", this.lines.left().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
-				"right-lines", this.lines.right().stream().map(Line::value).map(l -> l.replaceAll("\\\\", "\\\\\\\\").replaceAll("\"", "\\\\\"").replaceAll("</", "\\\\<\\\\/")).toList(),
+		HtmlClient.writeReport("filtered.mustache", options, Map.of(
+				"left-lines", HtmlClient.scriptLines(this.lines.left()),
+				"right-lines", HtmlClient.scriptLines(this.lines.right()),
 				"right-actions", this.actions.right().stream().map(A::from).toList()
-			));
-			writer.close();
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
+		));
 	}
 
 	private record A(String type, int left, int right) {

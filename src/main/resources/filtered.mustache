@@ -102,9 +102,8 @@
 		}
 	}
 	// in case there is non "added" lines after the last added line
-	let last_green = right_actions.length - 1;
-	while (right_actions[last_green].type != "added") { --last_green; }
-	if (last_green < right_actions.length - 4) {
+	let last_green = right_actions.findLastIndex(action => action.type === "added");
+	if (last_green >= 0 && last_green < right_actions.length - 4) {
 		folds.push({start: last_green + 5, end: right_actions.length});
 	}
 
