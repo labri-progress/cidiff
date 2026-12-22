@@ -74,6 +74,11 @@ public final class Options {
 				CiDiff - find why your CI build broke without reading the whole log
 
 				Usage:    cidiff <left_log_path> <right_log_path> [-o <flag> <value>]...
+				          cidiff gh [<owner/repo> | <run_url>] [--job <name>] [-o <flag> <value>]...
+
+				The gh command compares the latest failed job on GitHub Actions with the last time it passed.
+				It needs the GitHub command line tool, and sets the parser to GITHUB and the client to TUI
+				(CONSOLE when the output is not a terminal).
 
 				Flags:
 				""");

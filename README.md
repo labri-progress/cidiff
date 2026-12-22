@@ -39,6 +39,22 @@ cidiff PASSING_LOG FAILING_LOG -o KEY VALUE -o KEY VALUE
 
 **For GitHub Actions logs, always add `-o parser GITHUB`.** It removes the timestamp at the start of each line. With the default parser, the timestamps make almost every line look different. Use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
 
+### GitHub Actions
+
+With [`gh`](https://cli.github.com), the GitHub command line tool, installed and logged in, CiDiff finds and downloads the two logs itself:
+
+```bash
+cidiff gh                 # the latest failure of the repository in the current directory
+cidiff gh OWNER/REPO      # the latest failure of another repository
+cidiff gh RUN_URL         # a given run, or a given job of a run
+```
+
+It compares the failed job with the same job in the last run that passed before it, on the same branch or else on the default branch. When several jobs failed, it takes the first one and lists the others. Choose one with `--job NAME`, placed before the `-o` options.
+
+This command sets the parser to `GITHUB` and opens the terminal interface. When the output is not a terminal, it prints the added lines. Use `-o client` to see the result in another way.
+
+### Clients
+
 Choose how to see the result with `-o client`:
 
 | Client | Result |

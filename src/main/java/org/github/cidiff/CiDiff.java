@@ -16,6 +16,10 @@ public final class CiDiff {
 			System.out.println(Options.getDescription());
 			return;
 		}
+		if (args[0].equals("gh")) {
+			GitHubLogs.main(Arrays.copyOfRange(args, 1, args.length));
+			return;
+		}
 		String leftFile = args[0];
 		String rightFile = args[1];
 		Properties properties = parseOptions(args);

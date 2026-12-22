@@ -45,7 +45,7 @@ Other important files:
 - `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.
 - `LCS`: generic Myers and Hirschberg implementations, adapted from Apache Commons (see `NOTICE`).
 - `Utils.alignLines`: pads both sides so that matching lines face each other.
-- `GhCiDiff`: separate entry point that downloads and diffs the two latest runs of a GitHub workflow.
+- `GitHubLogs`: the `cidiff gh` command. It finds and downloads the two logs with the `gh` command line tool, then calls `CiDiff.main`. `GitHubLogsTest` replaces `gh` with fixed answers, so also try the command on a real repository after a change. Its messages go to the error stream, because the standard output is for the report.
 
 Dependabot opens grouped update pull requests every month (`.github/dependabot.yml`). CI does not check licenses, or the TUI in a real terminal, so check them by hand before merging.
 
