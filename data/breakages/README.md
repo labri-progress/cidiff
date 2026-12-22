@@ -2,6 +2,10 @@
 
 This is a small dataset of pass/fail build logs.
 
+## Origin
+
+The logs come from the public continuous integration of open source projects. The name of each directory starts with the name of the project. They are included for research purposes and belong to their respective projects: the license of CiDiff does not apply to them.
+
 ## Layout
 
 Each directory represents a single breakage. It contains the following files:
