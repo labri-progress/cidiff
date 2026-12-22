@@ -96,26 +96,23 @@ public class HashDiffer implements LogDiffer {
 			}
 
 			Line bestLine = null;
-			int bestI = -1;
 			int minDist = Integer.MAX_VALUE;
 
 			List<Line> leftHash = leftHashs.get(rightHash);
-			for (int i = 0; i < leftHash.size(); i++) {
-				Line leftLine = leftHash.get(i);
-				if (!leftActions.get(i).isNone() || !leftLine.hasSameValue(rightLine))
+			for (Line leftLine : leftHash) {
+				if (!leftActions.get(leftLine.index()).isNone() || !leftLine.hasSameValue(rightLine))
 					continue;
 
 				final int dist = Math.abs(rightLine.index() - leftLine.index());
 				if (dist < minDist) {
 					minDist = dist;
 					bestLine = leftLine;
-					bestI = i;
 				}
 			}
 
 			if (bestLine != null) {
 				final Action action = Action.unchanged(bestLine, rightLine, 1);
-				leftActions.set(bestI, action);
+				leftActions.set(bestLine.index(), action);
 				rightActions.set(j, action);
 			}
 		}
@@ -150,12 +147,10 @@ public class HashDiffer implements LogDiffer {
 				continue;
 
 			Line bestLine = null;
-			int bestI = -1;
 			int minDist = Integer.MAX_VALUE;
 			List<Line> get = leftTermsHashs.get(bucket);
-			for (int i = 0; i < get.size(); i++) {
-				Line leftLine = get.get(i);
-				if (!leftActions.get(i).isNone())
+			for (Line leftLine : get) {
+				if (!leftActions.get(leftLine.index()).isNone())
 					continue;
 
 				double similarity = similarity(valueFingerprints.get(leftLine.value()), valueFingerprints.get(rightLine.value()));
@@ -166,13 +161,12 @@ public class HashDiffer implements LogDiffer {
 				if (dist < minDist) {
 					minDist = dist;
 					bestLine = leftLine;
-					bestI = j;
 				}
 			}
 
 			if (bestLine != null) {
 				final Action action = Action.updated(bestLine, rightLine, similarity(valueFingerprints.get(bestLine.value()), valueFingerprints.get(rightLine.value())));
-				leftActions.set(bestI, action);
+				leftActions.set(bestLine.index(), action);
 				rightActions.set(j, action);
 			}
 		}

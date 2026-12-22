@@ -58,6 +58,7 @@ To add an option, declare the constant in `Options`, put its default in the cons
 - `Line.raw()` is the text from the file and `Line.value()` is the cleaned text. Compare lines on `value()`.
 - `Line.index()` is the position in the parsed list. Differs use it to index their action arrays. It is not the line number in the file when blank lines are skipped, which is the default. Use `Line.lineNumber()` (starting at 1) to refer to the original file, and pass it to the `Line` constructor when writing a parser.
 - Each side must have exactly one action per line, in line order. `ADDED` actions have a null `left` and `DELETED` actions have a null `right`.
+- `HASH` does not mark moved lines: its unchanged and updated lines can be out of order. `Utils.alignLines` expects them in order, so the side by side clients can face lines that do not match.
 - `Utils.alignLines` changes the index of the lines it receives.
 - The `DRAINSIM` metric relies on the static `Drain.INSTANCE`, which only the `DRAIN` parser sets. Without it, every similarity is 0.
 - The `GITHUB` parser only strips timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/samples/cidiff_11`) are not cleaned, so almost nothing matches.
