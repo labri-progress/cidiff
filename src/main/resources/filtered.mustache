@@ -5,6 +5,7 @@
     <link href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js"></script>
     <style>
+{{>font.mustache}}
         html, body {
             margin: 0;
             height: 100%;
@@ -120,11 +121,14 @@
             value: ciDiff.right.join('\n'),
             minimap: {enabled: false},
             readOnly: true,
+            fontFamily: '"JetBrains Mono", monospace',
             scrollBeyondLastLine: false,
             language: "cidiff",
             automaticLayout: true,
             //wordWrap: "on"
         });
+        // monaco measures the characters at creation, when the font may not be loaded yet
+        document.fonts.load('12px "JetBrains Mono"').then(() => monaco.editor.remeasureFonts());
         rightEditor.trigger('fold', 'editor.foldAll')
 
         function ranges(l, r, type) {
