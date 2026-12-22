@@ -7,6 +7,7 @@ import org.github.cidiff.clients.JsonReportClient;
 import org.github.cidiff.clients.MetricsClient;
 import org.github.cidiff.clients.HtmlClient;
 import org.github.cidiff.clients.SwingClient;
+import org.github.cidiff.clients.tui.TuiClient;
 
 import java.util.List;
 import java.util.function.BiFunction;
@@ -21,6 +22,7 @@ public interface DiffClient {
 		JSON(JsonClient::new),
 		JSON_V1(JsonReportClient::new),
 		CONSOLE(ConsoleClient::new),
+		TUI(TuiClient::new),
 		METRICS(MetricsClient::new),
 		HTML(HtmlClient::new),
 		FILTERED_HTML(FilteredHtmlClient::new);

@@ -27,6 +27,7 @@ build/install/cidiff-shadow/bin/cidiff \
 - Run it without arguments to list the options and their defaults.
 - `JSON_V1` is the format for automation, described in `README.md`. It reports line numbers of the original files. The older `JSON` client reports parsed indexes.
 - The `METRICS` client is the quickest way to see the effect of an algorithm change.
+- `TUI` needs an interactive terminal. To check it from a script, run it in `tmux` and read the screen with `tmux capture-pane -p`.
 - `SWING` opens a window. `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `client.html.output`). That file is not ignored by git, but `output*.html` is.
 
 ## Architecture
@@ -39,6 +40,7 @@ All code is in `org.github.cidiff`. `CiDiff.main` runs a pipeline of three stage
 
 Other important files:
 
+- `clients/tui/`: the terminal client, built on TamboUI. `AlignedLog` (rows, changes) and `Folds` do not depend on the library, `DiffScreen` handles the keys and the drawing. `TuiTest` renders the screen to text, without a terminal.
 - `Options`: every option, with its default value and typed accessor.
 - `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.
 - `LCS`: generic Myers and Hirschberg implementations, adapted from Apache Commons (see `NOTICE`).

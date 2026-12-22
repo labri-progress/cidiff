@@ -33,6 +33,27 @@ Options can be provided after these two mandatory arguments using the following 
 
 Available options are described when you run the program without any arguments
 
+### Terminal interface
+
+```bash
+cidiff pass.log fail.log -o client TUI
+```
+
+It shows both logs side by side and folds the long unchanged parts. Added lines are marked with `+`, deleted lines with `-`, updated lines with `~` and moved lines with `>`. When the terminal has fewer than 100 columns, it shows one log at a time.
+
+| Key | Action |
+|---|---|
+| `n` / `p` | next / previous change |
+| `m` | other side of a moved line |
+| `Enter` | open or close the fold at the current line |
+| `f` | open or close all folds |
+| `/` | search, ignoring case |
+| `N` / `P` | next / previous search result |
+| `Esc` | clear the search |
+| arrows, `Page Up`, `Page Down`, `Home`, `End` | move around (also `h` `j` `k` `l`, `Space`, `g`, `G`) |
+| `Tab` | switch between the logs in a narrow terminal |
+| `q` | quit |
+
 ### JSON report for automation
 
 ```bash

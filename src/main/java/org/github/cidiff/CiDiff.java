@@ -1,5 +1,6 @@
 package org.github.cidiff;
 
+import org.github.cidiff.clients.AbstractDiffClient;
 
 import java.util.Arrays;
 import java.util.List;
@@ -35,6 +36,8 @@ public final class CiDiff {
 		Pair<List<Action>> actions = differ.diff(leftLines, rightLines, options);
 //		processor.process(lines, actions);
 		DiffClient client = clientType.construct(new Pair<>(leftLines, rightLines), actions);
+		if (client instanceof AbstractDiffClient abstractClient)
+			abstractClient.files = new Pair<>(leftFile, rightFile);
 		client.execute(options);
 	}
 
