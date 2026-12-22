@@ -71,9 +71,8 @@ public final class Evaluation {
 
 	private static Set<Integer> addedLines(Path pair, Options options) {
 		LogParser parser = options.parser().construct();
-		List<Line> left = parser.parse(pair.resolve("success.log").toString(), options);
-		List<Line> right = parser.parse(pair.resolve("failure.log").toString(), options);
-		Set<Integer> added = options.algorithm().construct().diff(left, right, options).right().stream()
+		Pair<List<Line>> lines = parser.parse(pair.resolve("success.log").toString(), pair.resolve("failure.log").toString(), options);
+		Set<Integer> added = options.algorithm().construct().diff(lines.left(), lines.right(), options).right().stream()
 				.filter(action -> action.type() == Action.Type.ADDED)
 				.map(action -> action.right().index())
 				.collect(Collectors.toSet());

@@ -25,8 +25,9 @@ public final class CiDiff {
 		LogDiffer differ = options.algorithm().construct();
 //		var processor = DiffProcessor.get(Options.getInstance().getPostProcessor());
 		LogParser parser = options.parser().construct();
-		List<Line> leftLines = parser.parse(leftFile, options);
-		List<Line> rightLines = parser.parse(rightFile, options);
+		Pair<List<Line>> lines = parser.parse(leftFile, rightFile, options);
+		List<Line> leftLines = lines.left();
+		List<Line> rightLines = lines.right();
 
 //		for (LogFilter.Type type : Options.getInstance().getFilters()) {
 //			LogFilter filter = LogFilter.get(type);

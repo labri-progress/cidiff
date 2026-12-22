@@ -62,7 +62,7 @@ To add an option, declare the constant in `Options`, put its default in the cons
 - `Utils.alignLines` changes the index of the lines it receives.
 - The `DRAINSIM` metric relies on the static `Drain.INSTANCE`, which only the `DRAIN` parser sets. Without it, every similarity is 0.
 - The `GITHUB` parser only strips timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/samples/cidiff_11`) are not cleaned, so almost nothing matches.
-- `DrainParserTest` is disabled (its `@Test` is commented out), so the Drain parser has no test coverage.
+- Parse the two logs to compare with `LogParser.parse(left, right, options)`. The `DRAIN` parser needs both to find the same templates in each log.
 
 ## Tests
 

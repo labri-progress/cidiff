@@ -68,8 +68,7 @@ public enum Metric {
 	 * <pre>
 	 * {@code
 	 * LogParser parser = LogParser.Type.DRAIN.construct();
-	 * parser.parse(leftLines);
-	 * parser.parse(rightLines);
+	 * parser.parse(leftFile, rightFile, options);
 	 * // now you can use drainsim
 	 * double sim = Metric.DRAINSIM.sim(leftLine, rightLine);
 	 * }

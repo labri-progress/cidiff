@@ -15,6 +15,11 @@ public interface LogParser {
 
 	List<Line> parse(String file, Options options);
 
+	/** Parses the two logs to compare. Override it when the lines of a log depend on the other log. */
+	default Pair<List<Line>> parse(String left, String right, Options options) {
+		return Pair.of(parse(left, options), parse(right, options));
+	}
+
 	enum Type {
 		TRIMMING(TrimmingLogParser::new),
 		GITHUB(GithubLogParser::new),

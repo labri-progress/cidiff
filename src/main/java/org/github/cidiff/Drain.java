@@ -24,7 +24,7 @@ public class Drain {
 
 	public static Drain INSTANCE = null;
 
-	public Drain(int depth, float st, int maxChild) {
+	public Drain(int depth, double st, int maxChild) {
 		this.depth = depth - 2;
 		this.st = st;
 		this.maxChild = maxChild;
@@ -139,7 +139,7 @@ public class Drain {
 				maxClust = logClust;
 			}
 		}
-		if (maxSim > this.st) {
+		if (maxSim >= this.st) {
 			return maxClust;
 		}
 		return null;
@@ -152,7 +152,7 @@ public class Drain {
 		for (int i = 0; i < seq1.size(); i++) {
 			String token1 = seq1.get(i);
 			String token2 = seq2.get(i);
-			if (token1 == "<*>") {
+			if (token1.equals("<*>")) {
 				numOfPar += 1;
 				continue;
 			}
