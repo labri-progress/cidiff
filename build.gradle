@@ -27,11 +27,20 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 test {
 	useJUnitPlatform()
+	// read by EvaluationTest
+	inputs.dir('data/annotated')
 
 	testLogging {
 		exceptionFormat = 'full'
 		events "passed", "skipped", "failed"
 	}
+}
+
+tasks.register('evaluate', JavaExec) {
+	group = 'verification'
+	description = 'Measures the accuracy on the annotated logs. Use --args="-o KEY VALUE" to compare other options.'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'org.github.cidiff.Evaluation'
 }
 
 application {

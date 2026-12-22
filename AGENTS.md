@@ -69,7 +69,7 @@ Tests use JUnit 5. For differs, build inputs with `TestHelpers.makeLog` and chec
 
 ## Data
 
-- `data/annotated/`: 100 pairs of logs (`success.log`, `failure.log`) with annotated error lines, from the paper. Compare the added lines with `annotations.csv` to see if a change of an algorithm improves the results. Read its `README.md` first, because the line numbers follow a special rule.
+- `data/annotated/`: 100 pairs of logs (`success.log`, `failure.log`) with annotated error lines, from the paper. After a change of an algorithm, run `./gradlew -q evaluate` to see its precision and recall, and add `--args="-o KEY VALUE"` to compare other options. `EvaluationTest` fails when the default options become less accurate than in the paper. The line numbers follow a special rule, described in its `README.md`.
 - `data/samples/`: a few difficult pairs (`pass.log`, `fail.log`) to try CiDiff.
 
 Do not edit, reformat or regenerate these files unless asked. Some logs are large, so search them rather than reading them whole.
