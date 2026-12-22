@@ -47,6 +47,8 @@ Other important files:
 - `Utils.alignLines`: pads both sides so that matching lines face each other.
 - `GhCiDiff`: separate entry point that downloads and diffs the two latest runs of a GitHub workflow.
 
+Dependabot opens grouped update pull requests every month (`.github/dependabot.yml`). CI does not check licenses, or the TUI in a real terminal, so check them by hand before merging.
+
 When you add or update a dependency, check its license. The build copies the license files found in its jar. If there is none and the license is not Apache 2.0, add its text to `licenses/`. Credit adapted code in the header of the file and in `NOTICE`.
 
 To add a parser, differ, client or metric, implement it and register it in the matching enum (`LogParser.Type`, `LogDiffer.Algorithm`, `DiffClient.Type`, `Metric`). The help text lists the values of these enums automatically.
