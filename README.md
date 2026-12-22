@@ -3,7 +3,9 @@
   <img src="docs/logo-name.svg" alt="cidiff" height="80">
 </picture>
 
-Your build passed yesterday and fails today. CiDiff compares the two logs and shows what is new in the failing one. It recognizes lines that only differ by details such as a duration or a version, and lines that moved.
+**Find why your CI build broke without reading the whole log.**
+
+CiDiff compares the failing log with the last one that passed and shows you the lines that matter. In the example below, that is 18 lines out of 570. A plain `diff` drowns in timestamps, durations and lines that moved. CiDiff is built to see past them.
 
 ![Side by side report: the passing log on the left, the failing log with the error highlighted on the right](docs/screenshot.png)
 
