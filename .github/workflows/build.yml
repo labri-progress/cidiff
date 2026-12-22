@@ -12,8 +12,9 @@ permissions:
   contents: read
 
 jobs:
-  build-test-benchmark:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,3 +29,8 @@ jobs:
           cache-provider: basic
       - name: Build and test
         run: ./gradlew build
+      - name: Run the installed CLI
+        run: >
+          build/install/cidiff-shadow/bin/cidiff
+          data/breakages/cidiff_75/pass.log data/breakages/cidiff_75/fail.log
+          -o parser GITHUB -o client METRICS

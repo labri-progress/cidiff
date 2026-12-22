@@ -12,7 +12,7 @@ A JDK 25 is required for compilation (Gradle toolchain, not downloaded automatic
 ./gradlew test --tests "*SeedDifferTest"   # a single test class
 ```
 
-CI runs `./gradlew build` on pushes and pull requests to `main`. It is skipped when only Markdown files or `docs/` change. No linter or formatter is configured.
+CI runs `./gradlew build` and then the installed CLI on one pair of logs, on pushes and pull requests to `main`. It is skipped when only Markdown files or `docs/` change. No linter or formatter is configured.
 
 ## Run
 
