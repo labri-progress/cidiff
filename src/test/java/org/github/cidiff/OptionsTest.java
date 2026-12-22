@@ -103,4 +103,14 @@ class OptionsTest {
 		assertTrue(allOptions.contains("client.swing.columns"));
 		assertFalse(allOptions.contains("random name that should not be present"));
 	}
+
+	@Test
+	void descriptionListsAllValues() {
+		String description = Options.getDescription();
+		for (Enum<?>[] values : new Enum<?>[][]{DiffClient.Type.values(), LogDiffer.Algorithm.values(), LogParser.Type.values(), Metric.values()}) {
+			for (Enum<?> value : values) {
+				assertTrue(description.contains(value.name()), value.name());
+			}
+		}
+	}
 }

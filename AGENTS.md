@@ -25,7 +25,7 @@ build/install/cidiff-shadow/bin/cidiff \
 ```
 
 - Run it without arguments to list the options and their defaults.
-- `JSON_V1` is the format for automation, described in `README.md`. It reports line numbers of the original files. The older `JSON` client reports parsed indexes and can produce invalid JSON.
+- `JSON_V1` is the format for automation, described in `README.md`. It reports line numbers of the original files. The older `JSON` client reports parsed indexes.
 - The `METRICS` client is the quickest way to see the effect of an algorithm change.
 - `SWING` opens a window. `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `client.html.output`). That file is not ignored by git, but `output*.html` is.
 
@@ -45,7 +45,7 @@ Other important files:
 - `Utils.alignLines`: pads both sides so that matching lines face each other.
 - `GhCiDiff`: separate entry point that downloads and diffs the two latest runs of a GitHub workflow.
 
-To add a parser, differ, client or metric, implement it and register it in the matching enum (`LogParser.Type`, `LogDiffer.Algorithm`, `DiffClient.Type`, `Metric`). Then update the list of values in the option description in `Options`.
+To add a parser, differ, client or metric, implement it and register it in the matching enum (`LogParser.Type`, `LogDiffer.Algorithm`, `DiffClient.Type`, `Metric`). The help text lists the values of these enums automatically.
 
 To add an option, declare the constant in `Options`, put its default in the constructor and add an accessor. An option without a default is rejected by the command line. Cover it in `OptionsTest`.
 

@@ -1,5 +1,6 @@
 package org.github.cidiff;
 
+import org.github.cidiff.clients.JsonClient;
 import org.github.cidiff.clients.JsonReportClient;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -58,6 +59,16 @@ class JsonReportTest {
 
 		assertEquals("""
 				{"schema_version":1,"changes":[{"type":"MOVED_UPDATED","old_line":2,"new_line":7},{"type":"UPDATED","old_line":4,"new_line":5}]}""",
+				capture(() -> client.execute(new Options())));
+	}
+
+	@Test
+	void legacyJsonHasNoTrailingComma() {
+		Action deleted = Action.deleted(new Line(0, "old"));
+		Action added = Action.added(new Line(1, "new"));
+		JsonClient client = new JsonClient(Pair.of(List.of(), List.of()), Pair.of(List.of(deleted), List.of(added)));
+
+		assertEquals("[\n\t{\"type\":\"DELETED\",\"left\":0},\n\t{\"type\":\"ADDED\",\"right\":1}]",
 				capture(() -> client.execute(new Options())));
 	}
 
