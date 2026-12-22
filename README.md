@@ -6,7 +6,7 @@ Awesome differ for CI build logs
 
 ### From source
 
-Clone and compile the repository.
+Install JDK 21, then clone and compile the repository.
 
 ```bash
 git clone https://github.com/labri-progress/cidiff.git
@@ -14,7 +14,7 @@ cd cidiff
 ./gradlew build
 ```
 
-You'll have a binary in the folder `cidiff/build/install/cidiff/bin/`.
+The installed launcher is `build/install/cidiff-shadow/bin/cidiff`.
 
 ## Usage
 
