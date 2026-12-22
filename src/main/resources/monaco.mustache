@@ -5,6 +5,7 @@
     <link href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" ></script>
     <style>
+{{>font.mustache}}
 		html, body {
 			margin: 0;
 			height: 100%;
@@ -95,6 +96,7 @@
                 value: ciDiff.left.join('\n'),
                 minimap: { enabled: false },
                 readOnly: true,
+                fontFamily: '"JetBrains Mono", monospace',
 				scrollBeyondLastLine: false,
                 //wordWrap: "on"
             });
@@ -103,9 +105,12 @@
                 value: ciDiff.right.join('\n'),
                 minimap: { enabled: false },
                 readOnly: true,
+                fontFamily: '"JetBrains Mono", monospace',
 				scrollBeyondLastLine: false,
                 //wordWrap: "on"
             });
+            // monaco measures the characters at creation, when the font may not be loaded yet
+            document.fonts.load('12px "JetBrains Mono"').then(() => monaco.editor.remeasureFonts());
 
 			/**
 			 * Compute the monaco ranges needed to highlight the different words in "updated" lines

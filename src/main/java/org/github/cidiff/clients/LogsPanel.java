@@ -18,7 +18,9 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
+import java.awt.GraphicsEnvironment;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Label;
@@ -30,6 +32,8 @@ import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.geom.AffineTransform;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
 public class LogsPanel extends JPanel {
@@ -44,8 +48,11 @@ public class LogsPanel extends JPanel {
 	static final Color COLOR_SKIPPED = new Color(225, 225, 225, 255);
 	static final Color COLOR_DEBUG_1 = new Color(0, 255, 255, 255);
 
-	static final Font FONT_NORMAL = new Font(Font.MONOSPACED, Font.PLAIN, 12);
-	static final Font FONT_SELECTED = new Font(Font.MONOSPACED, Font.ITALIC, 12);
+	static final Font FONT_NORMAL = loadFont().deriveFont(Font.PLAIN, 12);
+	static final Font FONT_SELECTED = FONT_NORMAL.deriveFont(Font.ITALIC);
+	// used for the lines containing characters missing from the main font
+	static final Font FONT_FALLBACK_NORMAL = new Font(Font.MONOSPACED, Font.PLAIN, 12);
+	static final Font FONT_FALLBACK_SELECTED = new Font(Font.MONOSPACED, Font.ITALIC, 12);
 
 	static final Color COLOR_NORMAL = new Color(0, 0, 0);
 	static final Color COLOR_SELECTED = new Color(0, 0, 255);
@@ -94,6 +101,11 @@ public class LogsPanel extends JPanel {
 		lines.right().toArray(rightData);
 		rightLines = new JList<>(rightData);
 		rightLines.setCellRenderer(new LogLineCellRenderer(actions.right(), false));
+		// the two fonts have different heights, use the same for every row to keep both sides aligned
+		int rowHeight = 2 + Math.max(leftLines.getFontMetrics(FONT_NORMAL).getHeight(),
+				leftLines.getFontMetrics(FONT_FALLBACK_NORMAL).getHeight());
+		leftLines.setFixedCellHeight(rowHeight);
+		rightLines.setFixedCellHeight(rowHeight);
 		rightLines.addMouseListener(new RightLinesSelectionListener());
 		rightLines.addKeyListener(new KeyboardShortcut());
 		rightLines.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -188,6 +200,17 @@ public class LogsPanel extends JPanel {
 		}
 	}
 
+	private static Font loadFont() {
+		try (InputStream stream = LogsPanel.class.getResourceAsStream("/JetBrainsMono-Regular.ttf")) {
+			Font font = Font.createFont(Font.TRUETYPE_FONT, stream);
+			// updated lines are rendered as html, which looks up the font by its name
+			GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(font);
+			return font;
+		} catch (IOException | FontFormatException e) {
+			throw new IllegalStateException("Unable to load the bundled font", e);
+		}
+	}
+
 	private class LogLineCellRenderer extends DefaultListCellRenderer {
 		private final List<Action> cellActions;
 		private final boolean isLeftSide;
@@ -201,13 +224,14 @@ public class LogsPanel extends JPanel {
 			final Component res = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
 
 			Line logLine = (Line) value;
+			boolean canDisplay = FONT_NORMAL.canDisplayUpTo(logLine.value().replace('\t', ' ')) == -1;
 
 			if (!isSelected) {
 				setForeground(COLOR_NORMAL);
-				setFont(FONT_NORMAL);
+				setFont(canDisplay ? FONT_NORMAL : FONT_FALLBACK_NORMAL);
 			} else {
 				setForeground(COLOR_SELECTED);
-				setFont(FONT_SELECTED);
+				setFont(canDisplay ? FONT_SELECTED : FONT_FALLBACK_SELECTED);
 			}
 
 			final Action action = cellActions.get(index);

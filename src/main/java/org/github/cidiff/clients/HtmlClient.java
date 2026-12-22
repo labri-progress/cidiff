@@ -10,10 +10,13 @@ import org.github.cidiff.Pair;
 import org.github.cidiff.Utils;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -38,11 +41,15 @@ public class HtmlClient extends AbstractDiffClient {
 
 	/**
 	 * Render a template to the output file set in the options.
+	 * The font is embedded in the report so it is available offline and on machines where it is not installed.
 	 */
 	static void writeReport(String template, Options options, Map<String, Object> data) {
 		Mustache mustache = new DefaultMustacheFactory().compile(template);
-		try (Writer writer = Files.newBufferedWriter(Path.of(options.htmlOutput()))) {
-			mustache.execute(writer, data);
+		try (InputStream font = HtmlClient.class.getResourceAsStream("/JetBrainsMono-Regular.woff2");
+				Writer writer = Files.newBufferedWriter(Path.of(options.htmlOutput()))) {
+			Map<String, Object> scope = new HashMap<>(data);
+			scope.put("font", Base64.getEncoder().encodeToString(font.readAllBytes()));
+			mustache.execute(writer, scope);
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
