@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-name-dark.svg">
+  <img src="docs/logo-name.svg" alt="cidiff" height="80">
+</picture>
+
 # CiDiff
 
 Awesome differ for CI build logs
