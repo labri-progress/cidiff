@@ -44,7 +44,7 @@ cidiff PASSING_LOG FAILING_LOG -o KEY VALUE -o KEY VALUE
 With [`gh`](https://cli.github.com), the GitHub command line tool, installed and logged in, CiDiff finds and downloads the two logs itself:
 
 ```bash
-cidiff gh                 # the latest failure of the repository in the current directory
+cidiff gh                 # the latest failure of the current branch, or else of the repository
 cidiff gh OWNER/REPO      # the latest failure of another repository
 cidiff gh RUN_URL         # a given run, or a given job of a run
 ```

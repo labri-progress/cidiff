@@ -56,7 +56,7 @@ public final class GitHubLogs {
 
 	/**
 	 * @param repository null for the repository of the current directory
-	 * @param run        null for the latest failed run
+	 * @param run        null for the latest failed run, on the current branch first when there is no repository
 	 * @param attempt    null for the latest attempt
 	 * @param jobId      null when the URL does not contain a job
 	 * @param jobName    null for the first failed job
@@ -166,8 +166,21 @@ public final class GitHubLogs {
 		if (request.run() != null)
 			return runs(actions + "runs/" + request.run(), RUN_FIELDS).getFirst();
 		// the "dynamic" runs are started by GitHub itself, for example for Dependabot
-		List<Run> runs = runs(actions + "runs", ".workflow_runs[] | select(.event != \"dynamic\") | " + RUN_FIELDS,
-				"status=failure", "per_page=50");
+		String filter = ".workflow_runs[] | select(.event != \"dynamic\") | " + RUN_FIELDS;
+		if (request.repository() == null) {
+			List<Run> runs = List.of();
+			try {
+				// gh replaces {branch} with the current branch, only in the parameters given with -F
+				runs = toRuns(query(List.of("api", actions + "runs", "--method", "GET", "--jq", filter,
+						"-f", "status=failure", "-f", "per_page=50", "-F", "branch={branch}")));
+			} catch (Failure e) {
+				// no current branch (detached HEAD). Any other problem also makes the next request fail.
+			}
+			if (!runs.isEmpty())
+				return runs.getFirst();
+			System.err.println("No failed run on the current branch, looking at all the branches.");
+		}
+		List<Run> runs = runs(actions + "runs", filter, "status=failure", "per_page=50");
 		if (runs.isEmpty())
 			throw new Failure("No failed run found. Give the URL of a run to choose it.");
 		return runs.getFirst();
@@ -221,7 +234,11 @@ public final class GitHubLogs {
 	}
 
 	private List<Run> runs(String path, String filter, String... parameters) throws IOException {
-		return api(path, filter, false, parameters).stream().map(f -> new Run(f[0], f[1], f[2], f[3], f[4])).toList();
+		return toRuns(api(path, filter, false, parameters));
+	}
+
+	private static List<Run> toRuns(List<String[]> lines) {
+		return lines.stream().map(f -> new Run(f[0], f[1], f[2], f[3], f[4])).toList();
 	}
 
 	private List<Job> jobs(String path, String... parameters) throws IOException {

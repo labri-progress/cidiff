@@ -80,6 +80,21 @@ class GitHubLogsTest {
 	}
 
 	@Test
+	void looksAtTheCurrentBranchFirst() throws IOException {
+		String other = FAILED_RUN.replace("20\t7", "30\t7");
+		answers.remove("status=failure");
+		answers.put("branch={branch}", FAILED_RUN);
+		answers.put("status=failure", other);
+		answers.put("runs/30/jobs", "300\tfailure\ttest");
+		answers.put("jobs/300/logs", "other branch");
+		assertEquals("passing log, failing log", download());
+		assertEquals("passing log, other branch", download("o/r"));
+		// no failure on the current branch
+		answers.put("branch={branch}", "");
+		assertEquals("passing log, other branch", download());
+	}
+
+	@Test
 	void usesTheRunAndTheJobOfTheUrl() throws IOException {
 		answers.remove("status=failure");
 		answers.put("runs/21/attempts/1/jobs", "301\tfailure\ttest");
