@@ -1,5 +1,6 @@
 package org.github.cidiff;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
@@ -9,10 +10,10 @@ import java.util.stream.Collectors;
 
 public final class Options {
 
-	public static final Option<DiffClient.Type> CLIENT = new Option<>("client", "The client to use to view the result: CONSOLE, METRICS, JSON, JSON_V1, SWING, HTML, FILTERED_HTML", DiffClient.Type::valueOf);
-	public static final Option<LogDiffer.Algorithm> DIFFER = new Option<>("differ", "The diff algorithm to use: BRUTE_FORCE, LCS, SEED, HASH", LogDiffer.Algorithm::valueOf);
-	public static final Option<LogParser.Type> PARSER = new Option<>("parser", "The parser to use before diffing: TRIMMING, GITHUB", LogParser.Type::valueOf);
-	public static final Option<Metric> METRIC = new Option<>("metric", "The string similarity metric to use: LOGSIM, EQUALITY", Metric::valueOf);
+	public static final Option<DiffClient.Type> CLIENT = new Option<>("client", "The client to use to view the result: " + names(DiffClient.Type.values()), DiffClient.Type::valueOf);
+	public static final Option<LogDiffer.Algorithm> DIFFER = new Option<>("differ", "The diff algorithm to use: " + names(LogDiffer.Algorithm.values()), LogDiffer.Algorithm::valueOf);
+	public static final Option<LogParser.Type> PARSER = new Option<>("parser", "The parser to use before diffing: " + names(LogParser.Type.values()), LogParser.Type::valueOf);
+	public static final Option<Metric> METRIC = new Option<>("metric", "The string similarity metric to use: " + names(Metric.values()), Metric::valueOf);
 	public static final Option<Double> REWRITE_MIN = new Option<>("differ.rewrite_min", "The minimum similarity value to accept two string as modified.", Double::parseDouble);
 	public static final Option<Double> QGRAM_MIN = new Option<>("differ.qgram_min", "The minimum qgram similarity value to accept two token as similar.", Double::parseDouble);
 	public static final Option<Boolean> SKIP_EMPTY_LINES = new Option<>("parser.skip_empty", "If the parser should skip empty lines.", Boolean::parseBoolean);
@@ -62,6 +63,10 @@ public final class Options {
 
 	public static Set<String> allOptions() {
 		return new Options().map.keySet().stream().map(option -> option.name).collect(Collectors.toSet());
+	}
+
+	private static String names(Enum<?>[] values) {
+		return Arrays.stream(values).map(Enum::name).collect(Collectors.joining(", "));
 	}
 
 	public static String getDescription() {

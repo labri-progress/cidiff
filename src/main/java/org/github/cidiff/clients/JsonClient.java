@@ -33,14 +33,14 @@ public final class JsonClient extends AbstractDiffClient {
 		for (Action a : actionList) {
 			if (sb.length() > 3)
 				sb.append(",");
-			sb.append("\n\t").append("{").append("\"type\":\"").append(a.type()).append("\",");
+			sb.append("\n\t").append("{").append("\"type\":\"").append(a.type()).append("\"");
 
 			if (a.left() != null) {
-				sb.append("\"left\":").append(a.left().index()).append(",");
+				sb.append(",\"left\":").append(a.left().index());
 			}
 
 			if (a.right() != null) {
-				sb.append("\"right\":").append(a.right().index());
+				sb.append(",\"right\":").append(a.right().index());
 			}
 
 			sb.append("}");
