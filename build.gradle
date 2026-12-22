@@ -52,6 +52,27 @@ jar {
 	}
 }
 
+// Merging the jars keeps only one file of each name, so the licenses of the dependencies are copied to their own folders.
+def dependencyLicenses = tasks.register('dependencyLicenses', Sync) {
+	into layout.buildDirectory.dir('dependency-licenses')
+	includeEmptyDirs = false
+	configurations.runtimeClasspath.each { file ->
+		from(zipTree(file)) {
+			include 'META-INF/*LICENSE*', 'META-INF/*NOTICE*'
+			eachFile { it.relativePath = new RelativePath(true, file.name - '.jar', it.name) }
+		}
+	}
+}
+
+shadowJar {
+	metaInf {
+		from 'LICENSE', 'NOTICE'
+		// the libraries that do not have their license in their jar
+		from('licenses') { into 'licenses' }
+		from(dependencyLicenses) { into 'licenses' }
+	}
+}
+
 build.finalizedBy installShadowDist
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.

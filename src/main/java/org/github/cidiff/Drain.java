@@ -1,3 +1,13 @@
+/*
+ * Modified from original work licensed under the Apache License, Version 2.0
+ * Copyright (C) 2016-2023 LOGPAI (https://github.com/logpai)
+ * Original source: https://github.com/logpai/logparser/blob/main/logparser/Drain/Drain.py
+ *
+ * Modifications:
+ *   - Translated from Python to Java
+ *   - Kept only the search and the update of the templates, without the reading and the writing of the logs
+ *   - Stored the clusters of a leaf in their own list
+ */
 package org.github.cidiff;
 
 import java.util.ArrayList;
