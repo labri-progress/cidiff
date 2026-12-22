@@ -71,7 +71,7 @@ public final class Options {
 
 	public static String getDescription() {
 		StringBuilder description = new StringBuilder("""
-				CiDiff - awesome differ for CI build logs
+				CiDiff - find why your CI build broke without reading the whole log
 
 				Usage:    cidiff <left_log_path> <right_log_path> [-o <flag> <value>]...
 
