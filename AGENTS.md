@@ -25,6 +25,7 @@ build/install/cidiff-shadow/bin/cidiff \
 ```
 
 - Run it without arguments to list the options and their defaults.
+- `JSON_V1` is the format for automation, described in `README.md`. It reports line numbers of the original files. The older `JSON` client reports parsed indexes and can produce invalid JSON.
 - The `METRICS` client is the quickest way to see the effect of an algorithm change.
 - `SWING` opens a window. `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `client.html.output`). That file is not ignored by git, but `output*.html` is.
 
@@ -51,7 +52,7 @@ To add an option, declare the constant in `Options`, put its default in the cons
 ## Pitfalls
 
 - `Line.raw()` is the text from the file and `Line.value()` is the cleaned text. Compare lines on `value()`.
-- `Line.index()` is the position in the parsed list. Differs use it to index their action arrays. It is not the line number in the file when blank lines are skipped, which is the default.
+- `Line.index()` is the position in the parsed list. Differs use it to index their action arrays. It is not the line number in the file when blank lines are skipped, which is the default. Use `Line.lineNumber()` (starting at 1) to refer to the original file, and pass it to the `Line` constructor when writing a parser.
 - Each side must have exactly one action per line, in line order. `ADDED` actions have a null `left` and `DELETED` actions have a null `right`.
 - `Utils.alignLines` changes the index of the lines it receives.
 - The `DRAINSIM` metric relies on the static `Drain.INSTANCE`, which only the `DRAIN` parser sets. Without it, every similarity is 0.
