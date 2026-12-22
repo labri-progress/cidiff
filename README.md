@@ -6,7 +6,7 @@ Awesome differ for CI build logs
 
 ### From source
 
-Install JDK 21, then clone and compile the repository.
+Install JDK 25, then clone and compile the repository.
 
 ```bash
 git clone https://github.com/labri-progress/cidiff.git

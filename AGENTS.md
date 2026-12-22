@@ -4,7 +4,7 @@ CiDiff is a Java command line tool that diffs two CI build logs, typically a pas
 
 ## Build and test
 
-A JDK 21 is required for compilation (Gradle toolchain, not downloaded automatically). Point `JAVA_HOME` to it if your default JDK is not supported by the Gradle version of the wrapper.
+A JDK 25 is required for compilation (Gradle toolchain, not downloaded automatically). Point `JAVA_HOME` to it if your default JDK is not supported by the Gradle version of the wrapper.
 
 ```bash
 ./gradlew build                            # compile, test, install the CLI
