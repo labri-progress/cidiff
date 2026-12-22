@@ -3,13 +3,15 @@
   <img src="docs/logo-name.svg" alt="cidiff" height="80">
 </picture>
 
-Awesome differ for CI build logs
+Your build passed yesterday and fails today. CiDiff compares the two logs and shows what is new in the failing one. It recognizes lines that only differ by details such as a duration or a version, and lines that moved.
 
-## Installation
+![Side by side report: the passing log on the left, the failing log with the error highlighted on the right](docs/screenshot.png)
 
-### From source
+CiDiff comes from a [research paper](https://doi.org/10.1145/3728966) published at ISSTA 2025. On 100 failing logs annotated by hand, the lines it reports as added contain on average 91% of the lines that explain the failure.
 
-Install JDK 25, then clone and compile the repository.
+## Quick start
+
+Install JDK 25, then clone and build the repository.
 
 ```bash
 git clone https://github.com/labri-progress/cidiff.git
@@ -17,26 +19,44 @@ cd cidiff
 ./gradlew build
 ```
 
-The installed launcher is `build/install/cidiff-shadow/bin/cidiff`.
+Compare the two logs of the screenshot, which come with the repository:
+
+```bash
+build/install/cidiff-shadow/bin/cidiff \
+  data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log \
+  -o parser GITHUB
+```
+
+It prints the 18 added lines, out of 570 in the failing log. The rest of this page assumes that `build/install/cidiff-shadow/bin` is in your `PATH`.
 
 ## Usage
 
-The command line is defined as such:
-
 ```bash
-cidiff LEFT_LOG_FILE RIGHT_LOG_FILE -o KEY VALUE -o KEY VALUE
+cidiff PASSING_LOG FAILING_LOG -o KEY VALUE -o KEY VALUE
 ```
 
-With `LEFT_LOG_FILE` the path the original log file and `RIGHT_LOG_FILE` the path to the modified log file.
+**For GitHub Actions logs, always add `-o parser GITHUB`.** It removes the timestamp at the start of each line. With the default parser, the timestamps make almost every line look different. Use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
 
-Options can be provided after these two mandatory arguments using the following syntax: `-o KEY VALUE`.
+Choose how to see the result with `-o client`:
 
-Available options are described when you run the program without any arguments
+| Client | Result |
+|---|---|
+| `CONSOLE` | prints the added lines (default) |
+| `TUI` | both logs side by side in the terminal |
+| `HTML` | both logs side by side in a web page, as in the screenshot |
+| `FILTERED_HTML` | only the failing log in a web page, with the parts far from a change folded |
+| `SWING` | a desktop window |
+| `METRICS` | the number of lines of each kind |
+| `JSON_V1` | a report for scripts |
+
+The web pages are written to `diff.html`, or to the path given with `-o client.html.output`. They need an internet connection to load the editor that displays the logs.
+
+Run `cidiff` without arguments to list all the options.
 
 ### Terminal interface
 
 ```bash
-cidiff pass.log fail.log -o client TUI
+cidiff pass.log fail.log -o parser GITHUB -o client TUI
 ```
 
 It shows both logs side by side and folds the long unchanged parts. Added lines are marked with `+`, deleted lines with `-`, updated lines with `~` and moved lines with `>`. When the terminal has fewer than 100 columns, it shows one log at a time.
@@ -55,27 +75,25 @@ It shows both logs side by side and folds the long unchanged parts. Added lines 
 | `Tab` | switch between the logs in a narrow terminal |
 | `q` | quit |
 
-### JSON report for automation
+### JSON report
 
 ```bash
-cidiff base.log pr.log -o client JSON_V1
+cidiff pass.log fail.log -o parser GITHUB -o client JSON_V1
 ```
-
-The command writes one JSON object to stdout:
 
 ```json
 {"schema_version":1,"changes":[{"type":"DELETED","old_line":3,"new_line":null},{"type":"ADDED","old_line":null,"new_line":7}]}
 ```
 
-Line numbers are 1-based positions in the original files. LF and CRLF advance the line number. A standalone carriage return can separate progress messages for matching, but the messages still belong to the same source line. Skipping blank lines does not shift these positions.
+The line numbers are those of the original files. The format is described in [docs/json-report.md](docs/json-report.md).
 
-The report emits one record per distinct combination of type, old line, and new line, with `null` for a missing side. Change types are `ADDED`, `DELETED`, `UPDATED`, `MOVED_UNCHANGED`, and `MOVED_UPDATED`. Records sort by old line (or new line for additions), then by old line, new line, and type. Missing lines sort last when breaking ties.
+## Dataset
 
-A successful comparison exits with status 0 even when there are changes. Select `JSON` to use the existing report format.
+The 100 annotated pairs of logs are in [`data/annotated`](data/annotated). The complete dataset of the paper, with 17,906 pairs, is on [Zenodo](https://doi.org/10.5281/zenodo.15527909).
 
-# Citation
+## Citation
 
-If you CiDiff in an academic work, we would love if you cite the following article:
+If you use CiDiff in an academic work, we would love if you cite the following article:
 
 ```bibtex
 @article{10.1145/3728966,
@@ -97,3 +115,6 @@ keywords = {Continuous integration, Build logs, Log differencing}
 }
 ```
 
+## License
+
+CiDiff is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for the code and libraries it includes.
