@@ -1,0 +1,72 @@
+# AGENTS.md
+
+CiDiff is a Java command line tool that diffs two CI build logs, typically a passing one (left) and a failing one (right). It is the implementation behind the ISSTA 2025 paper cited in `README.md`.
+
+## Build and test
+
+A JDK 21 is required for compilation (Gradle toolchain, not downloaded automatically). Point `JAVA_HOME` to it if your default JDK is not supported by the Gradle version of the wrapper.
+
+```bash
+./gradlew build                            # compile, test, install the CLI
+./gradlew test                             # tests only
+./gradlew test --tests "*SeedDifferTest"   # a single test class
+```
+
+CI runs `./gradlew build` on pushes and pull requests to `main`. No linter or formatter is configured.
+
+## Run
+
+`build` installs the CLI in `build/install/cidiff-shadow/bin/`.
+
+```bash
+build/install/cidiff-shadow/bin/cidiff \
+  data/breakages/cidiff_75/pass.log data/breakages/cidiff_75/fail.log \
+  -o parser GITHUB -o client METRICS
+```
+
+- Run it without arguments to list the options and their defaults.
+- The `METRICS` client is the quickest way to see the effect of an algorithm change.
+- `SWING` opens a window. `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `client.html.output`). That file is not ignored by git, but `output*.html` is.
+
+## Architecture
+
+All code is in `org.github.cidiff`. `CiDiff.main` runs a pipeline of three stages, each selected by an option:
+
+1. `LogParser` (`parsers/`) turns a file into a `List<Line>`.
+2. `LogDiffer` (`differs/`) turns two lists of lines into a `Pair<List<Action>>`, one list per side. `SEED` is the default algorithm.
+3. `DiffClient` (`clients/`) displays the result. The HTML clients use the Mustache templates in `src/main/resources`.
+
+Other important files:
+
+- `Options`: every option, with its default value and typed accessor.
+- `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.
+- `LCS`: generic Myers and Hirschberg implementations, adapted from Apache Commons (see `NOTICE`).
+- `Utils.alignLines`: pads both sides so that matching lines face each other.
+- `GhCiDiff`: separate entry point that downloads and diffs the two latest runs of a GitHub workflow.
+
+To add a parser, differ, client or metric, implement it and register it in the matching enum (`LogParser.Type`, `LogDiffer.Algorithm`, `DiffClient.Type`, `Metric`). Then update the list of values in the option description in `Options`.
+
+To add an option, declare the constant in `Options`, put its default in the constructor and add an accessor. An option without a default is rejected by the command line. Cover it in `OptionsTest`.
+
+## Pitfalls
+
+- `Line.raw()` is the text from the file and `Line.value()` is the cleaned text. Compare lines on `value()`.
+- `Line.index()` is the position in the parsed list. Differs use it to index their action arrays. It is not the line number in the file when blank lines are skipped, which is the default.
+- Each side must have exactly one action per line, in line order. `ADDED` actions have a null `left` and `DELETED` actions have a null `right`.
+- `Utils.alignLines` changes the index of the lines it receives.
+- The `DRAINSIM` metric relies on the static `Drain.INSTANCE`, which only the `DRAIN` parser sets. Without it, every similarity is 0.
+- The `GITHUB` parser only strips timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/breakages/cidiff_11`) are not cleaned, so almost nothing matches.
+- `DrainParserTest` is disabled (its `@Test` is commented out), so the Drain parser has no test coverage.
+
+## Tests
+
+Tests use JUnit 5. For differs, build inputs with `TestHelpers.makeLog` and check results with `TestHelpers.assertActions`. Expected actions are written `ADDED`, `DELETED` or `TYPE:index`, where `index` is the 0-based index of the matching line on the other side.
+
+## Data
+
+`data/` contains pairs of logs (`pass.log`, `fail.log`) with manually annotated `groundtruth` files. The format is described in `data/breakages/README.md`. Treat these files as a research dataset: do not edit, reformat or regenerate them unless asked. The logs can be large, so search them rather than reading them whole.
+
+## Conventions
+
+- Indent with tabs.
+- Use Conventional Commits, for example `feat: ...`, `fix: ...`, `doc: ...`.
