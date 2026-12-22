@@ -162,6 +162,30 @@ class TuiTest {
 	}
 
 	@Test
+	void visitsOnlyAddedLines() {
+		DiffScreen screen = screen(align(makeLog("a 1", "b", "c 1", "gone", "d"), makeLog("a 2", "b", "c 2", "new", "newer", "d"),
+				"UPDATED:0 UNCHANGED:1 UPDATED:2 DELETED UNCHANGED:5", "UPDATED:0 UNCHANGED:1 UPDATED:2 ADDED ADDED UNCHANGED:4"));
+		press(screen, "a");
+		// the added lines are in the second change, after an updated line
+		assertShows("change 2/2", render(screen, 120, 12));
+		press(screen, "a");
+		assertShows("no added line below", render(screen, 120, 12));
+		press(screen, "GA");
+		assertHides("no added line", render(screen, 120, 12));
+		press(screen, "A");
+		assertShows("no added line above", render(screen, 120, 12));
+	}
+
+	@Test
+	void showsAddedLinesWhenNarrow() {
+		DiffScreen screen = screen(align(makeLog("a", "gone"), makeLog("a", "new"), "UNCHANGED:0 DELETED", "UNCHANGED:0 ADDED"));
+		screen.handle(KeyEvent.ofKey(KeyCode.TAB));
+		assertShows("gone", render(screen, 60, 10));
+		press(screen, "a");
+		assertShows("new", render(screen, 60, 10));
+	}
+
+	@Test
 	void unfoldsAtCursor() {
 		DiffScreen screen = screen(withAddedLine(20, 10));
 		press(screen, "\n");

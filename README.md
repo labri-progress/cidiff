@@ -44,6 +44,7 @@ It shows both logs side by side and folds the long unchanged parts. Added lines 
 | Key | Action |
 |---|---|
 | `n` / `p` | next / previous change |
+| `a` / `A` | next / previous group of added lines |
 | `m` | other side of a moved line |
 | `Enter` | open or close the fold at the current line |
 | `f` | open or close all folds |

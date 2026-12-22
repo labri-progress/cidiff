@@ -8,6 +8,7 @@ import org.github.cidiff.Utils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.IntPredicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -49,7 +50,9 @@ final class AlignedLog {
 
 	final List<Row> rows = new ArrayList<>();
 	/** The groups of consecutive changed rows. */
-	final List<Range> hunks = new ArrayList<>();
+	final List<Range> hunks;
+	/** The groups of consecutive added lines, which may be parts of the changes. */
+	final List<Range> additions;
 	private final Pair<Log> logs;
 
 	/** What is shown of a log. The arrays are indexed by the offset of the line. */
@@ -85,20 +88,23 @@ final class AlignedLog {
 				logs.right().rows[right] = row;
 			rows.add(new Row(hasLeft ? left++ : -1, hasRight ? right++ : -1));
 		}
-		findHunks();
+		hunks = groups(this::isChanged);
+		additions = groups(row -> type(row, Side.RIGHT) == Action.Type.ADDED);
 	}
 
-	private void findHunks() {
+	private List<Range> groups(IntPredicate isIn) {
+		List<Range> groups = new ArrayList<>();
 		int start = -1;
 		for (int row = 0; row <= rows.size(); row++) {
-			boolean changed = row < rows.size() && isChanged(row);
-			if (changed && start < 0)
+			boolean in = row < rows.size() && isIn.test(row);
+			if (in && start < 0)
 				start = row;
-			else if (!changed && start >= 0) {
-				hunks.add(new Range(start, row));
+			else if (!in && start >= 0) {
+				groups.add(new Range(start, row));
 				start = -1;
 			}
 		}
+		return groups;
 	}
 
 	private Log log(Side side) {
