@@ -1,0 +1,1023 @@
+2023-11-08T06:06:32.7440316Z Requested labels: ubuntu-20.04
+2023-11-08T06:06:32.7440749Z Job defined at: timescale/timescaledb-toolkit/.github/workflows/ci.yml@refs/heads/main
+2023-11-08T06:06:32.7440924Z Waiting for a runner to pick up this job...
+2023-11-08T06:06:33.6755116Z Job is waiting for a hosted runner to come online.
+2023-11-08T06:06:36.4592330Z Job is about to start running on the hosted runner: GitHub Actions 5 (hosted)
+2023-11-08T06:06:40.0169374Z Current runner version: '2.311.0'
+2023-11-08T06:06:40.0190400Z ##[group]Operating System
+2023-11-08T06:06:40.0191048Z Ubuntu
+2023-11-08T06:06:40.0191357Z 20.04.6
+2023-11-08T06:06:40.0191630Z LTS
+2023-11-08T06:06:40.0191954Z ##[endgroup]
+2023-11-08T06:06:40.0192273Z ##[group]Runner Image
+2023-11-08T06:06:40.0192678Z Image: ubuntu-20.04
+2023-11-08T06:06:40.0193054Z Version: 20231030.2.0
+2023-11-08T06:06:40.0194001Z Included Software: https://github.com/actions/runner-images/blob/ubuntu20/20231030.2/images/linux/Ubuntu2004-Readme.md
+2023-11-08T06:06:40.0195366Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu20%2F20231030.2
+2023-11-08T06:06:40.0196210Z ##[endgroup]
+2023-11-08T06:06:40.0196579Z ##[group]Runner Image Provisioner
+2023-11-08T06:06:40.0197001Z 2.0.312.1
+2023-11-08T06:06:40.0197313Z ##[endgroup]
+2023-11-08T06:06:40.0199382Z ##[group]GITHUB_TOKEN Permissions
+2023-11-08T06:06:40.0200897Z Actions: write
+2023-11-08T06:06:40.0201345Z Checks: write
+2023-11-08T06:06:40.0201810Z Contents: write
+2023-11-08T06:06:40.0202263Z Deployments: write
+2023-11-08T06:06:40.0202618Z Discussions: write
+2023-11-08T06:06:40.0202980Z Issues: write
+2023-11-08T06:06:40.0203311Z Metadata: read
+2023-11-08T06:06:40.0203626Z Packages: write
+2023-11-08T06:06:40.0204005Z Pages: write
+2023-11-08T06:06:40.0204341Z PullRequests: write
+2023-11-08T06:06:40.0204700Z RepositoryProjects: write
+2023-11-08T06:06:40.0205134Z SecurityEvents: write
+2023-11-08T06:06:40.0205512Z Statuses: write
+2023-11-08T06:06:40.0205832Z ##[endgroup]
+2023-11-08T06:06:40.0208753Z Secret source: Actions
+2023-11-08T06:06:40.0209302Z Prepare workflow directory
+2023-11-08T06:06:40.1317317Z Prepare all required actions
+2023-11-08T06:06:40.1470515Z Getting action download info
+2023-11-08T06:06:40.3183087Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-08T06:06:40.4202007Z Download action repository 'actions/cache@v3' (SHA:704facf57e6136b1bc63b828d79edcd491f0ee84)
+2023-11-08T06:06:40.5849312Z Complete job name: Test Postgres (12, debian, 11, debian-11-amd64)
+2023-11-08T06:06:40.6501422Z ##[group]Checking docker version
+2023-11-08T06:06:40.6517388Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2023-11-08T06:06:40.7021176Z '1.43'
+2023-11-08T06:06:40.7033204Z Docker daemon API version: '1.43'
+2023-11-08T06:06:40.7033957Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2023-11-08T06:06:40.7160064Z '1.43'
+2023-11-08T06:06:40.7173543Z Docker client API version: '1.43'
+2023-11-08T06:06:40.7178263Z ##[endgroup]
+2023-11-08T06:06:40.7181285Z ##[group]Clean up resources from previous jobs
+2023-11-08T06:06:40.7187342Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=49dbe4"
+2023-11-08T06:06:40.7304468Z ##[command]/usr/bin/docker network prune --force --filter "label=49dbe4"
+2023-11-08T06:06:40.7403217Z ##[endgroup]
+2023-11-08T06:06:40.7403731Z ##[group]Create local container network
+2023-11-08T06:06:40.7413414Z ##[command]/usr/bin/docker network create --label 49dbe4 github_network_89ede774e4cb4258bb57fab3db7dcd66
+2023-11-08T06:06:40.7827168Z 090d8a758cc3ad106c44af1dc2a53a9bf5964749219630aecc70681b4a8631cc
+2023-11-08T06:06:40.7838997Z ##[endgroup]
+2023-11-08T06:06:40.7913964Z ##[group]Starting job container
+2023-11-08T06:06:40.7931038Z ##[command]/usr/bin/docker pull timescaledev/toolkit-builder:debian-11-amd64
+2023-11-08T06:06:41.0986459Z debian-11-amd64: Pulling from timescaledev/toolkit-builder
+2023-11-08T06:06:41.0991577Z ddf874abf16c: Pulling fs layer
+2023-11-08T06:06:41.0992267Z 657b172219d4: Pulling fs layer
+2023-11-08T06:06:41.0992840Z 1c4ddda3301f: Pulling fs layer
+2023-11-08T06:06:41.0993346Z aa940f288074: Pulling fs layer
+2023-11-08T06:06:41.0993815Z 4f4fb700ef54: Pulling fs layer
+2023-11-08T06:06:41.0994325Z aa940f288074: Waiting
+2023-11-08T06:06:41.0994766Z 4f4fb700ef54: Waiting
+2023-11-08T06:06:41.1815736Z 1c4ddda3301f: Verifying Checksum
+2023-11-08T06:06:41.1816942Z 1c4ddda3301f: Download complete
+2023-11-08T06:06:41.3043421Z 657b172219d4: Verifying Checksum
+2023-11-08T06:06:41.3044722Z 657b172219d4: Download complete
+2023-11-08T06:06:41.3823159Z 4f4fb700ef54: Verifying Checksum
+2023-11-08T06:06:41.3824275Z 4f4fb700ef54: Download complete
+2023-11-08T06:06:41.6048419Z ddf874abf16c: Verifying Checksum
+2023-11-08T06:06:41.6049420Z ddf874abf16c: Download complete
+2023-11-08T06:06:43.5105910Z ddf874abf16c: Pull complete
+2023-11-08T06:06:44.5053378Z 657b172219d4: Pull complete
+2023-11-08T06:06:44.6070821Z 1c4ddda3301f: Pull complete
+2023-11-08T06:06:50.5029791Z aa940f288074: Verifying Checksum
+2023-11-08T06:06:50.5030591Z aa940f288074: Download complete
+2023-11-08T06:07:25.9330130Z aa940f288074: Pull complete
+2023-11-08T06:07:25.9427066Z 4f4fb700ef54: Pull complete
+2023-11-08T06:07:25.9459791Z Digest: sha256:4fd42f60195104d9be1b0dd2c7e23327531418fc49dd8dcf59208c461c61ed1b
+2023-11-08T06:07:25.9474785Z Status: Downloaded newer image for timescaledev/toolkit-builder:debian-11-amd64
+2023-11-08T06:07:25.9483425Z docker.io/timescaledev/toolkit-builder:debian-11-amd64
+2023-11-08T06:07:25.9600364Z ##[command]/usr/bin/docker create --name 279dc3e4e20345169b7754e6bdcdca18_timescaledevtoolkitbuilderdebian11amd64_b29ccb --label 49dbe4 --workdir /__w/timescaledb-toolkit/timescaledb-toolkit --network github_network_89ede774e4cb4258bb57fab3db7dcd66  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/runners/2.311.0/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" timescaledev/toolkit-builder:debian-11-amd64 "-f" "/dev/null"
+2023-11-08T06:07:25.9893373Z 662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38
+2023-11-08T06:07:25.9909442Z ##[command]/usr/bin/docker start 662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38
+2023-11-08T06:07:26.1971925Z 662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38
+2023-11-08T06:07:26.1986342Z ##[command]/usr/bin/docker ps --all --filter id=662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2023-11-08T06:07:26.2081149Z 662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38 Up Less than a second
+2023-11-08T06:07:26.2094694Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38
+2023-11-08T06:07:26.2181924Z GITHUB_ACTIONS=true
+2023-11-08T06:07:26.2182567Z CI=true
+2023-11-08T06:07:26.2182993Z HOME=/github/home
+2023-11-08T06:07:26.2184191Z PATH=/usr/local/cargo/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
+2023-11-08T06:07:26.2186022Z LOGNAME=root
+2023-11-08T06:07:26.2186341Z CARGO_HOME=/usr/local/cargo
+2023-11-08T06:07:26.2223876Z RUSTUP_HOME=/usr/local/rustup
+2023-11-08T06:07:26.2261292Z ##[endgroup]
+2023-11-08T06:07:26.2287637Z ##[group]Waiting for all services to be ready
+2023-11-08T06:07:26.2289272Z ##[endgroup]
+2023-11-08T06:07:26.2610448Z ##[group]Run actions/checkout@v3
+2023-11-08T06:07:26.2610927Z with:
+2023-11-08T06:07:26.2611236Z   repository: timescale/timescaledb-toolkit
+2023-11-08T06:07:26.2611802Z   token: ***
+2023-11-08T06:07:26.2612130Z   ssh-strict: true
+2023-11-08T06:07:26.2612428Z   persist-credentials: true
+2023-11-08T06:07:26.2612784Z   clean: true
+2023-11-08T06:07:26.2613113Z   sparse-checkout-cone-mode: true
+2023-11-08T06:07:26.2613449Z   fetch-depth: 1
+2023-11-08T06:07:26.2613738Z   fetch-tags: false
+2023-11-08T06:07:26.2614041Z   lfs: false
+2023-11-08T06:07:26.2614291Z   submodules: false
+2023-11-08T06:07:26.2614601Z   set-safe-directory: true
+2023-11-08T06:07:26.2614929Z env:
+2023-11-08T06:07:26.2615170Z   CARGO_INCREMENTAL: 0
+2023-11-08T06:07:26.2615487Z   CARGO_NET_RETRY: 10
+2023-11-08T06:07:26.2615791Z   CI: 1
+2023-11-08T06:07:26.2616033Z   RUST_BACKTRACE: short
+2023-11-08T06:07:26.2616551Z ##[endgroup]
+2023-11-08T06:07:26.2734033Z ##[command]/usr/bin/docker exec  662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38 sh -c "cat /etc/*release | grep ^ID"
+2023-11-08T06:07:26.5495277Z Syncing repository: timescale/timescaledb-toolkit
+2023-11-08T06:07:26.5496977Z ##[group]Getting Git version info
+2023-11-08T06:07:26.5498143Z Working directory is '/__w/timescaledb-toolkit/timescaledb-toolkit'
+2023-11-08T06:07:26.5499250Z [command]/usr/bin/git version
+2023-11-08T06:07:26.5499584Z git version 2.30.2
+2023-11-08T06:07:26.5500910Z ##[endgroup]
+2023-11-08T06:07:26.5512938Z Temporarily overriding HOME='/__w/_temp/d63ea500-b1af-478a-8255-af1348029c47' before making global git config changes
+2023-11-08T06:07:26.5514299Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-08T06:07:26.5515575Z [command]/usr/bin/git config --global --add safe.directory /__w/timescaledb-toolkit/timescaledb-toolkit
+2023-11-08T06:07:26.5517003Z Deleting the contents of '/__w/timescaledb-toolkit/timescaledb-toolkit'
+2023-11-08T06:07:26.5517838Z ##[group]Initializing the repository
+2023-11-08T06:07:26.5518428Z [command]/usr/bin/git init /__w/timescaledb-toolkit/timescaledb-toolkit
+2023-11-08T06:07:26.5539395Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-08T06:07:26.5540367Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-08T06:07:26.5541260Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-08T06:07:26.5542042Z hint: 
+2023-11-08T06:07:26.5542716Z hint: 	git config --global init.defaultBranch <name>
+2023-11-08T06:07:26.5543396Z hint: 
+2023-11-08T06:07:26.5543987Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-08T06:07:26.5544734Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-08T06:07:26.5545490Z hint: 
+2023-11-08T06:07:26.5547007Z hint: 	git branch -m <name>
+2023-11-08T06:07:26.5547693Z Initialized empty Git repository in /__w/timescaledb-toolkit/timescaledb-toolkit/.git/
+2023-11-08T06:07:26.5554516Z [command]/usr/bin/git remote add origin https://github.com/timescale/timescaledb-toolkit
+2023-11-08T06:07:26.5582319Z ##[endgroup]
+2023-11-08T06:07:26.5582873Z ##[group]Disabling automatic garbage collection
+2023-11-08T06:07:26.5585319Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-08T06:07:26.5605204Z ##[endgroup]
+2023-11-08T06:07:26.5605781Z ##[group]Setting up auth
+2023-11-08T06:07:26.5610676Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-08T06:07:26.5632097Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-08T06:07:26.5757344Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-08T06:07:26.5776618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-08T06:07:26.5901676Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-08T06:07:26.5926148Z ##[endgroup]
+2023-11-08T06:07:26.5926698Z ##[group]Fetching the repository
+2023-11-08T06:07:26.5933173Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +75cb639b575b3f78a81736d3078578905db5666d:refs/remotes/origin/main
+2023-11-08T06:07:26.7910531Z remote: Enumerating objects: 273, done.        
+2023-11-08T06:07:26.7911502Z remote: Counting objects:   0% (1/273)        
+2023-11-08T06:07:26.7912022Z remote: Counting objects:   1% (3/273)        
+2023-11-08T06:07:26.7912531Z remote: Counting objects:   2% (6/273)        
+2023-11-08T06:07:26.7913063Z remote: Counting objects:   3% (9/273)        
+2023-11-08T06:07:26.7913803Z remote: Counting objects:   4% (11/273)        
+2023-11-08T06:07:26.7914321Z remote: Counting objects:   5% (14/273)        
+2023-11-08T06:07:26.7914847Z remote: Counting objects:   6% (17/273)        
+2023-11-08T06:07:26.7915314Z remote: Counting objects:   7% (20/273)        
+2023-11-08T06:07:26.7915797Z remote: Counting objects:   8% (22/273)        
+2023-11-08T06:07:26.7916308Z remote: Counting objects:   9% (25/273)        
+2023-11-08T06:07:26.7916765Z remote: Counting objects:  10% (28/273)        
+2023-11-08T06:07:26.7917248Z remote: Counting objects:  11% (31/273)        
+2023-11-08T06:07:26.7917750Z remote: Counting objects:  12% (33/273)        
+2023-11-08T06:07:26.7918208Z remote: Counting objects:  13% (36/273)        
+2023-11-08T06:07:26.7918668Z remote: Counting objects:  14% (39/273)        
+2023-11-08T06:07:26.7919112Z remote: Counting objects:  15% (41/273)        
+2023-11-08T06:07:26.7919504Z remote: Counting objects:  16% (44/273)        
+2023-11-08T06:07:26.7919932Z remote: Counting objects:  17% (47/273)        
+2023-11-08T06:07:26.7920374Z remote: Counting objects:  18% (50/273)        
+2023-11-08T06:07:26.7920792Z remote: Counting objects:  19% (52/273)        
+2023-11-08T06:07:26.7921201Z remote: Counting objects:  20% (55/273)        
+2023-11-08T06:07:26.7921666Z remote: Counting objects:  21% (58/273)        
+2023-11-08T06:07:26.7922098Z remote: Counting objects:  22% (61/273)        
+2023-11-08T06:07:26.7922520Z remote: Counting objects:  23% (63/273)        
+2023-11-08T06:07:26.7922949Z remote: Counting objects:  24% (66/273)        
+2023-11-08T06:07:26.7923367Z remote: Counting objects:  25% (69/273)        
+2023-11-08T06:07:26.7923792Z remote: Counting objects:  26% (71/273)        
+2023-11-08T06:07:26.7924219Z remote: Counting objects:  27% (74/273)        
+2023-11-08T06:07:26.7924641Z remote: Counting objects:  28% (77/273)        
+2023-11-08T06:07:26.7925063Z remote: Counting objects:  29% (80/273)        
+2023-11-08T06:07:26.7925578Z remote: Counting objects:  30% (82/273)        
+2023-11-08T06:07:26.7926004Z remote: Counting objects:  31% (85/273)        
+2023-11-08T06:07:26.7926447Z remote: Counting objects:  32% (88/273)        
+2023-11-08T06:07:26.7926870Z remote: Counting objects:  33% (91/273)        
+2023-11-08T06:07:26.7927287Z remote: Counting objects:  34% (93/273)        
+2023-11-08T06:07:26.7927716Z remote: Counting objects:  35% (96/273)        
+2023-11-08T06:07:26.7928136Z remote: Counting objects:  36% (99/273)        
+2023-11-08T06:07:26.7928572Z remote: Counting objects:  37% (102/273)        
+2023-11-08T06:07:26.7928999Z remote: Counting objects:  38% (104/273)        
+2023-11-08T06:07:26.7929438Z remote: Counting objects:  39% (107/273)        
+2023-11-08T06:07:26.7929878Z remote: Counting objects:  40% (110/273)        
+2023-11-08T06:07:26.7930298Z remote: Counting objects:  41% (112/273)        
+2023-11-08T06:07:26.7930737Z remote: Counting objects:  42% (115/273)        
+2023-11-08T06:07:26.7931178Z remote: Counting objects:  43% (118/273)        
+2023-11-08T06:07:26.7931645Z remote: Counting objects:  44% (121/273)        
+2023-11-08T06:07:26.7932161Z remote: Counting objects:  45% (123/273)        
+2023-11-08T06:07:26.7932631Z remote: Counting objects:  46% (126/273)        
+2023-11-08T06:07:26.7933082Z remote: Counting objects:  47% (129/273)        
+2023-11-08T06:07:26.7933498Z remote: Counting objects:  48% (132/273)        
+2023-11-08T06:07:26.7933921Z remote: Counting objects:  49% (134/273)        
+2023-11-08T06:07:26.7934354Z remote: Counting objects:  50% (137/273)        
+2023-11-08T06:07:26.7934760Z remote: Counting objects:  51% (140/273)        
+2023-11-08T06:07:26.7935185Z remote: Counting objects:  52% (142/273)        
+2023-11-08T06:07:26.7935622Z remote: Counting objects:  53% (145/273)        
+2023-11-08T06:07:26.7936029Z remote: Counting objects:  54% (148/273)        
+2023-11-08T06:07:26.7936463Z remote: Counting objects:  55% (151/273)        
+2023-11-08T06:07:26.7936899Z remote: Counting objects:  56% (153/273)        
+2023-11-08T06:07:26.7937388Z remote: Counting objects:  57% (156/273)        
+2023-11-08T06:07:26.7937818Z remote: Counting objects:  58% (159/273)        
+2023-11-08T06:07:26.7938268Z remote: Counting objects:  59% (162/273)        
+2023-11-08T06:07:26.7938663Z remote: Counting objects:  60% (164/273)        
+2023-11-08T06:07:26.7939082Z remote: Counting objects:  61% (167/273)        
+2023-11-08T06:07:26.7939526Z remote: Counting objects:  62% (170/273)        
+2023-11-08T06:07:26.7939923Z remote: Counting objects:  63% (172/273)        
+2023-11-08T06:07:26.7940350Z remote: Counting objects:  64% (175/273)        
+2023-11-08T06:07:26.7940791Z remote: Counting objects:  65% (178/273)        
+2023-11-08T06:07:26.7941209Z remote: Counting objects:  66% (181/273)        
+2023-11-08T06:07:26.7941627Z remote: Counting objects:  67% (183/273)        
+2023-11-08T06:07:26.7942070Z remote: Counting objects:  68% (186/273)        
+2023-11-08T06:07:26.7942486Z remote: Counting objects:  69% (189/273)        
+2023-11-08T06:07:26.7942914Z remote: Counting objects:  70% (192/273)        
+2023-11-08T06:07:26.7943498Z remote: Counting objects:  71% (194/273)        
+2023-11-08T06:07:26.7943944Z remote: Counting objects:  72% (197/273)        
+2023-11-08T06:07:26.7944370Z remote: Counting objects:  73% (200/273)        
+2023-11-08T06:07:26.7944791Z remote: Counting objects:  74% (203/273)        
+2023-11-08T06:07:26.7945207Z remote: Counting objects:  75% (205/273)        
+2023-11-08T06:07:26.7945633Z remote: Counting objects:  76% (208/273)        
+2023-11-08T06:07:26.7946059Z remote: Counting objects:  77% (211/273)        
+2023-11-08T06:07:26.7946502Z remote: Counting objects:  78% (213/273)        
+2023-11-08T06:07:26.7946937Z remote: Counting objects:  79% (216/273)        
+2023-11-08T06:07:26.7947359Z remote: Counting objects:  80% (219/273)        
+2023-11-08T06:07:26.7947797Z remote: Counting objects:  81% (222/273)        
+2023-11-08T06:07:26.7948239Z remote: Counting objects:  82% (224/273)        
+2023-11-08T06:07:26.7948668Z remote: Counting objects:  83% (227/273)        
+2023-11-08T06:07:26.7949112Z remote: Counting objects:  84% (230/273)        
+2023-11-08T06:07:26.7949537Z remote: Counting objects:  85% (233/273)        
+2023-11-08T06:07:26.7949957Z remote: Counting objects:  86% (235/273)        
+2023-11-08T06:07:26.7950388Z remote: Counting objects:  87% (238/273)        
+2023-11-08T06:07:26.7950807Z remote: Counting objects:  88% (241/273)        
+2023-11-08T06:07:26.7951221Z remote: Counting objects:  89% (243/273)        
+2023-11-08T06:07:26.7951664Z remote: Counting objects:  90% (246/273)        
+2023-11-08T06:07:26.7952085Z remote: Counting objects:  91% (249/273)        
+2023-11-08T06:07:26.7952500Z remote: Counting objects:  92% (252/273)        
+2023-11-08T06:07:26.7952927Z remote: Counting objects:  93% (254/273)        
+2023-11-08T06:07:26.7953346Z remote: Counting objects:  94% (257/273)        
+2023-11-08T06:07:26.7953787Z remote: Counting objects:  95% (260/273)        
+2023-11-08T06:07:26.7954191Z remote: Counting objects:  96% (263/273)        
+2023-11-08T06:07:26.7954615Z remote: Counting objects:  97% (265/273)        
+2023-11-08T06:07:26.7955156Z remote: Counting objects:  98% (268/273)        
+2023-11-08T06:07:26.7955572Z remote: Counting objects:  99% (271/273)        
+2023-11-08T06:07:26.7955992Z remote: Counting objects: 100% (273/273)        
+2023-11-08T06:07:26.7956507Z remote: Counting objects: 100% (273/273), done.        
+2023-11-08T06:07:26.7956969Z remote: Compressing objects:   0% (1/241)        
+2023-11-08T06:07:26.7957430Z remote: Compressing objects:   1% (3/241)        
+2023-11-08T06:07:26.7960561Z remote: Compressing objects:   2% (5/241)        
+2023-11-08T06:07:26.7961558Z remote: Compressing objects:   3% (8/241)        
+2023-11-08T06:07:26.7962153Z remote: Compressing objects:   4% (10/241)        
+2023-11-08T06:07:26.7962915Z remote: Compressing objects:   5% (13/241)        
+2023-11-08T06:07:26.7965633Z remote: Compressing objects:   6% (15/241)        
+2023-11-08T06:07:26.7975009Z remote: Compressing objects:   7% (17/241)        
+2023-11-08T06:07:26.7979768Z remote: Compressing objects:   8% (20/241)        
+2023-11-08T06:07:26.7992601Z remote: Compressing objects:   9% (22/241)        
+2023-11-08T06:07:26.8000595Z remote: Compressing objects:  10% (25/241)        
+2023-11-08T06:07:26.8015253Z remote: Compressing objects:  11% (27/241)        
+2023-11-08T06:07:26.8022382Z remote: Compressing objects:  12% (29/241)        
+2023-11-08T06:07:26.8031956Z remote: Compressing objects:  13% (32/241)        
+2023-11-08T06:07:26.8044626Z remote: Compressing objects:  14% (34/241)        
+2023-11-08T06:07:26.8065991Z remote: Compressing objects:  15% (37/241)        
+2023-11-08T06:07:26.8074303Z remote: Compressing objects:  16% (39/241)        
+2023-11-08T06:07:26.8094410Z remote: Compressing objects:  17% (41/241)        
+2023-11-08T06:07:26.8103653Z remote: Compressing objects:  18% (44/241)        
+2023-11-08T06:07:26.8151691Z remote: Compressing objects:  19% (46/241)        
+2023-11-08T06:07:26.8155353Z remote: Compressing objects:  20% (49/241)        
+2023-11-08T06:07:26.8166961Z remote: Compressing objects:  21% (51/241)        
+2023-11-08T06:07:26.8184138Z remote: Compressing objects:  22% (54/241)        
+2023-11-08T06:07:26.8193938Z remote: Compressing objects:  23% (56/241)        
+2023-11-08T06:07:26.8214232Z remote: Compressing objects:  24% (58/241)        
+2023-11-08T06:07:26.8247148Z remote: Compressing objects:  25% (61/241)        
+2023-11-08T06:07:26.8268427Z remote: Compressing objects:  26% (63/241)        
+2023-11-08T06:07:26.8293061Z remote: Compressing objects:  27% (66/241)        
+2023-11-08T06:07:26.8330046Z remote: Compressing objects:  28% (68/241)        
+2023-11-08T06:07:26.8341190Z remote: Compressing objects:  29% (70/241)        
+2023-11-08T06:07:26.8397595Z remote: Compressing objects:  30% (73/241)        
+2023-11-08T06:07:26.8469115Z remote: Compressing objects:  31% (75/241)        
+2023-11-08T06:07:26.8486072Z remote: Compressing objects:  32% (78/241)        
+2023-11-08T06:07:26.8563739Z remote: Compressing objects:  33% (80/241)        
+2023-11-08T06:07:26.8599700Z remote: Compressing objects:  34% (82/241)        
+2023-11-08T06:07:26.8613136Z remote: Compressing objects:  35% (85/241)        
+2023-11-08T06:07:26.8666747Z remote: Compressing objects:  36% (87/241)        
+2023-11-08T06:07:26.8670066Z remote: Compressing objects:  37% (90/241)        
+2023-11-08T06:07:26.8692735Z remote: Compressing objects:  38% (92/241)        
+2023-11-08T06:07:26.8732544Z remote: Compressing objects:  39% (94/241)        
+2023-11-08T06:07:26.8745584Z remote: Compressing objects:  40% (97/241)        
+2023-11-08T06:07:26.8790767Z remote: Compressing objects:  41% (99/241)        
+2023-11-08T06:07:26.8798662Z remote: Compressing objects:  42% (102/241)        
+2023-11-08T06:07:26.8806221Z remote: Compressing objects:  43% (104/241)        
+2023-11-08T06:07:26.8807954Z remote: Compressing objects:  44% (107/241)        
+2023-11-08T06:07:26.8809536Z remote: Compressing objects:  45% (109/241)        
+2023-11-08T06:07:26.8810365Z remote: Compressing objects:  46% (111/241)        
+2023-11-08T06:07:26.8811010Z remote: Compressing objects:  47% (114/241)        
+2023-11-08T06:07:26.8811665Z remote: Compressing objects:  48% (116/241)        
+2023-11-08T06:07:26.8812241Z remote: Compressing objects:  49% (119/241)        
+2023-11-08T06:07:26.8813071Z remote: Compressing objects:  50% (121/241)        
+2023-11-08T06:07:26.8813830Z remote: Compressing objects:  51% (123/241)        
+2023-11-08T06:07:26.8814579Z remote: Compressing objects:  52% (126/241)        
+2023-11-08T06:07:26.8815369Z remote: Compressing objects:  53% (128/241)        
+2023-11-08T06:07:26.8816072Z remote: Compressing objects:  54% (131/241)        
+2023-11-08T06:07:26.8829837Z remote: Compressing objects:  55% (133/241)        
+2023-11-08T06:07:26.8838575Z remote: Compressing objects:  56% (135/241)        
+2023-11-08T06:07:26.8839207Z remote: Compressing objects:  57% (138/241)        
+2023-11-08T06:07:26.8843573Z remote: Compressing objects:  58% (140/241)        
+2023-11-08T06:07:26.8854327Z remote: Compressing objects:  59% (143/241)        
+2023-11-08T06:07:26.8863910Z remote: Compressing objects:  60% (145/241)        
+2023-11-08T06:07:26.8866901Z remote: Compressing objects:  61% (148/241)        
+2023-11-08T06:07:26.8868831Z remote: Compressing objects:  62% (150/241)        
+2023-11-08T06:07:26.8884164Z remote: Compressing objects:  63% (152/241)        
+2023-11-08T06:07:26.8885059Z remote: Compressing objects:  64% (155/241)        
+2023-11-08T06:07:26.8910476Z remote: Compressing objects:  65% (157/241)        
+2023-11-08T06:07:26.8912141Z remote: Compressing objects:  66% (160/241)        
+2023-11-08T06:07:26.8912816Z remote: Compressing objects:  67% (162/241)        
+2023-11-08T06:07:26.8925829Z remote: Compressing objects:  68% (164/241)        
+2023-11-08T06:07:26.8937051Z remote: Compressing objects:  69% (167/241)        
+2023-11-08T06:07:26.8944781Z remote: Compressing objects:  70% (169/241)        
+2023-11-08T06:07:26.8955031Z remote: Compressing objects:  71% (172/241)        
+2023-11-08T06:07:26.8973203Z remote: Compressing objects:  72% (174/241)        
+2023-11-08T06:07:26.8973851Z remote: Compressing objects:  73% (176/241)        
+2023-11-08T06:07:26.8974534Z remote: Compressing objects:  74% (179/241)        
+2023-11-08T06:07:26.8985767Z remote: Compressing objects:  75% (181/241)        
+2023-11-08T06:07:26.8990556Z remote: Compressing objects:  76% (184/241)        
+2023-11-08T06:07:26.8994618Z remote: Compressing objects:  77% (186/241)        
+2023-11-08T06:07:26.8996221Z remote: Compressing objects:  78% (188/241)        
+2023-11-08T06:07:26.8997005Z remote: Compressing objects:  79% (191/241)        
+2023-11-08T06:07:26.8997969Z remote: Compressing objects:  80% (193/241)        
+2023-11-08T06:07:26.8998904Z remote: Compressing objects:  81% (196/241)        
+2023-11-08T06:07:26.8999499Z remote: Compressing objects:  82% (198/241)        
+2023-11-08T06:07:26.9000167Z remote: Compressing objects:  83% (201/241)        
+2023-11-08T06:07:26.9000678Z remote: Compressing objects:  84% (203/241)        
+2023-11-08T06:07:26.9001315Z remote: Compressing objects:  85% (205/241)        
+2023-11-08T06:07:26.9001777Z remote: Compressing objects:  86% (208/241)        
+2023-11-08T06:07:26.9002247Z remote: Compressing objects:  87% (210/241)        
+2023-11-08T06:07:26.9002741Z remote: Compressing objects:  88% (213/241)        
+2023-11-08T06:07:26.9003191Z remote: Compressing objects:  89% (215/241)        
+2023-11-08T06:07:26.9003647Z remote: Compressing objects:  90% (217/241)        
+2023-11-08T06:07:26.9004131Z remote: Compressing objects:  91% (220/241)        
+2023-11-08T06:07:26.9004578Z remote: Compressing objects:  92% (222/241)        
+2023-11-08T06:07:26.9005046Z remote: Compressing objects:  93% (225/241)        
+2023-11-08T06:07:26.9005521Z remote: Compressing objects:  94% (227/241)        
+2023-11-08T06:07:26.9005956Z remote: Compressing objects:  95% (229/241)        
+2023-11-08T06:07:26.9006426Z remote: Compressing objects:  96% (232/241)        
+2023-11-08T06:07:26.9007037Z remote: Compressing objects:  97% (234/241)        
+2023-11-08T06:07:26.9007532Z remote: Compressing objects:  98% (237/241)        
+2023-11-08T06:07:26.9007973Z remote: Compressing objects:  99% (239/241)        
+2023-11-08T06:07:26.9008455Z remote: Compressing objects: 100% (241/241)        
+2023-11-08T06:07:26.9009110Z remote: Compressing objects: 100% (241/241), done.        
+2023-11-08T06:07:26.9024706Z Receiving objects:   0% (1/273)
+2023-11-08T06:07:26.9025576Z Receiving objects:   1% (3/273)
+2023-11-08T06:07:26.9026056Z Receiving objects:   2% (6/273)
+2023-11-08T06:07:26.9026438Z Receiving objects:   3% (9/273)
+2023-11-08T06:07:26.9026908Z Receiving objects:   4% (11/273)
+2023-11-08T06:07:26.9027291Z Receiving objects:   5% (14/273)
+2023-11-08T06:07:26.9037705Z Receiving objects:   6% (17/273)
+2023-11-08T06:07:26.9066886Z Receiving objects:   7% (20/273)
+2023-11-08T06:07:26.9070983Z Receiving objects:   8% (22/273)
+2023-11-08T06:07:26.9071838Z Receiving objects:   9% (25/273)
+2023-11-08T06:07:26.9072317Z Receiving objects:  10% (28/273)
+2023-11-08T06:07:26.9096114Z Receiving objects:  11% (31/273)
+2023-11-08T06:07:26.9099931Z Receiving objects:  12% (33/273)
+2023-11-08T06:07:26.9105607Z Receiving objects:  13% (36/273)
+2023-11-08T06:07:26.9106149Z Receiving objects:  14% (39/273)
+2023-11-08T06:07:26.9106552Z Receiving objects:  15% (41/273)
+2023-11-08T06:07:26.9106956Z Receiving objects:  16% (44/273)
+2023-11-08T06:07:26.9124304Z Receiving objects:  17% (47/273)
+2023-11-08T06:07:26.9151300Z Receiving objects:  18% (50/273)
+2023-11-08T06:07:26.9152073Z Receiving objects:  19% (52/273)
+2023-11-08T06:07:26.9152485Z Receiving objects:  20% (55/273)
+2023-11-08T06:07:26.9156928Z Receiving objects:  21% (58/273)
+2023-11-08T06:07:26.9161016Z Receiving objects:  22% (61/273)
+2023-11-08T06:07:26.9161889Z Receiving objects:  23% (63/273)
+2023-11-08T06:07:26.9166465Z Receiving objects:  24% (66/273)
+2023-11-08T06:07:26.9167411Z Receiving objects:  25% (69/273)
+2023-11-08T06:07:26.9213922Z Receiving objects:  26% (71/273)
+2023-11-08T06:07:26.9236172Z Receiving objects:  27% (74/273)
+2023-11-08T06:07:26.9237534Z Receiving objects:  28% (77/273)
+2023-11-08T06:07:26.9238070Z Receiving objects:  29% (80/273)
+2023-11-08T06:07:26.9238529Z Receiving objects:  30% (82/273)
+2023-11-08T06:07:26.9239076Z Receiving objects:  31% (85/273)
+2023-11-08T06:07:26.9239636Z Receiving objects:  32% (88/273)
+2023-11-08T06:07:26.9244914Z Receiving objects:  33% (91/273)
+2023-11-08T06:07:26.9262105Z Receiving objects:  34% (93/273)
+2023-11-08T06:07:26.9262859Z Receiving objects:  35% (96/273)
+2023-11-08T06:07:26.9263506Z Receiving objects:  36% (99/273)
+2023-11-08T06:07:26.9267677Z Receiving objects:  37% (102/273)
+2023-11-08T06:07:26.9269042Z Receiving objects:  38% (104/273)
+2023-11-08T06:07:26.9273011Z Receiving objects:  39% (107/273)
+2023-11-08T06:07:26.9273833Z Receiving objects:  40% (110/273)
+2023-11-08T06:07:26.9274488Z Receiving objects:  41% (112/273)
+2023-11-08T06:07:26.9290662Z Receiving objects:  42% (115/273)
+2023-11-08T06:07:26.9293308Z Receiving objects:  43% (118/273)
+2023-11-08T06:07:26.9294185Z Receiving objects:  44% (121/273)
+2023-11-08T06:07:26.9318031Z Receiving objects:  45% (123/273)
+2023-11-08T06:07:26.9318904Z Receiving objects:  46% (126/273)
+2023-11-08T06:07:26.9346692Z Receiving objects:  47% (129/273)
+2023-11-08T06:07:26.9400686Z Receiving objects:  48% (132/273)
+2023-11-08T06:07:26.9440083Z Receiving objects:  49% (134/273)
+2023-11-08T06:07:26.9442324Z Receiving objects:  50% (137/273)
+2023-11-08T06:07:26.9457631Z Receiving objects:  51% (140/273)
+2023-11-08T06:07:26.9484870Z Receiving objects:  52% (142/273)
+2023-11-08T06:07:26.9486858Z Receiving objects:  53% (145/273)
+2023-11-08T06:07:26.9490570Z Receiving objects:  54% (148/273)
+2023-11-08T06:07:26.9493786Z Receiving objects:  55% (151/273)
+2023-11-08T06:07:26.9495403Z Receiving objects:  56% (153/273)
+2023-11-08T06:07:26.9498085Z Receiving objects:  57% (156/273)
+2023-11-08T06:07:26.9501381Z Receiving objects:  58% (159/273)
+2023-11-08T06:07:26.9502152Z Receiving objects:  59% (162/273)
+2023-11-08T06:07:26.9516694Z Receiving objects:  60% (164/273)
+2023-11-08T06:07:26.9539001Z Receiving objects:  61% (167/273)
+2023-11-08T06:07:26.9550301Z Receiving objects:  62% (170/273)
+2023-11-08T06:07:26.9556330Z Receiving objects:  63% (172/273)
+2023-11-08T06:07:26.9559800Z Receiving objects:  64% (175/273)
+2023-11-08T06:07:26.9571738Z Receiving objects:  65% (178/273)
+2023-11-08T06:07:26.9572152Z Receiving objects:  66% (181/273)
+2023-11-08T06:07:26.9591989Z Receiving objects:  67% (183/273)
+2023-11-08T06:07:26.9593729Z Receiving objects:  68% (186/273)
+2023-11-08T06:07:26.9594417Z Receiving objects:  69% (189/273)
+2023-11-08T06:07:26.9594843Z Receiving objects:  70% (192/273)
+2023-11-08T06:07:26.9597968Z Receiving objects:  71% (194/273)
+2023-11-08T06:07:26.9598367Z Receiving objects:  72% (197/273)
+2023-11-08T06:07:26.9606029Z Receiving objects:  73% (200/273)
+2023-11-08T06:07:26.9610462Z Receiving objects:  74% (203/273)
+2023-11-08T06:07:26.9626166Z Receiving objects:  75% (205/273)
+2023-11-08T06:07:26.9648513Z Receiving objects:  76% (208/273)
+2023-11-08T06:07:26.9651592Z Receiving objects:  77% (211/273)
+2023-11-08T06:07:26.9653846Z Receiving objects:  78% (213/273)
+2023-11-08T06:07:26.9665130Z Receiving objects:  79% (216/273)
+2023-11-08T06:07:26.9666897Z Receiving objects:  80% (219/273)
+2023-11-08T06:07:26.9668264Z Receiving objects:  81% (222/273)
+2023-11-08T06:07:26.9679378Z Receiving objects:  82% (224/273)
+2023-11-08T06:07:26.9704444Z Receiving objects:  83% (227/273)
+2023-11-08T06:07:26.9706235Z Receiving objects:  84% (230/273)
+2023-11-08T06:07:26.9710867Z Receiving objects:  85% (233/273)
+2023-11-08T06:07:26.9712913Z Receiving objects:  86% (235/273)
+2023-11-08T06:07:26.9713837Z Receiving objects:  87% (238/273)
+2023-11-08T06:07:26.9714362Z Receiving objects:  88% (241/273)
+2023-11-08T06:07:26.9714871Z Receiving objects:  89% (243/273)
+2023-11-08T06:07:26.9715489Z Receiving objects:  90% (246/273)
+2023-11-08T06:07:26.9716132Z Receiving objects:  91% (249/273)
+2023-11-08T06:07:26.9718991Z Receiving objects:  92% (252/273)
+2023-11-08T06:07:26.9719520Z Receiving objects:  93% (254/273)
+2023-11-08T06:07:26.9721322Z Receiving objects:  94% (257/273)
+2023-11-08T06:07:26.9734485Z Receiving objects:  95% (260/273)
+2023-11-08T06:07:26.9735580Z remote: Total 273 (delta 29), reused 143 (delta 12), pack-reused 0        
+2023-11-08T06:07:26.9738440Z Receiving objects:  96% (263/273)
+2023-11-08T06:07:26.9739122Z Receiving objects:  97% (265/273)
+2023-11-08T06:07:26.9742049Z Receiving objects:  98% (268/273)
+2023-11-08T06:07:26.9745082Z Receiving objects:  99% (271/273)
+2023-11-08T06:07:26.9745806Z Receiving objects: 100% (273/273)
+2023-11-08T06:07:26.9746617Z Receiving objects: 100% (273/273), 601.00 KiB | 8.23 MiB/s, done.
+2023-11-08T06:07:26.9747485Z Resolving deltas:   0% (0/29)
+2023-11-08T06:07:26.9748083Z Resolving deltas:   3% (1/29)
+2023-11-08T06:07:26.9748678Z Resolving deltas:   6% (2/29)
+2023-11-08T06:07:26.9749284Z Resolving deltas:  10% (3/29)
+2023-11-08T06:07:26.9749907Z Resolving deltas:  13% (4/29)
+2023-11-08T06:07:26.9750498Z Resolving deltas:  17% (5/29)
+2023-11-08T06:07:26.9751086Z Resolving deltas:  20% (6/29)
+2023-11-08T06:07:26.9756350Z Resolving deltas:  24% (7/29)
+2023-11-08T06:07:26.9756793Z Resolving deltas:  27% (8/29)
+2023-11-08T06:07:26.9757215Z Resolving deltas:  31% (9/29)
+2023-11-08T06:07:26.9757559Z Resolving deltas:  34% (10/29)
+2023-11-08T06:07:26.9757913Z Resolving deltas:  37% (11/29)
+2023-11-08T06:07:26.9758293Z Resolving deltas:  41% (12/29)
+2023-11-08T06:07:26.9758622Z Resolving deltas:  44% (13/29)
+2023-11-08T06:07:26.9758976Z Resolving deltas:  48% (14/29)
+2023-11-08T06:07:26.9759340Z Resolving deltas:  51% (15/29)
+2023-11-08T06:07:26.9759655Z Resolving deltas:  55% (16/29)
+2023-11-08T06:07:26.9759990Z Resolving deltas:  58% (17/29)
+2023-11-08T06:07:26.9760347Z Resolving deltas:  62% (18/29)
+2023-11-08T06:07:26.9760726Z Resolving deltas:  65% (19/29)
+2023-11-08T06:07:26.9761118Z Resolving deltas:  68% (20/29)
+2023-11-08T06:07:26.9761494Z Resolving deltas:  72% (21/29)
+2023-11-08T06:07:26.9765708Z Resolving deltas:  75% (22/29)
+2023-11-08T06:07:26.9766098Z Resolving deltas:  79% (23/29)
+2023-11-08T06:07:26.9766471Z Resolving deltas:  82% (24/29)
+2023-11-08T06:07:26.9766788Z Resolving deltas:  86% (25/29)
+2023-11-08T06:07:26.9767124Z Resolving deltas:  89% (26/29)
+2023-11-08T06:07:26.9767470Z Resolving deltas:  93% (27/29)
+2023-11-08T06:07:26.9767918Z Resolving deltas:  96% (28/29)
+2023-11-08T06:07:26.9768512Z Resolving deltas: 100% (29/29)
+2023-11-08T06:07:26.9769030Z Resolving deltas: 100% (29/29), done.
+2023-11-08T06:07:26.9820204Z From https://github.com/timescale/timescaledb-toolkit
+2023-11-08T06:07:26.9821079Z  * [new ref]         75cb639b575b3f78a81736d3078578905db5666d -> origin/main
+2023-11-08T06:07:26.9835280Z ##[endgroup]
+2023-11-08T06:07:26.9835867Z ##[group]Determining the checkout info
+2023-11-08T06:07:26.9838157Z ##[endgroup]
+2023-11-08T06:07:26.9838907Z ##[group]Checking out the ref
+2023-11-08T06:07:26.9847972Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2023-11-08T06:07:27.0008941Z Switched to a new branch 'main'
+2023-11-08T06:07:27.0010347Z Branch 'main' set up to track remote branch 'main' from 'origin'.
+2023-11-08T06:07:27.0015752Z ##[endgroup]
+2023-11-08T06:07:27.0039943Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-08T06:07:27.0056309Z '75cb639b575b3f78a81736d3078578905db5666d'
+2023-11-08T06:07:27.0308434Z ##[group]Run chown -R postgres .
+2023-11-08T06:07:27.0308971Z [36;1mchown -R postgres .[0m
+2023-11-08T06:07:27.0312083Z shell: sh -e {0}
+2023-11-08T06:07:27.0312378Z env:
+2023-11-08T06:07:27.0312694Z   CARGO_INCREMENTAL: 0
+2023-11-08T06:07:27.0313024Z   CARGO_NET_RETRY: 10
+2023-11-08T06:07:27.0313305Z   CI: 1
+2023-11-08T06:07:27.0313598Z   RUST_BACKTRACE: short
+2023-11-08T06:07:27.0313891Z ##[endgroup]
+2023-11-08T06:07:27.1614643Z ##[group]Run actions/cache@v3
+2023-11-08T06:07:27.1615017Z with:
+2023-11-08T06:07:27.1615338Z   path: target
+2023-11-08T06:07:27.1615933Z   key: Linux-test-pg12-target-67d1e83930c75a36a16fc4718826e81ff9b1247a06751c960cd89c85c0a7f121
+2023-11-08T06:07:27.1616600Z   restore-keys: Linux-test-pg12-target-
+2023-11-08T06:07:27.1617033Z   enableCrossOsArchive: false
+2023-11-08T06:07:27.1617380Z   fail-on-cache-miss: false
+2023-11-08T06:07:27.1617690Z   lookup-only: false
+2023-11-08T06:07:27.1618004Z env:
+2023-11-08T06:07:27.1618259Z   CARGO_INCREMENTAL: 0
+2023-11-08T06:07:27.1618548Z   CARGO_NET_RETRY: 10
+2023-11-08T06:07:27.1618861Z   CI: 1
+2023-11-08T06:07:27.1619125Z   RUST_BACKTRACE: short
+2023-11-08T06:07:27.1619414Z ##[endgroup]
+2023-11-08T06:07:27.1623080Z ##[command]/usr/bin/docker exec  662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38 sh -c "cat /etc/*release | grep ^ID"
+2023-11-08T06:07:28.4895567Z Received 243269632 of 687968872 (35.4%), 232.0 MBs/sec
+2023-11-08T06:07:29.4912818Z Received 486539264 of 687968872 (70.7%), 231.9 MBs/sec
+2023-11-08T06:07:30.3407026Z Cache Size: ~656 MB (687968872 B)
+2023-11-08T06:07:30.3461341Z [command]/bin/tar -xf /__w/_temp/f114d23b-2898-4790-84ba-961bed6074e7/cache.tgz -P -C /__w/timescaledb-toolkit/timescaledb-toolkit -z
+2023-11-08T06:07:30.4913951Z Received 687968872 of 687968872 (100.0%), 218.6 MBs/sec
+2023-11-08T06:07:48.1354345Z Cache restored successfully
+2023-11-08T06:07:48.6630851Z Cache restored from key: Linux-test-pg12-target-67d1e83930c75a36a16fc4718826e81ff9b1247a06751c960cd89c85c0a7f121
+2023-11-08T06:07:48.7026678Z ##[group]Run if [ "11" = 7 ]; then
+2023-11-08T06:07:48.7027346Z [36;1mif [ "11" = 7 ]; then[0m
+2023-11-08T06:07:48.7027865Z [36;1m  # needed for pgrx to find clang[0m
+2023-11-08T06:07:48.7028391Z [36;1m  set +e # will succeed but have non-zero exit code[0m
+2023-11-08T06:07:48.7028914Z [36;1m  . scl_source enable llvm-toolset-7[0m
+2023-11-08T06:07:48.7029331Z [36;1m  set -e[0m
+2023-11-08T06:07:48.7029627Z [36;1mfi[0m
+2023-11-08T06:07:48.7029905Z [36;1m[0m
+2023-11-08T06:07:48.7030354Z [36;1msu postgres -c 'sh tools/build -pg12 test-extension 2>&1'[0m
+2023-11-08T06:07:48.7030920Z shell: sh -e {0}
+2023-11-08T06:07:48.7031182Z env:
+2023-11-08T06:07:48.7031479Z   CARGO_INCREMENTAL: 0
+2023-11-08T06:07:48.7031802Z   CARGO_NET_RETRY: 10
+2023-11-08T06:07:48.7032126Z   CI: 1
+2023-11-08T06:07:48.7032414Z   RUST_BACKTRACE: short
+2023-11-08T06:07:48.7032710Z ##[endgroup]
+2023-11-08T06:07:48.8044270Z + [ 2 -ge 1 ]
+2023-11-08T06:07:48.8044807Z + [ 2 -gt 0 ]
+2023-11-08T06:07:48.8045239Z + arg=-pg12
+2023-11-08T06:07:48.8045594Z + shift
+2023-11-08T06:07:48.8045864Z + pg_version=12
+2023-11-08T06:07:48.8046159Z + pg=pg12
+2023-11-08T06:07:48.8046478Z + [ -z  ]
+2023-11-08T06:07:48.8046747Z + pg_port=28812
+2023-11-08T06:07:48.8047041Z + [ 1 -gt 0 ]
+2023-11-08T06:07:48.8047387Z + arg=test-extension
+2023-11-08T06:07:48.8047696Z + shift
+2023-11-08T06:07:48.8047969Z + cd extension
+2023-11-08T06:07:48.8048246Z + find_profile
+2023-11-08T06:07:48.8048560Z + [ -n  ]
+2023-11-08T06:07:48.8048885Z + profile=dev
+2023-11-08T06:07:48.8049419Z + require_pg_version
+2023-11-08T06:07:48.8049771Z + [ -n 12 ]
+2023-11-08T06:07:48.8050022Z + cargo fetch
+2023-11-08T06:07:48.9644225Z + cargo test --profile dev --features pg12 pg_test --no-default-features
+2023-11-08T06:07:49.1808921Z    Compiling flat_serialize v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/flat_serialize/flat_serialize)
+2023-11-08T06:07:49.1810348Z    Compiling flat_serialize_macro v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/flat_serialize/flat_serialize_macro)
+2023-11-08T06:07:49.1835941Z    Compiling encodings v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/encodings)
+2023-11-08T06:07:49.1837080Z    Compiling countminsketch v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/count-min-sketch)
+2023-11-08T06:07:49.4615966Z    Compiling hyperloglogplusplus v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/hyperloglogplusplus)
+2023-11-08T06:07:49.6075545Z    Compiling aggregate_builder v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/aggregate_builder)
+2023-11-08T06:07:49.7033926Z    Compiling uddsketch v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/udd-sketch)
+2023-11-08T06:07:50.2904306Z    Compiling asap v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/asap)
+2023-11-08T06:07:51.0374313Z    Compiling tspoint v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/tspoint)
+2023-11-08T06:07:51.0376321Z    Compiling stats_agg v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/stats-agg)
+2023-11-08T06:07:51.0377666Z    Compiling tdigest v0.2.2 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/t-digest)
+2023-11-08T06:07:51.1717854Z    Compiling time_weighted_average v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/time-weighted-average)
+2023-11-08T06:07:51.2333064Z    Compiling counter-agg v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/crates/counter-agg)
+2023-11-08T06:07:51.4718599Z    Compiling timescaledb_toolkit v1.18.0-dev (/__w/timescaledb-toolkit/timescaledb-toolkit/extension)
+2023-11-08T06:08:35.2075375Z     Finished dev [unoptimized + debuginfo] target(s) in 46.21s
+2023-11-08T06:08:35.2078630Z warning: the following packages contain code that will be rejected by a future version of Rust: nalgebra v0.27.1
+2023-11-08T06:08:35.2118811Z note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+2023-11-08T06:08:35.2170392Z      Running unittests src/lib.rs (/__w/timescaledb-toolkit/timescaledb-toolkit/target/debug/deps/timescaledb_toolkit-c931d6fed44eb732)
+2023-11-08T06:08:35.2182470Z 
+2023-11-08T06:08:35.2182622Z running 242 tests
+2023-11-08T06:08:35.4250606Z [32m[1m    Building[0m[39m extension with features [36mpg_test pg12[39m
+2023-11-08T06:08:35.4252145Z [32m[1m     Running[0m[39m command [36m"/usr/local/rustup/toolchains/1.70.0-x86_64-unknown-linux-gnu/bin/cargo" "build" "--features" "pg_test pg12" "--no-default-features" "--message-format=json-render-diagnostics"[39m
+2023-11-08T06:09:18.4265474Z [32m[1m  Installing[0m[39m extension
+2023-11-08T06:09:18.4373580Z [32m[1m     Copying[0m[39m control file to [36m/usr/share/postgresql/12/extension/timescaledb_toolkit.control[39m
+2023-11-08T06:09:18.5880144Z [32m[1m     Copying[0m[39m shared library to [36m/usr/lib/postgresql/12/lib/timescaledb_toolkit.so[39m
+2023-11-08T06:09:24.1365544Z [32m[1m    Finished[0m[39m installing timescaledb_toolkit
+2023-11-08T06:09:24.3997615Z test aggregate_builder_tests::tests::pg_test_anything_has_correct_fn_names_and_def ... ok
+2023-11-08T06:09:24.3999341Z test aggregate_builder_tests::tests::pg_test_parallel_anything_has_correct_fn_names_and_def ... ok
+2023-11-08T06:09:24.4026839Z test aggregate_builder_tests::tests::pg_test_anything_in_experimental_and_returns_first ... ok
+2023-11-08T06:09:24.4034931Z test aggregate_builder_tests::tests::pg_test_cagg_anything_has_correct_fn_names_and_def ... ok
+2023-11-08T06:09:24.4110858Z test asap::tests::pg_test_asap_equivalence ... ok
+2023-11-08T06:09:24.4114598Z test asap::tests::pg_test_against_reference ... ok
+2023-11-08T06:09:24.4161097Z test candlestick::tests::pg_candlestick_agg_accessors ... ok
+2023-11-08T06:09:24.4215792Z test candlestick::tests::pg_candlestick_agg_constant ... ok
+2023-11-08T06:09:24.4219292Z test candlestick::tests::pg_candlestick_accessors ... ok
+2023-11-08T06:09:24.4232404Z test candlestick::tests::pg_candlestick_agg_extreme_values ... ok
+2023-11-08T06:09:24.4293107Z test candlestick::tests::pg_candlestick_agg_null_inputs ... ok
+2023-11-08T06:09:24.4338291Z test candlestick::tests::pg_candlestick_agg_rollup ... ok
+2023-11-08T06:09:24.4339394Z test candlestick::tests::pg_candlestick_agg_oscillating ... ok
+2023-11-08T06:09:24.4368776Z test candlestick::tests::pg_candlestick_agg_single_point ... ok
+2023-11-08T06:09:24.4400519Z test candlestick::tests::pg_candlestick_agg_strictly_decreasing ... ok
+2023-11-08T06:09:24.4448836Z test candlestick::tests::pg_candlestick_agg_strictly_increasing ... ok
+2023-11-08T06:09:24.4470694Z test candlestick::tests::pg_candlestick_as_constructor ... ok
+2023-11-08T06:09:24.4488797Z test candlestick::tests::pg_candlestick_byte_io ... ok
+2023-11-08T06:09:24.4523227Z test candlestick::tests::pg_candlestick_null_inputs ... ok
+2023-11-08T06:09:24.4569791Z test candlestick::tests::pg_candlestick_rollup ... ok
+2023-11-08T06:09:24.4578860Z test candlestick::tests::pg_candlestick_single_point ... ok
+2023-11-08T06:09:24.4618363Z test counter_agg::tests::pg_counter_agg_interpolation ... ok
+2023-11-08T06:09:24.4643020Z test counter_agg::tests::pg_delta_after_counter_decrease ... ok
+2023-11-08T06:09:24.4682984Z test counter_agg::tests::pg_delta_after_counter_increase ... ok
+2023-11-08T06:09:24.4702528Z test counter_agg::tests::pg_delta_after_counter_decrease_then_increase_to_same_value ... ok
+2023-11-08T06:09:24.4742754Z test counter_agg::tests::pg_delta_after_counter_increase_then_decrease_to_same_value ... ok
+2023-11-08T06:09:24.4769676Z test counter_agg::tests::pg_first_and_last_time ... ok
+2023-11-08T06:09:24.4879324Z test counter_agg::tests::pg_first_and_last_time_arrow_match ... ok
+2023-11-08T06:09:24.4880449Z test counter_agg::tests::pg_first_and_last_val ... ok
+2023-11-08T06:09:24.4884235Z test counter_agg::tests::pg_idelta_left_after_counter_decrease ... ok
+2023-11-08T06:09:24.4966146Z test counter_agg::tests::pg_first_and_last_val_arrow_match ... ok
+2023-11-08T06:09:24.4981146Z test counter_agg::tests::pg_idelta_left_after_counter_decrease_then_increase_to_same_value ... ok
+2023-11-08T06:09:24.4997966Z test counter_agg::tests::pg_idelta_left_after_counter_increase ... ok
+2023-11-08T06:09:24.5028103Z test counter_agg::tests::pg_idelta_left_after_counter_increase_then_decrease_to_same_value ... ok
+2023-11-08T06:09:24.5077800Z test counter_agg::tests::pg_idelta_left_arrow_match ... ok
+2023-11-08T06:09:24.5114025Z test counter_agg::tests::pg_idelta_right_after_counter_decrease_then_increase_to_same_value ... ok
+2023-11-08T06:09:24.5127683Z test counter_agg::tests::pg_idelta_right_after_counter_decrease ... ok
+2023-11-08T06:09:24.5215888Z test counter_agg::tests::pg_idelta_right_after_counter_increase ... ok
+2023-11-08T06:09:24.5235144Z test counter_agg::tests::pg_idelta_right_after_counter_increase_then_decrease_to_same_value ... ok
+2023-11-08T06:09:24.5252277Z test counter_agg::tests::pg_idelta_right_arrow_match ... ok
+2023-11-08T06:09:24.5272449Z test counter_agg::tests::pg_interpolated_delta_with_aligned_point ... ok
+2023-11-08T06:09:24.5344843Z test counter_agg::tests::pg_num_resets_arrow_match ... ok
+2023-11-08T06:09:24.5356839Z test counter_agg::tests::pg_irate_right_arrow_match ... ok
+2023-11-08T06:09:24.5381114Z test counter_agg::tests::pg_irate_left_arrow_match ... ok
+2023-11-08T06:09:24.5476094Z test counter_agg::tests::pg_test_counter_byte_io ... ok
+2023-11-08T06:09:24.5495670Z test counter_agg::tests::pg_test_counter_io ... ok
+2023-11-08T06:09:24.5513381Z test countminsketch::tests::pg_countminsketch_io_test ... ok
+2023-11-08T06:09:24.5542277Z test counter_agg::tests::pg_test_counter_aggregate ... ok
+2023-11-08T06:09:24.5590325Z test countminsketch::tests::pg_test_cms_null_input_yields_null_output ... ok
+2023-11-08T06:09:24.5595408Z test countminsketch::tests::pg_test_approx_count_null_input_yields_null_output ... ok
+2023-11-08T06:09:24.5644546Z test countminsketch::tests::pg_test_countminsketch_combine ... ok
+2023-11-08T06:09:24.5682013Z test datum_utils::tests::pg_test_value_datum_store ... ok
+2023-11-08T06:09:24.5688888Z test duration::test::convert_unit ... ok
+2023-11-08T06:09:24.5689703Z test duration::test::parse_unit ... ok
+2023-11-08T06:09:24.5732368Z test countminsketch::tests::pg_test_countminsketch ... ok
+2023-11-08T06:09:24.5767830Z test datum_utils::tests::pg_test_byref_datum_store ... ok
+2023-11-08T06:09:24.5802990Z test frequency::tests::pg_explicit_aggregate_test ... ok
+2023-11-08T06:09:24.5816317Z test datum_utils::tests::pg_test_varlena_datum_store ... ok
+2023-11-08T06:09:24.5867993Z test frequency::tests::pg_test_freq_agg_invariant ... ok
+2023-11-08T06:09:24.5934920Z test frequency::tests::pg_test_freq_agg_rollup_maintains_invariant ... ok
+2023-11-08T06:09:24.6014231Z test frequency::tests::pg_test_frequency_getters ... ok
+2023-11-08T06:09:24.6433998Z test frequency::tests::pg_test_freq_aggregate ... ok
+2023-11-08T06:09:24.6516442Z test frequency::tests::pg_test_into_values ... ok
+2023-11-08T06:09:24.8388599Z test frequency::tests::pg_test_mcv_agg_invariant ... ok
+2023-11-08T06:09:24.9857637Z test frequency::tests::pg_test_rollups ... ok
+2023-11-08T06:09:24.9944357Z test frequency::tests::pg_test_topn ... ok
+2023-11-08T06:09:25.0032331Z test frequency::tests::pg_topn_high_n_on_mcv_agg ... ok
+2023-11-08T06:09:25.0671891Z test frequency::tests::pg_test_topn_aggregate ... ok
+2023-11-08T06:09:25.0744152Z test frequency::tests::pg_topn_on_underskewed_mcv_agg ... ok
+2023-11-08T06:09:25.0844847Z test gauge_agg::tests::pg_delta_after_gauge_decrease_then_increase_to_same_value ... ok
+2023-11-08T06:09:25.0849497Z test frequency::tests::pg_topn_requires_n_for_freq_agg ... ok
+2023-11-08T06:09:25.0850595Z test gauge_agg::tests::pg_delta_after_gauge_increase ... ok
+2023-11-08T06:09:25.0864999Z test gauge_agg::tests::pg_delta_after_gauge_decrease ... ok
+2023-11-08T06:09:25.0964717Z test gauge_agg::tests::pg_guage_agg_interpolated_delta_with_aligned_point ... ok
+2023-11-08T06:09:25.0973122Z test gauge_agg::tests::pg_gauge_agg_interpolation ... ok
+2023-11-08T06:09:25.0985431Z test gauge_agg::tests::pg_delta_after_gauge_increase_then_decrease_to_same_value ... ok
+2023-11-08T06:09:25.1016893Z test gauge_agg::tests::pg_idelta_left_after_gauge_decrease ... ok
+2023-11-08T06:09:25.1102048Z test gauge_agg::tests::pg_idelta_left_after_gauge_increase ... ok
+2023-11-08T06:09:25.1107093Z test gauge_agg::tests::pg_idelta_left_after_gauge_decrease_then_increase_to_same_value ... ok
+2023-11-08T06:09:25.1131030Z test gauge_agg::tests::pg_idelta_left_after_gauge_increase_then_decrease_to_same_value ... ok
+2023-11-08T06:09:25.1155028Z test gauge_agg::tests::pg_idelta_right_after_gauge_decrease ... ok
+2023-11-08T06:09:25.1232639Z test gauge_agg::tests::pg_idelta_right_after_gauge_increase_then_decrease_to_same_value ... ok
+2023-11-08T06:09:25.1256553Z test gauge_agg::tests::pg_idelta_right_after_gauge_increase ... ok
+2023-11-08T06:09:25.1290346Z test gauge_agg::tests::pg_no_results_on_null_input ... ok
+2023-11-08T06:09:25.1313303Z test gauge_agg::tests::pg_idelta_right_after_gauge_decrease_then_increase_to_same_value ... ok
+2023-11-08T06:09:25.1391675Z test gauge_agg::tests::pg_rollup ... ok
+2023-11-08T06:09:25.1418711Z test gauge_agg::tests::pg_round_trip ... ok
+2023-11-08T06:09:25.1429701Z test heartbeat_agg::tests::pg_test_heartbeat_agg_byte_io ... ok
+2023-11-08T06:09:25.1437477Z test heartbeat_agg::tests::pg_test_heartbeat_agg ... ok
+2023-11-08T06:09:25.1566803Z test heartbeat_agg::tests::pg_test_heartbeat_rollup ... ok
+2023-11-08T06:09:25.1587843Z test heartbeat_agg::tests::pg_test_heartbeat_agg_interpolation ... ok
+2023-11-08T06:09:25.1606055Z test heartbeat_agg::tests::pg_test_heartbeat_agg_text_io ... ok
+2023-11-08T06:09:25.1615259Z test heartbeat_agg::tests::pg_test_heartbeat_combining_rollup ... ok
+2023-11-08T06:09:25.1689575Z test heartbeat_agg::tests::pg_test_heartbeat_trans_state ... ok
+2023-11-08T06:09:25.1717035Z test heartbeat_agg::tests::pg_test_heartbeat_trim_to ... ok
+2023-11-08T06:09:25.1731612Z test heartbeat_agg::tests::pg_test_rollup_overlap ... ok
+2023-11-08T06:09:25.1843591Z test hyperloglog::tests::pg_stderror_arrow_match ... ok
+2023-11-08T06:09:25.1856264Z test hyperloglog::tests::pg_test_hll_aggregate ... ok
+2023-11-08T06:09:25.1857334Z test hyperloglog::tests::pg_test_approx_count_distinct_aggregate ... ok
+2023-11-08T06:09:25.1966221Z test hyperloglog::tests::pg_test_hll_aggregate_int ... ok
+2023-11-08T06:09:25.1977471Z test hyperloglog::tests::pg_test_hll_byte_io ... ok
+2023-11-08T06:09:25.1990504Z test hyperloglog::tests::pg_test_hll_aggregate_text ... ok
+2023-11-08T06:09:25.2092003Z test hyperloglog::tests::pg_test_hll_null_input_yields_null_output ... ok
+2023-11-08T06:09:25.2094863Z test hyperloglog::tests::pg_test_hll_error_too_large ... ok
+2023-11-08T06:09:25.2104412Z test hyperloglog::tests::pg_test_hll_error_too_small ... ok
+2023-11-08T06:09:25.2211913Z test hyperloglog::tests::pg_test_hll_null_rollup ... ok
+2023-11-08T06:09:25.2241981Z test hyperloglog::tests::pg_test_hll_size_min ... ok
+2023-11-08T06:09:25.2248487Z test hyperloglog::tests::pg_test_hll_size_max ... ok
+2023-11-08T06:09:25.2341669Z test hyperloglog::tests::pg_test_hll_union_text ... ok
+2023-11-08T06:09:25.2350877Z test lttb::tests::pg_test_gp_lttb ... ok
+2023-11-08T06:09:25.2356202Z test lttb::tests::pg_test_gp_lttb_with_gap ... ok
+2023-11-08T06:09:25.2473017Z test lttb::tests::pg_test_lttb_result ... ok
+2023-11-08T06:09:25.2568240Z test nmost::max_by_float::tests::pg_max_by_float_correctness ... ok
+2023-11-08T06:09:25.2611021Z test nmost::max_by_int::tests::pg_max_by_int_correctness ... ok
+2023-11-08T06:09:25.2686528Z test lttb::tests::pg_test_lttb_equivalence ... ok
+2023-11-08T06:09:25.2748641Z test nmost::max_by_time::tests::pg_max_by_time_correctness ... ok
+2023-11-08T06:09:25.2799927Z test nmost::max_float::tests::pg_max_float_correctness ... ok
+2023-11-08T06:09:25.2870017Z test nmost::max_int::tests::pg_max_int_correctness ... ok
+2023-11-08T06:09:25.2901329Z test nmost::max_time::tests::pg_max_time_correctness ... ok
+2023-11-08T06:09:25.2963580Z test nmost::min_by_float::tests::pg_min_by_float_correctness ... ok
+2023-11-08T06:09:25.3022389Z test nmost::min_by_int::tests::pg_min_by_int_correctness ... ok
+2023-11-08T06:09:25.3096706Z test nmost::min_by_time::tests::pg_min_by_time_correctness ... ok
+2023-11-08T06:09:25.3192209Z test nmost::min_float::tests::pg_min_float_correctness ... ok
+2023-11-08T06:09:25.3202611Z test nmost::min_int::tests::pg_min_int_correctness ... ok
+2023-11-08T06:09:25.3249609Z test nmost::min_time::tests::pg_min_time_correctness ... ok
+2023-11-08T06:09:25.3303827Z test saturation::tests::pg_test_saturating_add_max ... ok
+2023-11-08T06:09:25.3314149Z test saturation::tests::pg_test_saturating_add_min ... ok
+2023-11-08T06:09:25.3363633Z test saturation::tests::pg_test_saturating_add_pos ... ok
+2023-11-08T06:09:25.3410300Z test saturation::tests::pg_test_saturating_mul_max ... ok
+2023-11-08T06:09:25.3431958Z test saturation::tests::pg_test_saturating_mul_min ... ok
+2023-11-08T06:09:25.3479493Z test saturation::tests::pg_test_saturating_sub_max ... ok
+2023-11-08T06:09:25.3529560Z test saturation::tests::pg_test_saturating_sub_min ... ok
+2023-11-08T06:09:25.3542744Z test saturation::tests::pg_test_saturating_sub_pos ... ok
+2023-11-08T06:09:25.3574674Z test serialization::collations::tests::pg_test_pg_collation_id_serialize_c_collation ... ok
+2023-11-08T06:09:25.3662155Z test serialization::collations::tests::pg_test_pg_collation_id_serialize_c_collation_ron ... ok
+2023-11-08T06:09:25.3668561Z test serialization::collations::tests::pg_test_pg_collation_id_serialize_default_collation_ron ... ok
+2023-11-08T06:09:25.3740850Z test serialization::collations::tests::pg_test_pg_collation_id_serialize_posix_collation ... ok
+2023-11-08T06:09:25.3756578Z test serialization::collations::tests::pg_test_pg_collation_id_serialize_posix_collation_ron ... ok
+2023-11-08T06:09:25.3807118Z test serialization::types::tests::pg_test_pg_type_id_serialize_bool_type ... ok
+2023-11-08T06:09:25.3839562Z test serialization::types::tests::pg_test_pg_type_id_serialize_char_type ... ok
+2023-11-08T06:09:25.3914724Z test serialization::types::tests::pg_test_pg_type_id_serialize_char_type_ron ... ok
+2023-11-08T06:09:25.3919216Z test serialization::types::tests::pg_test_pg_type_id_serialize_bool_type_ron ... ok
+2023-11-08T06:09:25.3954628Z test serialization::types::tests::pg_test_short_type_id_serialize_bool_type ... ok
+2023-11-08T06:09:25.4017847Z test serialization::types::tests::pg_test_short_type_id_serialize_bool_type_ron ... ok
+2023-11-08T06:09:25.4048822Z test serialization::types::tests::pg_test_short_type_id_serialize_char_type ... ok
+2023-11-08T06:09:25.4065276Z test serialization::types::tests::pg_test_short_type_id_serialize_char_type_ron ... ok
+2023-11-08T06:09:25.4152968Z test serialization::types::tests::pg_test_short_type_id_serialize_circle_type ... ok
+2023-11-08T06:09:25.4157985Z test serialization::types::tests::pg_test_short_type_id_serialize_circle_type_ron ... ok
+2023-11-08T06:09:25.4188087Z test state_aggregate::rollup::tests::merges_compact_aggs_correctly ... ok
+2023-11-08T06:09:25.4485646Z test stabilization_tests::tests::pg_test_schema_qualification ... ok
+2023-11-08T06:09:25.4599797Z test state_aggregate::tests::pg_binary_serialization_integer ... ok
+2023-11-08T06:09:25.4712318Z test state_aggregate::tests::pg_binary_serialization_string ... ok
+2023-11-08T06:09:25.4812822Z test state_aggregate::tests::pg_combine ... ok
+2023-11-08T06:09:26.6244581Z test state_aggregate::rollup::tests::pg_merge_range_full_overlap - should panic ... ok
+2023-11-08T06:09:26.6310353Z test state_aggregate::rollup::tests::pg_merge_range_partial_overlap - should panic ... ok
+2023-11-08T06:09:26.9040893Z test hyperloglog::tests::pg_bias_correct_values_accurate ... ok
+2023-11-08T06:09:26.9158497Z test state_aggregate::tests::pg_interpolate_introduces_state ... ok
+2023-11-08T06:09:26.9277478Z test state_aggregate::tests::pg_interpolated_duration ... ok
+2023-11-08T06:09:27.8974424Z test state_aggregate::tests::pg_duration_in_two_states_two_changes ... ok
+2023-11-08T06:09:27.9016063Z test state_aggregate::tests::pg_combine_using_muchos_data ... ok
+2023-11-08T06:09:27.9811857Z test state_aggregate::tests::pg_one_state_one_change ... ok
+2023-11-08T06:09:27.9841386Z test state_aggregate::tests::pg_same_state_twice ... ok
+2023-11-08T06:09:27.9862414Z test state_aggregate::tests::pg_out_of_order_times ... ok
+2023-11-08T06:09:27.9950256Z test state_aggregate::tests::pg_same_state_twice_last ... ok
+2023-11-08T06:09:27.9988646Z test state_aggregate::tests::pg_sample_query ... ok
+2023-11-08T06:09:27.9989536Z test state_aggregate::tests::pg_text_serialization ... ok
+2023-11-08T06:09:28.0091533Z test state_aggregate::tests::pg_two_states_two_changes ... ok
+2023-11-08T06:09:28.1017760Z test state_aggregate::tests::pg_two_states_at_one_time ... ok
+2023-11-08T06:09:28.1056912Z test state_aggregate::tests::pg_two_states_three_changes ... ok
+2023-11-08T06:09:28.1190417Z test stats_agg::tests::pg_test_stats_agg_byte_io ... ok
+2023-11-08T06:09:28.2331644Z test stats_agg::tests::pg_stats_agg_rolling ... ok
+2023-11-08T06:09:28.2413559Z test tdigest::tests::pg_serialization_matches ... ok
+2023-11-08T06:09:28.9868131Z test state_aggregate::tests::pg_duration_in_misuse_error - should panic ... ok
+2023-11-08T06:09:28.9984417Z test tdigest::tests::pg_test_tdigest_byte_io ... ok
+2023-11-08T06:09:29.0150049Z test tdigest::tests::pg_test_tdigest_compound_agg ... ok
+2023-11-08T06:09:29.0247696Z test tdigest::tests::pg_test_tdigest_io ... ok
+2023-11-08T06:09:29.0341816Z test tdigest::tests::pg_test_tdigest_small_count ... ok
+2023-11-08T06:09:29.0435489Z test time_vector::pipeline::aggregation::tests::pg_test_average_finalizer ... ok
+2023-11-08T06:09:29.0555468Z test time_vector::pipeline::aggregation::tests::pg_test_average_pipeline_folding ... ok
+2023-11-08T06:09:29.0648015Z test time_vector::pipeline::aggregation::tests::pg_test_counter_agg_finalizer ... ok
+2023-11-08T06:09:29.0753007Z test time_vector::pipeline::aggregation::tests::pg_test_hyperloglog_finalizer ... ok
+2023-11-08T06:09:29.0860660Z test time_vector::pipeline::aggregation::tests::pg_test_num_vals_finalizer ... ok
+2023-11-08T06:09:29.0969126Z test time_vector::pipeline::aggregation::tests::pg_test_num_vals_pipeline_folding ... ok
+2023-11-08T06:09:29.1076529Z test time_vector::pipeline::aggregation::tests::pg_test_percentile_agg_finalizer ... ok
+2023-11-08T06:09:29.1186584Z test time_vector::pipeline::aggregation::tests::pg_test_percentile_agg_pipeline_folding ... ok
+2023-11-08T06:09:29.1308180Z test time_vector::pipeline::aggregation::tests::pg_test_stats_agg_finalizer ... ok
+2023-11-08T06:09:29.1415793Z test time_vector::pipeline::aggregation::tests::pg_test_stats_agg_pipeline_folding ... ok
+2023-11-08T06:09:29.1530918Z test time_vector::pipeline::aggregation::tests::pg_test_sum_finalizer ... ok
+2023-11-08T06:09:29.1633475Z test time_vector::pipeline::aggregation::tests::pg_test_sum_pipeline_folding ... ok
+2023-11-08T06:09:29.1745901Z test time_vector::pipeline::arithmetic::tests::pg_test_simple_arith_binops ... ok
+2023-11-08T06:09:29.1865568Z test time_vector::pipeline::arithmetic::tests::pg_test_simple_arith_unaryops ... ok
+2023-11-08T06:09:29.1972976Z test time_vector::pipeline::delta::tests::pg_test_pipeline_delta ... ok
+2023-11-08T06:09:29.2088118Z test time_vector::pipeline::expansion::tests::pg_test_force_materialize ... ok
+2023-11-08T06:09:29.2192846Z test time_vector::pipeline::expansion::tests::pg_test_series_finalizer ... ok
+2023-11-08T06:09:29.2295626Z test time_vector::pipeline::expansion::tests::pg_test_unnest_finalizer ... ok
+2023-11-08T06:09:29.2396548Z test time_vector::pipeline::fill_to::tests::pg_test_pipeline_fill_to ... ok
+2023-11-08T06:09:29.2500244Z test time_vector::pipeline::filter::tests::pg_test_pipeline_filter_lambda ... ok
+2023-11-08T06:09:29.2619662Z test time_vector::pipeline::lambda::tests::pg_test_lambda_comparison ... ok
+2023-11-08T06:09:29.2742184Z test time_vector::pipeline::lambda::tests::pg_test_lambda_function ... ok
+2023-11-08T06:09:29.2842970Z test time_vector::pipeline::lambda::tests::pg_test_lambda_general ... ok
+2023-11-08T06:09:29.2933645Z test time_vector::pipeline::lambda::tests::pg_test_lambda_interval_ops ... ok
+2023-11-08T06:09:29.3019745Z test time_vector::pipeline::lambda::tests::pg_test_lambda_unary ... ok
+2023-11-08T06:09:29.3102114Z test time_vector::pipeline::lambda::tests::pg_test_lambda_variable ... ok
+2023-11-08T06:09:29.3196029Z test time_vector::pipeline::map::tests::pg_test_map_io ... ok
+2023-11-08T06:09:29.3284425Z test time_vector::pipeline::map::tests::pg_test_pipeline_map_data ... ok
+2023-11-08T06:09:29.3363982Z test time_vector::pipeline::map::tests::pg_test_pipeline_map_lambda ... ok
+2023-11-08T06:09:29.3450135Z test time_vector::pipeline::map::tests::pg_test_pipeline_map_lambda2 ... ok
+2023-11-08T06:09:29.3535321Z test time_vector::pipeline::map::tests::pg_test_pipeline_map_series ... ok
+2023-11-08T06:09:29.5588974Z test tdigest::tests::pg_test_tdigest_aggregate ... ok
+2023-11-08T06:09:30.3622288Z test time_vector::pipeline::map::tests::pg_test_pipeline_map_series_failure - should panic ... ok
+2023-11-08T06:09:30.3717284Z test time_vector::pipeline::sort::tests::pg_test_pipeline_sort ... ok
+2023-11-08T06:09:30.3801239Z test time_vector::pipeline::tests::pg_test_pipeline_folding ... ok
+2023-11-08T06:09:30.3926083Z test time_vector::pipeline::tests::pg_test_pipeline_lttb ... ok
+2023-11-08T06:09:30.4004763Z test time_vector::tests::pg_test_arrow_equivalence ... ok
+2023-11-08T06:09:30.4081744Z test time_vector::tests::pg_test_asof_join ... ok
+2023-11-08T06:09:30.4914472Z test time_vector::tests::pg_test_asof_none ... ok
+2023-11-08T06:09:30.5073876Z test time_vector::tests::pg_test_format_timevector ... ok
+2023-11-08T06:09:30.5681529Z test time_vector::pipeline::map::tests::pg_test_pipeline_map_series_null - should panic ... ok
+2023-11-08T06:09:30.6642644Z test time_vector::tests::pg_test_none_asof ... ok
+2023-11-08T06:09:30.6752812Z test time_vector::tests::pg_test_rollup ... ok
+2023-11-08T06:09:30.6855780Z test time_vector::tests::pg_test_rollup_preserves_nulls_flag ... ok
+2023-11-08T06:09:30.6968933Z test time_vector::tests::pg_test_unnest ... ok
+2023-11-08T06:09:30.7057068Z test time_vector::tests::pg_timevector_io ... ok
+2023-11-08T06:09:30.7138136Z test time_weighted_average::tests::pg_test_locf_interpolation_to_null ... ok
+2023-11-08T06:09:30.7250002Z test time_weighted_average::tests::pg_test_time_weight_aggregate ... ok
+2023-11-08T06:09:30.7313612Z test time_weighted_average::tests::pg_test_time_weight_byte_io ... ok
+2023-11-08T06:09:30.7410090Z test time_weighted_average::tests::pg_test_time_weight_interpolation ... ok
+2023-11-08T06:09:30.7484979Z test time_weighted_average::tests::pg_test_time_weight_io ... ok
+2023-11-08T06:09:31.6208020Z test time_vector::tests::pg_test_format_timevector_panics_on_infinities - should panic ... ok
+2023-11-08T06:09:31.6600749Z test uddsketch::tests::pg_test_approx_percentile_array ... ok
+2023-11-08T06:09:31.7011328Z test uddsketch::tests::pg_test_approx_percentile_array_arrow ... ok
+2023-11-08T06:09:31.7218063Z test uddsketch::tests::pg_test_compound_agg ... ok
+2023-11-08T06:09:31.7620917Z test uddsketch::tests::pg_test_percentile_agg ... ok
+2023-11-08T06:09:31.7711386Z test uddsketch::tests::pg_test_udd_null_input_yields_null_output ... ok
+2023-11-08T06:09:31.7815478Z test uddsketch::tests::pg_uddsketch_byte_io_test ... ok
+2023-11-08T06:09:32.9636315Z test uddsketch::tests::pg_test_aggregate ... ok
+2023-11-08T06:09:32.9687670Z test uddsketch::tests::pg_uddsketch_io_test ... ok
+2023-11-08T06:09:32.9736005Z test utilities::tests::pg_test_days_in_month ... ok
+2023-11-08T06:09:32.9801449Z test utilities::tests::pg_test_monthly_normalize ... ok
+2023-11-08T06:09:32.9802335Z test utilities::tests::pg_test_to_epoch ... ok
+2023-11-08T06:09:33.3536135Z test stats_agg::tests::pg_stats_agg_fuzz ... ok
+2023-11-08T06:09:33.3546484Z test stats_agg::tests::pg_test_stats_agg_text_io ... ok
+2023-11-08T06:09:33.3547056Z 
+2023-11-08T06:09:33.3547633Z test result: ok. 242 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 58.14s
+2023-11-08T06:09:33.3548550Z 
+2023-11-08T06:09:33.3611196Z [34m[1mstopping postgres (pid=479)
+2023-11-08T06:09:33.3671495Z [0m[39m+ [ 0 -gt 0 ]
+2023-11-08T06:09:33.3837539Z ##[group]Run su postgres -c 'sh tools/build -pg12 test-doc 2>&1'
+2023-11-08T06:09:33.3838159Z [36;1msu postgres -c 'sh tools/build -pg12 test-doc 2>&1'[0m
+2023-11-08T06:09:33.3838721Z shell: sh -e {0}
+2023-11-08T06:09:33.3839008Z env:
+2023-11-08T06:09:33.3839288Z   CARGO_INCREMENTAL: 0
+2023-11-08T06:09:33.3839615Z   CARGO_NET_RETRY: 10
+2023-11-08T06:09:33.3839893Z   CI: 1
+2023-11-08T06:09:33.3840169Z   RUST_BACKTRACE: short
+2023-11-08T06:09:33.3840525Z ##[endgroup]
+2023-11-08T06:09:33.4522822Z + [ 2 -ge 1 ]
+2023-11-08T06:09:33.4523459Z + [ 2 -gt 0 ]
+2023-11-08T06:09:33.4524097Z + arg=-pg12
+2023-11-08T06:09:33.4524438Z + shift
+2023-11-08T06:09:33.4544397Z + pg_version=12
+2023-11-08T06:09:33.4544970Z + pg=pg12
+2023-11-08T06:09:33.4545443Z + [ -z  ]
+2023-11-08T06:09:33.4545850Z + pg_port=28812
+2023-11-08T06:09:33.4546229Z + [ 1 -gt 0 ]
+2023-11-08T06:09:33.4546624Z + arg=test-doc
+2023-11-08T06:09:33.4546991Z + shift
+2023-11-08T06:09:33.4547315Z + find_profile
+2023-11-08T06:09:33.4547787Z + [ -n  ]
+2023-11-08T06:09:33.4548140Z + profile=dev
+2023-11-08T06:09:33.4548498Z + require_pg_version
+2023-11-08T06:09:33.4548928Z + [ -n 12 ]
+2023-11-08T06:09:33.4549425Z + cargo pgrx start --package timescaledb_toolkit pg12
+2023-11-08T06:09:33.6386403Z [32m[1m    Starting[0m[39m Postgres v12 on port [36m[1m28812[0m[39m
+2023-11-08T06:09:33.7470456Z + cargo run --profile dev -p sql-doctester -- -h localhost -p 28812 docs
+2023-11-08T06:09:33.8556283Z    Compiling sql-doctester v0.1.0 (/__w/timescaledb-toolkit/timescaledb-toolkit/tools/sql-doctester)
+2023-11-08T06:09:35.5872021Z     Finished dev [unoptimized + debuginfo] target(s) in 1.81s
+2023-11-08T06:09:35.5903983Z      Running `target/debug/sql-doctester -h localhost -p 28812 docs`
+2023-11-08T06:09:35.6026244Z running 16 test files
+2023-11-08T06:09:35.6027101Z Starting stateless tests
+2023-11-08T06:09:36.1056387Z Starting docs/asap.md
+2023-11-08T06:09:36.1058143Z Starting docs/tdigest.md
+2023-11-08T06:09:36.1059195Z Starting docs/lttb.md
+2023-11-08T06:09:36.1064400Z Starting docs/state_agg.md
+2023-11-08T06:09:36.9110896Z Finished docs/lttb.md
+2023-11-08T06:09:36.9716823Z Finished docs/asap.md
+2023-11-08T06:09:37.0124123Z Finished docs/tdigest.md
+2023-11-08T06:09:37.0208949Z Finished docs/state_agg.md
+2023-11-08T06:09:37.0409828Z Starting docs/percentile_approximation.md
+2023-11-08T06:09:37.0434067Z Starting docs/template.md
+2023-11-08T06:09:37.0440605Z Starting docs/stats_agg.md
+2023-11-08T06:09:37.0447815Z Starting docs/client.md
+2023-11-08T06:09:37.7481517Z Finished docs/template.md
+2023-11-08T06:09:37.7970795Z Finished docs/client.md
+2023-11-08T06:09:37.8121299Z Finished docs/stats_agg.md
+2023-11-08T06:09:37.9551595Z Starting docs/gauge_agg.md
+2023-11-08T06:09:37.9632724Z Starting docs/test_caggs.md
+2023-11-08T06:09:37.9693343Z Running docs/hyperloglog.md
+2023-11-08T06:09:37.9821825Z Starting docs/time_weighted_average.md
+2023-11-08T06:09:38.8098246Z Finished docs/gauge_agg.md
+2023-11-08T06:09:38.8508550Z Finished docs/time_weighted_average.md
+2023-11-08T06:09:38.9475007Z Finished docs/test_caggs.md
+2023-11-08T06:09:38.9651777Z Starting docs/test_candlestick_agg.md
+2023-11-08T06:09:38.9843821Z Starting docs/timeseries.md
+2023-11-08T06:09:38.9957156Z Starting docs/timeseries_pipeline_elements.md
+2023-11-08T06:09:39.6776155Z Finished docs/timeseries.md
+2023-11-08T06:09:39.6779840Z Finished docs/test_candlestick_agg.md
+2023-11-08T06:09:39.7357807Z Finished docs/timeseries_pipeline_elements.md
+2023-11-08T06:09:39.7593716Z Starting docs/uddsketch.md
+2023-11-08T06:09:40.2826002Z Finished docs/uddsketch.md
+2023-11-08T06:09:43.7671096Z Finished docs/percentile_approximation.md
+2023-11-08T06:09:43.7850974Z Finished stateless tests
+2023-11-08T06:09:43.8002783Z Tests Passed
+2023-11-08T06:09:43.8003087Z 
+2023-11-08T06:09:43.8008395Z + cargo pgrx stop --package timescaledb_toolkit pg12
+2023-11-08T06:09:43.9844364Z [32m[1m    Stopping[0m[39m Postgres v12
+2023-11-08T06:09:44.0856088Z + [ 0 -gt 0 ]
+2023-11-08T06:09:44.0912210Z ##[group]Run su postgres -c 'OS_NAME=debian OS_VERSION=11 tools/testbin -version no -bindir / -pgversions 12 ci 2>&1'    
+2023-11-08T06:09:44.0913289Z [36;1msu postgres -c 'OS_NAME=debian OS_VERSION=11 tools/testbin -version no -bindir / -pgversions 12 ci 2>&1'    [0m
+2023-11-08T06:09:44.0914090Z shell: sh -e {0}
+2023-11-08T06:09:44.0914375Z env:
+2023-11-08T06:09:44.0914652Z   CARGO_INCREMENTAL: 0
+2023-11-08T06:09:44.0915004Z   CARGO_NET_RETRY: 10
+2023-11-08T06:09:44.0915284Z   CI: 1
+2023-11-08T06:09:44.0915559Z   RUST_BACKTRACE: short
+2023-11-08T06:09:44.0915903Z ##[endgroup]
+2023-11-08T06:09:44.1557767Z + MIN_DEB_ARM=1.10.1
+2023-11-08T06:09:44.1558423Z + MIN_DEB_EPOCH=1.7.0
+2023-11-08T06:09:44.1559093Z + PGRX_PORT_BASE=28800
+2023-11-08T06:09:44.1560286Z + CONTROL=extension/timescaledb_toolkit.control
+2023-11-08T06:09:44.1561201Z + . tools/dependencies.sh
+2023-11-08T06:09:44.1562487Z + PG_VERSIONS=12 13 14 15
+2023-11-08T06:09:44.1564645Z + TSDB_PG_VERSIONS=12 13 14
+2023-11-08T06:09:44.1566524Z + CARGO_EDIT=0.11.2
+2023-11-08T06:09:44.1567055Z + PGRX_VERSION=0.10.2
+2023-11-08T06:09:44.1567809Z + RUST_TOOLCHAIN=1.70.0
+2023-11-08T06:09:44.1568400Z + RUST_PROFILE=minimal
+2023-11-08T06:09:44.1568982Z + RUST_COMPONENTS=clippy,rustfmt
+2023-11-08T06:09:44.1569653Z + FPM_VERSION=1.14.2
+2023-11-08T06:09:44.1570572Z + GH_DEB_URL=https://github.com/cli/cli/releases/download/v2.16.1/gh_2.16.1_linux_amd64.deb
+2023-11-08T06:09:44.1571981Z + GH_DEB_SHA256=d0ba8693b6e4c1bde6683ccfa971a15c00b9fe92865074d48609959d04399dc7
+2023-11-08T06:09:44.1573234Z + [ 7 -gt 0 ]
+2023-11-08T06:09:44.1573781Z + arg=-version
+2023-11-08T06:09:44.1574682Z + shift
+2023-11-08T06:09:44.1575106Z + TOOLKIT_VERSION=no
+2023-11-08T06:09:44.1575593Z + shift
+2023-11-08T06:09:44.1576133Z + [ 5 -gt 0 ]
+2023-11-08T06:09:44.1576628Z + arg=-bindir
+2023-11-08T06:09:44.1577040Z + shift
+2023-11-08T06:09:44.1577510Z + BINDIR=/
+2023-11-08T06:09:44.1577965Z + shift
+2023-11-08T06:09:44.1578481Z + [ 3 -gt 0 ]
+2023-11-08T06:09:44.1579115Z + arg=-pgversions
+2023-11-08T06:09:44.1579588Z + shift
+2023-11-08T06:09:44.1580104Z + PG_VERSIONS=12
+2023-11-08T06:09:44.1580669Z + shift
+2023-11-08T06:09:44.1581233Z + [ 1 -gt 0 ]
+2023-11-08T06:09:44.1581685Z + arg=ci
+2023-11-08T06:09:44.1582172Z + shift
+2023-11-08T06:09:44.1582605Z + run ci
+2023-11-08T06:09:44.1583145Z + [ -n postgres ]
+2023-11-08T06:09:44.1583951Z + [ -n 12 ]
+2023-11-08T06:09:44.1584447Z + [ -d / ]
+2023-11-08T06:09:44.1584966Z + [ -n no ]
+2023-11-08T06:09:44.1585542Z + trap cleanup 0
+2023-11-08T06:09:44.1586106Z + print_upgradeable_from
+2023-11-08T06:09:44.1587159Z + sed -n s/'//g; s/,//g; s/^# upgradeable_from = 1\.4 1\.5 //p extension/timescaledb_toolkit.control
+2023-11-08T06:09:44.1588043Z + test_ci
+2023-11-08T06:09:44.1588518Z + deb_init
+2023-11-08T06:09:44.1589143Z + [ -n debian ]
+2023-11-08T06:09:44.1589718Z + [ -n 11 ]
+2023-11-08T06:09:44.1590270Z + dpkg --print-architecture
+2023-11-08T06:09:44.1590939Z + ARCH=amd64
+2023-11-08T06:09:44.1591443Z + EPOCH=
+2023-11-08T06:09:44.1591914Z + cmp_version 1.10.1
+2023-11-08T06:09:44.1592496Z + minpat=10.1
+2023-11-08T06:09:44.1593010Z + printf %02d%02d%02d 1 10 1
+2023-11-08T06:09:44.1593626Z + MIN_DEB_ARM=011001
+2023-11-08T06:09:44.1594254Z + cmp_version 1.7.0
+2023-11-08T06:09:44.1594787Z + minpat=7.0
+2023-11-08T06:09:44.1595304Z + printf %02d%02d%02d 1 7 0
+2023-11-08T06:09:44.1596240Z + MIN_DEB_EPOCH=010700
+2023-11-08T06:09:44.1596956Z + sudo apt-get update
+2023-11-08T06:09:44.2100069Z Hit:1 http://deb.debian.org/debian bullseye InRelease
+2023-11-08T06:09:44.2104885Z Get:2 http://deb.debian.org/debian-security bullseye-security InRelease [48.4 kB]
+2023-11-08T06:09:44.2223918Z Get:3 http://deb.debian.org/debian bullseye-updates InRelease [44.1 kB]
+2023-11-08T06:09:44.3391661Z Get:4 http://deb.debian.org/debian-security bullseye-security/main amd64 Packages [258 kB]
+2023-11-08T06:09:44.6803894Z Get:5 http://apt.postgresql.org/pub/repos/apt bullseye-pgdg InRelease [123 kB]
+2023-11-08T06:09:45.1561037Z Get:7 http://apt.postgresql.org/pub/repos/apt bullseye-pgdg/main amd64 Packages [306 kB]
+2023-11-08T06:09:45.2736180Z Get:6 https://packagecloud.io/timescale/timescaledb/debian bullseye InRelease [28.1 kB]
+2023-11-08T06:09:45.8696949Z Get:8 https://packagecloud.io/timescale/timescaledb/debian bullseye/main amd64 Packages [102 kB]
+2023-11-08T06:09:46.0409548Z Fetched 909 kB in 2s (489 kB/s)
+2023-11-08T06:09:46.3880651Z Reading package lists...
+2023-11-08T06:09:46.3953796Z + trap - 0
+2023-11-08T06:09:46.3954301Z + echo DONE
+2023-11-08T06:09:46.3954861Z DONE
+2023-11-08T06:09:46.3955237Z + [ 0 -gt 0 ]
+2023-11-08T06:09:46.4618035Z Post job cleanup.
+2023-11-08T06:09:46.4621823Z ##[command]/usr/bin/docker exec  662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38 sh -c "cat /etc/*release | grep ^ID"
+2023-11-08T06:09:46.6678701Z Cache hit occurred on the primary key Linux-test-pg12-target-67d1e83930c75a36a16fc4718826e81ff9b1247a06751c960cd89c85c0a7f121, not saving cache.
+2023-11-08T06:09:46.6803746Z Post job cleanup.
+2023-11-08T06:09:46.6808745Z ##[command]/usr/bin/docker exec  662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38 sh -c "cat /etc/*release | grep ^ID"
+2023-11-08T06:09:46.8621996Z [command]/usr/bin/git version
+2023-11-08T06:09:46.8655186Z git version 2.30.2
+2023-11-08T06:09:46.8694726Z Temporarily overriding HOME='/__w/_temp/345dfa17-3ca5-4722-bc2a-1af32ecc1ed1' before making global git config changes
+2023-11-08T06:09:46.8695920Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-08T06:09:46.8701187Z [command]/usr/bin/git config --global --add safe.directory /__w/timescaledb-toolkit/timescaledb-toolkit
+2023-11-08T06:09:46.8728381Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-08T06:09:46.8752016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-08T06:09:46.8892486Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-08T06:09:46.8907432Z http.https://github.com/.extraheader
+2023-11-08T06:09:46.8916579Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-08T06:09:46.8939943Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-08T06:09:46.9160836Z Stop and remove container: 279dc3e4e20345169b7754e6bdcdca18_timescaledevtoolkitbuilderdebian11amd64_b29ccb
+2023-11-08T06:09:46.9166154Z ##[command]/usr/bin/docker rm --force 662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38
+2023-11-08T06:09:48.5452304Z 662577a60d11b9d6b3613abfc022d9de13ef264b782df4036a20dc39be0a6b38
+2023-11-08T06:09:48.5472379Z Remove container network: github_network_89ede774e4cb4258bb57fab3db7dcd66
+2023-11-08T06:09:48.5477472Z ##[command]/usr/bin/docker network rm github_network_89ede774e4cb4258bb57fab3db7dcd66
+2023-11-08T06:09:48.6320535Z github_network_89ede774e4cb4258bb57fab3db7dcd66
+2023-11-08T06:09:48.6490786Z Cleaning up orphan processes

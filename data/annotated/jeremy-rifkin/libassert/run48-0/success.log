@@ -1,0 +1,710 @@
+2023-10-27T14:29:58.5203324Z Requested labels: ubuntu-22.04
+2023-10-27T14:29:58.5203639Z Job defined at: jeremy-rifkin/libassert/.github/workflows/cmake-integration.yml@refs/heads/main
+2023-10-27T14:29:58.5203804Z Waiting for a runner to pick up this job...
+2023-10-27T14:30:00.7294715Z Job is waiting for a hosted runner to come online.
+2023-10-27T14:30:03.8056059Z Job is about to start running on the hosted runner: GitHub Actions 24 (hosted)
+2023-10-27T14:30:07.3688593Z Current runner version: '2.311.0'
+2023-10-27T14:30:07.3719286Z ##[group]Operating System
+2023-10-27T14:30:07.3720182Z Ubuntu
+2023-10-27T14:30:07.3720624Z 22.04.3
+2023-10-27T14:30:07.3721077Z LTS
+2023-10-27T14:30:07.3721583Z ##[endgroup]
+2023-10-27T14:30:07.3722075Z ##[group]Runner Image
+2023-10-27T14:30:07.3722648Z Image: ubuntu-22.04
+2023-10-27T14:30:07.3723194Z Version: 20231025.1.0
+2023-10-27T14:30:07.3724472Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231025.1/images/linux/Ubuntu2204-Readme.md
+2023-10-27T14:30:07.3726326Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231025.1
+2023-10-27T14:30:07.3727458Z ##[endgroup]
+2023-10-27T14:30:07.3727997Z ##[group]Runner Image Provisioner
+2023-10-27T14:30:07.3728620Z 2.0.312.1
+2023-10-27T14:30:07.3729078Z ##[endgroup]
+2023-10-27T14:30:07.3731823Z ##[group]GITHUB_TOKEN Permissions
+2023-10-27T14:30:07.3734127Z Actions: write
+2023-10-27T14:30:07.3734638Z Checks: write
+2023-10-27T14:30:07.3735365Z Contents: write
+2023-10-27T14:30:07.3736032Z Deployments: write
+2023-10-27T14:30:07.3736572Z Discussions: write
+2023-10-27T14:30:07.3737113Z Issues: write
+2023-10-27T14:30:07.3737612Z Metadata: read
+2023-10-27T14:30:07.3738118Z Packages: write
+2023-10-27T14:30:07.3738625Z Pages: write
+2023-10-27T14:30:07.3739131Z PullRequests: write
+2023-10-27T14:30:07.3739791Z RepositoryProjects: write
+2023-10-27T14:30:07.3740426Z SecurityEvents: write
+2023-10-27T14:30:07.3740966Z Statuses: write
+2023-10-27T14:30:07.3741911Z ##[endgroup]
+2023-10-27T14:30:07.3745956Z Secret source: Actions
+2023-10-27T14:30:07.3746712Z Prepare workflow directory
+2023-10-27T14:30:07.4509448Z Prepare all required actions
+2023-10-27T14:30:07.4707126Z Getting action download info
+2023-10-27T14:30:07.6817868Z Download action repository 'actions/checkout@v2' (SHA:ee0669bd1cc54295c223e0bb666b733df41de1c5)
+2023-10-27T14:30:07.9520023Z Complete job name: test-linux-add_subdirectory
+2023-10-27T14:30:08.0539158Z ##[group]Run actions/checkout@v2
+2023-10-27T14:30:08.0539770Z with:
+2023-10-27T14:30:08.0540175Z   repository: jeremy-rifkin/libassert
+2023-10-27T14:30:08.0541060Z   token: ***
+2023-10-27T14:30:08.0541451Z   ssh-strict: true
+2023-10-27T14:30:08.0541879Z   persist-credentials: true
+2023-10-27T14:30:08.0542369Z   clean: true
+2023-10-27T14:30:08.0542745Z   fetch-depth: 1
+2023-10-27T14:30:08.0543122Z   lfs: false
+2023-10-27T14:30:08.0543497Z   submodules: false
+2023-10-27T14:30:08.0543920Z   set-safe-directory: true
+2023-10-27T14:30:08.0544385Z ##[endgroup]
+2023-10-27T14:30:08.3829604Z Syncing repository: jeremy-rifkin/libassert
+2023-10-27T14:30:08.3832163Z ##[group]Getting Git version info
+2023-10-27T14:30:08.3833599Z Working directory is '/home/runner/work/libassert/libassert'
+2023-10-27T14:30:08.3834868Z [command]/usr/bin/git version
+2023-10-27T14:30:08.3835409Z git version 2.42.0
+2023-10-27T14:30:08.3836686Z ##[endgroup]
+2023-10-27T14:30:08.3851366Z Temporarily overriding HOME='/home/runner/work/_temp/642a165b-736f-4b36-89fb-12c6d982fd42' before making global git config changes
+2023-10-27T14:30:08.3853363Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-27T14:30:08.3855063Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/libassert/libassert
+2023-10-27T14:30:08.3856549Z Deleting the contents of '/home/runner/work/libassert/libassert'
+2023-10-27T14:30:08.3857977Z ##[group]Initializing the repository
+2023-10-27T14:30:08.3858852Z [command]/usr/bin/git init /home/runner/work/libassert/libassert
+2023-10-27T14:30:08.3897910Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-10-27T14:30:08.3900006Z hint: is subject to change. To configure the initial branch name to use in all
+2023-10-27T14:30:08.3901387Z hint: of your new repositories, which will suppress this warning, call:
+2023-10-27T14:30:08.3902731Z hint: 
+2023-10-27T14:30:08.3903378Z hint: 	git config --global init.defaultBranch <name>
+2023-10-27T14:30:08.3904408Z hint: 
+2023-10-27T14:30:08.3905190Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-10-27T14:30:08.3906896Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-10-27T14:30:08.3907843Z hint: 
+2023-10-27T14:30:08.3908692Z hint: 	git branch -m <name>
+2023-10-27T14:30:08.3919016Z Initialized empty Git repository in /home/runner/work/libassert/libassert/.git/
+2023-10-27T14:30:08.3930284Z [command]/usr/bin/git remote add origin https://github.com/jeremy-rifkin/libassert
+2023-10-27T14:30:08.3980051Z ##[endgroup]
+2023-10-27T14:30:08.3981248Z ##[group]Disabling automatic garbage collection
+2023-10-27T14:30:08.3984499Z [command]/usr/bin/git config --local gc.auto 0
+2023-10-27T14:30:08.4026383Z ##[endgroup]
+2023-10-27T14:30:08.4027450Z ##[group]Setting up auth
+2023-10-27T14:30:08.4034807Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-27T14:30:08.4079142Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-27T14:30:08.4479603Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-27T14:30:08.4522219Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-27T14:30:08.4779334Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-10-27T14:30:08.4836445Z ##[endgroup]
+2023-10-27T14:30:08.4837351Z ##[group]Fetching the repository
+2023-10-27T14:30:08.5180639Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +bc3215465e3e50704504ad5d31ee176103076da1:refs/remotes/origin/main
+2023-10-27T14:30:09.0267840Z remote: Enumerating objects: 83, done.        
+2023-10-27T14:30:09.0268677Z remote: Counting objects:   1% (1/83)        
+2023-10-27T14:30:09.0269414Z remote: Counting objects:   2% (2/83)        
+2023-10-27T14:30:09.0270097Z remote: Counting objects:   3% (3/83)        
+2023-10-27T14:30:09.0270788Z remote: Counting objects:   4% (4/83)        
+2023-10-27T14:30:09.0271473Z remote: Counting objects:   6% (5/83)        
+2023-10-27T14:30:09.0292311Z remote: Counting objects:   7% (6/83)        
+2023-10-27T14:30:09.0293351Z remote: Counting objects:   8% (7/83)        
+2023-10-27T14:30:09.0294049Z remote: Counting objects:   9% (8/83)        
+2023-10-27T14:30:09.0295408Z remote: Counting objects:  10% (9/83)        
+2023-10-27T14:30:09.0296110Z remote: Counting objects:  12% (10/83)        
+2023-10-27T14:30:09.0296812Z remote: Counting objects:  13% (11/83)        
+2023-10-27T14:30:09.0297502Z remote: Counting objects:  14% (12/83)        
+2023-10-27T14:30:09.0298199Z remote: Counting objects:  15% (13/83)        
+2023-10-27T14:30:09.0298930Z remote: Counting objects:  16% (14/83)        
+2023-10-27T14:30:09.0299639Z remote: Counting objects:  18% (15/83)        
+2023-10-27T14:30:09.0300319Z remote: Counting objects:  19% (16/83)        
+2023-10-27T14:30:09.0301017Z remote: Counting objects:  20% (17/83)        
+2023-10-27T14:30:09.0301715Z remote: Counting objects:  21% (18/83)        
+2023-10-27T14:30:09.0302392Z remote: Counting objects:  22% (19/83)        
+2023-10-27T14:30:09.0303082Z remote: Counting objects:  24% (20/83)        
+2023-10-27T14:30:09.0303774Z remote: Counting objects:  25% (21/83)        
+2023-10-27T14:30:09.0304451Z remote: Counting objects:  26% (22/83)        
+2023-10-27T14:30:09.0305137Z remote: Counting objects:  27% (23/83)        
+2023-10-27T14:30:09.0305822Z remote: Counting objects:  28% (24/83)        
+2023-10-27T14:30:09.0306495Z remote: Counting objects:  30% (25/83)        
+2023-10-27T14:30:09.0307179Z remote: Counting objects:  31% (26/83)        
+2023-10-27T14:30:09.0307870Z remote: Counting objects:  32% (27/83)        
+2023-10-27T14:30:09.0308541Z remote: Counting objects:  33% (28/83)        
+2023-10-27T14:30:09.0309600Z remote: Counting objects:  34% (29/83)        
+2023-10-27T14:30:09.0310296Z remote: Counting objects:  36% (30/83)        
+2023-10-27T14:30:09.0310966Z remote: Counting objects:  37% (31/83)        
+2023-10-27T14:30:09.0311662Z remote: Counting objects:  38% (32/83)        
+2023-10-27T14:30:09.0312351Z remote: Counting objects:  39% (33/83)        
+2023-10-27T14:30:09.0313212Z remote: Counting objects:  40% (34/83)        
+2023-10-27T14:30:09.0313902Z remote: Counting objects:  42% (35/83)        
+2023-10-27T14:30:09.0314592Z remote: Counting objects:  43% (36/83)        
+2023-10-27T14:30:09.0315278Z remote: Counting objects:  44% (37/83)        
+2023-10-27T14:30:09.0315964Z remote: Counting objects:  45% (38/83)        
+2023-10-27T14:30:09.0316653Z remote: Counting objects:  46% (39/83)        
+2023-10-27T14:30:09.0317342Z remote: Counting objects:  48% (40/83)        
+2023-10-27T14:30:09.0318019Z remote: Counting objects:  49% (41/83)        
+2023-10-27T14:30:09.0318714Z remote: Counting objects:  50% (42/83)        
+2023-10-27T14:30:09.0319397Z remote: Counting objects:  51% (43/83)        
+2023-10-27T14:30:09.0320067Z remote: Counting objects:  53% (44/83)        
+2023-10-27T14:30:09.0321384Z remote: Counting objects:  54% (45/83)        
+2023-10-27T14:30:09.0322820Z remote: Counting objects:  55% (46/83)        
+2023-10-27T14:30:09.0323626Z remote: Counting objects:  56% (47/83)        
+2023-10-27T14:30:09.0324407Z remote: Counting objects:  57% (48/83)        
+2023-10-27T14:30:09.0325193Z remote: Counting objects:  59% (49/83)        
+2023-10-27T14:30:09.0325974Z remote: Counting objects:  60% (50/83)        
+2023-10-27T14:30:09.0326753Z remote: Counting objects:  61% (51/83)        
+2023-10-27T14:30:09.0327515Z remote: Counting objects:  62% (52/83)        
+2023-10-27T14:30:09.0328290Z remote: Counting objects:  63% (53/83)        
+2023-10-27T14:30:09.0329322Z remote: Counting objects:  65% (54/83)        
+2023-10-27T14:30:09.0330130Z remote: Counting objects:  66% (55/83)        
+2023-10-27T14:30:09.0330912Z remote: Counting objects:  67% (56/83)        
+2023-10-27T14:30:09.0331688Z remote: Counting objects:  68% (57/83)        
+2023-10-27T14:30:09.0332471Z remote: Counting objects:  69% (58/83)        
+2023-10-27T14:30:09.0333253Z remote: Counting objects:  71% (59/83)        
+2023-10-27T14:30:09.0334038Z remote: Counting objects:  72% (60/83)        
+2023-10-27T14:30:09.0334811Z remote: Counting objects:  73% (61/83)        
+2023-10-27T14:30:09.0335587Z remote: Counting objects:  74% (62/83)        
+2023-10-27T14:30:09.0336347Z remote: Counting objects:  75% (63/83)        
+2023-10-27T14:30:09.0337122Z remote: Counting objects:  77% (64/83)        
+2023-10-27T14:30:09.0337919Z remote: Counting objects:  78% (65/83)        
+2023-10-27T14:30:09.0338693Z remote: Counting objects:  79% (66/83)        
+2023-10-27T14:30:09.0339474Z remote: Counting objects:  80% (67/83)        
+2023-10-27T14:30:09.0340240Z remote: Counting objects:  81% (68/83)        
+2023-10-27T14:30:09.0341026Z remote: Counting objects:  83% (69/83)        
+2023-10-27T14:30:09.0341805Z remote: Counting objects:  84% (70/83)        
+2023-10-27T14:30:09.0342570Z remote: Counting objects:  85% (71/83)        
+2023-10-27T14:30:09.0343339Z remote: Counting objects:  86% (72/83)        
+2023-10-27T14:30:09.0344117Z remote: Counting objects:  87% (73/83)        
+2023-10-27T14:30:09.0344893Z remote: Counting objects:  89% (74/83)        
+2023-10-27T14:30:09.0345651Z remote: Counting objects:  90% (75/83)        
+2023-10-27T14:30:09.0346430Z remote: Counting objects:  91% (76/83)        
+2023-10-27T14:30:09.0347211Z remote: Counting objects:  92% (77/83)        
+2023-10-27T14:30:09.0347994Z remote: Counting objects:  93% (78/83)        
+2023-10-27T14:30:09.0348759Z remote: Counting objects:  95% (79/83)        
+2023-10-27T14:30:09.0349535Z remote: Counting objects:  96% (80/83)        
+2023-10-27T14:30:09.0350323Z remote: Counting objects:  97% (81/83)        
+2023-10-27T14:30:09.0351088Z remote: Counting objects:  98% (82/83)        
+2023-10-27T14:30:09.0352083Z remote: Counting objects: 100% (83/83)        
+2023-10-27T14:30:09.0353090Z remote: Counting objects: 100% (83/83), done.        
+2023-10-27T14:30:09.0353963Z remote: Compressing objects:   1% (1/70)        
+2023-10-27T14:30:09.0354781Z remote: Compressing objects:   2% (2/70)        
+2023-10-27T14:30:09.0355600Z remote: Compressing objects:   4% (3/70)        
+2023-10-27T14:30:09.0356430Z remote: Compressing objects:   5% (4/70)        
+2023-10-27T14:30:09.0357252Z remote: Compressing objects:   7% (5/70)        
+2023-10-27T14:30:09.0358063Z remote: Compressing objects:   8% (6/70)        
+2023-10-27T14:30:09.0358875Z remote: Compressing objects:  10% (7/70)        
+2023-10-27T14:30:09.0359697Z remote: Compressing objects:  11% (8/70)        
+2023-10-27T14:30:09.0614474Z remote: Compressing objects:  12% (9/70)        
+2023-10-27T14:30:09.0616989Z remote: Compressing objects:  14% (10/70)        
+2023-10-27T14:30:09.0617996Z remote: Compressing objects:  15% (11/70)        
+2023-10-27T14:30:09.0619002Z remote: Compressing objects:  17% (12/70)        
+2023-10-27T14:30:09.0619952Z remote: Compressing objects:  18% (13/70)        
+2023-10-27T14:30:09.0620912Z remote: Compressing objects:  20% (14/70)        
+2023-10-27T14:30:09.0621863Z remote: Compressing objects:  21% (15/70)        
+2023-10-27T14:30:09.0622815Z remote: Compressing objects:  22% (16/70)        
+2023-10-27T14:30:09.0623756Z remote: Compressing objects:  24% (17/70)        
+2023-10-27T14:30:09.0624703Z remote: Compressing objects:  25% (18/70)        
+2023-10-27T14:30:09.0625644Z remote: Compressing objects:  27% (19/70)        
+2023-10-27T14:30:09.0626605Z remote: Compressing objects:  28% (20/70)        
+2023-10-27T14:30:09.0627539Z remote: Compressing objects:  30% (21/70)        
+2023-10-27T14:30:09.0628486Z remote: Compressing objects:  31% (22/70)        
+2023-10-27T14:30:09.0629875Z remote: Compressing objects:  32% (23/70)        
+2023-10-27T14:30:09.0630835Z remote: Compressing objects:  34% (24/70)        
+2023-10-27T14:30:09.0631806Z remote: Compressing objects:  35% (25/70)        
+2023-10-27T14:30:09.0633181Z remote: Compressing objects:  37% (26/70)        
+2023-10-27T14:30:09.0634485Z remote: Compressing objects:  38% (27/70)        
+2023-10-27T14:30:09.0635534Z remote: Compressing objects:  40% (28/70)        
+2023-10-27T14:30:09.0636498Z remote: Compressing objects:  41% (29/70)        
+2023-10-27T14:30:09.0637456Z remote: Compressing objects:  42% (30/70)        
+2023-10-27T14:30:09.0638409Z remote: Compressing objects:  44% (31/70)        
+2023-10-27T14:30:09.0639352Z remote: Compressing objects:  45% (32/70)        
+2023-10-27T14:30:09.0641247Z remote: Compressing objects:  47% (33/70)        
+2023-10-27T14:30:09.0642372Z remote: Compressing objects:  48% (34/70)        
+2023-10-27T14:30:09.0643317Z remote: Compressing objects:  50% (35/70)        
+2023-10-27T14:30:09.0644575Z remote: Compressing objects:  51% (36/70)        
+2023-10-27T14:30:09.0645546Z remote: Compressing objects:  52% (37/70)        
+2023-10-27T14:30:09.0646500Z remote: Compressing objects:  54% (38/70)        
+2023-10-27T14:30:09.0647432Z remote: Compressing objects:  55% (39/70)        
+2023-10-27T14:30:09.0648597Z remote: Compressing objects:  57% (40/70)        
+2023-10-27T14:30:09.0649554Z remote: Compressing objects:  58% (41/70)        
+2023-10-27T14:30:09.0650498Z remote: Compressing objects:  60% (42/70)        
+2023-10-27T14:30:09.0651435Z remote: Compressing objects:  61% (43/70)        
+2023-10-27T14:30:09.0652386Z remote: Compressing objects:  62% (44/70)        
+2023-10-27T14:30:09.0653338Z remote: Compressing objects:  64% (45/70)        
+2023-10-27T14:30:09.0654286Z remote: Compressing objects:  65% (46/70)        
+2023-10-27T14:30:09.0655224Z remote: Compressing objects:  67% (47/70)        
+2023-10-27T14:30:09.0656171Z remote: Compressing objects:  68% (48/70)        
+2023-10-27T14:30:09.0657122Z remote: Compressing objects:  70% (49/70)        
+2023-10-27T14:30:09.0658054Z remote: Compressing objects:  71% (50/70)        
+2023-10-27T14:30:09.0659317Z remote: Compressing objects:  72% (51/70)        
+2023-10-27T14:30:09.0660270Z remote: Compressing objects:  74% (52/70)        
+2023-10-27T14:30:09.0661219Z remote: Compressing objects:  75% (53/70)        
+2023-10-27T14:30:09.0662151Z remote: Compressing objects:  77% (54/70)        
+2023-10-27T14:30:09.0663095Z remote: Compressing objects:  78% (55/70)        
+2023-10-27T14:30:09.0664038Z remote: Compressing objects:  80% (56/70)        
+2023-10-27T14:30:09.0664983Z remote: Compressing objects:  81% (57/70)        
+2023-10-27T14:30:09.0665911Z remote: Compressing objects:  82% (58/70)        
+2023-10-27T14:30:09.0666849Z remote: Compressing objects:  84% (59/70)        
+2023-10-27T14:30:09.0667839Z remote: Compressing objects:  85% (60/70)        
+2023-10-27T14:30:09.0668765Z remote: Compressing objects:  87% (61/70)        
+2023-10-27T14:30:09.0669725Z remote: Compressing objects:  88% (62/70)        
+2023-10-27T14:30:09.0670675Z remote: Compressing objects:  90% (63/70)        
+2023-10-27T14:30:09.0671611Z remote: Compressing objects:  91% (64/70)        
+2023-10-27T14:30:09.0672683Z remote: Compressing objects:  92% (65/70)        
+2023-10-27T14:30:09.0673642Z remote: Compressing objects:  94% (66/70)        
+2023-10-27T14:30:09.0674852Z remote: Compressing objects:  95% (67/70)        
+2023-10-27T14:30:09.0676166Z remote: Compressing objects:  97% (68/70)        
+2023-10-27T14:30:09.0677121Z remote: Compressing objects:  98% (69/70)        
+2023-10-27T14:30:09.0677950Z remote: Compressing objects: 100% (70/70)        
+2023-10-27T14:30:09.0678830Z remote: Compressing objects: 100% (70/70), done.        
+2023-10-27T14:30:09.1886687Z remote: Total 83 (delta 9), reused 59 (delta 3), pack-reused 0        
+2023-10-27T14:30:09.2068028Z From https://github.com/jeremy-rifkin/libassert
+2023-10-27T14:30:09.2069828Z  * [new ref]         bc3215465e3e50704504ad5d31ee176103076da1 -> origin/main
+2023-10-27T14:30:09.2100707Z ##[endgroup]
+2023-10-27T14:30:09.2101915Z ##[group]Determining the checkout info
+2023-10-27T14:30:09.2103335Z ##[endgroup]
+2023-10-27T14:30:09.2104847Z ##[group]Checking out the ref
+2023-10-27T14:30:09.2108124Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2023-10-27T14:30:09.2234019Z Switched to a new branch 'main'
+2023-10-27T14:30:09.2235183Z branch 'main' set up to track 'origin/main'.
+2023-10-27T14:30:09.2242965Z ##[endgroup]
+2023-10-27T14:30:09.2294529Z [command]/usr/bin/git log -1 --format='%H'
+2023-10-27T14:30:09.2329421Z 'bc3215465e3e50704504ad5d31ee176103076da1'
+2023-10-27T14:30:09.2719194Z ##[group]Run cd ..
+2023-10-27T14:30:09.2719726Z [36;1mcd ..[0m
+2023-10-27T14:30:09.2720418Z [36;1mcp -rv libassert/tests/add_subdirectory-integration .[0m
+2023-10-27T14:30:09.2721374Z [36;1mcp -rv libassert add_subdirectory-integration[0m
+2023-10-27T14:30:09.2722200Z [36;1mmkdir add_subdirectory-integration/build[0m
+2023-10-27T14:30:09.2722983Z [36;1mcd add_subdirectory-integration/build[0m
+2023-10-27T14:30:09.2723727Z [36;1mcmake .. -DCMAKE_BUILD_TYPE=Debug[0m
+2023-10-27T14:30:09.2724310Z [36;1mmake[0m
+2023-10-27T14:30:09.2724689Z [36;1m./main[0m
+2023-10-27T14:30:09.2772399Z shell: /usr/bin/bash -e {0}
+2023-10-27T14:30:09.2772923Z ##[endgroup]
+2023-10-27T14:30:09.2951967Z 'libassert/tests/add_subdirectory-integration' -> './add_subdirectory-integration'
+2023-10-27T14:30:09.2954230Z 'libassert/tests/add_subdirectory-integration/CMakeLists.txt' -> './add_subdirectory-integration/CMakeLists.txt'
+2023-10-27T14:30:09.2956347Z 'libassert/tests/add_subdirectory-integration/main.cpp' -> './add_subdirectory-integration/main.cpp'
+2023-10-27T14:30:09.2984975Z 'libassert' -> 'add_subdirectory-integration/libassert'
+2023-10-27T14:30:09.2986186Z 'libassert/.git' -> 'add_subdirectory-integration/libassert/.git'
+2023-10-27T14:30:09.2987557Z 'libassert/.git/shallow' -> 'add_subdirectory-integration/libassert/.git/shallow'
+2023-10-27T14:30:09.2988988Z 'libassert/.git/hooks' -> 'add_subdirectory-integration/libassert/.git/hooks'
+2023-10-27T14:30:09.2991053Z 'libassert/.git/hooks/pre-commit.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/pre-commit.sample'
+2023-10-27T14:30:09.2993609Z 'libassert/.git/hooks/pre-merge-commit.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/pre-merge-commit.sample'
+2023-10-27T14:30:09.2995876Z 'libassert/.git/hooks/commit-msg.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/commit-msg.sample'
+2023-10-27T14:30:09.2998482Z 'libassert/.git/hooks/fsmonitor-watchman.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/fsmonitor-watchman.sample'
+2023-10-27T14:30:09.3001211Z 'libassert/.git/hooks/post-update.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/post-update.sample'
+2023-10-27T14:30:09.3003361Z 'libassert/.git/hooks/update.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/update.sample'
+2023-10-27T14:30:09.3005748Z 'libassert/.git/hooks/pre-receive.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/pre-receive.sample'
+2023-10-27T14:30:09.3007994Z 'libassert/.git/hooks/pre-rebase.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/pre-rebase.sample'
+2023-10-27T14:30:09.3011335Z 'libassert/.git/hooks/pre-applypatch.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/pre-applypatch.sample'
+2023-10-27T14:30:09.3013642Z 'libassert/.git/hooks/sendemail-validate.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/sendemail-validate.sample'
+2023-10-27T14:30:09.3015780Z 'libassert/.git/hooks/pre-push.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/pre-push.sample'
+2023-10-27T14:30:09.3017899Z 'libassert/.git/hooks/push-to-checkout.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/push-to-checkout.sample'
+2023-10-27T14:30:09.3020353Z 'libassert/.git/hooks/prepare-commit-msg.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/prepare-commit-msg.sample'
+2023-10-27T14:30:09.3022653Z 'libassert/.git/hooks/applypatch-msg.sample' -> 'add_subdirectory-integration/libassert/.git/hooks/applypatch-msg.sample'
+2023-10-27T14:30:09.3024506Z 'libassert/.git/description' -> 'add_subdirectory-integration/libassert/.git/description'
+2023-10-27T14:30:09.3025969Z 'libassert/.git/branches' -> 'add_subdirectory-integration/libassert/.git/branches'
+2023-10-27T14:30:09.3027308Z 'libassert/.git/info' -> 'add_subdirectory-integration/libassert/.git/info'
+2023-10-27T14:30:09.3028714Z 'libassert/.git/info/exclude' -> 'add_subdirectory-integration/libassert/.git/info/exclude'
+2023-10-27T14:30:09.3030401Z 'libassert/.git/refs' -> 'add_subdirectory-integration/libassert/.git/refs'
+2023-10-27T14:30:09.3031792Z 'libassert/.git/refs/heads' -> 'add_subdirectory-integration/libassert/.git/refs/heads'
+2023-10-27T14:30:09.3033599Z 'libassert/.git/refs/heads/main' -> 'add_subdirectory-integration/libassert/.git/refs/heads/main'
+2023-10-27T14:30:09.3035134Z 'libassert/.git/refs/tags' -> 'add_subdirectory-integration/libassert/.git/refs/tags'
+2023-10-27T14:30:09.3036637Z 'libassert/.git/refs/remotes' -> 'add_subdirectory-integration/libassert/.git/refs/remotes'
+2023-10-27T14:30:09.3038345Z 'libassert/.git/refs/remotes/origin' -> 'add_subdirectory-integration/libassert/.git/refs/remotes/origin'
+2023-10-27T14:30:09.3040277Z 'libassert/.git/refs/remotes/origin/main' -> 'add_subdirectory-integration/libassert/.git/refs/remotes/origin/main'
+2023-10-27T14:30:09.3041959Z 'libassert/.git/objects' -> 'add_subdirectory-integration/libassert/.git/objects'
+2023-10-27T14:30:09.3043384Z 'libassert/.git/objects/bc' -> 'add_subdirectory-integration/libassert/.git/objects/bc'
+2023-10-27T14:30:09.3045710Z 'libassert/.git/objects/bc/3215465e3e50704504ad5d31ee176103076da1' -> 'add_subdirectory-integration/libassert/.git/objects/bc/3215465e3e50704504ad5d31ee176103076da1'
+2023-10-27T14:30:09.3047936Z 'libassert/.git/objects/pack' -> 'add_subdirectory-integration/libassert/.git/objects/pack'
+2023-10-27T14:30:09.3049522Z 'libassert/.git/objects/info' -> 'add_subdirectory-integration/libassert/.git/objects/info'
+2023-10-27T14:30:09.3051214Z 'libassert/.git/objects/5e' -> 'add_subdirectory-integration/libassert/.git/objects/5e'
+2023-10-27T14:30:09.3053564Z 'libassert/.git/objects/5e/2ad0cafb58bc31a3fc9ebbf781a77915e8737d' -> 'add_subdirectory-integration/libassert/.git/objects/5e/2ad0cafb58bc31a3fc9ebbf781a77915e8737d'
+2023-10-27T14:30:09.3055823Z 'libassert/.git/objects/37' -> 'add_subdirectory-integration/libassert/.git/objects/37'
+2023-10-27T14:30:09.3058140Z 'libassert/.git/objects/37/d85a393d64694bbbf8294e12dad008206180f0' -> 'add_subdirectory-integration/libassert/.git/objects/37/d85a393d64694bbbf8294e12dad008206180f0'
+2023-10-27T14:30:09.3061128Z 'libassert/.git/objects/37/263927616088e051e60398168205567e8db8ab' -> 'add_subdirectory-integration/libassert/.git/objects/37/263927616088e051e60398168205567e8db8ab'
+2023-10-27T14:30:09.3063270Z 'libassert/.git/objects/2c' -> 'add_subdirectory-integration/libassert/.git/objects/2c'
+2023-10-27T14:30:09.3065575Z 'libassert/.git/objects/2c/fd91736d77ee45a745dd577519594d5113f67b' -> 'add_subdirectory-integration/libassert/.git/objects/2c/fd91736d77ee45a745dd577519594d5113f67b'
+2023-10-27T14:30:09.3067778Z 'libassert/.git/objects/15' -> 'add_subdirectory-integration/libassert/.git/objects/15'
+2023-10-27T14:30:09.3070121Z 'libassert/.git/objects/15/617d82b8d9cd22af34febafc2ae5bdb8df9ed1' -> 'add_subdirectory-integration/libassert/.git/objects/15/617d82b8d9cd22af34febafc2ae5bdb8df9ed1'
+2023-10-27T14:30:09.3072353Z 'libassert/.git/objects/03' -> 'add_subdirectory-integration/libassert/.git/objects/03'
+2023-10-27T14:30:09.3074883Z 'libassert/.git/objects/03/b68d3ea83e0ed5dc683e08914a5e26f3808378' -> 'add_subdirectory-integration/libassert/.git/objects/03/b68d3ea83e0ed5dc683e08914a5e26f3808378'
+2023-10-27T14:30:09.3077109Z 'libassert/.git/objects/ac' -> 'add_subdirectory-integration/libassert/.git/objects/ac'
+2023-10-27T14:30:09.3079437Z 'libassert/.git/objects/ac/5943b90c4aa62c3c924e43e0e1377a20cd5b8b' -> 'add_subdirectory-integration/libassert/.git/objects/ac/5943b90c4aa62c3c924e43e0e1377a20cd5b8b'
+2023-10-27T14:30:09.3081649Z 'libassert/.git/objects/f4' -> 'add_subdirectory-integration/libassert/.git/objects/f4'
+2023-10-27T14:30:09.3083966Z 'libassert/.git/objects/f4/c99ea720574e3c6208d6330e6b16dab4b3714e' -> 'add_subdirectory-integration/libassert/.git/objects/f4/c99ea720574e3c6208d6330e6b16dab4b3714e'
+2023-10-27T14:30:09.3086187Z 'libassert/.git/objects/78' -> 'add_subdirectory-integration/libassert/.git/objects/78'
+2023-10-27T14:30:09.3088693Z 'libassert/.git/objects/78/c0709fe79eab0ead6e313f3e5dd71bc814baf6' -> 'add_subdirectory-integration/libassert/.git/objects/78/c0709fe79eab0ead6e313f3e5dd71bc814baf6'
+2023-10-27T14:30:09.3090933Z 'libassert/.git/objects/11' -> 'add_subdirectory-integration/libassert/.git/objects/11'
+2023-10-27T14:30:09.3093260Z 'libassert/.git/objects/11/54a25308d866bb37d3fa1b28e1dccc0cb6c395' -> 'add_subdirectory-integration/libassert/.git/objects/11/54a25308d866bb37d3fa1b28e1dccc0cb6c395'
+2023-10-27T14:30:09.3095476Z 'libassert/.git/objects/f3' -> 'add_subdirectory-integration/libassert/.git/objects/f3'
+2023-10-27T14:30:09.3098169Z 'libassert/.git/objects/f3/d1fb8c633e85e5fbb03705070c49d85ec25113' -> 'add_subdirectory-integration/libassert/.git/objects/f3/d1fb8c633e85e5fbb03705070c49d85ec25113'
+2023-10-27T14:30:09.3101354Z 'libassert/.git/objects/f3/560f43dfd72df97194e6951c1d11b020eec879' -> 'add_subdirectory-integration/libassert/.git/objects/f3/560f43dfd72df97194e6951c1d11b020eec879'
+2023-10-27T14:30:09.3103631Z 'libassert/.git/objects/0a' -> 'add_subdirectory-integration/libassert/.git/objects/0a'
+2023-10-27T14:30:09.3106165Z 'libassert/.git/objects/0a/1c458a330f26e28a68a0b0f81ddc3e53a2c841' -> 'add_subdirectory-integration/libassert/.git/objects/0a/1c458a330f26e28a68a0b0f81ddc3e53a2c841'
+2023-10-27T14:30:09.3108491Z 'libassert/.git/objects/09' -> 'add_subdirectory-integration/libassert/.git/objects/09'
+2023-10-27T14:30:09.3111061Z 'libassert/.git/objects/09/fe6e59feea0ab041d81a0fe8c9bb4c1b77f40d' -> 'add_subdirectory-integration/libassert/.git/objects/09/fe6e59feea0ab041d81a0fe8c9bb4c1b77f40d'
+2023-10-27T14:30:09.3114688Z 'libassert/.git/objects/95' -> 'add_subdirectory-integration/libassert/.git/objects/95'
+2023-10-27T14:30:09.3117155Z 'libassert/.git/objects/95/d07f7dd76c175c813c0a34e202a7a8125e9dd1' -> 'add_subdirectory-integration/libassert/.git/objects/95/d07f7dd76c175c813c0a34e202a7a8125e9dd1'
+2023-10-27T14:30:09.3119590Z 'libassert/.git/objects/b4' -> 'add_subdirectory-integration/libassert/.git/objects/b4'
+2023-10-27T14:30:09.3122047Z 'libassert/.git/objects/b4/59c80fc131d0f98dd358657c561deef0e23cbd' -> 'add_subdirectory-integration/libassert/.git/objects/b4/59c80fc131d0f98dd358657c561deef0e23cbd'
+2023-10-27T14:30:09.3125169Z 'libassert/.git/objects/b4/9c633c94b0eb75746349c300417d5c50c2f824' -> 'add_subdirectory-integration/libassert/.git/objects/b4/9c633c94b0eb75746349c300417d5c50c2f824'
+2023-10-27T14:30:09.3127538Z 'libassert/.git/objects/f7' -> 'add_subdirectory-integration/libassert/.git/objects/f7'
+2023-10-27T14:30:09.3129995Z 'libassert/.git/objects/f7/47eb4c50b165a297491c3e9b94d66d50668b74' -> 'add_subdirectory-integration/libassert/.git/objects/f7/47eb4c50b165a297491c3e9b94d66d50668b74'
+2023-10-27T14:30:09.3132351Z 'libassert/.git/objects/1d' -> 'add_subdirectory-integration/libassert/.git/objects/1d'
+2023-10-27T14:30:09.3134795Z 'libassert/.git/objects/1d/5d845f3c2297cbc8b28054b43a7a5806252755' -> 'add_subdirectory-integration/libassert/.git/objects/1d/5d845f3c2297cbc8b28054b43a7a5806252755'
+2023-10-27T14:30:09.3137974Z 'libassert/.git/objects/1d/c5594d44532af6d66d88daf63a68cbb8053c6d' -> 'add_subdirectory-integration/libassert/.git/objects/1d/c5594d44532af6d66d88daf63a68cbb8053c6d'
+2023-10-27T14:30:09.3141173Z 'libassert/.git/objects/1d/939423da6bd386c6c7bc3f4c37770192a3e95b' -> 'add_subdirectory-integration/libassert/.git/objects/1d/939423da6bd386c6c7bc3f4c37770192a3e95b'
+2023-10-27T14:30:09.3143583Z 'libassert/.git/objects/c3' -> 'add_subdirectory-integration/libassert/.git/objects/c3'
+2023-10-27T14:30:09.3145997Z 'libassert/.git/objects/c3/3bbd5a49d13ad4a807260a522b4115bd92d3af' -> 'add_subdirectory-integration/libassert/.git/objects/c3/3bbd5a49d13ad4a807260a522b4115bd92d3af'
+2023-10-27T14:30:09.3148360Z 'libassert/.git/objects/f5' -> 'add_subdirectory-integration/libassert/.git/objects/f5'
+2023-10-27T14:30:09.3150898Z 'libassert/.git/objects/f5/d9282492f7ba48cdc334a81413f6863ff50424' -> 'add_subdirectory-integration/libassert/.git/objects/f5/d9282492f7ba48cdc334a81413f6863ff50424'
+2023-10-27T14:30:09.3153373Z 'libassert/.git/objects/72' -> 'add_subdirectory-integration/libassert/.git/objects/72'
+2023-10-27T14:30:09.3156032Z 'libassert/.git/objects/72/2e67c29f5a7cfd062abd2395adff40c3a4cf73' -> 'add_subdirectory-integration/libassert/.git/objects/72/2e67c29f5a7cfd062abd2395adff40c3a4cf73'
+2023-10-27T14:30:09.3159336Z 'libassert/.git/objects/72/6bccb78f9583ff8c57f6025cef1722daf4a36d' -> 'add_subdirectory-integration/libassert/.git/objects/72/6bccb78f9583ff8c57f6025cef1722daf4a36d'
+2023-10-27T14:30:09.3161698Z 'libassert/.git/objects/62' -> 'add_subdirectory-integration/libassert/.git/objects/62'
+2023-10-27T14:30:09.3164126Z 'libassert/.git/objects/62/f52a95fc2dcb5264f5cd5f29dce1ded22571ff' -> 'add_subdirectory-integration/libassert/.git/objects/62/f52a95fc2dcb5264f5cd5f29dce1ded22571ff'
+2023-10-27T14:30:09.3166561Z 'libassert/.git/objects/ec' -> 'add_subdirectory-integration/libassert/.git/objects/ec'
+2023-10-27T14:30:09.3169007Z 'libassert/.git/objects/ec/ffc4105e89da083080a0bc340ac34b8a500310' -> 'add_subdirectory-integration/libassert/.git/objects/ec/ffc4105e89da083080a0bc340ac34b8a500310'
+2023-10-27T14:30:09.3171375Z 'libassert/.git/objects/ef' -> 'add_subdirectory-integration/libassert/.git/objects/ef'
+2023-10-27T14:30:09.3173849Z 'libassert/.git/objects/ef/2f032bd2056bf1e81482388906c14bf52ea5a1' -> 'add_subdirectory-integration/libassert/.git/objects/ef/2f032bd2056bf1e81482388906c14bf52ea5a1'
+2023-10-27T14:30:09.3177011Z 'libassert/.git/objects/ef/f300a92f6528e160d7877674a3f7e2ae48be27' -> 'add_subdirectory-integration/libassert/.git/objects/ef/f300a92f6528e160d7877674a3f7e2ae48be27'
+2023-10-27T14:30:09.3179568Z 'libassert/.git/objects/0b' -> 'add_subdirectory-integration/libassert/.git/objects/0b'
+2023-10-27T14:30:09.3182121Z 'libassert/.git/objects/0b/ead5f9abfec7a5de5ff53fe10421de165680a7' -> 'add_subdirectory-integration/libassert/.git/objects/0b/ead5f9abfec7a5de5ff53fe10421de165680a7'
+2023-10-27T14:30:09.3184445Z 'libassert/.git/objects/c9' -> 'add_subdirectory-integration/libassert/.git/objects/c9'
+2023-10-27T14:30:09.3186909Z 'libassert/.git/objects/c9/991864f63eebd2dd73a196b755015e9a850a1c' -> 'add_subdirectory-integration/libassert/.git/objects/c9/991864f63eebd2dd73a196b755015e9a850a1c'
+2023-10-27T14:30:09.3189301Z 'libassert/.git/objects/10' -> 'add_subdirectory-integration/libassert/.git/objects/10'
+2023-10-27T14:30:09.3191744Z 'libassert/.git/objects/10/4e89b74ed343c68f7f7543e4c98b7645a57a11' -> 'add_subdirectory-integration/libassert/.git/objects/10/4e89b74ed343c68f7f7543e4c98b7645a57a11'
+2023-10-27T14:30:09.3194188Z 'libassert/.git/objects/71' -> 'add_subdirectory-integration/libassert/.git/objects/71'
+2023-10-27T14:30:09.3196705Z 'libassert/.git/objects/71/9d5a83f738f15c4504a6b559e8f28167c6d19a' -> 'add_subdirectory-integration/libassert/.git/objects/71/9d5a83f738f15c4504a6b559e8f28167c6d19a'
+2023-10-27T14:30:09.3199922Z 'libassert/.git/objects/71/6c7041fbbbb038d85c65a7665c35d744a0e332' -> 'add_subdirectory-integration/libassert/.git/objects/71/6c7041fbbbb038d85c65a7665c35d744a0e332'
+2023-10-27T14:30:09.3202328Z 'libassert/.git/objects/88' -> 'add_subdirectory-integration/libassert/.git/objects/88'
+2023-10-27T14:30:09.3204713Z 'libassert/.git/objects/88/3a78696362bbcb2b72697e8b791208313e6136' -> 'add_subdirectory-integration/libassert/.git/objects/88/3a78696362bbcb2b72697e8b791208313e6136'
+2023-10-27T14:30:09.3207040Z 'libassert/.git/objects/06' -> 'add_subdirectory-integration/libassert/.git/objects/06'
+2023-10-27T14:30:09.3209579Z 'libassert/.git/objects/06/2decf78968fb3e2ef008510dc9eac63190ff68' -> 'add_subdirectory-integration/libassert/.git/objects/06/2decf78968fb3e2ef008510dc9eac63190ff68'
+2023-10-27T14:30:09.3212755Z 'libassert/.git/objects/06/8deef11a585f2ac8dc61505338fd4ec0014f20' -> 'add_subdirectory-integration/libassert/.git/objects/06/8deef11a585f2ac8dc61505338fd4ec0014f20'
+2023-10-27T14:30:09.3215120Z 'libassert/.git/objects/f1' -> 'add_subdirectory-integration/libassert/.git/objects/f1'
+2023-10-27T14:30:09.3218515Z 'libassert/.git/objects/f1/a1d4665708c678461e1b89e6230e594844661c' -> 'add_subdirectory-integration/libassert/.git/objects/f1/a1d4665708c678461e1b89e6230e594844661c'
+2023-10-27T14:30:09.3222274Z 'libassert/.git/objects/f1/ed0ae5fe88dbca59cc14f758586654c02363c6' -> 'add_subdirectory-integration/libassert/.git/objects/f1/ed0ae5fe88dbca59cc14f758586654c02363c6'
+2023-10-27T14:30:09.3225014Z 'libassert/.git/objects/7b' -> 'add_subdirectory-integration/libassert/.git/objects/7b'
+2023-10-27T14:30:09.3227877Z 'libassert/.git/objects/7b/5a40760565c10239b171ab9622f3511e544b34' -> 'add_subdirectory-integration/libassert/.git/objects/7b/5a40760565c10239b171ab9622f3511e544b34'
+2023-10-27T14:30:09.3230525Z 'libassert/.git/objects/17' -> 'add_subdirectory-integration/libassert/.git/objects/17'
+2023-10-27T14:30:09.3233412Z 'libassert/.git/objects/17/0991b2eb594d9fc57b30a5266a8ad832a5bdd9' -> 'add_subdirectory-integration/libassert/.git/objects/17/0991b2eb594d9fc57b30a5266a8ad832a5bdd9'
+2023-10-27T14:30:09.3236197Z 'libassert/.git/objects/07' -> 'add_subdirectory-integration/libassert/.git/objects/07'
+2023-10-27T14:30:09.3238980Z 'libassert/.git/objects/07/74a68447df73765ac973eaf33e1bef15f002bb' -> 'add_subdirectory-integration/libassert/.git/objects/07/74a68447df73765ac973eaf33e1bef15f002bb'
+2023-10-27T14:30:09.3241646Z 'libassert/.git/objects/42' -> 'add_subdirectory-integration/libassert/.git/objects/42'
+2023-10-27T14:30:09.3244540Z 'libassert/.git/objects/42/7e36c97b9ee2ca3ef8e9c442914fda81eed0bc' -> 'add_subdirectory-integration/libassert/.git/objects/42/7e36c97b9ee2ca3ef8e9c442914fda81eed0bc'
+2023-10-27T14:30:09.3247168Z 'libassert/.git/objects/8b' -> 'add_subdirectory-integration/libassert/.git/objects/8b'
+2023-10-27T14:30:09.3250233Z 'libassert/.git/objects/8b/db08fedee3ddddcef2486f8f2a27a42e1ecf2d' -> 'add_subdirectory-integration/libassert/.git/objects/8b/db08fedee3ddddcef2486f8f2a27a42e1ecf2d'
+2023-10-27T14:30:09.3253100Z 'libassert/.git/objects/5d' -> 'add_subdirectory-integration/libassert/.git/objects/5d'
+2023-10-27T14:30:09.3255897Z 'libassert/.git/objects/5d/ca4aa6a84c4cbcdc8ff24ce4e406e50405a978' -> 'add_subdirectory-integration/libassert/.git/objects/5d/ca4aa6a84c4cbcdc8ff24ce4e406e50405a978'
+2023-10-27T14:30:09.3258677Z 'libassert/.git/objects/bb' -> 'add_subdirectory-integration/libassert/.git/objects/bb'
+2023-10-27T14:30:09.3261412Z 'libassert/.git/objects/bb/da9ae168526a30ea2d82e190727d8271b552bf' -> 'add_subdirectory-integration/libassert/.git/objects/bb/da9ae168526a30ea2d82e190727d8271b552bf'
+2023-10-27T14:30:09.3264067Z 'libassert/.git/objects/92' -> 'add_subdirectory-integration/libassert/.git/objects/92'
+2023-10-27T14:30:09.3266932Z 'libassert/.git/objects/92/f13ff0b43a50a7d2e7e9fc6d7ac2c088aa924d' -> 'add_subdirectory-integration/libassert/.git/objects/92/f13ff0b43a50a7d2e7e9fc6d7ac2c088aa924d'
+2023-10-27T14:30:09.3269610Z 'libassert/.git/objects/cd' -> 'add_subdirectory-integration/libassert/.git/objects/cd'
+2023-10-27T14:30:09.3272319Z 'libassert/.git/objects/cd/5d0a556e95a23f982b605dc7b8edac62984eb7' -> 'add_subdirectory-integration/libassert/.git/objects/cd/5d0a556e95a23f982b605dc7b8edac62984eb7'
+2023-10-27T14:30:09.3276082Z 'libassert/.git/objects/cd/ded544374d1767808c613dac74a13d8be73543' -> 'add_subdirectory-integration/libassert/.git/objects/cd/ded544374d1767808c613dac74a13d8be73543'
+2023-10-27T14:30:09.3278737Z 'libassert/.git/objects/d2' -> 'add_subdirectory-integration/libassert/.git/objects/d2'
+2023-10-27T14:30:09.3281479Z 'libassert/.git/objects/d2/8ab667179663349ae1707c655f0cc186a553dc' -> 'add_subdirectory-integration/libassert/.git/objects/d2/8ab667179663349ae1707c655f0cc186a553dc'
+2023-10-27T14:30:09.3285067Z 'libassert/.git/objects/d2/03bb07b570a8c262658ad762e7d605cd07b28e' -> 'add_subdirectory-integration/libassert/.git/objects/d2/03bb07b570a8c262658ad762e7d605cd07b28e'
+2023-10-27T14:30:09.3287661Z 'libassert/.git/objects/86' -> 'add_subdirectory-integration/libassert/.git/objects/86'
+2023-10-27T14:30:09.3290423Z 'libassert/.git/objects/86/b84f4b45f48b92948d2dffd673d87c1527e337' -> 'add_subdirectory-integration/libassert/.git/objects/86/b84f4b45f48b92948d2dffd673d87c1527e337'
+2023-10-27T14:30:09.3293333Z 'libassert/.git/objects/56' -> 'add_subdirectory-integration/libassert/.git/objects/56'
+2023-10-27T14:30:09.3296167Z 'libassert/.git/objects/56/e4d71a303e53fc509088bb1d47ee959cdf41c2' -> 'add_subdirectory-integration/libassert/.git/objects/56/e4d71a303e53fc509088bb1d47ee959cdf41c2'
+2023-10-27T14:30:09.3298909Z 'libassert/.git/objects/38' -> 'add_subdirectory-integration/libassert/.git/objects/38'
+2023-10-27T14:30:09.3301628Z 'libassert/.git/objects/38/6f754c2319060a30b75c2ee98e56f270a47282' -> 'add_subdirectory-integration/libassert/.git/objects/38/6f754c2319060a30b75c2ee98e56f270a47282'
+2023-10-27T14:30:09.3304282Z 'libassert/.git/objects/99' -> 'add_subdirectory-integration/libassert/.git/objects/99'
+2023-10-27T14:30:09.3307124Z 'libassert/.git/objects/99/f5640afd0c7bdbc160ffb17889ee3f49da6829' -> 'add_subdirectory-integration/libassert/.git/objects/99/f5640afd0c7bdbc160ffb17889ee3f49da6829'
+2023-10-27T14:30:09.3309811Z 'libassert/.git/objects/b1' -> 'add_subdirectory-integration/libassert/.git/objects/b1'
+2023-10-27T14:30:09.3312620Z 'libassert/.git/objects/b1/b3329f598b730d82f2c49022395b2881a83780' -> 'add_subdirectory-integration/libassert/.git/objects/b1/b3329f598b730d82f2c49022395b2881a83780'
+2023-10-27T14:30:09.3315406Z 'libassert/.git/objects/4c' -> 'add_subdirectory-integration/libassert/.git/objects/4c'
+2023-10-27T14:30:09.3318198Z 'libassert/.git/objects/4c/fbf8c8952fd84fdbb947b4672dc38c1a572592' -> 'add_subdirectory-integration/libassert/.git/objects/4c/fbf8c8952fd84fdbb947b4672dc38c1a572592'
+2023-10-27T14:30:09.3321251Z 'libassert/.git/objects/c4' -> 'add_subdirectory-integration/libassert/.git/objects/c4'
+2023-10-27T14:30:09.3324130Z 'libassert/.git/objects/c4/c5aaa0374b7c0f03ce8f76852a06dae7ff3313' -> 'add_subdirectory-integration/libassert/.git/objects/c4/c5aaa0374b7c0f03ce8f76852a06dae7ff3313'
+2023-10-27T14:30:09.3326757Z 'libassert/.git/objects/f2' -> 'add_subdirectory-integration/libassert/.git/objects/f2'
+2023-10-27T14:30:09.3329508Z 'libassert/.git/objects/f2/47ba79b2e27927fe0988ebf8966d6181f67aa9' -> 'add_subdirectory-integration/libassert/.git/objects/f2/47ba79b2e27927fe0988ebf8966d6181f67aa9'
+2023-10-27T14:30:09.3333114Z 'libassert/.git/objects/f2/c9deaaed3b42997b4329314de5f68249d01106' -> 'add_subdirectory-integration/libassert/.git/objects/f2/c9deaaed3b42997b4329314de5f68249d01106'
+2023-10-27T14:30:09.3335793Z 'libassert/.git/objects/52' -> 'add_subdirectory-integration/libassert/.git/objects/52'
+2023-10-27T14:30:09.3338639Z 'libassert/.git/objects/52/147e0ba6ac8605ebdb3dbc625eeab2d3caa70d' -> 'add_subdirectory-integration/libassert/.git/objects/52/147e0ba6ac8605ebdb3dbc625eeab2d3caa70d'
+2023-10-27T14:30:09.3341313Z 'libassert/.git/objects/ea' -> 'add_subdirectory-integration/libassert/.git/objects/ea'
+2023-10-27T14:30:09.3344115Z 'libassert/.git/objects/ea/2ecbce53cddc8c124c4e4942079c39dd8877e8' -> 'add_subdirectory-integration/libassert/.git/objects/ea/2ecbce53cddc8c124c4e4942079c39dd8877e8'
+2023-10-27T14:30:09.3347688Z 'libassert/.git/objects/ea/578178a5267c1d6794575f9e19b956e96d01a0' -> 'add_subdirectory-integration/libassert/.git/objects/ea/578178a5267c1d6794575f9e19b956e96d01a0'
+2023-10-27T14:30:09.3350372Z 'libassert/.git/objects/e9' -> 'add_subdirectory-integration/libassert/.git/objects/e9'
+2023-10-27T14:30:09.3353169Z 'libassert/.git/objects/e9/cc5db5a42117f479960b1145fc169533bcfb58' -> 'add_subdirectory-integration/libassert/.git/objects/e9/cc5db5a42117f479960b1145fc169533bcfb58'
+2023-10-27T14:30:09.3356765Z 'libassert/.git/objects/e9/23e3e303bc39688d5ec5302359fc691e1d0f82' -> 'add_subdirectory-integration/libassert/.git/objects/e9/23e3e303bc39688d5ec5302359fc691e1d0f82'
+2023-10-27T14:30:09.3359453Z 'libassert/.git/objects/aa' -> 'add_subdirectory-integration/libassert/.git/objects/aa'
+2023-10-27T14:30:09.3362247Z 'libassert/.git/objects/aa/5febbf5ab5c31274b86b6f754c13c4fe73950b' -> 'add_subdirectory-integration/libassert/.git/objects/aa/5febbf5ab5c31274b86b6f754c13c4fe73950b'
+2023-10-27T14:30:09.3365034Z 'libassert/.git/objects/02' -> 'add_subdirectory-integration/libassert/.git/objects/02'
+2023-10-27T14:30:09.3367927Z 'libassert/.git/objects/02/b5dea088676d4b8d04d003f72e5c90217b20d1' -> 'add_subdirectory-integration/libassert/.git/objects/02/b5dea088676d4b8d04d003f72e5c90217b20d1'
+2023-10-27T14:30:09.3370614Z 'libassert/.git/objects/53' -> 'add_subdirectory-integration/libassert/.git/objects/53'
+2023-10-27T14:30:09.3373473Z 'libassert/.git/objects/53/215825803e867ba77100a9ccba5ce631d82d9f' -> 'add_subdirectory-integration/libassert/.git/objects/53/215825803e867ba77100a9ccba5ce631d82d9f'
+2023-10-27T14:30:09.3376110Z 'libassert/.git/objects/e6' -> 'add_subdirectory-integration/libassert/.git/objects/e6'
+2023-10-27T14:30:09.3378946Z 'libassert/.git/objects/e6/33a59b721a35f10526e2a724c5be7bbd8e18d8' -> 'add_subdirectory-integration/libassert/.git/objects/e6/33a59b721a35f10526e2a724c5be7bbd8e18d8'
+2023-10-27T14:30:09.3382413Z 'libassert/.git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391' -> 'add_subdirectory-integration/libassert/.git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+2023-10-27T14:30:09.3385083Z 'libassert/.git/objects/f6' -> 'add_subdirectory-integration/libassert/.git/objects/f6'
+2023-10-27T14:30:09.3387961Z 'libassert/.git/objects/f6/ef23b3d1eecfe2b03efd74b2417fde0cc2d41d' -> 'add_subdirectory-integration/libassert/.git/objects/f6/ef23b3d1eecfe2b03efd74b2417fde0cc2d41d'
+2023-10-27T14:30:09.3390675Z 'libassert/.git/objects/e3' -> 'add_subdirectory-integration/libassert/.git/objects/e3'
+2023-10-27T14:30:09.3393595Z 'libassert/.git/objects/e3/b455336727c1f1ad35383a8212d0f8ca2f8640' -> 'add_subdirectory-integration/libassert/.git/objects/e3/b455336727c1f1ad35383a8212d0f8ca2f8640'
+2023-10-27T14:30:09.3396529Z 'libassert/.git/objects/98' -> 'add_subdirectory-integration/libassert/.git/objects/98'
+2023-10-27T14:30:09.3399337Z 'libassert/.git/objects/98/a35a8427cedb5e9bb2fa345dd5eb77fb78e4f5' -> 'add_subdirectory-integration/libassert/.git/objects/98/a35a8427cedb5e9bb2fa345dd5eb77fb78e4f5'
+2023-10-27T14:30:09.3402031Z 'libassert/.git/objects/a6' -> 'add_subdirectory-integration/libassert/.git/objects/a6'
+2023-10-27T14:30:09.3404865Z 'libassert/.git/objects/a6/df6d41c12730b4540bd759f27cd37c16010004' -> 'add_subdirectory-integration/libassert/.git/objects/a6/df6d41c12730b4540bd759f27cd37c16010004'
+2023-10-27T14:30:09.3407483Z 'libassert/.git/objects/f8' -> 'add_subdirectory-integration/libassert/.git/objects/f8'
+2023-10-27T14:30:09.3410333Z 'libassert/.git/objects/f8/d5cedbba14b6c02c49e8c23bacedba340a19ec' -> 'add_subdirectory-integration/libassert/.git/objects/f8/d5cedbba14b6c02c49e8c23bacedba340a19ec'
+2023-10-27T14:30:09.3413156Z 'libassert/.git/objects/a5' -> 'add_subdirectory-integration/libassert/.git/objects/a5'
+2023-10-27T14:30:09.3415928Z 'libassert/.git/objects/a5/a0f0338b3851eb32184da20623b275bf3adf01' -> 'add_subdirectory-integration/libassert/.git/objects/a5/a0f0338b3851eb32184da20623b275bf3adf01'
+2023-10-27T14:30:09.3418555Z 'libassert/.git/objects/fa' -> 'add_subdirectory-integration/libassert/.git/objects/fa'
+2023-10-27T14:30:09.3421359Z 'libassert/.git/objects/fa/6c2b7c2687025d228da47afe312b7b27279c63' -> 'add_subdirectory-integration/libassert/.git/objects/fa/6c2b7c2687025d228da47afe312b7b27279c63'
+2023-10-27T14:30:09.3424027Z 'libassert/.git/objects/db' -> 'add_subdirectory-integration/libassert/.git/objects/db'
+2023-10-27T14:30:09.3426899Z 'libassert/.git/objects/db/af06fc06302c9cd0716409b876be10e6fba994' -> 'add_subdirectory-integration/libassert/.git/objects/db/af06fc06302c9cd0716409b876be10e6fba994'
+2023-10-27T14:30:09.3429572Z 'libassert/.git/objects/ad' -> 'add_subdirectory-integration/libassert/.git/objects/ad'
+2023-10-27T14:30:09.3432292Z 'libassert/.git/objects/ad/5e39d82713feb33231bf63b383e22220e74d18' -> 'add_subdirectory-integration/libassert/.git/objects/ad/5e39d82713feb33231bf63b383e22220e74d18'
+2023-10-27T14:30:09.3435139Z 'libassert/.git/objects/23' -> 'add_subdirectory-integration/libassert/.git/objects/23'
+2023-10-27T14:30:09.3437939Z 'libassert/.git/objects/23/a990d2189ecf632b07f7acbc186daf03ca8017' -> 'add_subdirectory-integration/libassert/.git/objects/23/a990d2189ecf632b07f7acbc186daf03ca8017'
+2023-10-27T14:30:09.3440806Z 'libassert/.git/objects/a2' -> 'add_subdirectory-integration/libassert/.git/objects/a2'
+2023-10-27T14:30:09.3443684Z 'libassert/.git/objects/a2/35e1e2af4f02233b409b93ba05b0cef7978b6b' -> 'add_subdirectory-integration/libassert/.git/objects/a2/35e1e2af4f02233b409b93ba05b0cef7978b6b'
+2023-10-27T14:30:09.3446314Z 'libassert/.git/objects/8a' -> 'add_subdirectory-integration/libassert/.git/objects/8a'
+2023-10-27T14:30:09.3449095Z 'libassert/.git/objects/8a/1d0fbe92a134c4798e7ddd712b7ed9780715cd' -> 'add_subdirectory-integration/libassert/.git/objects/8a/1d0fbe92a134c4798e7ddd712b7ed9780715cd'
+2023-10-27T14:30:09.3451829Z 'libassert/.git/config' -> 'add_subdirectory-integration/libassert/.git/config'
+2023-10-27T14:30:09.3453675Z 'libassert/.git/FETCH_HEAD' -> 'add_subdirectory-integration/libassert/.git/FETCH_HEAD'
+2023-10-27T14:30:09.3455424Z 'libassert/.git/logs' -> 'add_subdirectory-integration/libassert/.git/logs'
+2023-10-27T14:30:09.3457337Z 'libassert/.git/logs/refs' -> 'add_subdirectory-integration/libassert/.git/logs/refs'
+2023-10-27T14:30:09.3459388Z 'libassert/.git/logs/refs/remotes' -> 'add_subdirectory-integration/libassert/.git/logs/refs/remotes'
+2023-10-27T14:30:09.3461727Z 'libassert/.git/logs/refs/remotes/origin' -> 'add_subdirectory-integration/libassert/.git/logs/refs/remotes/origin'
+2023-10-27T14:30:09.3464427Z 'libassert/.git/logs/refs/remotes/origin/main' -> 'add_subdirectory-integration/libassert/.git/logs/refs/remotes/origin/main'
+2023-10-27T14:30:09.3466970Z 'libassert/.git/logs/refs/heads' -> 'add_subdirectory-integration/libassert/.git/logs/refs/heads'
+2023-10-27T14:30:09.3469206Z 'libassert/.git/logs/refs/heads/main' -> 'add_subdirectory-integration/libassert/.git/logs/refs/heads/main'
+2023-10-27T14:30:09.3471403Z 'libassert/.git/logs/HEAD' -> 'add_subdirectory-integration/libassert/.git/logs/HEAD'
+2023-10-27T14:30:09.3473406Z 'libassert/.git/index' -> 'add_subdirectory-integration/libassert/.git/index'
+2023-10-27T14:30:09.3475123Z 'libassert/.git/HEAD' -> 'add_subdirectory-integration/libassert/.git/HEAD'
+2023-10-27T14:30:09.3477013Z 'libassert/.clang-tidy' -> 'add_subdirectory-integration/libassert/.clang-tidy'
+2023-10-27T14:30:09.3478862Z 'libassert/.gitattributes' -> 'add_subdirectory-integration/libassert/.gitattributes'
+2023-10-27T14:30:09.3480715Z 'libassert/.github' -> 'add_subdirectory-integration/libassert/.github'
+2023-10-27T14:30:09.3482785Z 'libassert/.github/workflows' -> 'add_subdirectory-integration/libassert/.github/workflows'
+2023-10-27T14:30:09.3485032Z 'libassert/.github/workflows/build.yml' -> 'add_subdirectory-integration/libassert/.github/workflows/build.yml'
+2023-10-27T14:30:09.3487634Z 'libassert/.github/workflows/clang-tidy.yml' -> 'add_subdirectory-integration/libassert/.github/workflows/clang-tidy.yml'
+2023-10-27T14:30:09.3490469Z 'libassert/.github/workflows/cmake-integration.yml' -> 'add_subdirectory-integration/libassert/.github/workflows/cmake-integration.yml'
+2023-10-27T14:30:09.3492862Z 'libassert/.github/workflows/sonarlint.yml' -> 'add_subdirectory-integration/libassert/.github/workflows/sonarlint.yml'
+2023-10-27T14:30:09.3495101Z 'libassert/.github/workflows/tests.yml' -> 'add_subdirectory-integration/libassert/.github/workflows/tests.yml'
+2023-10-27T14:30:09.3496833Z 'libassert/.gitignore' -> 'add_subdirectory-integration/libassert/.gitignore'
+2023-10-27T14:30:09.3498408Z 'libassert/CMakeLists.txt' -> 'add_subdirectory-integration/libassert/CMakeLists.txt'
+2023-10-27T14:30:09.3500029Z 'libassert/CMakePresets.json' -> 'add_subdirectory-integration/libassert/CMakePresets.json'
+2023-10-27T14:30:09.3501659Z 'libassert/Changelog.md' -> 'add_subdirectory-integration/libassert/Changelog.md'
+2023-10-27T14:30:09.3503149Z 'libassert/LICENSE' -> 'add_subdirectory-integration/libassert/LICENSE'
+2023-10-27T14:30:09.3504473Z 'libassert/README.md' -> 'add_subdirectory-integration/libassert/README.md'
+2023-10-27T14:30:09.3505910Z 'libassert/SECURITY.md' -> 'add_subdirectory-integration/libassert/SECURITY.md'
+2023-10-27T14:30:09.3507526Z 'libassert/cmake' -> 'add_subdirectory-integration/libassert/cmake'
+2023-10-27T14:30:09.3509238Z 'libassert/cmake/assert-config.cmake.in' -> 'add_subdirectory-integration/libassert/cmake/assert-config.cmake.in'
+2023-10-27T14:30:09.3511019Z 'libassert/include' -> 'add_subdirectory-integration/libassert/include'
+2023-10-27T14:30:09.3512837Z 'libassert/include/assert.hpp' -> 'add_subdirectory-integration/libassert/include/assert.hpp'
+2023-10-27T14:30:09.3514367Z 'libassert/lint.sh' -> 'add_subdirectory-integration/libassert/lint.sh'
+2023-10-27T14:30:09.3634546Z 'libassert/screenshots' -> 'add_subdirectory-integration/libassert/screenshots'
+2023-10-27T14:30:09.3636090Z 'libassert/screenshots/a.png' -> 'add_subdirectory-integration/libassert/screenshots/a.png'
+2023-10-27T14:30:09.3637751Z 'libassert/screenshots/a_vec.png' -> 'add_subdirectory-integration/libassert/screenshots/a_vec.png'
+2023-10-27T14:30:09.3639403Z 'libassert/screenshots/b.png' -> 'add_subdirectory-integration/libassert/screenshots/b.png'
+2023-10-27T14:30:09.3641018Z 'libassert/screenshots/c.png' -> 'add_subdirectory-integration/libassert/screenshots/c.png'
+2023-10-27T14:30:09.3642575Z 'libassert/screenshots/d.png' -> 'add_subdirectory-integration/libassert/screenshots/d.png'
+2023-10-27T14:30:09.3644155Z 'libassert/screenshots/e.png' -> 'add_subdirectory-integration/libassert/screenshots/e.png'
+2023-10-27T14:30:09.3645725Z 'libassert/screenshots/f.png' -> 'add_subdirectory-integration/libassert/screenshots/f.png'
+2023-10-27T14:30:09.3647862Z 'libassert/screenshots/g.png' -> 'add_subdirectory-integration/libassert/screenshots/g.png'
+2023-10-27T14:30:09.3649873Z 'libassert/screenshots/h.png' -> 'add_subdirectory-integration/libassert/screenshots/h.png'
+2023-10-27T14:30:09.3651542Z 'libassert/screenshots/i.png' -> 'add_subdirectory-integration/libassert/screenshots/i.png'
+2023-10-27T14:30:09.3653195Z 'libassert/screenshots/j.png' -> 'add_subdirectory-integration/libassert/screenshots/j.png'
+2023-10-27T14:30:09.3654858Z 'libassert/screenshots/k.png' -> 'add_subdirectory-integration/libassert/screenshots/k.png'
+2023-10-27T14:30:09.3656671Z 'libassert/sonar-project.properties' -> 'add_subdirectory-integration/libassert/sonar-project.properties'
+2023-10-27T14:30:09.3658246Z 'libassert/src' -> 'add_subdirectory-integration/libassert/src'
+2023-10-27T14:30:09.3659618Z 'libassert/src/assert.cpp' -> 'add_subdirectory-integration/libassert/src/assert.cpp'
+2023-10-27T14:30:09.3661023Z 'libassert/tests' -> 'add_subdirectory-integration/libassert/tests'
+2023-10-27T14:30:09.3662850Z 'libassert/tests/add_subdirectory-integration' -> 'add_subdirectory-integration/libassert/tests/add_subdirectory-integration'
+2023-10-27T14:30:09.3665548Z 'libassert/tests/add_subdirectory-integration/CMakeLists.txt' -> 'add_subdirectory-integration/libassert/tests/add_subdirectory-integration/CMakeLists.txt'
+2023-10-27T14:30:09.3668416Z 'libassert/tests/add_subdirectory-integration/main.cpp' -> 'add_subdirectory-integration/libassert/tests/add_subdirectory-integration/main.cpp'
+2023-10-27T14:30:09.3670465Z 'libassert/tests/basic' -> 'add_subdirectory-integration/libassert/tests/basic'
+2023-10-27T14:30:09.3672206Z 'libassert/tests/basic/basic_test.cpp' -> 'add_subdirectory-integration/libassert/tests/basic/basic_test.cpp'
+2023-10-27T14:30:09.3674070Z 'libassert/tests/demo' -> 'add_subdirectory-integration/libassert/tests/demo'
+2023-10-27T14:30:09.3675632Z 'libassert/tests/demo/bar.cpp' -> 'add_subdirectory-integration/libassert/tests/demo/bar.cpp'
+2023-10-27T14:30:09.3677258Z 'libassert/tests/demo/baz' -> 'add_subdirectory-integration/libassert/tests/demo/baz'
+2023-10-27T14:30:09.3679010Z 'libassert/tests/demo/baz/demo.cpp' -> 'add_subdirectory-integration/libassert/tests/demo/baz/demo.cpp'
+2023-10-27T14:30:09.3680821Z 'libassert/tests/demo/demo.cpp' -> 'add_subdirectory-integration/libassert/tests/demo/demo.cpp'
+2023-10-27T14:30:09.3682546Z 'libassert/tests/demo/foo.cpp' -> 'add_subdirectory-integration/libassert/tests/demo/foo.cpp'
+2023-10-27T14:30:09.3684711Z 'libassert/tests/fetchcontent-integration' -> 'add_subdirectory-integration/libassert/tests/fetchcontent-integration'
+2023-10-27T14:30:09.3687317Z 'libassert/tests/fetchcontent-integration/CMakeLists.txt' -> 'add_subdirectory-integration/libassert/tests/fetchcontent-integration/CMakeLists.txt'
+2023-10-27T14:30:09.3690310Z 'libassert/tests/fetchcontent-integration/main.cpp' -> 'add_subdirectory-integration/libassert/tests/fetchcontent-integration/main.cpp'
+2023-10-27T14:30:09.3693817Z 'libassert/tests/findpackage-integration' -> 'add_subdirectory-integration/libassert/tests/findpackage-integration'
+2023-10-27T14:30:09.3697482Z 'libassert/tests/findpackage-integration/CMakeLists.txt' -> 'add_subdirectory-integration/libassert/tests/findpackage-integration/CMakeLists.txt'
+2023-10-27T14:30:09.3700106Z 'libassert/tests/findpackage-integration/main.cpp' -> 'add_subdirectory-integration/libassert/tests/findpackage-integration/main.cpp'
+2023-10-27T14:30:09.3702112Z 'libassert/tests/integration' -> 'add_subdirectory-integration/libassert/tests/integration'
+2023-10-27T14:30:09.3703831Z 'libassert/tests/integration/a.cpp' -> 'add_subdirectory-integration/libassert/tests/integration/a.cpp'
+2023-10-27T14:30:09.3705733Z 'libassert/tests/integration/expected' -> 'add_subdirectory-integration/libassert/tests/integration/expected'
+2023-10-27T14:30:09.3707928Z 'libassert/tests/integration/expected/clang.txt' -> 'add_subdirectory-integration/libassert/tests/integration/expected/clang.txt'
+2023-10-27T14:30:09.3710489Z 'libassert/tests/integration/expected/clang.windows.txt' -> 'add_subdirectory-integration/libassert/tests/integration/expected/clang.windows.txt'
+2023-10-27T14:30:09.3713338Z 'libassert/tests/integration/expected/gnu.txt' -> 'add_subdirectory-integration/libassert/tests/integration/expected/gnu.txt'
+2023-10-27T14:30:09.3715833Z 'libassert/tests/integration/expected/gnu.windows.txt' -> 'add_subdirectory-integration/libassert/tests/integration/expected/gnu.windows.txt'
+2023-10-27T14:30:09.3718340Z 'libassert/tests/integration/expected/msvc.txt' -> 'add_subdirectory-integration/libassert/tests/integration/expected/msvc.txt'
+2023-10-27T14:30:09.3720650Z 'libassert/tests/integration/integration.cpp' -> 'add_subdirectory-integration/libassert/tests/integration/integration.cpp'
+2023-10-27T14:30:09.3722613Z 'libassert/tests/integration/x' -> 'add_subdirectory-integration/libassert/tests/integration/x'
+2023-10-27T14:30:09.3724403Z 'libassert/tests/integration/x/a.cpp' -> 'add_subdirectory-integration/libassert/tests/integration/x/a.cpp'
+2023-10-27T14:30:09.3726064Z 'libassert/tests/pyutils' -> 'add_subdirectory-integration/libassert/tests/pyutils'
+2023-10-27T14:30:09.3727701Z 'libassert/tests/pyutils/__init__.py' -> 'add_subdirectory-integration/libassert/tests/pyutils/__init__.py'
+2023-10-27T14:30:09.3729523Z 'libassert/tests/pyutils/utils.py' -> 'add_subdirectory-integration/libassert/tests/pyutils/utils.py'
+2023-10-27T14:30:09.3731226Z 'libassert/tests/run-tests.py' -> 'add_subdirectory-integration/libassert/tests/run-tests.py'
+2023-10-27T14:30:09.3732676Z 'libassert/tests/unit' -> 'add_subdirectory-integration/libassert/tests/unit'
+2023-10-27T14:30:09.3734480Z 'libassert/tests/unit/constexpr_contexts.cpp' -> 'add_subdirectory-integration/libassert/tests/unit/constexpr_contexts.cpp'
+2023-10-27T14:30:09.3736662Z 'libassert/tests/unit/disambiguation.cpp' -> 'add_subdirectory-integration/libassert/tests/unit/disambiguation.cpp'
+2023-10-27T14:30:09.3738638Z 'libassert/tests/unit/literals.cpp' -> 'add_subdirectory-integration/libassert/tests/unit/literals.cpp'
+2023-10-27T14:30:09.3740410Z 'libassert/tests/unit/test_files' -> 'add_subdirectory-integration/libassert/tests/unit/test_files'
+2023-10-27T14:30:09.3742480Z 'libassert/tests/unit/test_files/test_program._cpp' -> 'add_subdirectory-integration/libassert/tests/unit/test_files/test_program._cpp'
+2023-10-27T14:30:09.3744836Z 'libassert/tests/unit/test_public_utilities.cpp' -> 'add_subdirectory-integration/libassert/tests/unit/test_public_utilities.cpp'
+2023-10-27T14:30:09.3747219Z 'libassert/tests/unit/test_type_prettier.cpp' -> 'add_subdirectory-integration/libassert/tests/unit/test_type_prettier.cpp'
+2023-10-27T14:30:09.3749580Z 'libassert/tests/unit/tokens_and_highlighting.cpp' -> 'add_subdirectory-integration/libassert/tests/unit/tokens_and_highlighting.cpp'
+2023-10-27T14:30:09.3751788Z 'libassert/tests/unit/type_handling.cpp' -> 'add_subdirectory-integration/libassert/tests/unit/type_handling.cpp'
+2023-10-27T14:30:09.3753562Z 'libassert/third_party' -> 'add_subdirectory-integration/libassert/third_party'
+2023-10-27T14:30:09.3755188Z 'libassert/third_party/magic_enum.hpp' -> 'add_subdirectory-integration/libassert/third_party/magic_enum.hpp'
+2023-10-27T14:30:10.2362915Z -- The CXX compiler identification is GNU 11.4.0
+2023-10-27T14:30:10.4951419Z -- Detecting CXX compiler ABI info
+2023-10-27T14:30:10.6965371Z -- Detecting CXX compiler ABI info - done
+2023-10-27T14:30:10.7107745Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2023-10-27T14:30:10.7162759Z -- Detecting CXX compile features
+2023-10-27T14:30:10.7224838Z -- Detecting CXX compile features - done
+2023-10-27T14:30:12.0968617Z -- The C compiler identification is GNU 11.4.0
+2023-10-27T14:30:12.1209877Z -- Detecting C compiler ABI info
+2023-10-27T14:30:12.1911092Z -- Detecting C compiler ABI info - done
+2023-10-27T14:30:12.2045996Z -- Check for working C compiler: /usr/bin/cc - skipped
+2023-10-27T14:30:12.2048920Z -- Detecting C compile features
+2023-10-27T14:30:12.2054611Z -- Detecting C compile features - done
+2023-10-27T14:30:12.2282090Z -- Performing Test HAS_CXXABI
+2023-10-27T14:30:12.4462163Z -- Performing Test HAS_CXXABI - Success
+2023-10-27T14:30:12.4463265Z -- Performing Test HAS_UNWIND
+2023-10-27T14:30:12.5288108Z -- Performing Test HAS_UNWIND - Success
+2023-10-27T14:30:12.5290140Z -- Performing Test HAS_EXECINFO
+2023-10-27T14:30:12.6099903Z -- Performing Test HAS_EXECINFO - Success
+2023-10-27T14:30:12.6101147Z -- Performing Test HAS_BACKTRACE
+2023-10-27T14:30:12.6380693Z -- Performing Test HAS_BACKTRACE - Failed
+2023-10-27T14:30:12.6381946Z -- Cpptrace auto config: Using libgcc unwind for unwinding
+2023-10-27T14:30:12.6383000Z -- Cpptrace auto config: Using libdwarf for symbols
+2023-10-27T14:30:12.6384919Z -- Cpptrace auto config: Using cxxabi for demangling
+2023-10-27T14:30:12.6661714Z -- Looking for sys/types.h
+2023-10-27T14:30:12.7342986Z -- Looking for sys/types.h - found
+2023-10-27T14:30:12.7344005Z -- Looking for sys/stat.h
+2023-10-27T14:30:12.7968425Z -- Looking for sys/stat.h - found
+2023-10-27T14:30:12.7969583Z -- Looking for inttypes.h
+2023-10-27T14:30:12.8603178Z -- Looking for inttypes.h - found
+2023-10-27T14:30:12.8604140Z -- Looking for memory.h
+2023-10-27T14:30:12.9235325Z -- Looking for memory.h - found
+2023-10-27T14:30:12.9236576Z -- Looking for strings.h
+2023-10-27T14:30:12.9847466Z -- Looking for strings.h - found
+2023-10-27T14:30:12.9848451Z -- Looking for stdint.h
+2023-10-27T14:30:13.0469869Z -- Looking for stdint.h - found
+2023-10-27T14:30:13.0470876Z -- Looking for unistd.h
+2023-10-27T14:30:13.1127577Z -- Looking for unistd.h - found
+2023-10-27T14:30:13.1128597Z -- Looking for sgidefs.h
+2023-10-27T14:30:13.1401067Z -- Looking for sgidefs.h - not found
+2023-10-27T14:30:13.1402135Z -- Looking for stdafx.h
+2023-10-27T14:30:13.1675161Z -- Looking for stdafx.h - not found
+2023-10-27T14:30:13.1676092Z -- Looking for fcntl.h
+2023-10-27T14:30:13.2300716Z -- Looking for fcntl.h - found
+2023-10-27T14:30:13.2302277Z -- Performing Test HAVE_UINTPTR_T
+2023-10-27T14:30:13.2915693Z -- Performing Test HAVE_UINTPTR_T - Success
+2023-10-27T14:30:13.2916817Z -- Performing Test HAVE_INTPTR_T
+2023-10-27T14:30:13.3535762Z -- Performing Test HAVE_INTPTR_T - Success
+2023-10-27T14:30:13.3536986Z -- HAVE_UINTPTR_T 1: uintptr_t defined in stdint.h... YES
+2023-10-27T14:30:13.3537989Z -- uintptr_t value considered NO 
+2023-10-27T14:30:13.3538773Z -- HAVE_INTPTR_T 1: intptr_t defined in stdint.h... YES
+2023-10-27T14:30:13.3539601Z -- intptr_t value considered NO 
+2023-10-27T14:30:13.3540413Z -- Performing Test HAVE_UNUSED_ATTRIBUTE
+2023-10-27T14:30:13.4146236Z -- Performing Test HAVE_UNUSED_ATTRIBUTE - Success
+2023-10-27T14:30:13.4147552Z -- Checking compiler supports __attribute__ unused... 1
+2023-10-27T14:30:13.4148502Z -- Performing Test HAVE_ZLIB
+2023-10-27T14:30:13.5226244Z -- Performing Test HAVE_ZLIB - Success
+2023-10-27T14:30:13.5227893Z -- Performing Test HAVE_ZLIB_H
+2023-10-27T14:30:13.5913974Z -- Performing Test HAVE_ZLIB_H - Success
+2023-10-27T14:30:13.5914826Z -- Performing Test HAVE_ZSTD
+2023-10-27T14:30:13.6756878Z -- Performing Test HAVE_ZSTD - Success
+2023-10-27T14:30:13.6757849Z -- Performing Test HAVE_ZSTD_H
+2023-10-27T14:30:13.7405665Z -- Performing Test HAVE_ZSTD_H - Success
+2023-10-27T14:30:13.7406561Z -- CMAKE_SIZEOF_VOID_P ... 8
+2023-10-27T14:30:13.7581439Z -- Configuring done (4.0s)
+2023-10-27T14:30:13.7919155Z -- Generating done (0.0s)
+2023-10-27T14:30:13.7933207Z -- Build files have been written to: /home/runner/work/libassert/add_subdirectory-integration/build
+2023-10-27T14:30:13.8178009Z [  1%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_abbrev.c.o
+2023-10-27T14:30:13.8647834Z [  2%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_alloc.c.o
+2023-10-27T14:30:13.9332462Z [  3%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_crc.c.o
+2023-10-27T14:30:13.9607689Z [  5%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_crc32.c.o
+2023-10-27T14:30:14.0029295Z [  6%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_arange.c.o
+2023-10-27T14:30:14.0539156Z [  7%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_debug_sup.c.o
+2023-10-27T14:30:14.0903967Z [  8%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_debugaddr.c.o
+2023-10-27T14:30:14.1382140Z [ 10%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_debuglink.c.o
+2023-10-27T14:30:14.2128507Z [ 11%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_die_deliv.c.o
+2023-10-27T14:30:14.3490721Z [ 12%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_debugnames.c.o
+2023-10-27T14:30:14.4562304Z [ 14%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_dsc.c.o
+2023-10-27T14:30:14.5041529Z [ 15%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_elf_load_headers.c.o
+2023-10-27T14:30:14.6262717Z [ 16%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_elfread.c.o
+2023-10-27T14:30:14.6894901Z [ 17%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_elf_rel_detector.c.o
+2023-10-27T14:30:14.7136869Z [ 19%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_error.c.o
+2023-10-27T14:30:14.7566337Z [ 20%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_fill_in_attr_form.c.o
+2023-10-27T14:30:14.7948798Z [ 21%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_find_sigref.c.o
+2023-10-27T14:30:14.8337987Z [ 23%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_fission_to_cu.c.o
+2023-10-27T14:30:14.8758308Z [ 24%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_form.c.o
+2023-10-27T14:30:14.9961546Z [ 25%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_form_class_names.c.o
+2023-10-27T14:30:15.0225136Z [ 26%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_frame.c.o
+2023-10-27T14:30:15.1859426Z [ 28%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_frame2.c.o
+2023-10-27T14:30:15.2857526Z [ 29%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_gdbindex.c.o
+2023-10-27T14:30:15.3449268Z [ 30%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_global.c.o
+2023-10-27T14:30:15.4231033Z [ 32%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_gnu_index.c.o
+2023-10-27T14:30:15.4893338Z [ 33%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_groups.c.o
+2023-10-27T14:30:15.5376626Z [ 34%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_harmless.c.o
+2023-10-27T14:30:15.5799728Z [ 35%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_generic_init.c.o
+2023-10-27T14:30:15.6336623Z [ 37%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_init_finish.c.o
+2023-10-27T14:30:15.7203560Z [ 38%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_leb.c.o
+2023-10-27T14:30:15.7568850Z [ 39%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_line.c.o
+2023-10-27T14:30:15.9586959Z [ 41%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_loc.c.o
+2023-10-27T14:30:16.0555011Z [ 42%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_loclists.c.o
+2023-10-27T14:30:16.1408361Z [ 43%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_locationop_read.c.o
+2023-10-27T14:30:16.2076325Z [ 44%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_machoread.c.o
+2023-10-27T14:30:16.3026151Z [ 46%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_macro.c.o
+2023-10-27T14:30:16.3511240Z [ 47%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_macro5.c.o
+2023-10-27T14:30:16.4465514Z [ 48%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_memcpy_swap.c.o
+2023-10-27T14:30:16.4703596Z [ 50%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_names.c.o
+2023-10-27T14:30:16.5849328Z [ 51%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_object_read_common.c.o
+2023-10-27T14:30:16.6177107Z [ 52%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_object_detector.c.o
+2023-10-27T14:30:16.6861932Z [ 53%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_peread.c.o
+2023-10-27T14:30:16.7569440Z [ 55%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_query.c.o
+2023-10-27T14:30:16.8663473Z [ 56%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_ranges.c.o
+2023-10-27T14:30:16.9096149Z [ 57%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_rnglists.c.o
+2023-10-27T14:30:16.9994879Z [ 58%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_safe_arithmetic.c.o
+2023-10-27T14:30:17.0387101Z [ 60%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_safe_strcpy.c.o
+2023-10-27T14:30:17.0589382Z [ 61%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_secname_ck.c.o
+2023-10-27T14:30:17.0877811Z [ 62%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_setup_sections.c.o
+2023-10-27T14:30:17.1405640Z [ 64%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_string.c.o
+2023-10-27T14:30:17.1952023Z [ 65%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_stringsection.c.o
+2023-10-27T14:30:17.2271170Z [ 66%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_tied.c.o
+2023-10-27T14:30:17.2719778Z [ 67%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_str_offsets.c.o
+2023-10-27T14:30:17.3265100Z [ 69%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_tsearchhash.c.o
+2023-10-27T14:30:17.3744441Z [ 70%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_util.c.o
+2023-10-27T14:30:17.4687717Z [ 71%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_xu_index.c.o
+2023-10-27T14:30:17.5331306Z [ 73%] Building C object _deps/cpptrace-build/bundled/libdwarf/CMakeFiles/dwarf.dir/dwarf_print_lines.c.o
+2023-10-27T14:30:17.6957647Z [ 73%] Built target dwarf
+2023-10-27T14:30:17.7056586Z [ 74%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/cpptrace.cpp.o
+2023-10-27T14:30:19.0348120Z [ 75%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/demangle/demangle_with_cxxabi.cpp.o
+2023-10-27T14:30:19.2381238Z [ 76%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/demangle/demangle_with_winapi.cpp.o
+2023-10-27T14:30:19.2530991Z [ 78%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/demangle/demangle_with_nothing.cpp.o
+2023-10-27T14:30:19.2669609Z [ 79%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/symbols/symbols_with_addr2line.cpp.o
+2023-10-27T14:30:19.2815107Z [ 80%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/symbols/symbols_with_dbghelp.cpp.o
+2023-10-27T14:30:19.2954199Z [ 82%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/symbols/symbols_with_dl.cpp.o
+2023-10-27T14:30:19.3092298Z [ 83%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/symbols/symbols_with_libbacktrace.cpp.o
+2023-10-27T14:30:19.3225015Z [ 84%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/symbols/symbols_with_libdwarf.cpp.o
+2023-10-27T14:30:21.3998554Z [ 85%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/symbols/symbols_with_nothing.cpp.o
+2023-10-27T14:30:21.4155564Z [ 87%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/symbols/symbols_core.cpp.o
+2023-10-27T14:30:22.4508181Z [ 88%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/unwind/unwind_with_execinfo.cpp.o
+2023-10-27T14:30:22.4655713Z [ 89%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/unwind/unwind_with_nothing.cpp.o
+2023-10-27T14:30:22.4798045Z [ 91%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/unwind/unwind_with_unwind.cpp.o
+2023-10-27T14:30:23.1165464Z [ 92%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/unwind/unwind_with_winapi.cpp.o
+2023-10-27T14:30:23.1320702Z [ 93%] Building CXX object _deps/cpptrace-build/CMakeFiles/cpptrace.dir/src/unwind/unwind_with_dbghelp.cpp.o
+2023-10-27T14:30:23.1463414Z [ 94%] Linking CXX shared library libcpptrace.so
+2023-10-27T14:30:23.3344095Z [ 94%] Built target cpptrace
+2023-10-27T14:30:23.3427012Z [ 96%] Building CXX object libassert/CMakeFiles/assert.dir/src/assert.cpp.o
+2023-10-27T14:30:29.0954512Z [ 97%] Linking CXX shared library libassert.so
+2023-10-27T14:30:29.3194286Z [ 97%] Built target assert
+2023-10-27T14:30:29.3281068Z [ 98%] Building CXX object CMakeFiles/main.dir/main.cpp.o
+2023-10-27T14:30:29.7285523Z [100%] Linking CXX executable main
+2023-10-27T14:30:29.8082275Z [100%] Built target main
+2023-10-27T14:30:29.8249744Z Post job cleanup.
+2023-10-27T14:30:29.9611998Z [command]/usr/bin/git version
+2023-10-27T14:30:29.9674071Z git version 2.42.0
+2023-10-27T14:30:29.9730191Z Temporarily overriding HOME='/home/runner/work/_temp/adfc413b-7117-469e-b78b-8f1549ef3fea' before making global git config changes
+2023-10-27T14:30:29.9734719Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-27T14:30:29.9742357Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/libassert/libassert
+2023-10-27T14:30:29.9794757Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-27T14:30:29.9840164Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-27T14:30:30.0098500Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-27T14:30:30.0132684Z http.https://github.com/.extraheader
+2023-10-27T14:30:30.0145197Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-10-27T14:30:30.0189201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-27T14:30:30.0797593Z Cleaning up orphan processes

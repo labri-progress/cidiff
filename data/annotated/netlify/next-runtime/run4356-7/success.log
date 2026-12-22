@@ -1,0 +1,1283 @@
+2023-11-13T05:08:02.4082581Z Requested labels: ubuntu-latest
+2023-11-13T05:08:02.4082754Z Job defined at: netlify/next-runtime/.github/workflows/cypress-demo.yml@refs/pull/2365/merge
+2023-11-13T05:08:02.4082864Z Waiting for a runner to pick up this job...
+2023-11-13T05:08:04.2877179Z Job is waiting for a hosted runner to come online.
+2023-11-13T05:08:07.0469635Z Job is about to start running on the hosted runner: GitHub Actions 22 (hosted)
+2023-11-13T05:08:21.9524393Z Current runner version: '2.311.0'
+2023-11-13T05:08:21.9549595Z ##[group]Operating System
+2023-11-13T05:08:21.9550617Z Ubuntu
+2023-11-13T05:08:21.9551226Z 22.04.3
+2023-11-13T05:08:21.9551803Z LTS
+2023-11-13T05:08:21.9552426Z ##[endgroup]
+2023-11-13T05:08:21.9553005Z ##[group]Runner Image
+2023-11-13T05:08:21.9553707Z Image: ubuntu-22.04
+2023-11-13T05:08:21.9554372Z Version: 20231030.2.0
+2023-11-13T05:08:21.9555634Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231030.2/images/linux/Ubuntu2204-Readme.md
+2023-11-13T05:08:21.9557454Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231030.2
+2023-11-13T05:08:21.9558669Z ##[endgroup]
+2023-11-13T05:08:21.9559265Z ##[group]Runner Image Provisioner
+2023-11-13T05:08:21.9560032Z 2.0.312.1
+2023-11-13T05:08:21.9560582Z ##[endgroup]
+2023-11-13T05:08:21.9563246Z ##[group]GITHUB_TOKEN Permissions
+2023-11-13T05:08:21.9565185Z Actions: write
+2023-11-13T05:08:21.9565939Z Checks: write
+2023-11-13T05:08:21.9566775Z Contents: write
+2023-11-13T05:08:21.9567476Z Deployments: write
+2023-11-13T05:08:21.9568133Z Discussions: write
+2023-11-13T05:08:21.9568781Z Issues: write
+2023-11-13T05:08:21.9569353Z Metadata: read
+2023-11-13T05:08:21.9570015Z Packages: write
+2023-11-13T05:08:21.9570608Z Pages: write
+2023-11-13T05:08:21.9571257Z PullRequests: write
+2023-11-13T05:08:21.9571937Z RepositoryProjects: write
+2023-11-13T05:08:21.9572603Z SecurityEvents: write
+2023-11-13T05:08:21.9573297Z Statuses: write
+2023-11-13T05:08:21.9573929Z ##[endgroup]
+2023-11-13T05:08:21.9577212Z Secret source: Actions
+2023-11-13T05:08:21.9578143Z Prepare workflow directory
+2023-11-13T05:08:22.0202580Z Prepare all required actions
+2023-11-13T05:08:22.0361297Z Getting action download info
+2023-11-13T05:08:22.3092437Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-13T05:08:22.4429440Z Download action repository 'navikt/github-app-token-generator@v1' (SHA:a3831f44404199df32d8f39f7c0ad9bb8fa18b1c)
+2023-11-13T05:08:22.6396881Z Download action repository 'actions/setup-node@v3' (SHA:1a4442cacd436585916779262731d5b162bc6ec7)
+2023-11-13T05:08:22.7511731Z Download action repository 'denoland/setup-deno@v1' (SHA:0df5d9c641efdff149993c321fc27c11c5df8623)
+2023-11-13T05:08:23.0938208Z Download action repository 'cypress-io/github-action@v5' (SHA:248bde77443c376edc45906ede03a1aba9da0462)
+2023-11-13T05:08:23.6635630Z Complete job name: Cypress (8)
+2023-11-13T05:08:23.7302521Z ##[group]Build container for action use: '/home/runner/work/_actions/navikt/github-app-token-generator/v1/Dockerfile'.
+2023-11-13T05:08:23.7391127Z ##[command]/usr/bin/docker build -t 1264bd:5916371cd5e44f45b1a6b5a24fc25045 -f "/home/runner/work/_actions/navikt/github-app-token-generator/v1/Dockerfile" "/home/runner/work/_actions/navikt/github-app-token-generator/v1"
+2023-11-13T05:08:24.1530757Z #0 building with "default" instance using docker driver
+2023-11-13T05:08:24.1531465Z 
+2023-11-13T05:08:24.1531897Z #1 [internal] load .dockerignore
+2023-11-13T05:08:24.1532648Z #1 transferring context: 2B done
+2023-11-13T05:08:24.1533397Z #1 DONE 0.0s
+2023-11-13T05:08:24.1533731Z 
+2023-11-13T05:08:24.1534131Z #2 [internal] load build definition from Dockerfile
+2023-11-13T05:08:24.1534925Z #2 transferring dockerfile: 251B done
+2023-11-13T05:08:24.1535694Z #2 DONE 0.0s
+2023-11-13T05:08:24.1536030Z 
+2023-11-13T05:08:24.1536407Z #3 [auth] library/ruby:pull token for registry-1.docker.io
+2023-11-13T05:08:24.1537468Z #3 DONE 0.0s
+2023-11-13T05:08:24.1537877Z 
+2023-11-13T05:08:24.1538307Z #4 [internal] load metadata for docker.io/library/ruby:alpine3.12
+2023-11-13T05:08:24.4534018Z #4 DONE 0.4s
+2023-11-13T05:08:24.4534857Z 
+2023-11-13T05:08:24.4535875Z #5 [internal] load build context
+2023-11-13T05:08:24.4538596Z #5 transferring context: 1.46kB done
+2023-11-13T05:08:24.4540306Z #5 DONE 0.0s
+2023-11-13T05:08:24.4541728Z 
+2023-11-13T05:08:24.4554908Z #6 [1/4] FROM docker.io/library/ruby:alpine3.12@sha256:b3e8f19adb779fcac36c0d09f244bff026f69ad7f2807646b0475aa63b0c911c
+2023-11-13T05:08:24.4558703Z #6 resolve docker.io/library/ruby:alpine3.12@sha256:b3e8f19adb779fcac36c0d09f244bff026f69ad7f2807646b0475aa63b0c911c done
+2023-11-13T05:08:24.5592304Z #6 sha256:b8f201a2281a386a91906846f1f508eadbe78e0cba8c5b0101df9d9612add16d 223B / 223B 0.0s done
+2023-11-13T05:08:24.5594742Z #6 sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 0B / 28.81MB 0.1s
+2023-11-13T05:08:24.5596771Z #6 sha256:5767f68f2afb8a10ac6080794247e86af6ba230128877bb1722550d09bd95c69 0B / 170B 0.1s
+2023-11-13T05:08:24.5598693Z #6 sha256:b3e8f19adb779fcac36c0d09f244bff026f69ad7f2807646b0475aa63b0c911c 1.43kB / 1.43kB done
+2023-11-13T05:08:24.5600725Z #6 sha256:7af90a4c754fd9af881154f180d1524bf9c06fe42214357917677d01aea0fa75 1.36kB / 1.36kB done
+2023-11-13T05:08:24.5602731Z #6 sha256:08d2b0ca08c1ccdeaf0a28a7f78e2300e861a4e235d99b72abaf83a0fd11e60d 6.05kB / 6.05kB done
+2023-11-13T05:08:24.5604653Z #6 sha256:339de151aab4bc06eed8409daae147c408478cb538dacb90cc63f19ad4eba80b 2.80MB / 2.80MB 0.1s
+2023-11-13T05:08:24.5606697Z #6 sha256:467b8fbfadaf6004690377bd47dacd9f3cb1b32c529c126b5f3131f5a54b3c6b 1.20MB / 1.20MB 0.1s done
+2023-11-13T05:08:24.5608692Z #6 extracting sha256:339de151aab4bc06eed8409daae147c408478cb538dacb90cc63f19ad4eba80b 0.1s done
+2023-11-13T05:08:24.6889395Z #6 sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 28.31MB / 28.81MB 0.3s
+2023-11-13T05:08:24.6891951Z #6 sha256:339de151aab4bc06eed8409daae147c408478cb538dacb90cc63f19ad4eba80b 2.80MB / 2.80MB 0.1s done
+2023-11-13T05:08:24.6894299Z #6 extracting sha256:467b8fbfadaf6004690377bd47dacd9f3cb1b32c529c126b5f3131f5a54b3c6b 0.0s done
+2023-11-13T05:08:24.8393797Z #6 sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 28.81MB / 28.81MB 0.4s done
+2023-11-13T05:08:24.8396173Z #6 sha256:5767f68f2afb8a10ac6080794247e86af6ba230128877bb1722550d09bd95c69 170B / 170B 0.3s done
+2023-11-13T05:08:24.8398286Z #6 extracting sha256:b8f201a2281a386a91906846f1f508eadbe78e0cba8c5b0101df9d9612add16d done
+2023-11-13T05:08:24.8400249Z #6 extracting sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac
+2023-11-13T05:08:26.0802328Z #6 extracting sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 1.2s done
+2023-11-13T05:08:26.0804344Z #6 extracting sha256:5767f68f2afb8a10ac6080794247e86af6ba230128877bb1722550d09bd95c69 done
+2023-11-13T05:08:26.2304971Z #6 DONE 1.7s
+2023-11-13T05:08:26.2305803Z 
+2023-11-13T05:08:26.2306727Z #7 [2/4] WORKDIR /action
+2023-11-13T05:08:26.2307718Z #7 DONE 0.0s
+2023-11-13T05:08:26.2308077Z 
+2023-11-13T05:08:26.2308445Z #8 [3/4] RUN gem install jwt &&     apk add jq &&     apk add curl
+2023-11-13T05:08:26.8276399Z #8 0.616 Successfully installed jwt-2.7.1
+2023-11-13T05:08:26.8277436Z #8 0.616 1 gem installed
+2023-11-13T05:08:26.8278617Z #8 0.622 fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/main/x86_64/APKINDEX.tar.gz
+2023-11-13T05:08:26.8280000Z #8 0.691 fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/community/x86_64/APKINDEX.tar.gz
+2023-11-13T05:08:26.9372720Z #8 0.801 (1/2) Installing oniguruma (6.9.5-r2)
+2023-11-13T05:08:27.0878400Z #8 0.811 (2/2) Installing jq (1.6-r1)
+2023-11-13T05:08:27.0879872Z #8 0.822 Executing busybox-1.31.1-r20.trigger
+2023-11-13T05:08:27.0880966Z #8 0.827 OK: 21 MiB in 38 packages
+2023-11-13T05:08:27.2097154Z #8 0.965 (1/3) Installing nghttp2-libs (1.41.0-r0)
+2023-11-13T05:08:27.2098613Z #8 0.998 (2/3) Installing libcurl (7.79.1-r1)
+2023-11-13T05:08:27.2100078Z #8 1.011 (3/3) Installing curl (7.79.1-r1)
+2023-11-13T05:08:27.2101214Z #8 1.019 Executing busybox-1.31.1-r20.trigger
+2023-11-13T05:08:27.2102361Z #8 1.023 OK: 21 MiB in 41 packages
+2023-11-13T05:08:27.2103296Z #8 DONE 1.1s
+2023-11-13T05:08:27.3610899Z 
+2023-11-13T05:08:27.3612259Z #9 [4/4] COPY generate_jwt.rb get-installation-access-token.sh ./
+2023-11-13T05:08:27.3613972Z #9 DONE 0.1s
+2023-11-13T05:08:27.3614485Z 
+2023-11-13T05:08:27.3614900Z #10 exporting to image
+2023-11-13T05:08:27.3615937Z #10 exporting layers
+2023-11-13T05:08:28.0270809Z #10 exporting layers 0.7s done
+2023-11-13T05:08:28.0273081Z #10 writing image sha256:de216ecc08ace68bd354a28e0f8aa53aac7ac5d4d81d64aaf8fd9ca26caa8b52 done
+2023-11-13T05:08:28.0275118Z #10 naming to docker.io/library/1264bd:5916371cd5e44f45b1a6b5a24fc25045 done
+2023-11-13T05:08:28.0277058Z #10 DONE 0.7s
+2023-11-13T05:08:28.0319501Z ##[endgroup]
+2023-11-13T05:08:28.0702609Z ##[group]Run actions/checkout@v3
+2023-11-13T05:08:28.0703358Z with:
+2023-11-13T05:08:28.0703916Z   repository: netlify/next-runtime
+2023-11-13T05:08:28.0704808Z   token: ***
+2023-11-13T05:08:28.0705388Z   ssh-strict: true
+2023-11-13T05:08:28.0705947Z   persist-credentials: true
+2023-11-13T05:08:28.0706582Z   clean: true
+2023-11-13T05:08:28.0707112Z   sparse-checkout-cone-mode: true
+2023-11-13T05:08:28.0707773Z   fetch-depth: 1
+2023-11-13T05:08:28.0708362Z   fetch-tags: false
+2023-11-13T05:08:28.0708841Z   lfs: false
+2023-11-13T05:08:28.0709686Z   submodules: false
+2023-11-13T05:08:28.0710253Z   set-safe-directory: true
+2023-11-13T05:08:28.0710895Z ##[endgroup]
+2023-11-13T05:08:28.2551051Z Syncing repository: netlify/next-runtime
+2023-11-13T05:08:28.2553224Z ##[group]Getting Git version info
+2023-11-13T05:08:28.2554338Z Working directory is '/home/runner/work/next-runtime/next-runtime'
+2023-11-13T05:08:28.2555588Z [command]/usr/bin/git version
+2023-11-13T05:08:28.2556378Z git version 2.42.0
+2023-11-13T05:08:28.2558462Z ##[endgroup]
+2023-11-13T05:08:28.2570833Z Temporarily overriding HOME='/home/runner/work/_temp/4dc50ea5-8fdc-4005-8da0-7ab72e2e7bd5' before making global git config changes
+2023-11-13T05:08:28.2573058Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T05:08:28.2575283Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime
+2023-11-13T05:08:28.2595157Z Deleting the contents of '/home/runner/work/next-runtime/next-runtime'
+2023-11-13T05:08:28.2599625Z ##[group]Initializing the repository
+2023-11-13T05:08:28.2602954Z [command]/usr/bin/git init /home/runner/work/next-runtime/next-runtime
+2023-11-13T05:08:28.2696185Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-13T05:08:28.2698118Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-13T05:08:28.2700525Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-13T05:08:28.2702249Z hint: 
+2023-11-13T05:08:28.2703491Z hint: 	git config --global init.defaultBranch <name>
+2023-11-13T05:08:28.2704765Z hint: 
+2023-11-13T05:08:28.2705980Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-13T05:08:28.2707783Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-13T05:08:28.2709163Z hint: 
+2023-11-13T05:08:28.2710282Z hint: 	git branch -m <name>
+2023-11-13T05:08:28.2711850Z Initialized empty Git repository in /home/runner/work/next-runtime/next-runtime/.git/
+2023-11-13T05:08:28.2716018Z [command]/usr/bin/git remote add origin https://github.com/netlify/next-runtime
+2023-11-13T05:08:28.2763139Z ##[endgroup]
+2023-11-13T05:08:28.2764625Z ##[group]Disabling automatic garbage collection
+2023-11-13T05:08:28.2766078Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-13T05:08:28.2803294Z ##[endgroup]
+2023-11-13T05:08:28.2804697Z ##[group]Setting up auth
+2023-11-13T05:08:28.2809739Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T05:08:28.2847140Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T05:08:28.3189084Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T05:08:28.3226919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T05:08:28.3468747Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-13T05:08:28.3513897Z ##[endgroup]
+2023-11-13T05:08:28.3515038Z ##[group]Fetching the repository
+2023-11-13T05:08:28.3523579Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +20488216f746586499ea54b2287e4f3b77435a4a:refs/remotes/pull/2365/merge
+2023-11-13T05:08:28.5599919Z remote: Enumerating objects: 1947, done.        
+2023-11-13T05:08:28.5601942Z remote: Counting objects:   0% (1/1947)        
+2023-11-13T05:08:28.5603695Z remote: Counting objects:   1% (20/1947)        
+2023-11-13T05:08:28.5605186Z remote: Counting objects:   2% (39/1947)        
+2023-11-13T05:08:28.5606527Z remote: Counting objects:   3% (59/1947)        
+2023-11-13T05:08:28.5607838Z remote: Counting objects:   4% (78/1947)        
+2023-11-13T05:08:28.5609391Z remote: Counting objects:   5% (98/1947)        
+2023-11-13T05:08:28.5611554Z remote: Counting objects:   6% (117/1947)        
+2023-11-13T05:08:28.5612943Z remote: Counting objects:   7% (137/1947)        
+2023-11-13T05:08:28.5614095Z remote: Counting objects:   8% (156/1947)        
+2023-11-13T05:08:28.5615311Z remote: Counting objects:   9% (176/1947)        
+2023-11-13T05:08:28.5616418Z remote: Counting objects:  10% (195/1947)        
+2023-11-13T05:08:28.5617605Z remote: Counting objects:  11% (215/1947)        
+2023-11-13T05:08:28.5618793Z remote: Counting objects:  12% (234/1947)        
+2023-11-13T05:08:28.5619921Z remote: Counting objects:  13% (254/1947)        
+2023-11-13T05:08:28.5622051Z remote: Counting objects:  14% (273/1947)        
+2023-11-13T05:08:28.5624067Z remote: Counting objects:  15% (293/1947)        
+2023-11-13T05:08:28.5625264Z remote: Counting objects:  16% (312/1947)        
+2023-11-13T05:08:28.5626521Z remote: Counting objects:  17% (331/1947)        
+2023-11-13T05:08:28.5627718Z remote: Counting objects:  18% (351/1947)        
+2023-11-13T05:08:28.5629711Z remote: Counting objects:  19% (370/1947)        
+2023-11-13T05:08:28.5631050Z remote: Counting objects:  20% (390/1947)        
+2023-11-13T05:08:28.5632431Z remote: Counting objects:  21% (409/1947)        
+2023-11-13T05:08:28.5633816Z remote: Counting objects:  22% (429/1947)        
+2023-11-13T05:08:28.5635072Z remote: Counting objects:  23% (448/1947)        
+2023-11-13T05:08:28.5636421Z remote: Counting objects:  24% (468/1947)        
+2023-11-13T05:08:28.5637629Z remote: Counting objects:  25% (487/1947)        
+2023-11-13T05:08:28.5639044Z remote: Counting objects:  26% (507/1947)        
+2023-11-13T05:08:28.5640460Z remote: Counting objects:  27% (526/1947)        
+2023-11-13T05:08:28.5641766Z remote: Counting objects:  28% (546/1947)        
+2023-11-13T05:08:28.5643095Z remote: Counting objects:  29% (565/1947)        
+2023-11-13T05:08:28.5644527Z remote: Counting objects:  30% (585/1947)        
+2023-11-13T05:08:28.5645867Z remote: Counting objects:  31% (604/1947)        
+2023-11-13T05:08:28.5647309Z remote: Counting objects:  32% (624/1947)        
+2023-11-13T05:08:28.5648729Z remote: Counting objects:  33% (643/1947)        
+2023-11-13T05:08:28.5650149Z remote: Counting objects:  34% (662/1947)        
+2023-11-13T05:08:28.5651660Z remote: Counting objects:  35% (682/1947)        
+2023-11-13T05:08:28.5661297Z remote: Counting objects:  36% (701/1947)        
+2023-11-13T05:08:28.5662125Z remote: Counting objects:  37% (721/1947)        
+2023-11-13T05:08:28.5662914Z remote: Counting objects:  38% (740/1947)        
+2023-11-13T05:08:28.5663632Z remote: Counting objects:  39% (760/1947)        
+2023-11-13T05:08:28.5664371Z remote: Counting objects:  40% (779/1947)        
+2023-11-13T05:08:28.5665196Z remote: Counting objects:  41% (799/1947)        
+2023-11-13T05:08:28.5665912Z remote: Counting objects:  42% (818/1947)        
+2023-11-13T05:08:28.5666839Z remote: Counting objects:  43% (838/1947)        
+2023-11-13T05:08:28.5667634Z remote: Counting objects:  44% (857/1947)        
+2023-11-13T05:08:28.5668339Z remote: Counting objects:  45% (877/1947)        
+2023-11-13T05:08:28.5669601Z remote: Counting objects:  46% (896/1947)        
+2023-11-13T05:08:28.5670354Z remote: Counting objects:  47% (916/1947)        
+2023-11-13T05:08:28.5671127Z remote: Counting objects:  48% (935/1947)        
+2023-11-13T05:08:28.5672090Z remote: Counting objects:  49% (955/1947)        
+2023-11-13T05:08:28.5672789Z remote: Counting objects:  50% (974/1947)        
+2023-11-13T05:08:28.5673555Z remote: Counting objects:  51% (993/1947)        
+2023-11-13T05:08:28.5674305Z remote: Counting objects:  52% (1013/1947)        
+2023-11-13T05:08:28.5675028Z remote: Counting objects:  53% (1032/1947)        
+2023-11-13T05:08:28.5675803Z remote: Counting objects:  54% (1052/1947)        
+2023-11-13T05:08:28.5676519Z remote: Counting objects:  55% (1071/1947)        
+2023-11-13T05:08:28.5677270Z remote: Counting objects:  56% (1091/1947)        
+2023-11-13T05:08:28.5678038Z remote: Counting objects:  57% (1110/1947)        
+2023-11-13T05:08:28.5678741Z remote: Counting objects:  58% (1130/1947)        
+2023-11-13T05:08:28.5679511Z remote: Counting objects:  59% (1149/1947)        
+2023-11-13T05:08:28.5680179Z remote: Counting objects:  60% (1169/1947)        
+2023-11-13T05:08:28.5680926Z remote: Counting objects:  61% (1188/1947)        
+2023-11-13T05:08:28.5681698Z remote: Counting objects:  62% (1208/1947)        
+2023-11-13T05:08:28.5682396Z remote: Counting objects:  63% (1227/1947)        
+2023-11-13T05:08:28.5683219Z remote: Counting objects:  64% (1247/1947)        
+2023-11-13T05:08:28.5684107Z remote: Counting objects:  65% (1266/1947)        
+2023-11-13T05:08:28.5684829Z remote: Counting objects:  66% (1286/1947)        
+2023-11-13T05:08:28.5685907Z remote: Counting objects:  67% (1305/1947)        
+2023-11-13T05:08:28.5686680Z remote: Counting objects:  68% (1324/1947)        
+2023-11-13T05:08:28.5687392Z remote: Counting objects:  69% (1344/1947)        
+2023-11-13T05:08:28.5688160Z remote: Counting objects:  70% (1363/1947)        
+2023-11-13T05:08:28.5688844Z remote: Counting objects:  71% (1383/1947)        
+2023-11-13T05:08:28.5690094Z remote: Counting objects:  72% (1402/1947)        
+2023-11-13T05:08:28.5691902Z remote: Counting objects:  73% (1422/1947)        
+2023-11-13T05:08:28.5692647Z remote: Counting objects:  74% (1441/1947)        
+2023-11-13T05:08:28.5693457Z remote: Counting objects:  75% (1461/1947)        
+2023-11-13T05:08:28.5694297Z remote: Counting objects:  76% (1480/1947)        
+2023-11-13T05:08:28.5695546Z remote: Counting objects:  77% (1500/1947)        
+2023-11-13T05:08:28.5696530Z remote: Counting objects:  78% (1519/1947)        
+2023-11-13T05:08:28.5697305Z remote: Counting objects:  79% (1539/1947)        
+2023-11-13T05:08:28.5698048Z remote: Counting objects:  80% (1558/1947)        
+2023-11-13T05:08:28.5698816Z remote: Counting objects:  81% (1578/1947)        
+2023-11-13T05:08:28.5699514Z remote: Counting objects:  82% (1597/1947)        
+2023-11-13T05:08:28.5700264Z remote: Counting objects:  83% (1617/1947)        
+2023-11-13T05:08:28.5701045Z remote: Counting objects:  84% (1636/1947)        
+2023-11-13T05:08:28.5701769Z remote: Counting objects:  85% (1655/1947)        
+2023-11-13T05:08:28.5702528Z remote: Counting objects:  86% (1675/1947)        
+2023-11-13T05:08:28.5703290Z remote: Counting objects:  87% (1694/1947)        
+2023-11-13T05:08:28.5704005Z remote: Counting objects:  88% (1714/1947)        
+2023-11-13T05:08:28.5704757Z remote: Counting objects:  89% (1733/1947)        
+2023-11-13T05:08:28.5705457Z remote: Counting objects:  90% (1753/1947)        
+2023-11-13T05:08:28.5706233Z remote: Counting objects:  91% (1772/1947)        
+2023-11-13T05:08:28.5706973Z remote: Counting objects:  92% (1792/1947)        
+2023-11-13T05:08:28.5708089Z remote: Counting objects:  93% (1811/1947)        
+2023-11-13T05:08:28.5709645Z remote: Counting objects:  94% (1831/1947)        
+2023-11-13T05:08:28.5710662Z remote: Counting objects:  95% (1850/1947)        
+2023-11-13T05:08:28.5711387Z remote: Counting objects:  96% (1870/1947)        
+2023-11-13T05:08:28.5712394Z remote: Counting objects:  97% (1889/1947)        
+2023-11-13T05:08:28.5713187Z remote: Counting objects:  98% (1909/1947)        
+2023-11-13T05:08:28.5714547Z remote: Counting objects:  99% (1928/1947)        
+2023-11-13T05:08:28.5715732Z remote: Counting objects: 100% (1947/1947)        
+2023-11-13T05:08:28.5716477Z remote: Counting objects: 100% (1947/1947), done.        
+2023-11-13T05:08:28.5717319Z remote: Compressing objects:   0% (1/1283)        
+2023-11-13T05:08:28.5718129Z remote: Compressing objects:   1% (13/1283)        
+2023-11-13T05:08:28.5718844Z remote: Compressing objects:   2% (26/1283)        
+2023-11-13T05:08:28.5720079Z remote: Compressing objects:   3% (39/1283)        
+2023-11-13T05:08:28.5721429Z remote: Compressing objects:   4% (52/1283)        
+2023-11-13T05:08:28.5722420Z remote: Compressing objects:   5% (65/1283)        
+2023-11-13T05:08:28.5723221Z remote: Compressing objects:   6% (77/1283)        
+2023-11-13T05:08:28.5723969Z remote: Compressing objects:   7% (90/1283)        
+2023-11-13T05:08:28.5725227Z remote: Compressing objects:   8% (103/1283)        
+2023-11-13T05:08:28.5726543Z remote: Compressing objects:   9% (116/1283)        
+2023-11-13T05:08:28.5727326Z remote: Compressing objects:  10% (129/1283)        
+2023-11-13T05:08:28.5728260Z remote: Compressing objects:  11% (142/1283)        
+2023-11-13T05:08:28.5729663Z remote: Compressing objects:  12% (154/1283)        
+2023-11-13T05:08:28.5730987Z remote: Compressing objects:  13% (167/1283)        
+2023-11-13T05:08:28.5732007Z remote: Compressing objects:  14% (180/1283)        
+2023-11-13T05:08:28.5732888Z remote: Compressing objects:  15% (193/1283)        
+2023-11-13T05:08:28.5734021Z remote: Compressing objects:  16% (206/1283)        
+2023-11-13T05:08:28.5734810Z remote: Compressing objects:  17% (219/1283)        
+2023-11-13T05:08:28.5735554Z remote: Compressing objects:  18% (231/1283)        
+2023-11-13T05:08:28.5736803Z remote: Compressing objects:  19% (244/1283)        
+2023-11-13T05:08:28.5737583Z remote: Compressing objects:  20% (257/1283)        
+2023-11-13T05:08:28.5738384Z remote: Compressing objects:  21% (270/1283)        
+2023-11-13T05:08:28.5739180Z remote: Compressing objects:  22% (283/1283)        
+2023-11-13T05:08:28.5739911Z remote: Compressing objects:  23% (296/1283)        
+2023-11-13T05:08:28.5740667Z remote: Compressing objects:  24% (308/1283)        
+2023-11-13T05:08:28.5741402Z remote: Compressing objects:  25% (321/1283)        
+2023-11-13T05:08:28.5742214Z remote: Compressing objects:  26% (334/1283)        
+2023-11-13T05:08:28.5743035Z remote: Compressing objects:  27% (347/1283)        
+2023-11-13T05:08:28.5743768Z remote: Compressing objects:  28% (360/1283)        
+2023-11-13T05:08:28.5744539Z remote: Compressing objects:  29% (373/1283)        
+2023-11-13T05:08:28.5745324Z remote: Compressing objects:  30% (385/1283)        
+2023-11-13T05:08:28.5746051Z remote: Compressing objects:  31% (398/1283)        
+2023-11-13T05:08:28.5746819Z remote: Compressing objects:  32% (411/1283)        
+2023-11-13T05:08:28.5747571Z remote: Compressing objects:  33% (424/1283)        
+2023-11-13T05:08:28.5748355Z remote: Compressing objects:  34% (437/1283)        
+2023-11-13T05:08:28.5749118Z remote: Compressing objects:  35% (450/1283)        
+2023-11-13T05:08:28.5750135Z remote: Compressing objects:  36% (462/1283)        
+2023-11-13T05:08:28.5750941Z remote: Compressing objects:  37% (475/1283)        
+2023-11-13T05:08:28.5751708Z remote: Compressing objects:  38% (488/1283)        
+2023-11-13T05:08:28.5752440Z remote: Compressing objects:  39% (501/1283)        
+2023-11-13T05:08:28.5753231Z remote: Compressing objects:  40% (514/1283)        
+2023-11-13T05:08:28.5753929Z remote: Compressing objects:  41% (527/1283)        
+2023-11-13T05:08:28.5754710Z remote: Compressing objects:  42% (539/1283)        
+2023-11-13T05:08:28.5755485Z remote: Compressing objects:  43% (552/1283)        
+2023-11-13T05:08:28.5756194Z remote: Compressing objects:  44% (565/1283)        
+2023-11-13T05:08:28.5757221Z remote: Compressing objects:  45% (578/1283)        
+2023-11-13T05:08:28.5757992Z remote: Compressing objects:  46% (591/1283)        
+2023-11-13T05:08:28.5758703Z remote: Compressing objects:  47% (604/1283)        
+2023-11-13T05:08:28.5759650Z remote: Compressing objects:  48% (616/1283)        
+2023-11-13T05:08:28.5760369Z remote: Compressing objects:  49% (629/1283)        
+2023-11-13T05:08:28.5761157Z remote: Compressing objects:  50% (642/1283)        
+2023-11-13T05:08:28.5761935Z remote: Compressing objects:  51% (655/1283)        
+2023-11-13T05:08:28.5762649Z remote: Compressing objects:  52% (668/1283)        
+2023-11-13T05:08:28.5763440Z remote: Compressing objects:  53% (680/1283)        
+2023-11-13T05:08:28.5764194Z remote: Compressing objects:  54% (693/1283)        
+2023-11-13T05:08:28.5765057Z remote: Compressing objects:  55% (706/1283)        
+2023-11-13T05:08:28.5766572Z remote: Compressing objects:  56% (719/1283)        
+2023-11-13T05:08:28.5767852Z remote: Compressing objects:  57% (732/1283)        
+2023-11-13T05:08:28.5769298Z remote: Compressing objects:  58% (745/1283)        
+2023-11-13T05:08:28.5770687Z remote: Compressing objects:  59% (757/1283)        
+2023-11-13T05:08:28.5771941Z remote: Compressing objects:  60% (770/1283)        
+2023-11-13T05:08:28.5773293Z remote: Compressing objects:  61% (783/1283)        
+2023-11-13T05:08:28.5774320Z remote: Compressing objects:  62% (796/1283)        
+2023-11-13T05:08:28.5775094Z remote: Compressing objects:  63% (809/1283)        
+2023-11-13T05:08:28.5776268Z remote: Compressing objects:  64% (822/1283)        
+2023-11-13T05:08:28.5777000Z remote: Compressing objects:  65% (834/1283)        
+2023-11-13T05:08:28.5778031Z remote: Compressing objects:  66% (847/1283)        
+2023-11-13T05:08:28.5778870Z remote: Compressing objects:  67% (860/1283)        
+2023-11-13T05:08:28.5779619Z remote: Compressing objects:  68% (873/1283)        
+2023-11-13T05:08:28.5780579Z remote: Compressing objects:  69% (886/1283)        
+2023-11-13T05:08:28.5781415Z remote: Compressing objects:  70% (899/1283)        
+2023-11-13T05:08:28.5782326Z remote: Compressing objects:  71% (911/1283)        
+2023-11-13T05:08:28.5783243Z remote: Compressing objects:  72% (924/1283)        
+2023-11-13T05:08:28.5784077Z remote: Compressing objects:  73% (937/1283)        
+2023-11-13T05:08:28.5784919Z remote: Compressing objects:  74% (950/1283)        
+2023-11-13T05:08:28.5785884Z remote: Compressing objects:  75% (963/1283)        
+2023-11-13T05:08:28.5786712Z remote: Compressing objects:  76% (976/1283)        
+2023-11-13T05:08:28.5787629Z remote: Compressing objects:  77% (988/1283)        
+2023-11-13T05:08:28.5788413Z remote: Compressing objects:  78% (1001/1283)        
+2023-11-13T05:08:28.5789349Z remote: Compressing objects:  79% (1014/1283)        
+2023-11-13T05:08:28.5790283Z remote: Compressing objects:  80% (1027/1283)        
+2023-11-13T05:08:28.5791013Z remote: Compressing objects:  81% (1040/1283)        
+2023-11-13T05:08:28.5791814Z remote: Compressing objects:  82% (1053/1283)        
+2023-11-13T05:08:28.5792640Z remote: Compressing objects:  83% (1065/1283)        
+2023-11-13T05:08:28.5793360Z remote: Compressing objects:  84% (1078/1283)        
+2023-11-13T05:08:28.5794158Z remote: Compressing objects:  85% (1091/1283)        
+2023-11-13T05:08:28.5794955Z remote: Compressing objects:  86% (1104/1283)        
+2023-11-13T05:08:28.5795675Z remote: Compressing objects:  87% (1117/1283)        
+2023-11-13T05:08:28.5796467Z remote: Compressing objects:  88% (1130/1283)        
+2023-11-13T05:08:28.5797207Z remote: Compressing objects:  89% (1142/1283)        
+2023-11-13T05:08:28.5797998Z remote: Compressing objects:  90% (1155/1283)        
+2023-11-13T05:08:28.5798779Z remote: Compressing objects:  91% (1168/1283)        
+2023-11-13T05:08:28.5799505Z remote: Compressing objects:  92% (1181/1283)        
+2023-11-13T05:08:28.5800271Z remote: Compressing objects:  93% (1194/1283)        
+2023-11-13T05:08:28.5801053Z remote: Compressing objects:  94% (1207/1283)        
+2023-11-13T05:08:28.5801990Z remote: Compressing objects:  95% (1219/1283)        
+2023-11-13T05:08:28.5802789Z remote: Compressing objects:  96% (1232/1283)        
+2023-11-13T05:08:28.5803505Z remote: Compressing objects:  97% (1245/1283)        
+2023-11-13T05:08:28.5804437Z remote: Compressing objects:  98% (1258/1283)        
+2023-11-13T05:08:28.5805229Z remote: Compressing objects:  99% (1271/1283)        
+2023-11-13T05:08:28.5805933Z remote: Compressing objects: 100% (1283/1283)        
+2023-11-13T05:08:28.5806776Z remote: Compressing objects: 100% (1283/1283), done.        
+2023-11-13T05:08:28.5807590Z Receiving objects:   0% (1/1947)
+2023-11-13T05:08:28.5808179Z Receiving objects:   1% (20/1947)
+2023-11-13T05:08:28.5808844Z Receiving objects:   2% (39/1947)
+2023-11-13T05:08:28.5809476Z Receiving objects:   3% (59/1947)
+2023-11-13T05:08:28.5810115Z Receiving objects:   4% (78/1947)
+2023-11-13T05:08:28.5810774Z Receiving objects:   5% (98/1947)
+2023-11-13T05:08:28.5811367Z Receiving objects:   6% (117/1947)
+2023-11-13T05:08:28.5812024Z Receiving objects:   7% (137/1947)
+2023-11-13T05:08:28.5812703Z Receiving objects:   8% (156/1947)
+2023-11-13T05:08:28.5813316Z Receiving objects:   9% (176/1947)
+2023-11-13T05:08:28.5813978Z Receiving objects:  10% (195/1947)
+2023-11-13T05:08:28.5814580Z Receiving objects:  11% (215/1947)
+2023-11-13T05:08:28.5815250Z Receiving objects:  12% (234/1947)
+2023-11-13T05:08:28.5815889Z Receiving objects:  13% (254/1947)
+2023-11-13T05:08:28.5822667Z Receiving objects:  14% (273/1947)
+2023-11-13T05:08:28.5825473Z Receiving objects:  15% (293/1947)
+2023-11-13T05:08:28.5829127Z Receiving objects:  16% (312/1947)
+2023-11-13T05:08:28.5830580Z Receiving objects:  17% (331/1947)
+2023-11-13T05:08:28.5832065Z Receiving objects:  18% (351/1947)
+2023-11-13T05:08:28.5834142Z Receiving objects:  19% (370/1947)
+2023-11-13T05:08:28.5836099Z Receiving objects:  20% (390/1947)
+2023-11-13T05:08:28.5839835Z Receiving objects:  21% (409/1947)
+2023-11-13T05:08:28.5841779Z Receiving objects:  22% (429/1947)
+2023-11-13T05:08:28.5843465Z Receiving objects:  23% (448/1947)
+2023-11-13T05:08:28.5844845Z Receiving objects:  24% (468/1947)
+2023-11-13T05:08:28.5981104Z Receiving objects:  25% (487/1947)
+2023-11-13T05:08:28.5985285Z Receiving objects:  26% (507/1947)
+2023-11-13T05:08:28.5997106Z Receiving objects:  27% (526/1947)
+2023-11-13T05:08:28.6004247Z Receiving objects:  28% (546/1947)
+2023-11-13T05:08:28.6013722Z Receiving objects:  29% (565/1947)
+2023-11-13T05:08:28.6014789Z Receiving objects:  30% (585/1947)
+2023-11-13T05:08:28.6015946Z Receiving objects:  31% (604/1947)
+2023-11-13T05:08:28.6017022Z Receiving objects:  32% (624/1947)
+2023-11-13T05:08:28.6018254Z Receiving objects:  33% (643/1947)
+2023-11-13T05:08:28.6022319Z Receiving objects:  34% (662/1947)
+2023-11-13T05:08:28.6023412Z Receiving objects:  35% (682/1947)
+2023-11-13T05:08:28.6024609Z Receiving objects:  36% (701/1947)
+2023-11-13T05:08:28.6025729Z Receiving objects:  37% (721/1947)
+2023-11-13T05:08:28.6030188Z Receiving objects:  38% (740/1947)
+2023-11-13T05:08:28.6034833Z Receiving objects:  39% (760/1947)
+2023-11-13T05:08:28.6039535Z Receiving objects:  40% (779/1947)
+2023-11-13T05:08:28.6040574Z Receiving objects:  41% (799/1947)
+2023-11-13T05:08:28.6041686Z Receiving objects:  42% (818/1947)
+2023-11-13T05:08:28.6042744Z Receiving objects:  43% (838/1947)
+2023-11-13T05:08:28.6043876Z Receiving objects:  44% (857/1947)
+2023-11-13T05:08:28.6045022Z Receiving objects:  45% (877/1947)
+2023-11-13T05:08:28.6046031Z Receiving objects:  46% (896/1947)
+2023-11-13T05:08:28.6047159Z Receiving objects:  47% (916/1947)
+2023-11-13T05:08:28.6048230Z Receiving objects:  48% (935/1947)
+2023-11-13T05:08:28.6049240Z Receiving objects:  49% (955/1947)
+2023-11-13T05:08:28.6050327Z Receiving objects:  50% (974/1947)
+2023-11-13T05:08:28.6051303Z Receiving objects:  51% (993/1947)
+2023-11-13T05:08:28.6052375Z Receiving objects:  52% (1013/1947)
+2023-11-13T05:08:28.6053450Z Receiving objects:  53% (1032/1947)
+2023-11-13T05:08:28.6054421Z Receiving objects:  54% (1052/1947)
+2023-11-13T05:08:28.6055749Z Receiving objects:  55% (1071/1947)
+2023-11-13T05:08:28.6056810Z Receiving objects:  56% (1091/1947)
+2023-11-13T05:08:28.6057772Z Receiving objects:  57% (1110/1947)
+2023-11-13T05:08:28.6058851Z Receiving objects:  58% (1130/1947)
+2023-11-13T05:08:28.6060050Z Receiving objects:  59% (1149/1947)
+2023-11-13T05:08:28.6061300Z Receiving objects:  60% (1169/1947)
+2023-11-13T05:08:28.6062678Z Receiving objects:  61% (1188/1947)
+2023-11-13T05:08:28.6065011Z Receiving objects:  62% (1208/1947)
+2023-11-13T05:08:28.6068400Z Receiving objects:  63% (1227/1947)
+2023-11-13T05:08:28.6069821Z Receiving objects:  64% (1247/1947)
+2023-11-13T05:08:28.6071725Z Receiving objects:  65% (1266/1947)
+2023-11-13T05:08:28.6073059Z Receiving objects:  66% (1286/1947)
+2023-11-13T05:08:28.6074155Z Receiving objects:  67% (1305/1947)
+2023-11-13T05:08:28.6075691Z Receiving objects:  68% (1324/1947)
+2023-11-13T05:08:28.6076926Z Receiving objects:  69% (1344/1947)
+2023-11-13T05:08:28.6081488Z Receiving objects:  70% (1363/1947)
+2023-11-13T05:08:28.6082765Z Receiving objects:  71% (1383/1947)
+2023-11-13T05:08:28.6084202Z Receiving objects:  72% (1402/1947)
+2023-11-13T05:08:28.6085242Z Receiving objects:  73% (1422/1947)
+2023-11-13T05:08:28.6086913Z Receiving objects:  74% (1441/1947)
+2023-11-13T05:08:28.6088149Z Receiving objects:  75% (1461/1947)
+2023-11-13T05:08:28.6089206Z Receiving objects:  76% (1480/1947)
+2023-11-13T05:08:28.6090464Z Receiving objects:  77% (1500/1947)
+2023-11-13T05:08:28.6091128Z Receiving objects:  78% (1519/1947)
+2023-11-13T05:08:28.6092086Z Receiving objects:  79% (1539/1947)
+2023-11-13T05:08:28.6093236Z Receiving objects:  80% (1558/1947)
+2023-11-13T05:08:28.6095756Z Receiving objects:  81% (1578/1947)
+2023-11-13T05:08:28.6097358Z Receiving objects:  82% (1597/1947)
+2023-11-13T05:08:28.6104007Z Receiving objects:  83% (1617/1947)
+2023-11-13T05:08:28.6105642Z Receiving objects:  84% (1636/1947)
+2023-11-13T05:08:28.6110286Z Receiving objects:  85% (1655/1947)
+2023-11-13T05:08:28.6111959Z Receiving objects:  86% (1675/1947)
+2023-11-13T05:08:28.6115495Z Receiving objects:  87% (1694/1947)
+2023-11-13T05:08:28.6121496Z Receiving objects:  88% (1714/1947)
+2023-11-13T05:08:28.6123562Z Receiving objects:  89% (1733/1947)
+2023-11-13T05:08:28.6125365Z remote: Total 1947 (delta 231), reused 1699 (delta 193), pack-reused 0        
+2023-11-13T05:08:28.6129542Z Receiving objects:  90% (1753/1947)
+2023-11-13T05:08:28.6133175Z Receiving objects:  91% (1772/1947)
+2023-11-13T05:08:28.6135194Z Receiving objects:  92% (1792/1947)
+2023-11-13T05:08:28.6137227Z Receiving objects:  93% (1811/1947)
+2023-11-13T05:08:28.6139856Z Receiving objects:  94% (1831/1947)
+2023-11-13T05:08:28.6141536Z Receiving objects:  95% (1850/1947)
+2023-11-13T05:08:28.6143081Z Receiving objects:  96% (1870/1947)
+2023-11-13T05:08:28.6144198Z Receiving objects:  97% (1889/1947)
+2023-11-13T05:08:28.6152918Z Receiving objects:  98% (1909/1947)
+2023-11-13T05:08:28.6156948Z Receiving objects:  99% (1928/1947)
+2023-11-13T05:08:28.6158302Z Receiving objects: 100% (1947/1947)
+2023-11-13T05:08:28.6159725Z Receiving objects: 100% (1947/1947), 1.06 MiB | 22.59 MiB/s, done.
+2023-11-13T05:08:28.6163817Z Resolving deltas:   0% (0/231)
+2023-11-13T05:08:28.6164764Z Resolving deltas:   1% (3/231)
+2023-11-13T05:08:28.6170237Z Resolving deltas:   2% (5/231)
+2023-11-13T05:08:28.6171504Z Resolving deltas:   3% (7/231)
+2023-11-13T05:08:28.6172698Z Resolving deltas:   4% (10/231)
+2023-11-13T05:08:28.6173797Z Resolving deltas:   5% (12/231)
+2023-11-13T05:08:28.6175036Z Resolving deltas:   6% (14/231)
+2023-11-13T05:08:28.6176107Z Resolving deltas:   7% (17/231)
+2023-11-13T05:08:28.6177355Z Resolving deltas:   8% (19/231)
+2023-11-13T05:08:28.6178517Z Resolving deltas:   9% (21/231)
+2023-11-13T05:08:28.6179565Z Resolving deltas:  10% (24/231)
+2023-11-13T05:08:28.6180767Z Resolving deltas:  11% (26/231)
+2023-11-13T05:08:28.6181974Z Resolving deltas:  12% (28/231)
+2023-11-13T05:08:28.6183028Z Resolving deltas:  13% (31/231)
+2023-11-13T05:08:28.6184284Z Resolving deltas:  14% (33/231)
+2023-11-13T05:08:28.6185820Z Resolving deltas:  15% (35/231)
+2023-11-13T05:08:28.6186820Z Resolving deltas:  16% (37/231)
+2023-11-13T05:08:28.6188025Z Resolving deltas:  17% (40/231)
+2023-11-13T05:08:28.6189106Z Resolving deltas:  18% (42/231)
+2023-11-13T05:08:28.6190858Z Resolving deltas:  19% (44/231)
+2023-11-13T05:08:28.6192038Z Resolving deltas:  20% (47/231)
+2023-11-13T05:08:28.6193016Z Resolving deltas:  21% (49/231)
+2023-11-13T05:08:28.6194009Z Resolving deltas:  22% (51/231)
+2023-11-13T05:08:28.6195133Z Resolving deltas:  23% (54/231)
+2023-11-13T05:08:28.6196211Z Resolving deltas:  24% (57/231)
+2023-11-13T05:08:28.6197390Z Resolving deltas:  25% (59/231)
+2023-11-13T05:08:28.6198421Z Resolving deltas:  26% (61/231)
+2023-11-13T05:08:28.6199641Z Resolving deltas:  27% (63/231)
+2023-11-13T05:08:28.6200846Z Resolving deltas:  28% (66/231)
+2023-11-13T05:08:28.6201883Z Resolving deltas:  29% (67/231)
+2023-11-13T05:08:28.6203071Z Resolving deltas:  30% (70/231)
+2023-11-13T05:08:28.6204064Z Resolving deltas:  31% (72/231)
+2023-11-13T05:08:28.6204967Z Resolving deltas:  32% (74/231)
+2023-11-13T05:08:28.6206013Z Resolving deltas:  33% (77/231)
+2023-11-13T05:08:28.6207086Z Resolving deltas:  34% (79/231)
+2023-11-13T05:08:28.6208021Z Resolving deltas:  35% (81/231)
+2023-11-13T05:08:28.6208869Z Resolving deltas:  36% (84/231)
+2023-11-13T05:08:28.6209880Z Resolving deltas:  37% (86/231)
+2023-11-13T05:08:28.6210960Z Resolving deltas:  38% (88/231)
+2023-11-13T05:08:28.6212028Z Resolving deltas:  39% (91/231)
+2023-11-13T05:08:28.6212997Z Resolving deltas:  40% (93/231)
+2023-11-13T05:08:28.6213699Z Resolving deltas:  41% (95/231)
+2023-11-13T05:08:28.6214818Z Resolving deltas:  42% (98/231)
+2023-11-13T05:08:28.6215794Z Resolving deltas:  43% (100/231)
+2023-11-13T05:08:28.6216777Z Resolving deltas:  44% (102/231)
+2023-11-13T05:08:28.6217645Z Resolving deltas:  45% (104/231)
+2023-11-13T05:08:28.6218731Z Resolving deltas:  46% (107/231)
+2023-11-13T05:08:28.6219761Z Resolving deltas:  47% (109/231)
+2023-11-13T05:08:28.6220781Z Resolving deltas:  48% (111/231)
+2023-11-13T05:08:28.6221793Z Resolving deltas:  49% (114/231)
+2023-11-13T05:08:28.6222805Z Resolving deltas:  50% (116/231)
+2023-11-13T05:08:28.6223728Z Resolving deltas:  51% (118/231)
+2023-11-13T05:08:28.6224506Z Resolving deltas:  52% (121/231)
+2023-11-13T05:08:28.6225091Z Resolving deltas:  53% (123/231)
+2023-11-13T05:08:28.6225737Z Resolving deltas:  54% (125/231)
+2023-11-13T05:08:28.6226386Z Resolving deltas:  55% (128/231)
+2023-11-13T05:08:28.6226965Z Resolving deltas:  56% (130/231)
+2023-11-13T05:08:28.6227876Z Resolving deltas:  57% (132/231)
+2023-11-13T05:08:28.6228828Z Resolving deltas:  58% (134/231)
+2023-11-13T05:08:28.6229926Z Resolving deltas:  59% (137/231)
+2023-11-13T05:08:28.6230606Z Resolving deltas:  60% (139/231)
+2023-11-13T05:08:28.6231186Z Resolving deltas:  61% (141/231)
+2023-11-13T05:08:28.6231806Z Resolving deltas:  62% (144/231)
+2023-11-13T05:08:28.6232539Z Resolving deltas:  63% (146/231)
+2023-11-13T05:08:28.6233137Z Resolving deltas:  64% (148/231)
+2023-11-13T05:08:28.6233781Z Resolving deltas:  65% (151/231)
+2023-11-13T05:08:28.6234612Z Resolving deltas:  66% (153/231)
+2023-11-13T05:08:28.6235306Z Resolving deltas:  67% (155/231)
+2023-11-13T05:08:28.6236168Z Resolving deltas:  68% (158/231)
+2023-11-13T05:08:28.6236833Z Resolving deltas:  69% (160/231)
+2023-11-13T05:08:28.6237489Z Resolving deltas:  70% (162/231)
+2023-11-13T05:08:28.6238125Z Resolving deltas:  71% (165/231)
+2023-11-13T05:08:28.6238717Z Resolving deltas:  72% (167/231)
+2023-11-13T05:08:28.6239373Z Resolving deltas:  73% (169/231)
+2023-11-13T05:08:28.6239942Z Resolving deltas:  74% (171/231)
+2023-11-13T05:08:28.6240579Z Resolving deltas:  75% (174/231)
+2023-11-13T05:08:28.6241429Z Resolving deltas:  76% (176/231)
+2023-11-13T05:08:28.6242039Z Resolving deltas:  77% (178/231)
+2023-11-13T05:08:28.6242748Z Resolving deltas:  78% (181/231)
+2023-11-13T05:08:28.6243552Z Resolving deltas:  79% (183/231)
+2023-11-13T05:08:28.6244120Z Resolving deltas:  80% (185/231)
+2023-11-13T05:08:28.6245167Z Resolving deltas:  81% (188/231)
+2023-11-13T05:08:28.6245749Z Resolving deltas:  82% (190/231)
+2023-11-13T05:08:28.6246393Z Resolving deltas:  83% (192/231)
+2023-11-13T05:08:28.6247025Z Resolving deltas:  84% (195/231)
+2023-11-13T05:08:28.6247599Z Resolving deltas:  85% (197/231)
+2023-11-13T05:08:28.6248438Z Resolving deltas:  86% (199/231)
+2023-11-13T05:08:28.6249050Z Resolving deltas:  87% (201/231)
+2023-11-13T05:08:28.6249696Z Resolving deltas:  88% (204/231)
+2023-11-13T05:08:28.6250308Z Resolving deltas:  89% (206/231)
+2023-11-13T05:08:28.6250903Z Resolving deltas:  90% (208/231)
+2023-11-13T05:08:28.6251556Z Resolving deltas:  91% (211/231)
+2023-11-13T05:08:28.6252178Z Resolving deltas:  92% (213/231)
+2023-11-13T05:08:28.6252768Z Resolving deltas:  93% (215/231)
+2023-11-13T05:08:28.6253406Z Resolving deltas:  94% (219/231)
+2023-11-13T05:08:28.6253964Z Resolving deltas:  95% (220/231)
+2023-11-13T05:08:28.6254611Z Resolving deltas:  96% (222/231)
+2023-11-13T05:08:28.6255243Z Resolving deltas:  97% (225/231)
+2023-11-13T05:08:28.6255811Z Resolving deltas:  98% (228/231)
+2023-11-13T05:08:28.6256449Z Resolving deltas:  99% (229/231)
+2023-11-13T05:08:28.6257081Z Resolving deltas: 100% (231/231)
+2023-11-13T05:08:28.6257654Z Resolving deltas: 100% (231/231), done.
+2023-11-13T05:08:28.6319256Z From https://github.com/netlify/next-runtime
+2023-11-13T05:08:28.6320197Z  * [new ref]         20488216f746586499ea54b2287e4f3b77435a4a -> pull/2365/merge
+2023-11-13T05:08:28.6345356Z ##[endgroup]
+2023-11-13T05:08:28.6346981Z ##[group]Determining the checkout info
+2023-11-13T05:08:28.6348785Z ##[endgroup]
+2023-11-13T05:08:28.6350494Z ##[group]Checking out the ref
+2023-11-13T05:08:28.6354476Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2365/merge
+2023-11-13T05:08:28.7226927Z Note: switching to 'refs/remotes/pull/2365/merge'.
+2023-11-13T05:08:28.7227971Z 
+2023-11-13T05:08:28.7228844Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-11-13T05:08:28.7231401Z changes and commit them, and you can discard any commits you make in this
+2023-11-13T05:08:28.7233401Z state without impacting any branches by switching back to a branch.
+2023-11-13T05:08:28.7234724Z 
+2023-11-13T05:08:28.7235585Z If you want to create a new branch to retain commits you create, you may
+2023-11-13T05:08:28.7237575Z do so (now or later) by using -c with the switch command. Example:
+2023-11-13T05:08:28.7238557Z 
+2023-11-13T05:08:28.7239083Z   git switch -c <new-branch-name>
+2023-11-13T05:08:28.7239868Z 
+2023-11-13T05:08:28.7240291Z Or undo this operation with:
+2023-11-13T05:08:28.7240914Z 
+2023-11-13T05:08:28.7241269Z   git switch -
+2023-11-13T05:08:28.7241895Z 
+2023-11-13T05:08:28.7242642Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-11-13T05:08:28.7243663Z 
+2023-11-13T05:08:28.7244915Z HEAD is now at 2048821 Merge 98841187738fba57c170737db4563013e926436a into 2d44aaf761f737b00e51688db0818341d56e31a3
+2023-11-13T05:08:28.7248226Z ##[endgroup]
+2023-11-13T05:08:28.7291118Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-13T05:08:28.7324956Z '20488216f746586499ea54b2287e4f3b77435a4a'
+2023-11-13T05:08:28.7634764Z ##[group]Run navikt/github-app-token-generator@v1
+2023-11-13T05:08:28.7635568Z with:
+2023-11-13T05:08:28.7645010Z   private-key: ***
+
+2023-11-13T05:08:28.7645597Z   app-id: ***
+2023-11-13T05:08:28.7646160Z ##[endgroup]
+2023-11-13T05:08:28.7904186Z ##[command]/usr/bin/docker run --name bd5916371cd5e44f45b1a6b5a24fc25045_27ef66 --label 1264bd --workdir /github/workspace --rm -e "INPUT_PRIVATE-KEY" -e "INPUT_APP-ID" -e "INPUT_REPO" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/next-runtime/next-runtime":"/github/workspace" 1264bd:5916371cd5e44f45b1a6b5a24fc25045  "***
+" "***"
+2023-11-13T05:08:29.5943664Z ##[group]Run actions/checkout@v3
+2023-11-13T05:08:29.5944115Z with:
+2023-11-13T05:08:29.5944503Z   repository: netlify/wait-for-deploy-action
+2023-11-13T05:08:29.5945236Z   token: ***
+2023-11-13T05:08:29.5945661Z   path: ./.github/actions/wait-for-netlify-deploy
+2023-11-13T05:08:29.5946165Z   ssh-strict: true
+2023-11-13T05:08:29.5946544Z   persist-credentials: true
+2023-11-13T05:08:29.5946941Z   clean: true
+2023-11-13T05:08:29.5947311Z   sparse-checkout-cone-mode: true
+2023-11-13T05:08:29.5947745Z   fetch-depth: 1
+2023-11-13T05:08:29.5948103Z   fetch-tags: false
+2023-11-13T05:08:29.5948461Z   lfs: false
+2023-11-13T05:08:29.5948801Z   submodules: false
+2023-11-13T05:08:29.5949460Z   set-safe-directory: true
+2023-11-13T05:08:29.5949921Z ##[endgroup]
+2023-11-13T05:08:29.6789047Z Syncing repository: netlify/wait-for-deploy-action
+2023-11-13T05:08:29.6799531Z ##[group]Getting Git version info
+2023-11-13T05:08:29.6801299Z Working directory is '/home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy'
+2023-11-13T05:08:29.6831962Z [command]/usr/bin/git version
+2023-11-13T05:08:29.6875559Z git version 2.42.0
+2023-11-13T05:08:29.6898455Z ##[endgroup]
+2023-11-13T05:08:29.6913104Z Temporarily overriding HOME='/home/runner/work/_temp/f3231988-3f53-4c55-8b7d-4b72060ccce4' before making global git config changes
+2023-11-13T05:08:29.6915237Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T05:08:29.6919649Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy
+2023-11-13T05:08:29.6959933Z ##[group]Initializing the repository
+2023-11-13T05:08:29.6964338Z [command]/usr/bin/git init /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy
+2023-11-13T05:08:29.7002079Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-13T05:08:29.7003596Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-13T05:08:29.7005007Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-13T05:08:29.7006042Z hint: 
+2023-11-13T05:08:29.7006814Z hint: 	git config --global init.defaultBranch <name>
+2023-11-13T05:08:29.7007694Z hint: 
+2023-11-13T05:08:29.7008272Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-13T05:08:29.7009141Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-13T05:08:29.7010126Z hint: 
+2023-11-13T05:08:29.7010849Z hint: 	git branch -m <name>
+2023-11-13T05:08:29.7012599Z Initialized empty Git repository in /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy/.git/
+2023-11-13T05:08:29.7020553Z [command]/usr/bin/git remote add origin https://github.com/netlify/wait-for-deploy-action
+2023-11-13T05:08:29.7063792Z ##[endgroup]
+2023-11-13T05:08:29.7064915Z ##[group]Disabling automatic garbage collection
+2023-11-13T05:08:29.7068078Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-13T05:08:29.7104453Z ##[endgroup]
+2023-11-13T05:08:29.7105534Z ##[group]Setting up auth
+2023-11-13T05:08:29.7112109Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T05:08:29.7150266Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T05:08:29.7388928Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T05:08:29.7427135Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T05:08:29.7669405Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-13T05:08:29.7718376Z ##[endgroup]
+2023-11-13T05:08:29.7719981Z ##[group]Determining the default branch
+2023-11-13T05:08:29.7723012Z Retrieving the default branch name
+2023-11-13T05:08:30.0014623Z Default branch 'main'
+2023-11-13T05:08:30.0016155Z ##[endgroup]
+2023-11-13T05:08:30.0017298Z ##[group]Fetching the repository
+2023-11-13T05:08:30.0023057Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+2023-11-13T05:08:30.3512941Z remote: Enumerating objects: 23, done.        
+2023-11-13T05:08:30.3515938Z remote: Counting objects:   4% (1/23)        
+2023-11-13T05:08:30.3517076Z remote: Counting objects:   8% (2/23)        
+2023-11-13T05:08:30.3517756Z remote: Counting objects:  13% (3/23)        
+2023-11-13T05:08:30.3518381Z remote: Counting objects:  17% (4/23)        
+2023-11-13T05:08:30.3518998Z remote: Counting objects:  21% (5/23)        
+2023-11-13T05:08:30.3519610Z remote: Counting objects:  26% (6/23)        
+2023-11-13T05:08:30.3520239Z remote: Counting objects:  30% (7/23)        
+2023-11-13T05:08:30.3520860Z remote: Counting objects:  34% (8/23)        
+2023-11-13T05:08:30.3521467Z remote: Counting objects:  39% (9/23)        
+2023-11-13T05:08:30.3522336Z remote: Counting objects:  43% (10/23)        
+2023-11-13T05:08:30.3523145Z remote: Counting objects:  47% (11/23)        
+2023-11-13T05:08:30.3523774Z remote: Counting objects:  52% (12/23)        
+2023-11-13T05:08:30.3524382Z remote: Counting objects:  56% (13/23)        
+2023-11-13T05:08:30.3524993Z remote: Counting objects:  60% (14/23)        
+2023-11-13T05:08:30.3525625Z remote: Counting objects:  65% (15/23)        
+2023-11-13T05:08:30.3526131Z remote: Counting objects:  69% (16/23)        
+2023-11-13T05:08:30.3526634Z remote: Counting objects:  73% (17/23)        
+2023-11-13T05:08:30.3527129Z remote: Counting objects:  78% (18/23)        
+2023-11-13T05:08:30.3527623Z remote: Counting objects:  82% (19/23)        
+2023-11-13T05:08:30.3528121Z remote: Counting objects:  86% (20/23)        
+2023-11-13T05:08:30.3528625Z remote: Counting objects:  91% (21/23)        
+2023-11-13T05:08:30.3529123Z remote: Counting objects:  95% (22/23)        
+2023-11-13T05:08:30.3529622Z remote: Counting objects: 100% (23/23)        
+2023-11-13T05:08:30.3530164Z remote: Counting objects: 100% (23/23), done.        
+2023-11-13T05:08:30.3530744Z remote: Compressing objects:   4% (1/22)        
+2023-11-13T05:08:30.3531298Z remote: Compressing objects:   9% (2/22)        
+2023-11-13T05:08:30.3531826Z remote: Compressing objects:  13% (3/22)        
+2023-11-13T05:08:30.3532350Z remote: Compressing objects:  18% (4/22)        
+2023-11-13T05:08:30.3532870Z remote: Compressing objects:  22% (5/22)        
+2023-11-13T05:08:30.3533384Z remote: Compressing objects:  27% (6/22)        
+2023-11-13T05:08:30.3533927Z remote: Compressing objects:  31% (7/22)        
+2023-11-13T05:08:30.3534449Z remote: Compressing objects:  36% (8/22)        
+2023-11-13T05:08:30.3534964Z remote: Compressing objects:  40% (9/22)        
+2023-11-13T05:08:30.3536330Z remote: Compressing objects:  45% (10/22)        
+2023-11-13T05:08:30.3536873Z remote: Compressing objects:  50% (11/22)        
+2023-11-13T05:08:30.3537414Z remote: Compressing objects:  54% (12/22)        
+2023-11-13T05:08:30.3537940Z remote: Compressing objects:  59% (13/22)        
+2023-11-13T05:08:30.3538494Z remote: Compressing objects:  63% (14/22)        
+2023-11-13T05:08:30.3539029Z remote: Compressing objects:  68% (15/22)        
+2023-11-13T05:08:30.3539554Z remote: Compressing objects:  72% (16/22)        
+2023-11-13T05:08:30.3540080Z remote: Compressing objects:  77% (17/22)        
+2023-11-13T05:08:30.3540603Z remote: Compressing objects:  81% (18/22)        
+2023-11-13T05:08:30.3541124Z remote: Compressing objects:  86% (19/22)        
+2023-11-13T05:08:30.3541643Z remote: Compressing objects:  90% (20/22)        
+2023-11-13T05:08:30.3542157Z remote: Compressing objects:  95% (21/22)        
+2023-11-13T05:08:30.3542693Z remote: Compressing objects: 100% (22/22)        
+2023-11-13T05:08:30.3543443Z remote: Compressing objects: 100% (22/22), done.        
+2023-11-13T05:08:30.3683081Z remote: Total 23 (delta 0), reused 16 (delta 0), pack-reused 0        
+2023-11-13T05:08:30.3819253Z From https://github.com/netlify/wait-for-deploy-action
+2023-11-13T05:08:30.3820060Z  * [new branch]      main       -> origin/main
+2023-11-13T05:08:30.3842755Z ##[endgroup]
+2023-11-13T05:08:30.3843829Z ##[group]Determining the checkout info
+2023-11-13T05:08:30.3845284Z ##[endgroup]
+2023-11-13T05:08:30.3846309Z ##[group]Checking out the ref
+2023-11-13T05:08:30.3850895Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2023-11-13T05:08:30.3936238Z Switched to a new branch 'main'
+2023-11-13T05:08:30.3937031Z branch 'main' set up to track 'origin/main'.
+2023-11-13T05:08:30.3943196Z ##[endgroup]
+2023-11-13T05:08:30.3989698Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-13T05:08:30.4022677Z '081bc999c0de0cf2ba4e1cae85be8f947b8bbafe'
+2023-11-13T05:08:30.4273944Z Prepare all required actions
+2023-11-13T05:08:30.4274457Z Getting action download info
+2023-11-13T05:08:30.5421868Z Download action repository 'tj-actions/branch-names@v6' (SHA:2e5354c6733793113f416314375826df030ada23)
+2023-11-13T05:08:30.6957067Z Download action repository 'actions/github-script@v6' (SHA:d7906e4ad0b1822421a7e6a35d5ca353c962f410)
+2023-11-13T05:08:30.8918266Z ##[group]Run ./.github/actions/wait-for-netlify-deploy
+2023-11-13T05:08:30.8918809Z with:
+2023-11-13T05:08:30.8919184Z   site-name: netlify-plugin-nextjs-demo
+2023-11-13T05:08:30.8919656Z   timeout: 300
+2023-11-13T05:08:30.8920017Z   default-branch: main
+2023-11-13T05:08:30.8920399Z   poll-interval: 10
+2023-11-13T05:08:30.8920767Z ##[endgroup]
+2023-11-13T05:08:30.9196822Z ##[group]Run tj-actions/branch-names@v6
+2023-11-13T05:08:30.9197282Z with:
+2023-11-13T05:08:30.9197605Z ##[endgroup]
+2023-11-13T05:08:30.9292068Z ##[group]Run # "Set branch names..."
+2023-11-13T05:08:30.9292675Z [36;1m# "Set branch names..."[0m
+2023-11-13T05:08:30.9293258Z [36;1mif [[ "refs/pull/2365/merge" != "refs/tags/"* ]]; then[0m
+2023-11-13T05:08:30.9293886Z [36;1m  BASE_REF=$(printf "%q" "main")[0m
+2023-11-13T05:08:30.9294445Z [36;1m  HEAD_REF=$(printf "%q" "renovate/react-monorepo")[0m
+2023-11-13T05:08:30.9295049Z [36;1m  REF=$(printf "%q" "refs/pull/2365/merge")[0m
+2023-11-13T05:08:30.9295535Z [36;1m[0m
+2023-11-13T05:08:30.9295908Z [36;1m  BASE_REF=${BASE_REF/refs\/heads\//}[0m
+2023-11-13T05:08:30.9296422Z [36;1m  HEAD_REF=${HEAD_REF/refs\/heads\//}[0m
+2023-11-13T05:08:30.9296951Z [36;1m  REF_BRANCH=${REF/refs\/pull\//}[0m
+2023-11-13T05:08:30.9297479Z [36;1m  REF_BRANCH=${REF_BRANCH/refs\/heads\//}[0m
+2023-11-13T05:08:30.9297970Z [36;1m  [0m
+2023-11-13T05:08:30.9298370Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9299052Z [36;1m    echo "::set-output name=base_ref_branch::$(eval printf "%s" "$BASE_REF")"[0m
+2023-11-13T05:08:30.9299900Z [36;1m    echo "::set-output name=head_ref_branch::$(eval printf "%s" "$HEAD_REF")"[0m
+2023-11-13T05:08:30.9300984Z [36;1m    echo "::set-output name=ref_branch::$(eval printf "%s" "$REF_BRANCH")"[0m
+2023-11-13T05:08:30.9301630Z [36;1m  else[0m
+2023-11-13T05:08:30.9302193Z [36;1m    echo "base_ref_branch=$(eval printf "%s" "$BASE_REF")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9303048Z [36;1m    echo "head_ref_branch=$(eval printf "%s" "$HEAD_REF")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9303879Z [36;1m    echo "ref_branch=$(eval printf "%s" "$REF_BRANCH")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9304507Z [36;1m  fi[0m
+2023-11-13T05:08:30.9304846Z [36;1melse[0m
+2023-11-13T05:08:30.9305210Z [36;1m  BASE_REF=$(printf "%q" "")[0m
+2023-11-13T05:08:30.9305707Z [36;1m  BASE_REF=${BASE_REF/refs\/heads\//}[0m
+2023-11-13T05:08:30.9306248Z [36;1m  [0m
+2023-11-13T05:08:30.9306641Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9307325Z [36;1m    echo "::set-output name=base_ref_branch::$(eval printf "%s" "$BASE_REF")"[0m
+2023-11-13T05:08:30.9307967Z [36;1m  else[0m
+2023-11-13T05:08:30.9308525Z [36;1m    echo "base_ref_branch=$(eval printf "%s" "$BASE_REF")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9309159Z [36;1m  fi[0m
+2023-11-13T05:08:30.9309654Z [36;1mfi[0m
+2023-11-13T05:08:30.9379692Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T05:08:30.9380296Z ##[endgroup]
+2023-11-13T05:08:30.9580200Z ##[group]Run # "Set the current branch name..."
+2023-11-13T05:08:30.9580794Z [36;1m# "Set the current branch name..."[0m
+2023-11-13T05:08:30.9581396Z [36;1mif [[ "refs/pull/2365/merge" != "refs/tags/"* ]]; then[0m
+2023-11-13T05:08:30.9582204Z [36;1m  if [[ pull_request == 'pull_request' || pull_request == 'pull_request_target' ]]; then[0m
+2023-11-13T05:08:30.9582940Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9583613Z [36;1m      echo "::set-output name=current_branch::renovate/react-monorepo"[0m
+2023-11-13T05:08:30.9584254Z [36;1m    else[0m
+2023-11-13T05:08:30.9585033Z [36;1m      echo "current_branch=renovate/react-monorepo" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9585696Z [36;1m    fi[0m
+2023-11-13T05:08:30.9586054Z [36;1m  else[0m
+2023-11-13T05:08:30.9586459Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9587070Z [36;1m      echo "::set-output name=current_branch::2365/merge"[0m
+2023-11-13T05:08:30.9587647Z [36;1m    else[0m
+2023-11-13T05:08:30.9588133Z [36;1m      echo "current_branch=2365/merge" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9588702Z [36;1m    fi[0m
+2023-11-13T05:08:30.9589055Z [36;1m  fi[0m
+2023-11-13T05:08:30.9589704Z [36;1mfi[0m
+2023-11-13T05:08:30.9631710Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T05:08:30.9632287Z ##[endgroup]
+2023-11-13T05:08:30.9722122Z ##[group]Run # "Set the default branch name..."
+2023-11-13T05:08:30.9722708Z [36;1m# "Set the default branch name..."[0m
+2023-11-13T05:08:30.9723362Z [36;1mif [[ "refs/pull/2365/merge" != "refs/tags/"* ]]; then[0m
+2023-11-13T05:08:30.9724142Z [36;1m  if [[ "renovate/react-monorepo" == "main" && "false" != "true" ]]; then[0m
+2023-11-13T05:08:30.9724850Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9725418Z [36;1m      echo "::set-output name=is_default::true"[0m
+2023-11-13T05:08:30.9726034Z [36;1m      echo "::set-output name=default_branch::main"[0m
+2023-11-13T05:08:30.9726575Z [36;1m    else[0m
+2023-11-13T05:08:30.9727019Z [36;1m      echo "is_default=true" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9727639Z [36;1m      echo "default_branch=main" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9728185Z [36;1m    fi[0m
+2023-11-13T05:08:30.9728545Z [36;1m  else[0m
+2023-11-13T05:08:30.9728941Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9729510Z [36;1m      echo "::set-output name=is_default::false"[0m
+2023-11-13T05:08:30.9730130Z [36;1m      echo "::set-output name=default_branch::main"[0m
+2023-11-13T05:08:30.9730666Z [36;1m    else[0m
+2023-11-13T05:08:30.9731115Z [36;1m      echo "is_default=false" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9731923Z [36;1m      echo "default_branch=main" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9732459Z [36;1m    fi[0m
+2023-11-13T05:08:30.9732804Z [36;1m  fi[0m
+2023-11-13T05:08:30.9733150Z [36;1mfi[0m
+2023-11-13T05:08:30.9773493Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T05:08:30.9774051Z ##[endgroup]
+2023-11-13T05:08:30.9867457Z ##[group]Run # "Set the tag name..."
+2023-11-13T05:08:30.9867966Z [36;1m# "Set the tag name..."[0m
+2023-11-13T05:08:30.9868531Z [36;1mif [[ "refs/pull/2365/merge" == "refs/tags/"* ]]; then[0m
+2023-11-13T05:08:30.9869870Z [36;1m  REF=$(printf "%q" "refs/pull/2365/merge")[0m
+2023-11-13T05:08:30.9870444Z [36;1m  TAG=${REF/refs\/tags\//}[0m
+2023-11-13T05:08:30.9870885Z [36;1m[0m
+2023-11-13T05:08:30.9871280Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9871907Z [36;1m    echo "::set-output name=tag::$(eval printf "%s" "$TAG")"[0m
+2023-11-13T05:08:30.9872571Z [36;1m    echo "::set-output name=is_tag::true"[0m
+2023-11-13T05:08:30.9873083Z [36;1m  else[0m
+2023-11-13T05:08:30.9873582Z [36;1m    echo "tag=$(eval printf "%s" "$TAG")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9874232Z [36;1m    echo "is_tag=true" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9874732Z [36;1m  fi[0m
+2023-11-13T05:08:30.9875080Z [36;1melse[0m
+2023-11-13T05:08:30.9875466Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T05:08:30.9876006Z [36;1m    echo "::set-output name=is_tag::false"[0m
+2023-11-13T05:08:30.9876507Z [36;1m  else[0m
+2023-11-13T05:08:30.9876931Z [36;1m    echo "is_tag=false" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T05:08:30.9877439Z [36;1m  fi[0m
+2023-11-13T05:08:30.9877779Z [36;1mfi[0m
+2023-11-13T05:08:30.9918207Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T05:08:30.9918772Z ##[endgroup]
+2023-11-13T05:08:31.0130048Z ##[group]Run actions/github-script@v6
+2023-11-13T05:08:31.0130513Z with:
+2023-11-13T05:08:31.0131764Z   script: const waitForDeploy = require(`/home/runner/work/next-runtime/next-runtime/./.github/actions/wait-for-netlify-deploy`)
+await waitForDeploy({ github, context, core })
+
+2023-11-13T05:08:31.0133051Z   github-token: ***
+2023-11-13T05:08:31.0133452Z   debug: false
+2023-11-13T05:08:31.0133867Z   user-agent: actions/github-script
+2023-11-13T05:08:31.0134342Z   result-encoding: json
+2023-11-13T05:08:31.0134745Z   retries: 0
+2023-11-13T05:08:31.0135177Z   retry-exempt-status-codes: 400,401,403,404,422
+2023-11-13T05:08:31.0135692Z env:
+2023-11-13T05:08:31.0136085Z   SITE_NAME: netlify-plugin-nextjs-demo
+2023-11-13T05:08:31.0136568Z   DEFAULT_BRANCH: main
+2023-11-13T05:08:31.0137004Z   CURRENT_BRANCH: renovate/react-monorepo
+2023-11-13T05:08:31.0137475Z   TIMEOUT: 300
+2023-11-13T05:08:31.0137870Z   POLL_INTERVAL: 10
+2023-11-13T05:08:31.0138250Z ##[endgroup]
+2023-11-13T05:08:31.0943268Z ##[group]Waiting for Netlify deploy.
+2023-11-13T05:08:31.0945819Z Check the queue: https://app.netlify.com/sites/netlify-plugin-nextjs-demo/deploys
+2023-11-13T05:09:32.1028272Z ##[endgroup]
+2023-11-13T05:09:32.1029490Z ##[group]Deploy Preview processing.
+2023-11-13T05:09:32.1032811Z https://app.netlify.com/sites/netlify-plugin-nextjs-demo/deploys/6551af2f8e53610008138ecf
+2023-11-13T05:10:53.3020396Z ##[endgroup]
+2023-11-13T05:10:53.3021997Z ##[group]Deploy Preview ready!
+2023-11-13T05:10:53.3023447Z https://deploy-preview-2365--netlify-plugin-nextjs-demo.netlify.app
+2023-11-13T05:10:53.3034031Z ##[endgroup]
+2023-11-13T05:10:53.3134513Z ##[group]Run echo https://deploy-preview-2365--netlify-plugin-nextjs-demo.netlify.app
+2023-11-13T05:10:53.3135555Z [36;1mecho https://deploy-preview-2365--netlify-plugin-nextjs-demo.netlify.app[0m
+2023-11-13T05:10:53.3178843Z shell: /usr/bin/bash -e {0}
+2023-11-13T05:10:53.3179257Z ##[endgroup]
+2023-11-13T05:10:53.3241190Z https://deploy-preview-2365--netlify-plugin-nextjs-demo.netlify.app
+2023-11-13T05:10:53.3304599Z ##[group]Run actions/setup-node@v3
+2023-11-13T05:10:53.3305070Z with:
+2023-11-13T05:10:53.3305424Z   node-version: 16
+2023-11-13T05:10:53.3306027Z   always-auth: false
+2023-11-13T05:10:53.3306415Z   check-latest: false
+2023-11-13T05:10:53.3306916Z   token: ***
+2023-11-13T05:10:53.3307279Z ##[endgroup]
+2023-11-13T05:10:53.5395597Z Found in cache @ /opt/hostedtoolcache/node/16.20.2/x64
+2023-11-13T05:10:53.5405611Z ##[group]Environment details
+2023-11-13T05:10:54.0621125Z node: v16.20.2
+2023-11-13T05:10:54.0621792Z npm: 8.19.4
+2023-11-13T05:10:54.0622352Z yarn: 1.22.19
+2023-11-13T05:10:54.0623412Z ##[endgroup]
+2023-11-13T05:10:54.0741934Z ##[group]Run denoland/setup-deno@v1
+2023-11-13T05:10:54.0742399Z with:
+2023-11-13T05:10:54.0742736Z   deno-version: v1.x
+2023-11-13T05:10:54.0743113Z ##[endgroup]
+2023-11-13T05:10:54.2487467Z Going to install stable version 1.38.1.
+2023-11-13T05:10:54.2493513Z Downloading Deno from https://github.com/denoland/deno/releases/download/v1.38.1/deno-x86_64-unknown-linux-gnu.zip.
+2023-11-13T05:10:54.6186319Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/de83a168-bdd1-4351-bd87-c6beadfa1f21
+2023-11-13T05:10:55.8237467Z Cached Deno to /opt/hostedtoolcache/deno/1.38.1/x64.
+2023-11-13T05:10:55.8247580Z Installation complete.
+2023-11-13T05:10:55.8382544Z ##[group]Run npm install
+2023-11-13T05:10:55.8382980Z [36;1mnpm install[0m
+2023-11-13T05:10:55.8426009Z shell: /usr/bin/bash -e {0}
+2023-11-13T05:10:55.8426412Z ##[endgroup]
+2023-11-13T05:11:01.9710615Z npm WARN deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+2023-11-13T05:11:02.0197387Z npm WARN deprecated w3c-hr-time@1.0.2: Use your platform's native performance.now() and performance.timeOrigin.
+2023-11-13T05:11:02.4727737Z npm WARN deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+2023-11-13T05:11:02.4731479Z npm WARN deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+2023-11-13T05:11:02.7853844Z npm WARN deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+2023-11-13T05:11:10.2359087Z npm WARN deprecated debug@4.1.1: Debug versions >=3.2.0 <3.2.7 || >=4 <4.3.1 have a low-severity ReDos regression when used in a Node.js environment. It is recommended you upgrade to 3.2.7 or 4.3.1. (https://github.com/visionmedia/debug/issues/797)
+2023-11-13T05:11:18.5929834Z npm WARN deprecated puppeteer@18.1.0: < 19.2.0 is no longer supported
+2023-11-13T05:11:19.5226952Z npm WARN deprecated core-js@2.6.12: core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.
+2023-11-13T05:11:45.7724682Z 
+2023-11-13T05:11:45.7725383Z > postinstall
+2023-11-13T05:11:45.7726411Z > run-s build install-husky
+2023-11-13T05:11:45.7726893Z 
+2023-11-13T05:11:46.1402144Z 
+2023-11-13T05:11:46.1402682Z > build
+2023-11-13T05:11:46.1403913Z > npm run build -w packages/next -w packages/runtime
+2023-11-13T05:11:46.1404635Z 
+2023-11-13T05:11:46.3945870Z 
+2023-11-13T05:11:46.3946645Z > @netlify/next@1.4.9 build
+2023-11-13T05:11:46.3947441Z > tsc
+2023-11-13T05:11:46.3947664Z 
+2023-11-13T05:11:47.8499772Z 
+2023-11-13T05:11:47.8500811Z > @netlify/plugin-nextjs@4.41.1 build
+2023-11-13T05:11:47.8501392Z > run-s build:*
+2023-11-13T05:11:47.8501609Z 
+2023-11-13T05:11:48.2233632Z 
+2023-11-13T05:11:48.2235122Z > @netlify/plugin-nextjs@4.41.1 build:vendor
+2023-11-13T05:11:48.2238499Z > rimraf src/templates/vendor && deno vendor src/templates/vendor.ts --output=src/templates/vendor && node patch-import-map.mjs && patch src/templates/vendor/deno.land/x/html_rewriter@v0.1.0-pre.17/index.ts html_rewriter.patch
+2023-11-13T05:11:48.2240911Z 
+2023-11-13T05:11:48.4310875Z Vendored 153 modules into src/templates/vendor directory.
+2023-11-13T05:11:48.4311753Z 
+2023-11-13T05:11:48.4313776Z To use vendored modules, specify the `--import-map src/templates/vendor/import_map.json` flag when invoking Deno subcommands or add an `"importMap": "<path_to_vendored_import_map>"` entry to a deno.json file.
+2023-11-13T05:11:48.4792727Z patching file src/templates/vendor/deno.land/x/html_rewriter@v0.1.0-pre.17/index.ts
+2023-11-13T05:11:48.7414540Z 
+2023-11-13T05:11:48.7416007Z > @netlify/plugin-nextjs@4.41.1 build:tsc
+2023-11-13T05:11:48.7417061Z > tsc
+2023-11-13T05:11:48.7417393Z 
+2023-11-13T05:11:51.6261965Z 
+2023-11-13T05:11:51.6263000Z > install-husky
+2023-11-13T05:11:51.6264437Z > if-env CI=1 || husky install node_modules/@netlify/eslint-config-node/.husky
+2023-11-13T05:11:51.6265080Z 
+2023-11-13T05:11:51.7092629Z husky - Git hooks installed
+2023-11-13T05:11:51.7570480Z 
+2023-11-13T05:11:51.7573483Z added 2151 packages, and audited 2166 packages in 56s
+2023-11-13T05:11:51.7573956Z 
+2023-11-13T05:11:51.7574214Z 310 packages are looking for funding
+2023-11-13T05:11:51.7574730Z   run `npm fund` for details
+2023-11-13T05:11:51.8128512Z 
+2023-11-13T05:11:51.8129673Z 18 vulnerabilities (1 low, 12 moderate, 4 high, 1 critical)
+2023-11-13T05:11:51.8130635Z 
+2023-11-13T05:11:51.8132754Z To address issues that do not require attention, run:
+2023-11-13T05:11:51.8134441Z   npm audit fix
+2023-11-13T05:11:51.8134919Z 
+2023-11-13T05:11:51.8135571Z To address all issues possible (including breaking changes), run:
+2023-11-13T05:11:51.8137909Z   npm audit fix --force
+2023-11-13T05:11:51.8138681Z 
+2023-11-13T05:11:51.8139266Z Some issues need review, and may require choosing
+2023-11-13T05:11:51.8140254Z a different dependency.
+2023-11-13T05:11:51.8140534Z 
+2023-11-13T05:11:51.8140734Z Run `npm audit` for details.
+2023-11-13T05:11:51.8630643Z ##[group]Run cypress-io/github-action@v5
+2023-11-13T05:11:51.8631146Z with:
+2023-11-13T05:11:51.8631491Z   browser: chrome
+2023-11-13T05:11:51.8631861Z   record: true
+2023-11-13T05:11:51.8632219Z   parallel: true
+2023-11-13T05:11:51.8632626Z   config-file: cypress/config/ci.config.ts
+2023-11-13T05:11:51.8633122Z   group: Next Runtime - Demo
+2023-11-13T05:11:51.8633547Z   spec: cypress/e2e/default/*
+2023-11-13T05:11:51.8633987Z   publish-summary: true
+2023-11-13T05:11:51.8634385Z   component: false
+2023-11-13T05:11:51.8634740Z env:
+2023-11-13T05:11:51.8635083Z   DEBUG: @cypress/github-action
+2023-11-13T05:11:51.8635791Z   CYPRESS_baseUrl: https://deploy-preview-2365--netlify-plugin-nextjs-demo.netlify.app
+2023-11-13T05:11:51.8636589Z   CYPRESS_NETLIFY_CONTEXT: deploy-preview
+2023-11-13T05:11:51.8637290Z   GITHUB_TOKEN: ***
+2023-11-13T05:11:51.8637779Z   CYPRESS_RECORD_KEY: ***
+2023-11-13T05:11:51.8638184Z ##[endgroup]
+2023-11-13T05:11:52.0106237Z 2023-11-13T05:11:52.009Z @cypress/github-action working directory /home/runner/work/next-runtime/next-runtime
+2023-11-13T05:11:52.0115278Z 2023-11-13T05:11:52.011Z @cypress/github-action using custom Cypress cache folder "/home/runner/.cache/Cypress"
+2023-11-13T05:11:52.0117592Z 2023-11-13T05:11:52.011Z @cypress/github-action trying to restore cached npm modules
+2023-11-13T05:11:52.0150795Z 2023-11-13T05:11:52.014Z @cypress/github-action Hash from file /home/runner/work/next-runtime/next-runtime/package-lock.json is 921843e1b51deb06d50961f04f7c0dba954649181cc56b727bfdd5f4856dc786fefac0b401cf64e074d2f67460baf70be36b33be89f0afd7e4551cff36de6623
+2023-11-13T05:11:52.0173251Z 2023-11-13T05:11:52.017Z @cypress/github-action trying to restore cached Cypress binary
+2023-11-13T05:11:52.0205639Z 2023-11-13T05:11:52.020Z @cypress/github-action Hash from file /home/runner/work/next-runtime/next-runtime/package-lock.json is 921843e1b51deb06d50961f04f7c0dba954649181cc56b727bfdd5f4856dc786fefac0b401cf64e074d2f67460baf70be36b33be89f0afd7e4551cff36de6623
+2023-11-13T05:11:53.1470205Z Received 150994944 of 188221352 (80.2%), 144.0 MBs/sec
+2023-11-13T05:11:53.1659234Z Received 117440512 of 171217275 (68.6%), 112.0 MBs/sec
+2023-11-13T05:11:53.5570252Z Received 171217275 of 171217275 (100.0%), 117.4 MBs/sec
+2023-11-13T05:11:53.5573751Z Cache Size: ~163 MB (171217275 B)
+2023-11-13T05:11:53.5723654Z [command]/usr/bin/tar -xf /home/runner/work/_temp/598cbc2d-0ab8-4514-a5f8-94f680f22653/cache.tzst -P -C /home/runner/work/next-runtime/next-runtime --use-compress-program unzstd
+2023-11-13T05:11:53.6511327Z Received 188221352 of 188221352 (100.0%), 119.3 MBs/sec
+2023-11-13T05:11:53.6512854Z Cache Size: ~180 MB (188221352 B)
+2023-11-13T05:11:53.6541505Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f20dca55-9b94-4d98-80ee-9425928e20f4/cache.tzst -P -C /home/runner/work/next-runtime/next-runtime --use-compress-program unzstd
+2023-11-13T05:11:54.6530341Z Cache restored successfully
+2023-11-13T05:11:56.2398745Z Cache restored successfully
+2023-11-13T05:11:56.2743038Z 2023-11-13T05:11:56.273Z @cypress/github-action npm cache hit npm-linux-x64-921843e1b51deb06d50961f04f7c0dba954649181cc56b727bfdd5f4856dc786fefac0b401cf64e074d2f67460baf70be36b33be89f0afd7e4551cff36de6623
+2023-11-13T05:11:56.2745817Z 2023-11-13T05:11:56.273Z @cypress/github-action cypress cache hit cypress-linux-x64-921843e1b51deb06d50961f04f7c0dba954649181cc56b727bfdd5f4856dc786fefac0b401cf64e074d2f67460baf70be36b33be89f0afd7e4551cff36de6623
+2023-11-13T05:11:56.2754860Z 2023-11-13T05:11:56.275Z @cypress/github-action installing npm dependencies
+2023-11-13T05:11:56.2770927Z 2023-11-13T05:11:56.276Z @cypress/github-action npm at "/opt/hostedtoolcache/node/16.20.2/x64/bin/npm"
+2023-11-13T05:11:56.2772903Z [command]/opt/hostedtoolcache/node/16.20.2/x64/bin/npm ci
+2023-11-13T05:12:08.8193255Z npm WARN deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+2023-11-13T05:12:09.0596472Z npm WARN deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+2023-11-13T05:12:09.3017640Z npm WARN deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+2023-11-13T05:12:09.4310280Z npm WARN deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+2023-11-13T05:12:09.4797843Z npm WARN deprecated w3c-hr-time@1.0.2: Use your platform's native performance.now() and performance.timeOrigin.
+2023-11-13T05:12:09.7236901Z npm WARN deprecated debug@4.1.1: Debug versions >=3.2.0 <3.2.7 || >=4 <4.3.1 have a low-severity ReDos regression when used in a Node.js environment. It is recommended you upgrade to 3.2.7 or 4.3.1. (https://github.com/visionmedia/debug/issues/797)
+2023-11-13T05:12:16.8425824Z npm WARN deprecated puppeteer@18.1.0: < 19.2.0 is no longer supported
+2023-11-13T05:12:17.1151338Z npm WARN deprecated core-js@2.6.12: core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.
+2023-11-13T05:12:29.8536341Z 
+2023-11-13T05:12:29.8537027Z > postinstall
+2023-11-13T05:12:29.8540240Z > run-s build install-husky
+2023-11-13T05:12:29.8540735Z 
+2023-11-13T05:12:30.2676984Z 
+2023-11-13T05:12:30.2677849Z > build
+2023-11-13T05:12:30.2679086Z > npm run build -w packages/next -w packages/runtime
+2023-11-13T05:12:30.2679575Z 
+2023-11-13T05:12:30.5267131Z 
+2023-11-13T05:12:30.5267942Z > @netlify/next@1.4.9 build
+2023-11-13T05:12:30.5268849Z > tsc
+2023-11-13T05:12:30.5269430Z 
+2023-11-13T05:12:32.0279724Z 
+2023-11-13T05:12:32.0280993Z > @netlify/plugin-nextjs@4.41.1 build
+2023-11-13T05:12:32.0281691Z > run-s build:*
+2023-11-13T05:12:32.0281935Z 
+2023-11-13T05:12:32.4066421Z 
+2023-11-13T05:12:32.4068016Z > @netlify/plugin-nextjs@4.41.1 build:vendor
+2023-11-13T05:12:32.4070668Z > rimraf src/templates/vendor && deno vendor src/templates/vendor.ts --output=src/templates/vendor && node patch-import-map.mjs && patch src/templates/vendor/deno.land/x/html_rewriter@v0.1.0-pre.17/index.ts html_rewriter.patch
+2023-11-13T05:12:32.4072322Z 
+2023-11-13T05:12:32.6135553Z Vendored 153 modules into src/templates/vendor directory.
+2023-11-13T05:12:32.6136219Z 
+2023-11-13T05:12:32.6138200Z To use vendored modules, specify the `--import-map src/templates/vendor/import_map.json` flag when invoking Deno subcommands or add an `"importMap": "<path_to_vendored_import_map>"` entry to a deno.json file.
+2023-11-13T05:12:32.6613881Z patching file src/templates/vendor/deno.land/x/html_rewriter@v0.1.0-pre.17/index.ts
+2023-11-13T05:12:32.9563389Z 
+2023-11-13T05:12:32.9564596Z > @netlify/plugin-nextjs@4.41.1 build:tsc
+2023-11-13T05:12:32.9565541Z > tsc
+2023-11-13T05:12:32.9565901Z 
+2023-11-13T05:12:35.8895057Z 
+2023-11-13T05:12:35.8895986Z > install-husky
+2023-11-13T05:12:35.8897493Z > if-env CI=1 || husky install node_modules/@netlify/eslint-config-node/.husky
+2023-11-13T05:12:35.8898479Z 
+2023-11-13T05:12:35.9769583Z 
+2023-11-13T05:12:35.9770513Z added 2148 packages, and audited 2166 packages in 39s
+2023-11-13T05:12:35.9817724Z 
+2023-11-13T05:12:35.9819311Z 310 packages are looking for funding
+2023-11-13T05:12:35.9820238Z   run `npm fund` for details
+2023-11-13T05:12:36.0283515Z 
+2023-11-13T05:12:36.0284633Z 18 vulnerabilities (1 low, 12 moderate, 4 high, 1 critical)
+2023-11-13T05:12:36.0285427Z 
+2023-11-13T05:12:36.0287478Z To address issues that do not require attention, run:
+2023-11-13T05:12:36.0288550Z   npm audit fix
+2023-11-13T05:12:36.0288937Z 
+2023-11-13T05:12:36.0289625Z To address all issues possible (including breaking changes), run:
+2023-11-13T05:12:36.0291061Z   npm audit fix --force
+2023-11-13T05:12:36.0291561Z 
+2023-11-13T05:12:36.0292093Z Some issues need review, and may require choosing
+2023-11-13T05:12:36.0293103Z a different dependency.
+2023-11-13T05:12:36.0293550Z 
+2023-11-13T05:12:36.0293918Z Run `npm audit` for details.
+2023-11-13T05:12:36.1418403Z 2023-11-13T05:12:36.141Z @cypress/github-action install has finished
+2023-11-13T05:12:36.1419997Z 2023-11-13T05:12:36.141Z @cypress/github-action Cypress versions in the cache folder /home/runner/.cache/Cypress
+2023-11-13T05:12:36.1438932Z [command]/opt/hostedtoolcache/node/16.20.2/x64/bin/npx cypress cache list
+2023-11-13T05:12:36.6843125Z ┌─────────┬───────────────────┐
+2023-11-13T05:12:36.6844177Z │ version │ last used         │
+2023-11-13T05:12:36.6845382Z ├─────────┼───────────────────┤
+2023-11-13T05:12:36.6846561Z │ 12.17.4 │ a few seconds ago │
+2023-11-13T05:12:36.6847692Z └─────────┴───────────────────┘
+2023-11-13T05:12:36.6990185Z 2023-11-13T05:12:36.698Z @cypress/github-action no need to verify Cypress binary or save caches
+2023-11-13T05:12:36.6992532Z 2023-11-13T05:12:36.699Z @cypress/github-action No start command found
+2023-11-13T05:12:36.6996004Z 2023-11-13T05:12:36.699Z @cypress/github-action extracted spec lines into: "cypress/e2e/default/*"
+2023-11-13T05:12:36.9633196Z 2023-11-13T05:12:36.962Z @cypress/github-action Running Cypress tests using Module API
+2023-11-13T05:12:36.9635989Z 2023-11-13T05:12:36.963Z @cypress/github-action requiring cypress dependency, cwd is /home/runner/work/next-runtime/next-runtime
+2023-11-13T05:12:36.9638762Z 2023-11-13T05:12:36.963Z @cypress/github-action working directory /home/runner/work/next-runtime/next-runtime
+2023-11-13T05:12:36.9641749Z 2023-11-13T05:12:36.963Z @cypress/github-action resolved cypress /home/runner/work/next-runtime/next-runtime/node_modules/cypress/index.js
+2023-11-13T05:12:36.9644557Z 2023-11-13T05:12:36.963Z @cypress/github-action Determining build id by asking GitHub about run 6845921522
+2023-11-13T05:12:37.1170862Z 2023-11-13T05:12:37.116Z @cypress/github-action found the branch name renovate/react-monorepo
+2023-11-13T05:12:37.9332006Z 2023-11-13T05:12:37.932Z @cypress/github-action fetched run list with jobId 18611848201
+2023-11-13T05:12:37.9334463Z 2023-11-13T05:12:37.932Z @cypress/github-action determined branch renovate/react-monorepo and build id 6845921522-18611848201
+2023-11-13T05:12:37.9339132Z 2023-11-13T05:12:37.933Z @cypress/github-action Cypress options {"headed":false,"record":true,"parallel":true,"quiet":false,"component":false,"group":"Next Runtime - Demo","spec":"cypress/e2e/default/*","configFile":"cypress/config/ci.config.ts","browser":"chrome","ciBuildId":"6845921522-18611848201"}
+2023-11-13T05:12:41.2584572Z 
+2023-11-13T05:12:41.2586589Z DevTools listening on ws://127.0.0.1:37629/devtools/browser/b9e8729b-745c-414d-acc8-b408255b1411
+2023-11-13T05:12:41.2816892Z [3685:1113/051241.280971:ERROR:gpu_memory_buffer_support_x11.cc(44)] dri3 extension not supported.
+2023-11-13T05:12:41.8366122Z Missing baseUrl in compilerOptions. tsconfig-paths will be skipped
+2023-11-13T05:12:48.7601372Z 
+2023-11-13T05:12:48.7925596Z [90m====================================================================================================[39m
+2023-11-13T05:12:48.7926495Z 
+2023-11-13T05:12:48.7927108Z [0m  ([4m[1mRun Starting[22m[24m)[0m
+2023-11-13T05:12:48.7927735Z 
+2023-11-13T05:12:48.8006247Z [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+2023-11-13T05:12:48.8013955Z [90m  │[39m [90mCypress:[39m        12.17.4                                                                        [90m│[39m
+2023-11-13T05:12:48.8016302Z [90m  │[39m [90mBrowser:[39m        Chrome 118 [90m(headless)[39m                                                          [90m│[39m
+2023-11-13T05:12:48.8019002Z [90m  │[39m [90mNode Version:[39m   [0mv16.20.2 [90m(/home/runner/runners/2.311.0/externals/node16/bin/node)[39m[0m              [90m│[39m
+2023-11-13T05:12:48.8021828Z [90m  │[39m [90mSpecs:[39m          [0m17 found (api.cy.ts, appdir.cy.ts, css.cy.ts, custom-errors.cy.ts, default.cy.[0m [90m│[39m
+2023-11-13T05:12:48.8024437Z [90m  │[39m                 [0mts, dynamic-routes.cy.ts, env.cy.ts, i18n.cy.ts, images.cy.ts, layouts.cy.ts, [0m [90m│[39m
+2023-11-13T05:12:48.8028622Z [90m  │[39m                 [0mpreview.cy.ts, revalidate.cy.ts, rewrites-redirects.cy.ts, script.cy.ts, test.[0m [90m│[39m
+2023-11-13T05:12:48.8031170Z [90m  │[39m                 [0mcy.ts, trailing-slash.c...)[0m                                                    [90m│[39m
+2023-11-13T05:12:48.8033528Z [90m  │[39m [90mSearched:[39m       [0mcypress/e2e/default/*[0m                                                          [90m│[39m
+2023-11-13T05:12:48.8036030Z [90m  │[39m [90mParams:[39m         Tag: false, Group: Next Runtime - Demo, Parallel: true                         [90m│[39m
+2023-11-13T05:12:48.8038254Z [90m  │[39m [90mRun URL:[39m        [0mhttps://cloud.cypress.io/projects/66va58/runs/3792[0m                             [90m│[39m
+2023-11-13T05:12:48.8043456Z [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+2023-11-13T05:12:48.8047089Z 
+2023-11-13T05:12:48.8704079Z 
+2023-11-13T05:12:48.8720578Z [90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m
+2023-11-13T05:12:48.8728093Z                                                                                                     
+2023-11-13T05:12:48.8729906Z   Running:  [90mappdir.cy.ts[39m                                                                   [90m(1 of 17)[39m
+2023-11-13T05:12:48.8731301Z   Estimated: [90m7 seconds[39m
+2023-11-13T05:12:53.9174988Z [35mStill waiting to connect to Chrome, retrying in 1 second [90m(attempt 18/62)[35m[39m
+2023-11-13T05:12:54.9190749Z [35mStill waiting to connect to Chrome, retrying in 1 second [90m(attempt 19/62)[35m[39m
+2023-11-13T05:13:02.7419529Z 
+2023-11-13T05:13:02.7480038Z [0m[0m
+2023-11-13T05:13:02.7576764Z [0m  appDir[0m
+2023-11-13T05:13:04.0093263Z   [32m  ✓[0m[90m renders ISR appdir pages as HTML by default[0m[90m (1259ms)[0m
+2023-11-13T05:13:04.1727433Z   [32m  ✓[0m[90m renders static appdir pages as HTML by default[0m[90m (161ms)[0m
+2023-11-13T05:13:04.2999463Z   [32m  ✓[0m[90m renders dynamic appdir pages as HTML by default[0m[90m (125ms)[0m
+2023-11-13T05:13:04.4831909Z   [32m  ✓[0m[90m returns RSC data for RSC requests to ISR pages[0m[90m (181ms)[0m
+2023-11-13T05:13:04.4912347Z   [36m  - returns a vary header for RSC data requests to ISR pages[0m
+2023-11-13T05:13:04.4923801Z   [36m  - returns a vary header for non-RSC data requests to ISR pages[0m
+2023-11-13T05:13:04.5946604Z   [32m  ✓[0m[90m returns RSC data for RSC requests to static pages[0m[90m (106ms)[0m
+2023-11-13T05:13:04.7230904Z   [32m  ✓[0m[90m returns RSC data for RSC requests to dynamic pages[0m[90m (127ms)[0m
+2023-11-13T05:13:04.8046303Z   [32m  ✓[0m[90m correctly redirects HTML requests for ISR pages[0m[90m (80ms)[0m
+2023-11-13T05:13:04.8096408Z   [36m  - correctly redirects HTML requests for static pages[0m
+2023-11-13T05:13:04.8873472Z   [32m  ✓[0m[90m correctly redirects HTML requests for dynamic pages[0m[90m (80ms)[0m
+2023-11-13T05:13:04.8911885Z 
+2023-11-13T05:13:04.8915970Z 
+2023-11-13T05:13:04.8918744Z [92m [0m[32m 8 passing[0m[90m (2s)[0m
+2023-11-13T05:13:04.8919848Z [36m [0m[36m 3 pending[0m
+2023-11-13T05:13:04.8921661Z 
+2023-11-13T05:13:06.0555508Z 
+2023-11-13T05:13:06.0556750Z [32m  ([4m[1mResults[22m[24m)[39m
+2023-11-13T05:13:06.0577348Z 
+2023-11-13T05:13:06.0594725Z [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+2023-11-13T05:13:06.0600074Z [90m  │[39m [90mTests:[39m        [32m11[39m                                                                               [90m│[39m
+2023-11-13T05:13:06.0601315Z [90m  │[39m [90mPassing:[39m      [32m8[39m                                                                                [90m│[39m
+2023-11-13T05:13:06.0603340Z [90m  │[39m [90mFailing:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:06.0604580Z [90m  │[39m [90mPending:[39m      [32m3[39m                                                                                [90m│[39m
+2023-11-13T05:13:06.0606416Z [90m  │[39m [90mSkipped:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:06.0608385Z [90m  │[39m [90mScreenshots:[39m  [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:06.0610221Z [90m  │[39m [90mVideo:[39m        [32mtrue[39m                                                                             [90m│[39m
+2023-11-13T05:13:06.0612256Z [90m  │[39m [90mDuration:[39m     [32m2 seconds[39m                                                                        [90m│[39m
+2023-11-13T05:13:06.0614318Z [90m  │[39m [90mEstimated:[39m    [32m7 seconds[39m                                                                        [90m│[39m
+2023-11-13T05:13:06.0616502Z [90m  │[39m [90mSpec Ran:[39m     [32m[32mappdir.cy.ts[32m[39m                                                                     [90m│[39m
+2023-11-13T05:13:06.0624794Z [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+2023-11-13T05:13:06.0628603Z 
+2023-11-13T05:13:06.1537141Z 
+2023-11-13T05:13:06.1538949Z [36m  ([4m[1mVideo[22m[24m)[39m
+2023-11-13T05:13:06.1540222Z 
+2023-11-13T05:13:06.1549013Z [90m [39m [90m-[39m  [90mStarted compressing:[39m [36mCompressing to 32 CRF[39m                                                     
+2023-11-13T05:13:06.6669567Z [90m [39m [90m-[39m  [90mFinished compressing:[39m [90m0 seconds[39m                                                 
+2023-11-13T05:13:06.6684428Z 
+2023-11-13T05:13:06.6685820Z   -  Video output: [36m/home/runner/work/next-runtime/next-runtime/cypress/videos/appdir.cy.ts.mp4[39m
+2023-11-13T05:13:06.6687027Z 
+2023-11-13T05:13:06.6687039Z 
+2023-11-13T05:13:06.6687791Z [34m  ([4m[1mUploading Screenshots & Videos[22m[24m)[39m
+2023-11-13T05:13:06.6688572Z 
+2023-11-13T05:13:07.0015766Z   - Done Uploading [90m(1/1)[39m [34m/home/runner/work/next-runtime/next-runtime/cypress/videos/appdir.cy.ts.mp4[39m
+2023-11-13T05:13:07.1322834Z 
+2023-11-13T05:13:07.1335349Z [90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m
+2023-11-13T05:13:07.1339624Z                                                                                                     
+2023-11-13T05:13:07.1340852Z   Running:  [90mcss.cy.ts[39m                                                                     [90m(13 of 17)[39m
+2023-11-13T05:13:07.1341797Z   Estimated: [90m0 seconds[39m
+2023-11-13T05:13:08.8605635Z 
+2023-11-13T05:13:08.8663018Z [0m[0m
+2023-11-13T05:13:08.8762100Z [0m  CSS handling[0m
+2023-11-13T05:13:09.6219515Z   [32m  ✓[0m[90m should properly handle css[0m[90m (723ms)[0m
+2023-11-13T05:13:09.6434316Z 
+2023-11-13T05:13:09.6440375Z 
+2023-11-13T05:13:09.6442106Z [92m [0m[32m 1 passing[0m[90m (783ms)[0m
+2023-11-13T05:13:09.6442970Z 
+2023-11-13T05:13:10.7094504Z 
+2023-11-13T05:13:10.7095765Z [32m  ([4m[1mResults[22m[24m)[39m
+2023-11-13T05:13:10.7113974Z 
+2023-11-13T05:13:10.7131773Z [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+2023-11-13T05:13:10.7139762Z [90m  │[39m [90mTests:[39m        [32m1[39m                                                                                [90m│[39m
+2023-11-13T05:13:10.7142166Z [90m  │[39m [90mPassing:[39m      [32m1[39m                                                                                [90m│[39m
+2023-11-13T05:13:10.7144512Z [90m  │[39m [90mFailing:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:10.7147018Z [90m  │[39m [90mPending:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:10.7149740Z [90m  │[39m [90mSkipped:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:10.7152519Z [90m  │[39m [90mScreenshots:[39m  [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:10.7154882Z [90m  │[39m [90mVideo:[39m        [32mtrue[39m                                                                             [90m│[39m
+2023-11-13T05:13:10.7157366Z [90m  │[39m [90mDuration:[39m     [32m0 seconds[39m                                                                        [90m│[39m
+2023-11-13T05:13:10.7159793Z [90m  │[39m [90mEstimated:[39m    [32m0 seconds[39m                                                                        [90m│[39m
+2023-11-13T05:13:10.7162409Z [90m  │[39m [90mSpec Ran:[39m     [32m[32mcss.cy.ts[32m[39m                                                                        [90m│[39m
+2023-11-13T05:13:10.7172029Z [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+2023-11-13T05:13:10.7178497Z 
+2023-11-13T05:13:10.7372459Z 
+2023-11-13T05:13:10.7374444Z [36m  ([4m[1mVideo[22m[24m)[39m
+2023-11-13T05:13:10.7375200Z 
+2023-11-13T05:13:10.7384526Z [90m [39m [90m-[39m  [90mStarted compressing:[39m [36mCompressing to 32 CRF[39m                                                     
+2023-11-13T05:13:10.9880203Z [90m [39m [90m-[39m  [90mFinished compressing:[39m [90m0 seconds[39m                                                 
+2023-11-13T05:13:10.9886309Z 
+2023-11-13T05:13:10.9888018Z   -  Video output: [36m/home/runner/work/next-runtime/next-runtime/cypress/videos/css.cy.ts.mp4[39m
+2023-11-13T05:13:10.9890018Z 
+2023-11-13T05:13:10.9890030Z 
+2023-11-13T05:13:10.9891208Z [34m  ([4m[1mUploading Screenshots & Videos[22m[24m)[39m
+2023-11-13T05:13:10.9892146Z 
+2023-11-13T05:13:11.2745451Z   - Done Uploading [90m(1/1)[39m [34m/home/runner/work/next-runtime/next-runtime/cypress/videos/css.cy.ts.mp4[39m
+2023-11-13T05:13:11.4260318Z 
+2023-11-13T05:13:11.4275742Z [90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m
+2023-11-13T05:13:11.4282313Z                                                                                                     
+2023-11-13T05:13:11.4284577Z   Running:  [90mlayouts.cy.ts[39m                                                                 [90m(15 of 17)[39m
+2023-11-13T05:13:11.4286443Z   Estimated: [90m0 seconds[39m
+2023-11-13T05:13:13.0951039Z 
+2023-11-13T05:13:13.1009658Z [0m[0m
+2023-11-13T05:13:13.1090067Z [0m  Layouts[0m
+2023-11-13T05:13:13.4989621Z   [32m  ✓[0m[90m should properly have a layout and title change[0m[90m (390ms)[0m
+2023-11-13T05:13:13.5123244Z 
+2023-11-13T05:13:13.5127516Z 
+2023-11-13T05:13:13.5128760Z [92m [0m[32m 1 passing[0m[90m (418ms)[0m
+2023-11-13T05:13:13.5129772Z 
+2023-11-13T05:13:14.5598473Z 
+2023-11-13T05:13:14.5600443Z [32m  ([4m[1mResults[22m[24m)[39m
+2023-11-13T05:13:14.5620064Z 
+2023-11-13T05:13:14.5637111Z [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+2023-11-13T05:13:14.5645155Z [90m  │[39m [90mTests:[39m        [32m1[39m                                                                                [90m│[39m
+2023-11-13T05:13:14.5647525Z [90m  │[39m [90mPassing:[39m      [32m1[39m                                                                                [90m│[39m
+2023-11-13T05:13:14.5649776Z [90m  │[39m [90mFailing:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:14.5652233Z [90m  │[39m [90mPending:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:14.5654757Z [90m  │[39m [90mSkipped:[39m      [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:14.5657165Z [90m  │[39m [90mScreenshots:[39m  [32m0[39m                                                                                [90m│[39m
+2023-11-13T05:13:14.5659436Z [90m  │[39m [90mVideo:[39m        [32mtrue[39m                                                                             [90m│[39m
+2023-11-13T05:13:14.5662269Z [90m  │[39m [90mDuration:[39m     [32m0 seconds[39m                                                                        [90m│[39m
+2023-11-13T05:13:14.5664656Z [90m  │[39m [90mEstimated:[39m    [32m0 seconds[39m                                                                        [90m│[39m
+2023-11-13T05:13:14.5667404Z [90m  │[39m [90mSpec Ran:[39m     [32m[32mlayouts.cy.ts[32m[39m                                                                    [90m│[39m
+2023-11-13T05:13:14.5677251Z [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+2023-11-13T05:13:14.5683653Z 
+2023-11-13T05:13:14.5873560Z 
+2023-11-13T05:13:14.5875094Z [36m  ([4m[1mVideo[22m[24m)[39m
+2023-11-13T05:13:14.5875936Z 
+2023-11-13T05:13:14.5885863Z [90m [39m [90m-[39m  [90mStarted compressing:[39m [36mCompressing to 32 CRF[39m                                                     
+2023-11-13T05:13:14.7662193Z [90m [39m [90m-[39m  [90mFinished compressing:[39m [90m0 seconds[39m                                                 
+2023-11-13T05:13:14.7670048Z 
+2023-11-13T05:13:14.7671794Z   -  Video output: [36m/home/runner/work/next-runtime/next-runtime/cypress/videos/layouts.cy.ts.mp4[39m
+2023-11-13T05:13:14.7673056Z 
+2023-11-13T05:13:14.7673067Z 
+2023-11-13T05:13:14.7674126Z [34m  ([4m[1mUploading Screenshots & Videos[22m[24m)[39m
+2023-11-13T05:13:14.7674986Z 
+2023-11-13T05:13:15.0557350Z   - Done Uploading [90m(1/1)[39m [34m/home/runner/work/next-runtime/next-runtime/cypress/videos/layouts.cy.ts.mp4[39m
+2023-11-13T05:13:15.1671016Z 
+2023-11-13T05:13:15.2003552Z [90m====================================================================================================[39m
+2023-11-13T05:13:15.2004301Z 
+2023-11-13T05:13:15.2004715Z [0m  ([4m[1mRun Finished[22m[24m)[0m
+2023-11-13T05:13:15.2020805Z 
+2023-11-13T05:13:15.2020816Z 
+2023-11-13T05:13:15.2040589Z [90m   [39m    [90mSpec[39m                                              [90mTests[39m  [90mPassing[39m  [90mFailing[39m  [90mPending[39m  [90mSkipped[39m [90m [39m
+2023-11-13T05:13:15.2051356Z [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+2023-11-13T05:13:15.2060099Z [90m  │[39m [32m✔[39m  [0mappdir.cy.ts[0m                             [90m00:02[39m       [0m11[0m        [32m8[39m        [90m-[39m        [36m3[39m        [90m-[39m [90m│[39m
+2023-11-13T05:13:15.2071160Z [90m  ├[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┤[39m
+2023-11-13T05:13:15.2076066Z [90m  │[39m [32m✔[39m  [0mcss.cy.ts[0m                                [90m765ms[39m        [0m1[0m        [32m1[39m        [90m-[39m        [90m-[39m        [90m-[39m [90m│[39m
+2023-11-13T05:13:15.2081442Z [90m  ├[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┤[39m
+2023-11-13T05:13:15.2086518Z [90m  │[39m [32m✔[39m  [0mlayouts.cy.ts[0m                            [90m407ms[39m        [0m1[0m        [32m1[39m        [90m-[39m        [90m-[39m        [90m-[39m [90m│[39m
+2023-11-13T05:13:15.2092041Z [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+2023-11-13T05:13:15.2096789Z [90m   [39m [32m✔[39m  [32mAll specs passed![39m                        [90m00:03[39m       [0m13[0m       [32m10[39m        [90m-[39m        [36m3[39m        [90m-[39m [90m [39m
+2023-11-13T05:13:15.2097644Z 
+2023-11-13T05:13:15.2097651Z 
+2023-11-13T05:13:15.2102400Z [90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m
+2023-11-13T05:13:15.2106733Z                                                                                                        
+2023-11-13T05:13:15.2107831Z   Recorded Run: [90mhttps://cloud.cypress.io/projects/66va58/runs/3792[39m
+2023-11-13T05:13:15.2108436Z 
+2023-11-13T05:13:15.3857153Z 2023-11-13T05:13:15.385Z @cypress/github-action Cypress tests: 0 failed
+2023-11-13T05:13:15.3859241Z 2023-11-13T05:13:15.385Z @cypress/github-action resultsUrl https://cloud.cypress.io/projects/66va58/runs/3792
+2023-11-13T05:13:15.3861564Z 2023-11-13T05:13:15.385Z @cypress/github-action all done, exiting
+2023-11-13T05:13:15.4153115Z Post job cleanup.
+2023-11-13T05:13:15.6337678Z Post job cleanup.
+2023-11-13T05:13:15.7183148Z [command]/usr/bin/git version
+2023-11-13T05:13:15.7231544Z git version 2.42.0
+2023-11-13T05:13:15.7270237Z Temporarily overriding HOME='/home/runner/work/_temp/8ee93a8f-2940-466a-823c-125714eee8ec' before making global git config changes
+2023-11-13T05:13:15.7272068Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T05:13:15.7276748Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy
+2023-11-13T05:13:15.7319681Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T05:13:15.7359469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T05:13:15.7613969Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T05:13:15.7645468Z http.https://github.com/.extraheader
+2023-11-13T05:13:15.7657294Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-13T05:13:15.7701896Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T05:13:15.8084362Z Post job cleanup.
+2023-11-13T05:13:15.8999574Z [command]/usr/bin/git version
+2023-11-13T05:13:15.9055733Z git version 2.42.0
+2023-11-13T05:13:15.9098296Z Temporarily overriding HOME='/home/runner/work/_temp/b2a50ab5-9ed1-4d0f-961e-95a2badf8853' before making global git config changes
+2023-11-13T05:13:15.9100645Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T05:13:15.9106127Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime
+2023-11-13T05:13:15.9153153Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T05:13:15.9202148Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T05:13:15.9468792Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T05:13:15.9503716Z http.https://github.com/.extraheader
+2023-11-13T05:13:15.9518030Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-13T05:13:15.9560088Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T05:13:16.0051103Z Cleaning up orphan processes

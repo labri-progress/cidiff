@@ -1,0 +1,75 @@
+2023-08-24T05:54:35.5185534Z Requested labels: ubuntu-latest
+2023-08-24T05:54:35.5185855Z Job defined at: crater-invoice/crater/.github/workflows/uffizzi-preview.yml@refs/heads/master
+2023-08-24T05:54:35.5185996Z Waiting for a runner to pick up this job...
+2023-08-24T05:54:35.7141986Z Job is waiting for a hosted runner to come online.
+2023-08-24T05:54:38.7594901Z Job is about to start running on the hosted runner: GitHub Actions 2 (hosted)
+2023-08-24T05:54:41.9094500Z Current runner version: '2.308.0'
+2023-08-24T05:54:41.9125889Z ##[group]Operating System
+2023-08-24T05:54:41.9126605Z Ubuntu
+2023-08-24T05:54:41.9126985Z 22.04.3
+2023-08-24T05:54:41.9127355Z LTS
+2023-08-24T05:54:41.9127725Z ##[endgroup]
+2023-08-24T05:54:41.9128078Z ##[group]Runner Image
+2023-08-24T05:54:41.9128542Z Image: ubuntu-22.04
+2023-08-24T05:54:41.9128997Z Version: 20230814.1.0
+2023-08-24T05:54:41.9129628Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20230814.1/images/linux/Ubuntu2204-Readme.md
+2023-08-24T05:54:41.9130469Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20230814.1
+2023-08-24T05:54:41.9131100Z ##[endgroup]
+2023-08-24T05:54:41.9131490Z ##[group]Runner Image Provisioner
+2023-08-24T05:54:41.9131970Z 2.0.266.1
+2023-08-24T05:54:41.9132347Z ##[endgroup]
+2023-08-24T05:54:41.9133588Z ##[group]GITHUB_TOKEN Permissions
+2023-08-24T05:54:41.9134472Z Actions: write
+2023-08-24T05:54:41.9134824Z Checks: write
+2023-08-24T05:54:41.9135480Z Contents: write
+2023-08-24T05:54:41.9136004Z Deployments: write
+2023-08-24T05:54:41.9136443Z Discussions: write
+2023-08-24T05:54:41.9136799Z Issues: write
+2023-08-24T05:54:41.9137210Z Metadata: read
+2023-08-24T05:54:41.9137628Z Packages: write
+2023-08-24T05:54:41.9138011Z Pages: write
+2023-08-24T05:54:41.9138427Z PullRequests: write
+2023-08-24T05:54:41.9138905Z RepositoryProjects: write
+2023-08-24T05:54:41.9139396Z SecurityEvents: write
+2023-08-24T05:54:41.9139769Z Statuses: write
+2023-08-24T05:54:41.9140204Z ##[endgroup]
+2023-08-24T05:54:41.9144595Z Secret source: Actions
+2023-08-24T05:54:41.9145193Z Prepare workflow directory
+2023-08-24T05:54:42.0027647Z Prepare all required actions
+2023-08-24T05:54:42.0257458Z Getting action download info
+2023-08-24T05:54:52.3859984Z Download action repository 'actions/github-script@v6' (SHA:d7906e4ad0b1822421a7e6a35d5ca353c962f410)
+2023-08-24T05:54:53.0004293Z Download action repository 'actions/cache@v3' (SHA:88522ab9f39a2ea568f7027eddc7d8d8bc9d59c8)
+2023-08-24T05:54:53.8624676Z Complete job name: Cache Compose File
+2023-08-24T05:54:53.9749956Z ##[group]Run actions/github-script@v6
+2023-08-24T05:54:53.9750342Z with:
+2023-08-24T05:54:53.9751934Z   script: let allArtifacts = await github.rest.actions.listWorkflowRunArtifacts({
+   owner: context.repo.owner,
+   repo: context.repo.repo,
+   run_id: context.payload.workflow_run.id,
+});
+let matchArtifact = allArtifacts.data.artifacts.filter((artifact) => {
+  return artifact.name == "preview-spec"
+})[0];
+let download = await github.rest.actions.downloadArtifact({
+   owner: context.repo.owner,
+   repo: context.repo.repo,
+   artifact_id: matchArtifact.id,
+   archive_format: 'zip',
+});
+let fs = require('fs');
+fs.writeFileSync(`${process.env.GITHUB_WORKSPACE}/preview-spec.zip`, Buffer.from(download.data));
+
+2023-08-24T05:54:53.9753601Z   github-token: ***
+2023-08-24T05:54:53.9753893Z   debug: false
+2023-08-24T05:54:53.9754200Z   user-agent: actions/github-script
+2023-08-24T05:54:53.9754510Z   result-encoding: json
+2023-08-24T05:54:53.9754802Z   retries: 0
+2023-08-24T05:54:53.9755173Z   retry-exempt-status-codes: 400,401,403,404,422
+2023-08-24T05:54:53.9755503Z ##[endgroup]
+2023-08-24T05:54:54.4988910Z TypeError: Cannot read properties of undefined (reading 'id')
+2023-08-24T05:54:54.5050728Z ##[error]Unhandled error: TypeError: Cannot read properties of undefined (reading 'id')
+2023-08-24T05:54:54.5059842Z     at eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/v6/dist/index.js:15143:16), <anonymous>:14:31)
+2023-08-24T05:54:54.5060501Z     at processTicksAndRejections (node:internal/process/task_queues:96:5)
+2023-08-24T05:54:54.5061173Z     at async main (/home/runner/work/_actions/actions/github-script/v6/dist/index.js:15236:20)
+2023-08-24T05:54:54.5519054Z Evaluate and set job outputs
+2023-08-24T05:54:54.5540417Z Cleaning up orphan processes

@@ -1,0 +1,245 @@
+2023-11-01T14:09:46.4862206Z Requested labels: ubuntu-latest
+2023-11-01T14:09:46.4862474Z Job defined at: hipages/php-fpm_exporter/.github/workflows/test_pr.yml@refs/heads/master
+2023-11-01T14:09:46.4862569Z Waiting for a runner to pick up this job...
+2023-11-01T14:09:47.6973886Z Job is waiting for a hosted runner to come online.
+2023-11-01T14:09:50.6246623Z Job is about to start running on the hosted runner: GitHub Actions 7 (hosted)
+2023-11-01T14:09:53.7697753Z Current runner version: '2.311.0'
+2023-11-01T14:09:53.7735184Z ##[group]Operating System
+2023-11-01T14:09:53.7736083Z Ubuntu
+2023-11-01T14:09:53.7736760Z 22.04.3
+2023-11-01T14:09:53.7737256Z LTS
+2023-11-01T14:09:53.7737695Z ##[endgroup]
+2023-11-01T14:09:53.7738547Z ##[group]Runner Image
+2023-11-01T14:09:53.7739273Z Image: ubuntu-22.04
+2023-11-01T14:09:53.7739887Z Version: 20231025.1.0
+2023-11-01T14:09:53.7741453Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231025.1/images/linux/Ubuntu2204-Readme.md
+2023-11-01T14:09:53.7743681Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231025.1
+2023-11-01T14:09:53.7745240Z ##[endgroup]
+2023-11-01T14:09:53.7746042Z ##[group]Runner Image Provisioner
+2023-11-01T14:09:53.7746741Z 2.0.312.1
+2023-11-01T14:09:53.7747279Z ##[endgroup]
+2023-11-01T14:09:53.7750607Z ##[group]GITHUB_TOKEN Permissions
+2023-11-01T14:09:53.7753570Z Actions: write
+2023-11-01T14:09:53.7754441Z Checks: write
+2023-11-01T14:09:53.7755530Z Contents: write
+2023-11-01T14:09:53.7756467Z Deployments: write
+2023-11-01T14:09:53.7757052Z Discussions: write
+2023-11-01T14:09:53.7757782Z Issues: write
+2023-11-01T14:09:53.7758293Z Metadata: read
+2023-11-01T14:09:53.7758870Z Packages: write
+2023-11-01T14:09:53.7759507Z Pages: write
+2023-11-01T14:09:53.7760260Z PullRequests: write
+2023-11-01T14:09:53.7760871Z RepositoryProjects: write
+2023-11-01T14:09:53.7761653Z SecurityEvents: write
+2023-11-01T14:09:53.7762334Z Statuses: write
+2023-11-01T14:09:53.7762883Z ##[endgroup]
+2023-11-01T14:09:53.7767898Z Secret source: Actions
+2023-11-01T14:09:53.7768844Z Prepare workflow directory
+2023-11-01T14:09:53.8760533Z Prepare all required actions
+2023-11-01T14:09:53.9000046Z Getting action download info
+2023-11-01T14:09:54.1035633Z Download action repository 'actions/setup-go@v4.1.0' (SHA:93397bea11091df50f3d7e59dc26a7711a8bcfbe)
+2023-11-01T14:09:54.5347853Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-01T14:09:54.5864687Z Download action repository 'sonarsource/sonarcloud-github-action@master' (SHA:5ee47de3c96f0c1c51b09d2ff1fec0cfeefcf67c)
+2023-11-01T14:09:54.9380511Z Complete job name: Test
+2023-11-01T14:09:55.0449589Z ##[group]Build container for action use: '/home/runner/work/_actions/sonarsource/sonarcloud-github-action/master/Dockerfile'.
+2023-11-01T14:09:55.0567999Z ##[command]/usr/bin/docker build -t 4c6353:6f922592419c4df0acc79ed62c0d44f6 -f "/home/runner/work/_actions/sonarsource/sonarcloud-github-action/master/Dockerfile" "/home/runner/work/_actions/sonarsource/sonarcloud-github-action/master"
+2023-11-01T14:09:55.7649805Z #0 building with "default" instance using docker driver
+2023-11-01T14:09:55.7651556Z 
+2023-11-01T14:09:55.7651797Z #1 [internal] load .dockerignore
+2023-11-01T14:09:55.7652608Z #1 transferring context: 2B done
+2023-11-01T14:09:55.7653530Z #1 DONE 0.0s
+2023-11-01T14:09:55.7654926Z 
+2023-11-01T14:09:55.7655844Z #2 [internal] load build definition from Dockerfile
+2023-11-01T14:09:55.7656790Z #2 transferring dockerfile: 1.05kB done
+2023-11-01T14:09:55.7657424Z #2 DONE 0.0s
+2023-11-01T14:09:55.7657654Z 
+2023-11-01T14:09:55.7661348Z #3 [auth] sonarsource/sonar-scanner-cli:pull token for registry-1.docker.io
+2023-11-01T14:09:55.7663052Z #3 DONE 0.0s
+2023-11-01T14:09:55.7663333Z 
+2023-11-01T14:09:55.7664135Z #4 [internal] load metadata for docker.io/sonarsource/sonar-scanner-cli:5.0
+2023-11-01T14:09:56.0363371Z #4 DONE 0.3s
+2023-11-01T14:09:56.0363700Z 
+2023-11-01T14:09:56.0363882Z #5 [internal] load build context
+2023-11-01T14:09:56.0364473Z #5 transferring context: 779B done
+2023-11-01T14:09:56.0365114Z #5 DONE 0.0s
+2023-11-01T14:09:56.0365369Z 
+2023-11-01T14:09:56.0369063Z #6 [1/4] FROM docker.io/sonarsource/sonar-scanner-cli:5.0@sha256:494ecc3b5b1ee1625bd377b3905c4284e4f0cc155cff397805a244dee1c7d575
+2023-11-01T14:09:56.0371789Z #6 resolve docker.io/sonarsource/sonar-scanner-cli:5.0@sha256:494ecc3b5b1ee1625bd377b3905c4284e4f0cc155cff397805a244dee1c7d575 done
+2023-11-01T14:09:56.0373939Z #6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+2023-11-01T14:09:56.0376171Z #6 sha256:494ecc3b5b1ee1625bd377b3905c4284e4f0cc155cff397805a244dee1c7d575 1.36kB / 1.36kB done
+2023-11-01T14:09:56.0377858Z #6 sha256:2f384fb1bbd5f033fa0b628efb5ef3d40b9cafaddb68b9ffdd8c3cacdc237199 5.05kB / 5.05kB done
+2023-11-01T14:09:56.0379417Z #6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.1s done
+2023-11-01T14:09:56.0381060Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 2.10MB / 120.23MB 0.1s
+2023-11-01T14:09:56.0382785Z #6 sha256:f78b288abc3129368f1ca8af0255e03b94975a50ce8fe3159301e36226f05e76 725B / 725B 0.1s done
+2023-11-01T14:09:56.1393994Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 14.68MB / 120.23MB 0.2s
+2023-11-01T14:09:56.3861967Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 27.26MB / 120.23MB 0.4s
+2023-11-01T14:09:56.5313106Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 47.19MB / 120.23MB 0.6s
+2023-11-01T14:09:56.6588410Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 61.87MB / 120.23MB 0.7s
+2023-11-01T14:09:56.8120830Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 72.35MB / 120.23MB 0.8s
+2023-11-01T14:09:56.9330000Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 93.32MB / 120.23MB 1.0s
+2023-11-01T14:09:57.0413842Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 111.15MB / 120.23MB 1.1s
+2023-11-01T14:09:57.1915548Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 120.23MB / 120.23MB 1.2s
+2023-11-01T14:09:57.5687797Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 120.23MB / 120.23MB 1.5s done
+2023-11-01T14:09:57.5689604Z #6 extracting sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 0.1s
+2023-11-01T14:10:02.8126826Z #6 extracting sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 5.2s
+2023-11-01T14:10:03.1020567Z #6 extracting sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 5.6s done
+2023-11-01T14:10:03.1021863Z #6 extracting sha256:f78b288abc3129368f1ca8af0255e03b94975a50ce8fe3159301e36226f05e76
+2023-11-01T14:10:03.2524982Z #6 extracting sha256:f78b288abc3129368f1ca8af0255e03b94975a50ce8fe3159301e36226f05e76 done
+2023-11-01T14:10:04.9064460Z #6 DONE 8.8s
+2023-11-01T14:10:04.9064870Z 
+2023-11-01T14:10:04.9065186Z #7 [2/4] WORKDIR /opt
+2023-11-01T14:10:04.9066357Z #7 DONE 0.0s
+2023-11-01T14:10:04.9066624Z 
+2023-11-01T14:10:04.9066843Z #8 [3/4] COPY entrypoint.sh /entrypoint.sh
+2023-11-01T14:10:04.9067374Z #8 DONE 0.0s
+2023-11-01T14:10:04.9067600Z 
+2023-11-01T14:10:04.9067788Z #9 [4/4] RUN chmod +x /entrypoint.sh
+2023-11-01T14:10:05.2077173Z #9 DONE 0.3s
+2023-11-01T14:10:05.2077466Z 
+2023-11-01T14:10:05.2077618Z #10 exporting to image
+2023-11-01T14:10:05.2077992Z #10 exporting layers
+2023-11-01T14:10:06.0620073Z #10 exporting layers 0.9s done
+2023-11-01T14:10:06.0624245Z #10 writing image sha256:2b1e1ba1056371e018fc41a78bb71cc7fafaa85a7b018663fd9399dfb20aa983 done
+2023-11-01T14:10:06.0625479Z #10 naming to docker.io/library/4c6353:6f922592419c4df0acc79ed62c0d44f6 done
+2023-11-01T14:10:06.0626215Z #10 DONE 0.9s
+2023-11-01T14:10:06.0641143Z ##[endgroup]
+2023-11-01T14:10:06.1392171Z ##[group]Run actions/setup-go@v4.1.0
+2023-11-01T14:10:06.1392716Z with:
+2023-11-01T14:10:06.1393042Z   go-version: 1.17
+2023-11-01T14:10:06.1393413Z   check-latest: false
+2023-11-01T14:10:06.1393970Z   token: ***
+2023-11-01T14:10:06.1394516Z   cache: true
+2023-11-01T14:10:06.1394958Z ##[endgroup]
+2023-11-01T14:10:06.5219994Z Setup go version spec 1.17
+2023-11-01T14:10:06.5306713Z Attempting to download 1.17...
+2023-11-01T14:10:06.8143890Z matching 1.17...
+2023-11-01T14:10:06.8172551Z Acquiring 1.17.13 from https://github.com/actions/go-versions/releases/download/1.17.13-2779743212/go-1.17.13-linux-x64.tar.gz
+2023-11-01T14:10:08.1283344Z Extracting Go...
+2023-11-01T14:10:08.1491818Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/52bcdc8e-20cf-4da6-a4ae-b82ac2143c64 -f /home/runner/work/_temp/88e84684-2acc-4923-bac1-d2c65c0d0d4d
+2023-11-01T14:10:11.7573956Z Successfully extracted go to /home/runner/work/_temp/52bcdc8e-20cf-4da6-a4ae-b82ac2143c64
+2023-11-01T14:10:11.7575458Z Adding to the cache ...
+2023-11-01T14:10:19.4394628Z Successfully cached go to /opt/hostedtoolcache/go/1.17.13/x64
+2023-11-01T14:10:19.4399914Z Added go to the path
+2023-11-01T14:10:19.4402267Z Successfully set up Go version 1.17
+2023-11-01T14:10:19.4720208Z [command]/opt/hostedtoolcache/go/1.17.13/x64/bin/go env GOMODCACHE
+2023-11-01T14:10:19.4780295Z [command]/opt/hostedtoolcache/go/1.17.13/x64/bin/go env GOCACHE
+2023-11-01T14:10:19.4836236Z /home/runner/go/pkg/mod
+2023-11-01T14:10:19.4854356Z /home/runner/.cache/go-build
+2023-11-01T14:10:19.4916274Z ##[warning]Restore cache failed: Dependencies file is not found in /home/runner/work/php-fpm_exporter/php-fpm_exporter. Supported file pattern: go.sum
+2023-11-01T14:10:19.5090354Z go version go1.17.13 linux/amd64
+2023-11-01T14:10:19.5090691Z 
+2023-11-01T14:10:19.5093793Z ##[group]go env
+2023-11-01T14:10:19.6032535Z GO111MODULE=""
+2023-11-01T14:10:19.6033325Z GOARCH="amd64"
+2023-11-01T14:10:19.6033964Z GOBIN=""
+2023-11-01T14:10:19.6081572Z GOCACHE="/home/runner/.cache/go-build"
+2023-11-01T14:10:19.6082135Z GOENV="/home/runner/.config/go/env"
+2023-11-01T14:10:19.6082577Z GOEXE=""
+2023-11-01T14:10:19.6083080Z GOEXPERIMENT=""
+2023-11-01T14:10:19.6083433Z GOFLAGS=""
+2023-11-01T14:10:19.6084001Z GOHOSTARCH="amd64"
+2023-11-01T14:10:19.6084379Z GOHOSTOS="linux"
+2023-11-01T14:10:19.6084742Z GOINSECURE=""
+2023-11-01T14:10:19.6085299Z GOMODCACHE="/home/runner/go/pkg/mod"
+2023-11-01T14:10:19.6085772Z GONOPROXY=""
+2023-11-01T14:10:19.6086106Z GONOSUMDB=""
+2023-11-01T14:10:19.6086433Z GOOS="linux"
+2023-11-01T14:10:19.6086768Z GOPATH="/home/runner/go"
+2023-11-01T14:10:19.6087172Z GOPRIVATE=""
+2023-11-01T14:10:19.6087647Z GOPROXY="https://proxy.golang.org,direct"
+2023-11-01T14:10:19.6088257Z GOROOT="/opt/hostedtoolcache/go/1.17.13/x64"
+2023-11-01T14:10:19.6088789Z GOSUMDB="sum.golang.org"
+2023-11-01T14:10:19.6089192Z GOTMPDIR=""
+2023-11-01T14:10:19.6089782Z GOTOOLDIR="/opt/hostedtoolcache/go/1.17.13/x64/pkg/tool/linux_amd64"
+2023-11-01T14:10:19.6090852Z GOVCS=""
+2023-11-01T14:10:19.6091681Z GOVERSION="go1.17.13"
+2023-11-01T14:10:19.6092121Z GCCGO="gccgo"
+2023-11-01T14:10:19.6092456Z AR="ar"
+2023-11-01T14:10:19.6092743Z CC="gcc"
+2023-11-01T14:10:19.6093053Z CXX="g++"
+2023-11-01T14:10:19.6093373Z CGO_ENABLED="1"
+2023-11-01T14:10:19.6093727Z GOMOD="/dev/null"
+2023-11-01T14:10:19.6094192Z CGO_CFLAGS="-g -O2"
+2023-11-01T14:10:19.6094757Z CGO_CPPFLAGS=""
+2023-11-01T14:10:19.6095357Z CGO_CXXFLAGS="-g -O2"
+2023-11-01T14:10:19.6096015Z CGO_FFLAGS="-g -O2"
+2023-11-01T14:10:19.6096408Z CGO_LDFLAGS="-g -O2"
+2023-11-01T14:10:19.6096843Z PKG_CONFIG="pkg-config"
+2023-11-01T14:10:19.6098053Z GOGCCFLAGS="-fPIC -m64 -pthread -fmessage-length=0 -fdebug-prefix-map=/tmp/go-build1078715313=/tmp/go-build -gno-record-gcc-switches"
+2023-11-01T14:10:19.6099001Z 
+2023-11-01T14:10:19.6099884Z ##[endgroup]
+2023-11-01T14:10:19.6602055Z ##[group]Run actions/checkout@v3
+2023-11-01T14:10:19.6602559Z with:
+2023-11-01T14:10:19.6602860Z   ref: refs/pull/329/merge
+2023-11-01T14:10:19.6603308Z   repository: hipages/php-fpm_exporter
+2023-11-01T14:10:19.6603948Z   token: ***
+2023-11-01T14:10:19.6604509Z   ssh-strict: true
+2023-11-01T14:10:19.6604946Z   persist-credentials: true
+2023-11-01T14:10:19.6605372Z   clean: true
+2023-11-01T14:10:19.6605760Z   sparse-checkout-cone-mode: true
+2023-11-01T14:10:19.6606247Z   fetch-depth: 1
+2023-11-01T14:10:19.6606601Z   fetch-tags: false
+2023-11-01T14:10:19.6607282Z   lfs: false
+2023-11-01T14:10:19.6607606Z   submodules: false
+2023-11-01T14:10:19.6607977Z   set-safe-directory: true
+2023-11-01T14:10:19.6608355Z ##[endgroup]
+2023-11-01T14:10:19.8146451Z Syncing repository: hipages/php-fpm_exporter
+2023-11-01T14:10:19.8154697Z ##[group]Getting Git version info
+2023-11-01T14:10:19.8157067Z Working directory is '/home/runner/work/php-fpm_exporter/php-fpm_exporter'
+2023-11-01T14:10:19.8217341Z [command]/usr/bin/git version
+2023-11-01T14:10:19.8278328Z git version 2.42.0
+2023-11-01T14:10:19.8319015Z ##[endgroup]
+2023-11-01T14:10:19.8353384Z Temporarily overriding HOME='/home/runner/work/_temp/edc3f915-ddba-498f-8e5b-75f4ed49cb56' before making global git config changes
+2023-11-01T14:10:19.8355488Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-01T14:10:19.8362390Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/php-fpm_exporter/php-fpm_exporter
+2023-11-01T14:10:19.8421699Z Deleting the contents of '/home/runner/work/php-fpm_exporter/php-fpm_exporter'
+2023-11-01T14:10:19.8428792Z ##[group]Initializing the repository
+2023-11-01T14:10:19.8436556Z [command]/usr/bin/git init /home/runner/work/php-fpm_exporter/php-fpm_exporter
+2023-11-01T14:10:19.8547125Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-01T14:10:19.8555195Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-01T14:10:19.8557251Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-01T14:10:19.8558253Z hint: 
+2023-11-01T14:10:19.8559682Z hint: 	git config --global init.defaultBranch <name>
+2023-11-01T14:10:19.8560543Z hint: 
+2023-11-01T14:10:19.8562046Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-01T14:10:19.8563443Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-01T14:10:19.8565304Z hint: 
+2023-11-01T14:10:19.8566369Z hint: 	git branch -m <name>
+2023-11-01T14:10:19.8571094Z Initialized empty Git repository in /home/runner/work/php-fpm_exporter/php-fpm_exporter/.git/
+2023-11-01T14:10:19.8591268Z [command]/usr/bin/git remote add origin https://github.com/hipages/php-fpm_exporter
+2023-11-01T14:10:19.8652046Z ##[endgroup]
+2023-11-01T14:10:19.8653402Z ##[group]Disabling automatic garbage collection
+2023-11-01T14:10:19.8659602Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-01T14:10:19.8703845Z ##[endgroup]
+2023-11-01T14:10:19.8706078Z ##[group]Setting up auth
+2023-11-01T14:10:19.8716981Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-01T14:10:19.8763243Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-01T14:10:19.9287074Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-01T14:10:19.9332187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-01T14:10:19.9668018Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-01T14:10:19.9722787Z ##[endgroup]
+2023-11-01T14:10:19.9724536Z ##[group]Fetching the repository
+2023-11-01T14:10:19.9737112Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/pull/329/merge:refs/remotes/pull/329/merge
+2023-11-01T14:10:20.2117452Z ##[error]fatal: couldn't find remote ref refs/pull/329/merge
+2023-11-01T14:10:20.2141008Z The process '/usr/bin/git' failed with exit code 128
+2023-11-01T14:10:20.2142146Z Waiting 15 seconds before trying again
+2023-11-01T14:10:35.2205453Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/pull/329/merge:refs/remotes/pull/329/merge
+2023-11-01T14:10:35.4369209Z ##[error]fatal: couldn't find remote ref refs/pull/329/merge
+2023-11-01T14:10:35.4419283Z The process '/usr/bin/git' failed with exit code 128
+2023-11-01T14:10:35.4420028Z Waiting 17 seconds before trying again
+2023-11-01T14:10:52.4480971Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/pull/329/merge:refs/remotes/pull/329/merge
+2023-11-01T14:10:52.6650295Z ##[error]fatal: couldn't find remote ref refs/pull/329/merge
+2023-11-01T14:10:52.6741225Z ##[error]The process '/usr/bin/git' failed with exit code 128
+2023-11-01T14:10:52.6953467Z Post job cleanup.
+2023-11-01T14:10:52.8220576Z [command]/usr/bin/git version
+2023-11-01T14:10:52.8284183Z git version 2.42.0
+2023-11-01T14:10:52.8371969Z Temporarily overriding HOME='/home/runner/work/_temp/7abfc087-95a0-4782-9f4d-52b972c87a07' before making global git config changes
+2023-11-01T14:10:52.8377238Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-01T14:10:52.8386934Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/php-fpm_exporter/php-fpm_exporter
+2023-11-01T14:10:52.8447305Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-01T14:10:52.8498307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-01T14:10:52.8835216Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-01T14:10:52.8871092Z http.https://github.com/.extraheader
+2023-11-01T14:10:52.8899227Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-01T14:10:52.8964349Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-01T14:10:52.9593225Z Cleaning up orphan processes

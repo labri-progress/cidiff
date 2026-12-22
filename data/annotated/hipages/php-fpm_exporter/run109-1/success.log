@@ -1,0 +1,650 @@
+2023-10-06T09:21:22.7964199Z Requested labels: ubuntu-latest
+2023-10-06T09:21:22.7964482Z Job defined at: hipages/php-fpm_exporter/.github/workflows/test_pr.yml@refs/heads/master
+2023-10-06T09:21:22.7964597Z Waiting for a runner to pick up this job...
+2023-10-06T09:21:24.3414475Z Job is waiting for a hosted runner to come online.
+2023-10-06T09:21:26.9974067Z Job is about to start running on the hosted runner: GitHub Actions 4 (hosted)
+2023-10-06T09:21:30.9208795Z Current runner version: '2.309.0'
+2023-10-06T09:21:30.9241682Z ##[group]Operating System
+2023-10-06T09:21:30.9242347Z Ubuntu
+2023-10-06T09:21:30.9242821Z 22.04.3
+2023-10-06T09:21:30.9243131Z LTS
+2023-10-06T09:21:30.9243416Z ##[endgroup]
+2023-10-06T09:21:30.9243780Z ##[group]Runner Image
+2023-10-06T09:21:30.9244163Z Image: ubuntu-22.04
+2023-10-06T09:21:30.9244653Z Version: 20231001.1.0
+2023-10-06T09:21:30.9245227Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231001.1/images/linux/Ubuntu2204-Readme.md
+2023-10-06T09:21:30.9245879Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231001.1
+2023-10-06T09:21:30.9246390Z ##[endgroup]
+2023-10-06T09:21:30.9246833Z ##[group]Runner Image Provisioner
+2023-10-06T09:21:30.9247217Z 2.0.310.1
+2023-10-06T09:21:30.9247496Z ##[endgroup]
+2023-10-06T09:21:30.9248612Z ##[group]GITHUB_TOKEN Permissions
+2023-10-06T09:21:30.9250583Z Actions: write
+2023-10-06T09:21:30.9250962Z Checks: write
+2023-10-06T09:21:30.9251497Z Contents: write
+2023-10-06T09:21:30.9252076Z Deployments: write
+2023-10-06T09:21:30.9252467Z Discussions: write
+2023-10-06T09:21:30.9252773Z Issues: write
+2023-10-06T09:21:30.9253122Z Metadata: read
+2023-10-06T09:21:30.9253531Z Packages: write
+2023-10-06T09:21:30.9253925Z Pages: write
+2023-10-06T09:21:30.9254246Z PullRequests: write
+2023-10-06T09:21:30.9254639Z RepositoryProjects: write
+2023-10-06T09:21:30.9255037Z SecurityEvents: write
+2023-10-06T09:21:30.9255475Z Statuses: write
+2023-10-06T09:21:30.9255790Z ##[endgroup]
+2023-10-06T09:21:30.9259423Z Secret source: Actions
+2023-10-06T09:21:30.9259964Z Prepare workflow directory
+2023-10-06T09:21:31.0013947Z Prepare all required actions
+2023-10-06T09:21:31.0211470Z Getting action download info
+2023-10-06T09:21:31.2426402Z Download action repository 'actions/setup-go@v4.1.0' (SHA:93397bea11091df50f3d7e59dc26a7711a8bcfbe)
+2023-10-06T09:21:31.6311121Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-10-06T09:21:31.8440996Z Download action repository 'sonarsource/sonarcloud-github-action@master' (SHA:5ee47de3c96f0c1c51b09d2ff1fec0cfeefcf67c)
+2023-10-06T09:21:32.1713704Z Complete job name: Test
+2023-10-06T09:21:32.2373933Z ##[group]Build container for action use: '/home/runner/work/_actions/sonarsource/sonarcloud-github-action/master/Dockerfile'.
+2023-10-06T09:21:32.2450173Z ##[command]/usr/bin/docker build -t 94351b:a71e545f1b7147bc9eb724e406b49bc4 -f "/home/runner/work/_actions/sonarsource/sonarcloud-github-action/master/Dockerfile" "/home/runner/work/_actions/sonarsource/sonarcloud-github-action/master"
+2023-10-06T09:21:32.8552280Z #0 building with "default" instance using docker driver
+2023-10-06T09:21:32.8606779Z 
+2023-10-06T09:21:32.8607062Z #1 [internal] load .dockerignore
+2023-10-06T09:21:32.8607429Z #1 transferring context: 2B done
+2023-10-06T09:21:32.8607714Z #1 DONE 0.0s
+2023-10-06T09:21:32.8608059Z 
+2023-10-06T09:21:32.8737530Z #2 [internal] load build definition from Dockerfile
+2023-10-06T09:21:32.8786471Z #2 transferring dockerfile: 1.05kB done
+2023-10-06T09:21:32.8787174Z #2 DONE 0.0s
+2023-10-06T09:21:32.8787565Z 
+2023-10-06T09:21:32.8787964Z #3 [auth] sonarsource/sonar-scanner-cli:pull token for registry-1.docker.io
+2023-10-06T09:21:32.8788337Z #3 DONE 0.0s
+2023-10-06T09:21:32.8788494Z 
+2023-10-06T09:21:32.8788750Z #4 [internal] load metadata for docker.io/sonarsource/sonar-scanner-cli:5.0
+2023-10-06T09:21:33.1713087Z #4 DONE 0.3s
+2023-10-06T09:21:33.1724198Z 
+2023-10-06T09:21:33.1727331Z #5 [internal] load build context
+2023-10-06T09:21:33.1740481Z #5 transferring context: 779B done
+2023-10-06T09:21:33.1741051Z #5 DONE 0.0s
+2023-10-06T09:21:33.1741407Z 
+2023-10-06T09:21:33.1741975Z #6 [1/4] FROM docker.io/sonarsource/sonar-scanner-cli:5.0@sha256:494ecc3b5b1ee1625bd377b3905c4284e4f0cc155cff397805a244dee1c7d575
+2023-10-06T09:21:33.1742600Z #6 resolve docker.io/sonarsource/sonar-scanner-cli:5.0@sha256:494ecc3b5b1ee1625bd377b3905c4284e4f0cc155cff397805a244dee1c7d575 done
+2023-10-06T09:21:33.1743449Z #6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+2023-10-06T09:21:33.1744636Z #6 sha256:494ecc3b5b1ee1625bd377b3905c4284e4f0cc155cff397805a244dee1c7d575 1.36kB / 1.36kB done
+2023-10-06T09:21:33.1745653Z #6 sha256:2f384fb1bbd5f033fa0b628efb5ef3d40b9cafaddb68b9ffdd8c3cacdc237199 5.05kB / 5.05kB done
+2023-10-06T09:21:33.1746465Z #6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.0s done
+2023-10-06T09:21:33.1750123Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 9.44MB / 120.23MB 0.1s
+2023-10-06T09:21:33.3073360Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 25.17MB / 120.23MB 0.2s
+2023-10-06T09:21:33.3075210Z #6 sha256:f78b288abc3129368f1ca8af0255e03b94975a50ce8fe3159301e36226f05e76 725B / 725B 0.1s done
+2023-10-06T09:21:33.4394173Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 63.96MB / 120.23MB 0.4s
+2023-10-06T09:21:33.5355810Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 82.84MB / 120.23MB 0.5s
+2023-10-06T09:21:33.6391416Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 101.71MB / 120.23MB 0.6s
+2023-10-06T09:21:33.7896865Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 120.23MB / 120.23MB 0.7s
+2023-10-06T09:21:34.0735669Z #6 extracting sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69
+2023-10-06T09:21:34.1832751Z #6 sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 120.23MB / 120.23MB 1.0s done
+2023-10-06T09:21:37.9004058Z #6 extracting sha256:3cd77fb28e46506d94f16a51e25be8ad38190bea9bdfeab42914de7ade169c69 3.8s done
+2023-10-06T09:21:39.5540140Z #6 extracting sha256:f78b288abc3129368f1ca8af0255e03b94975a50ce8fe3159301e36226f05e76 done
+2023-10-06T09:21:39.7054798Z #6 DONE 6.5s
+2023-10-06T09:21:39.7055015Z 
+2023-10-06T09:21:39.7055148Z #7 [2/4] WORKDIR /opt
+2023-10-06T09:21:39.7055386Z #7 DONE 0.0s
+2023-10-06T09:21:39.7055523Z 
+2023-10-06T09:21:39.7055685Z #8 [3/4] COPY entrypoint.sh /entrypoint.sh
+2023-10-06T09:21:39.7055975Z #8 DONE 0.0s
+2023-10-06T09:21:39.7056097Z 
+2023-10-06T09:21:39.7056644Z #9 [4/4] RUN chmod +x /entrypoint.sh
+2023-10-06T09:21:40.0056326Z #9 DONE 0.3s
+2023-10-06T09:21:40.0056533Z 
+2023-10-06T09:21:40.0056837Z #10 exporting to image
+2023-10-06T09:21:40.0057192Z #10 exporting layers
+2023-10-06T09:21:40.3465095Z #10 exporting layers 0.4s done
+2023-10-06T09:21:40.3473650Z #10 writing image sha256:2ccdfc00b94695ff16d44710afb231ec8a936430be949de30f66454db473f74b done
+2023-10-06T09:21:40.3474833Z #10 naming to docker.io/library/94351b:a71e545f1b7147bc9eb724e406b49bc4 done
+2023-10-06T09:21:40.3480542Z #10 DONE 0.4s
+2023-10-06T09:21:40.3494635Z ##[endgroup]
+2023-10-06T09:21:40.3922248Z ##[group]Run actions/setup-go@v4.1.0
+2023-10-06T09:21:40.3922561Z with:
+2023-10-06T09:21:40.3922783Z   go-version: 1.17
+2023-10-06T09:21:40.3923068Z   check-latest: false
+2023-10-06T09:21:40.3923491Z   token: ***
+2023-10-06T09:21:40.3923721Z   cache: true
+2023-10-06T09:21:40.3923958Z ##[endgroup]
+2023-10-06T09:21:40.6894884Z Setup go version spec 1.17
+2023-10-06T09:21:40.6928066Z Attempting to download 1.17...
+2023-10-06T09:21:40.9811646Z matching 1.17...
+2023-10-06T09:21:40.9887371Z Acquiring 1.17.13 from https://github.com/actions/go-versions/releases/download/1.17.13-2779743212/go-1.17.13-linux-x64.tar.gz
+2023-10-06T09:21:41.8862253Z Extracting Go...
+2023-10-06T09:21:41.9012092Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/64522def-16e6-41a7-a814-548f626a8790 -f /home/runner/work/_temp/eed13b48-7682-4a57-b599-12db2defb0d5
+2023-10-06T09:21:44.7882827Z Successfully extracted go to /home/runner/work/_temp/64522def-16e6-41a7-a814-548f626a8790
+2023-10-06T09:21:44.7883612Z Adding to the cache ...
+2023-10-06T09:21:49.2295745Z Successfully cached go to /opt/hostedtoolcache/go/1.17.13/x64
+2023-10-06T09:21:49.2303737Z Added go to the path
+2023-10-06T09:21:49.2305486Z Successfully set up Go version 1.17
+2023-10-06T09:21:49.2556955Z [command]/opt/hostedtoolcache/go/1.17.13/x64/bin/go env GOMODCACHE
+2023-10-06T09:21:49.2609572Z [command]/opt/hostedtoolcache/go/1.17.13/x64/bin/go env GOCACHE
+2023-10-06T09:21:49.2655350Z /home/runner/go/pkg/mod
+2023-10-06T09:21:49.2681805Z /home/runner/.cache/go-build
+2023-10-06T09:21:49.2725094Z ##[warning]Restore cache failed: Dependencies file is not found in /home/runner/work/php-fpm_exporter/php-fpm_exporter. Supported file pattern: go.sum
+2023-10-06T09:21:49.2866303Z go version go1.17.13 linux/amd64
+2023-10-06T09:21:49.2866516Z 
+2023-10-06T09:21:49.2867910Z ##[group]go env
+2023-10-06T09:21:49.3619009Z GO111MODULE=""
+2023-10-06T09:21:49.3619651Z GOARCH="amd64"
+2023-10-06T09:21:49.3620045Z GOBIN=""
+2023-10-06T09:21:49.3620700Z GOCACHE="/home/runner/.cache/go-build"
+2023-10-06T09:21:49.3694081Z GOENV="/home/runner/.config/go/env"
+2023-10-06T09:21:49.3695403Z GOEXE=""
+2023-10-06T09:21:49.3695836Z GOEXPERIMENT=""
+2023-10-06T09:21:49.3696524Z GOFLAGS=""
+2023-10-06T09:21:49.3696810Z GOHOSTARCH="amd64"
+2023-10-06T09:21:49.3697081Z GOHOSTOS="linux"
+2023-10-06T09:21:49.3697314Z GOINSECURE=""
+2023-10-06T09:21:49.3697618Z GOMODCACHE="/home/runner/go/pkg/mod"
+2023-10-06T09:21:49.3697896Z GONOPROXY=""
+2023-10-06T09:21:49.3698121Z GONOSUMDB=""
+2023-10-06T09:21:49.3698326Z GOOS="linux"
+2023-10-06T09:21:49.3698567Z GOPATH="/home/runner/go"
+2023-10-06T09:21:49.3698813Z GOPRIVATE=""
+2023-10-06T09:21:49.3699147Z GOPROXY="https://proxy.golang.org,direct"
+2023-10-06T09:21:49.3699505Z GOROOT="/opt/hostedtoolcache/go/1.17.13/x64"
+2023-10-06T09:21:49.3699789Z GOSUMDB="sum.golang.org"
+2023-10-06T09:21:49.3700030Z GOTMPDIR=""
+2023-10-06T09:21:49.3700362Z GOTOOLDIR="/opt/hostedtoolcache/go/1.17.13/x64/pkg/tool/linux_amd64"
+2023-10-06T09:21:49.3700676Z GOVCS=""
+2023-10-06T09:21:49.3700889Z GOVERSION="go1.17.13"
+2023-10-06T09:21:49.3701122Z GCCGO="gccgo"
+2023-10-06T09:21:49.3701331Z AR="ar"
+2023-10-06T09:21:49.3701518Z CC="gcc"
+2023-10-06T09:21:49.3701719Z CXX="g++"
+2023-10-06T09:21:49.3701933Z CGO_ENABLED="1"
+2023-10-06T09:21:49.3702167Z GOMOD="/dev/null"
+2023-10-06T09:21:49.3702552Z CGO_CFLAGS="-g -O2"
+2023-10-06T09:21:49.3702795Z CGO_CPPFLAGS=""
+2023-10-06T09:21:49.3703071Z CGO_CXXFLAGS="-g -O2"
+2023-10-06T09:21:49.3703349Z CGO_FFLAGS="-g -O2"
+2023-10-06T09:21:49.3703608Z CGO_LDFLAGS="-g -O2"
+2023-10-06T09:21:49.3703903Z PKG_CONFIG="pkg-config"
+2023-10-06T09:21:49.3704529Z GOGCCFLAGS="-fPIC -m64 -pthread -fmessage-length=0 -fdebug-prefix-map=/tmp/go-build1284239604=/tmp/go-build -gno-record-gcc-switches"
+2023-10-06T09:21:49.3704861Z 
+2023-10-06T09:21:49.3705461Z ##[endgroup]
+2023-10-06T09:21:49.4035396Z ##[group]Run actions/checkout@v3
+2023-10-06T09:21:49.4035686Z with:
+2023-10-06T09:21:49.4035984Z   ref: refs/pull/328/merge
+2023-10-06T09:21:49.4036444Z   repository: hipages/php-fpm_exporter
+2023-10-06T09:21:49.4036949Z   token: ***
+2023-10-06T09:21:49.4037193Z   ssh-strict: true
+2023-10-06T09:21:49.4037517Z   persist-credentials: true
+2023-10-06T09:21:49.4038069Z   clean: true
+2023-10-06T09:21:49.4038478Z   sparse-checkout-cone-mode: true
+2023-10-06T09:21:49.4038782Z   fetch-depth: 1
+2023-10-06T09:21:49.4039083Z   fetch-tags: false
+2023-10-06T09:21:49.4039390Z   lfs: false
+2023-10-06T09:21:49.4039631Z   submodules: false
+2023-10-06T09:21:49.4040057Z   set-safe-directory: true
+2023-10-06T09:21:49.4040369Z ##[endgroup]
+2023-10-06T09:21:49.5114724Z Syncing repository: hipages/php-fpm_exporter
+2023-10-06T09:21:49.5118160Z ##[group]Getting Git version info
+2023-10-06T09:21:49.5119105Z Working directory is '/home/runner/work/php-fpm_exporter/php-fpm_exporter'
+2023-10-06T09:21:49.5158880Z [command]/usr/bin/git version
+2023-10-06T09:21:49.5205308Z git version 2.42.0
+2023-10-06T09:21:49.5233056Z ##[endgroup]
+2023-10-06T09:21:49.5250391Z Temporarily overriding HOME='/home/runner/work/_temp/dad533b3-0fdf-42b8-97a7-b99ec4743f5f' before making global git config changes
+2023-10-06T09:21:49.5254076Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-06T09:21:49.5262330Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/php-fpm_exporter/php-fpm_exporter
+2023-10-06T09:21:49.5316979Z Deleting the contents of '/home/runner/work/php-fpm_exporter/php-fpm_exporter'
+2023-10-06T09:21:49.5321755Z ##[group]Initializing the repository
+2023-10-06T09:21:49.5326234Z [command]/usr/bin/git init /home/runner/work/php-fpm_exporter/php-fpm_exporter
+2023-10-06T09:21:49.5429917Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-10-06T09:21:49.5431006Z hint: is subject to change. To configure the initial branch name to use in all
+2023-10-06T09:21:49.5431546Z hint: of your new repositories, which will suppress this warning, call:
+2023-10-06T09:21:49.5432089Z hint: 
+2023-10-06T09:21:49.5432831Z hint: 	git config --global init.defaultBranch <name>
+2023-10-06T09:21:49.5433249Z hint: 
+2023-10-06T09:21:49.5433698Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-10-06T09:21:49.5434316Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-10-06T09:21:49.5434806Z hint: 
+2023-10-06T09:21:49.5435169Z hint: 	git branch -m <name>
+2023-10-06T09:21:49.5444668Z Initialized empty Git repository in /home/runner/work/php-fpm_exporter/php-fpm_exporter/.git/
+2023-10-06T09:21:49.5458876Z [command]/usr/bin/git remote add origin https://github.com/hipages/php-fpm_exporter
+2023-10-06T09:21:49.5505354Z ##[endgroup]
+2023-10-06T09:21:49.5506381Z ##[group]Disabling automatic garbage collection
+2023-10-06T09:21:49.5510966Z [command]/usr/bin/git config --local gc.auto 0
+2023-10-06T09:21:49.5551696Z ##[endgroup]
+2023-10-06T09:21:49.5552378Z ##[group]Setting up auth
+2023-10-06T09:21:49.5558678Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-06T09:21:49.5618367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-06T09:21:49.6022817Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-06T09:21:49.6052243Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-06T09:21:49.6315935Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-10-06T09:21:49.6360714Z ##[endgroup]
+2023-10-06T09:21:49.6361676Z ##[group]Fetching the repository
+2023-10-06T09:21:49.6371031Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/pull/328/merge:refs/remotes/pull/328/merge
+2023-10-06T09:21:49.9652919Z remote: Enumerating objects: 46, done.        
+2023-10-06T09:21:49.9656483Z remote: Counting objects:   2% (1/46)        
+2023-10-06T09:21:49.9658004Z remote: Counting objects:   4% (2/46)        
+2023-10-06T09:21:49.9658746Z remote: Counting objects:   6% (3/46)        
+2023-10-06T09:21:49.9659326Z remote: Counting objects:   8% (4/46)        
+2023-10-06T09:21:49.9659873Z remote: Counting objects:  10% (5/46)        
+2023-10-06T09:21:49.9660515Z remote: Counting objects:  13% (6/46)        
+2023-10-06T09:21:49.9661675Z remote: Counting objects:  15% (7/46)        
+2023-10-06T09:21:49.9662298Z remote: Counting objects:  17% (8/46)        
+2023-10-06T09:21:49.9663313Z remote: Counting objects:  19% (9/46)        
+2023-10-06T09:21:49.9663959Z remote: Counting objects:  21% (10/46)        
+2023-10-06T09:21:49.9665186Z remote: Counting objects:  23% (11/46)        
+2023-10-06T09:21:49.9665813Z remote: Counting objects:  26% (12/46)        
+2023-10-06T09:21:49.9666898Z remote: Counting objects:  28% (13/46)        
+2023-10-06T09:21:49.9667479Z remote: Counting objects:  30% (14/46)        
+2023-10-06T09:21:49.9668669Z remote: Counting objects:  32% (15/46)        
+2023-10-06T09:21:49.9669357Z remote: Counting objects:  34% (16/46)        
+2023-10-06T09:21:49.9671169Z remote: Counting objects:  36% (17/46)        
+2023-10-06T09:21:49.9671610Z remote: Counting objects:  39% (18/46)        
+2023-10-06T09:21:49.9671950Z remote: Counting objects:  41% (19/46)        
+2023-10-06T09:21:49.9672449Z remote: Counting objects:  43% (20/46)        
+2023-10-06T09:21:49.9672839Z remote: Counting objects:  45% (21/46)        
+2023-10-06T09:21:49.9673246Z remote: Counting objects:  47% (22/46)        
+2023-10-06T09:21:49.9673586Z remote: Counting objects:  50% (23/46)        
+2023-10-06T09:21:49.9674037Z remote: Counting objects:  52% (24/46)        
+2023-10-06T09:21:49.9674420Z remote: Counting objects:  54% (25/46)        
+2023-10-06T09:21:49.9674819Z remote: Counting objects:  56% (26/46)        
+2023-10-06T09:21:49.9675154Z remote: Counting objects:  58% (27/46)        
+2023-10-06T09:21:49.9675539Z remote: Counting objects:  60% (28/46)        
+2023-10-06T09:21:49.9676002Z remote: Counting objects:  63% (29/46)        
+2023-10-06T09:21:49.9678695Z remote: Counting objects:  65% (30/46)        
+2023-10-06T09:21:49.9679108Z remote: Counting objects:  67% (31/46)        
+2023-10-06T09:21:49.9679447Z remote: Counting objects:  69% (32/46)        
+2023-10-06T09:21:49.9679947Z remote: Counting objects:  71% (33/46)        
+2023-10-06T09:21:49.9680350Z remote: Counting objects:  73% (34/46)        
+2023-10-06T09:21:49.9833094Z remote: Counting objects:  76% (35/46)        
+2023-10-06T09:21:49.9834048Z remote: Counting objects:  78% (36/46)        
+2023-10-06T09:21:49.9834388Z remote: Counting objects:  80% (37/46)        
+2023-10-06T09:21:49.9834733Z remote: Counting objects:  82% (38/46)        
+2023-10-06T09:21:49.9835033Z remote: Counting objects:  84% (39/46)        
+2023-10-06T09:21:49.9836929Z remote: Counting objects:  86% (40/46)        
+2023-10-06T09:21:49.9837282Z remote: Counting objects:  89% (41/46)        
+2023-10-06T09:21:49.9837591Z remote: Counting objects:  91% (42/46)        
+2023-10-06T09:21:49.9838074Z remote: Counting objects:  93% (43/46)        
+2023-10-06T09:21:49.9838385Z remote: Counting objects:  95% (44/46)        
+2023-10-06T09:21:49.9838692Z remote: Counting objects:  97% (45/46)        
+2023-10-06T09:21:49.9838999Z remote: Counting objects: 100% (46/46)        
+2023-10-06T09:21:49.9839320Z remote: Counting objects: 100% (46/46), done.        
+2023-10-06T09:21:49.9839655Z remote: Compressing objects:   2% (1/46)        
+2023-10-06T09:21:49.9839985Z remote: Compressing objects:   4% (2/46)        
+2023-10-06T09:21:49.9840310Z remote: Compressing objects:   6% (3/46)        
+2023-10-06T09:21:49.9840960Z remote: Compressing objects:   8% (4/46)        
+2023-10-06T09:21:49.9899918Z remote: Compressing objects:  10% (5/46)        
+2023-10-06T09:21:49.9900276Z remote: Compressing objects:  13% (6/46)        
+2023-10-06T09:21:49.9900765Z remote: Compressing objects:  15% (7/46)        
+2023-10-06T09:21:49.9901104Z remote: Compressing objects:  17% (8/46)        
+2023-10-06T09:21:49.9901466Z remote: Compressing objects:  19% (9/46)        
+2023-10-06T09:21:49.9901817Z remote: Compressing objects:  21% (10/46)        
+2023-10-06T09:21:49.9902139Z remote: Compressing objects:  23% (11/46)        
+2023-10-06T09:21:49.9902468Z remote: Compressing objects:  26% (12/46)        
+2023-10-06T09:21:49.9902801Z remote: Compressing objects:  28% (13/46)        
+2023-10-06T09:21:49.9903129Z remote: Compressing objects:  30% (14/46)        
+2023-10-06T09:21:49.9903446Z remote: Compressing objects:  32% (15/46)        
+2023-10-06T09:21:49.9903770Z remote: Compressing objects:  34% (16/46)        
+2023-10-06T09:21:49.9904110Z remote: Compressing objects:  36% (17/46)        
+2023-10-06T09:21:49.9904434Z remote: Compressing objects:  39% (18/46)        
+2023-10-06T09:21:49.9904759Z remote: Compressing objects:  41% (19/46)        
+2023-10-06T09:21:49.9905073Z remote: Compressing objects:  43% (20/46)        
+2023-10-06T09:21:49.9905397Z remote: Compressing objects:  45% (21/46)        
+2023-10-06T09:21:49.9905719Z remote: Compressing objects:  47% (22/46)        
+2023-10-06T09:21:49.9906278Z remote: Compressing objects:  50% (23/46)        
+2023-10-06T09:21:49.9906591Z remote: Compressing objects:  52% (24/46)        
+2023-10-06T09:21:49.9906912Z remote: Compressing objects:  54% (25/46)        
+2023-10-06T09:21:49.9907235Z remote: Compressing objects:  56% (26/46)        
+2023-10-06T09:21:49.9907601Z remote: Compressing objects:  58% (27/46)        
+2023-10-06T09:21:49.9907914Z remote: Compressing objects:  60% (28/46)        
+2023-10-06T09:21:49.9908238Z remote: Compressing objects:  63% (29/46)        
+2023-10-06T09:21:49.9908568Z remote: Compressing objects:  65% (30/46)        
+2023-10-06T09:21:49.9908894Z remote: Compressing objects:  67% (31/46)        
+2023-10-06T09:21:49.9909205Z remote: Compressing objects:  69% (32/46)        
+2023-10-06T09:21:49.9909527Z remote: Compressing objects:  71% (33/46)        
+2023-10-06T09:21:49.9909848Z remote: Compressing objects:  73% (34/46)        
+2023-10-06T09:21:49.9910171Z remote: Compressing objects:  76% (35/46)        
+2023-10-06T09:21:49.9910488Z remote: Compressing objects:  78% (36/46)        
+2023-10-06T09:21:49.9910808Z remote: Compressing objects:  80% (37/46)        
+2023-10-06T09:21:49.9911134Z remote: Compressing objects:  82% (38/46)        
+2023-10-06T09:21:49.9911457Z remote: Compressing objects:  84% (39/46)        
+2023-10-06T09:21:49.9911780Z remote: Compressing objects:  86% (40/46)        
+2023-10-06T09:21:49.9912092Z remote: Compressing objects:  89% (41/46)        
+2023-10-06T09:21:49.9912415Z remote: Compressing objects:  91% (42/46)        
+2023-10-06T09:21:49.9912746Z remote: Compressing objects:  93% (43/46)        
+2023-10-06T09:21:49.9913067Z remote: Compressing objects:  95% (44/46)        
+2023-10-06T09:21:49.9913378Z remote: Compressing objects:  97% (45/46)        
+2023-10-06T09:21:49.9913701Z remote: Compressing objects: 100% (46/46)        
+2023-10-06T09:21:49.9914041Z remote: Compressing objects: 100% (46/46), done.        
+2023-10-06T09:21:49.9914698Z remote: Total 46 (delta 5), reused 11 (delta 0), pack-reused 0        
+2023-10-06T09:21:49.9991232Z From https://github.com/hipages/php-fpm_exporter
+2023-10-06T09:21:49.9992001Z  * [new ref]         refs/pull/328/merge -> pull/328/merge
+2023-10-06T09:21:50.0020254Z ##[endgroup]
+2023-10-06T09:21:50.0020859Z ##[group]Determining the checkout info
+2023-10-06T09:21:50.0022379Z ##[endgroup]
+2023-10-06T09:21:50.0022981Z ##[group]Checking out the ref
+2023-10-06T09:21:50.0027591Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/328/merge
+2023-10-06T09:21:50.0117269Z Note: switching to 'refs/remotes/pull/328/merge'.
+2023-10-06T09:21:50.0117621Z 
+2023-10-06T09:21:50.0118252Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-10-06T09:21:50.0118720Z changes and commit them, and you can discard any commits you make in this
+2023-10-06T09:21:50.0119838Z state without impacting any branches by switching back to a branch.
+2023-10-06T09:21:50.0120318Z 
+2023-10-06T09:21:50.0121156Z If you want to create a new branch to retain commits you create, you may
+2023-10-06T09:21:50.0121937Z do so (now or later) by using -c with the switch command. Example:
+2023-10-06T09:21:50.0122743Z 
+2023-10-06T09:21:50.0123127Z   git switch -c <new-branch-name>
+2023-10-06T09:21:50.0123316Z 
+2023-10-06T09:21:50.0123537Z Or undo this operation with:
+2023-10-06T09:21:50.0123709Z 
+2023-10-06T09:21:50.0123820Z   git switch -
+2023-10-06T09:21:50.0123961Z 
+2023-10-06T09:21:50.0124274Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-10-06T09:21:50.0124595Z 
+2023-10-06T09:21:50.0125072Z HEAD is now at 3fdd9cf Merge 0e1c5156ab1ecbec00977bc1a13944e44df3cba0 into 0e795eb61152bd64fc9a10b760e50daca05b5fe1
+2023-10-06T09:21:50.0130438Z ##[endgroup]
+2023-10-06T09:21:50.0181358Z [command]/usr/bin/git log -1 --format='%H'
+2023-10-06T09:21:50.0214606Z '3fdd9cf3e6cec8a6f39420c4bb5cc0d68028022f'
+2023-10-06T09:21:50.0377029Z ##[group]Run go test -coverprofile cover.out ./...
+2023-10-06T09:21:50.0377453Z [36;1mgo test -coverprofile cover.out ./...[0m
+2023-10-06T09:21:50.0434963Z shell: /usr/bin/bash -e {0}
+2023-10-06T09:21:50.0435235Z ##[endgroup]
+2023-10-06T09:21:54.1213750Z go: downloading github.com/davecgh/go-spew v1.1.1
+2023-10-06T09:21:54.1227348Z go: downloading github.com/gosuri/uitable v0.0.4
+2023-10-06T09:21:54.1289172Z go: downloading github.com/mitchellh/go-homedir v1.1.0
+2023-10-06T09:21:54.1323058Z go: downloading github.com/prometheus/client_golang v1.17.0
+2023-10-06T09:21:54.1695456Z go: downloading github.com/sirupsen/logrus v1.9.3
+2023-10-06T09:21:54.1710288Z go: downloading github.com/kanocz/fcgi_client v0.0.0-20210113082628-fff85c8adfb7
+2023-10-06T09:21:54.1835856Z go: downloading github.com/stretchr/testify v1.8.4
+2023-10-06T09:21:54.2015159Z go: downloading github.com/spf13/cobra v1.7.0
+2023-10-06T09:21:54.2203593Z go: downloading github.com/spf13/viper v1.16.0
+2023-10-06T09:21:54.2392128Z go: downloading github.com/fatih/color v1.13.0
+2023-10-06T09:21:54.2450014Z go: downloading github.com/prometheus/client_model v0.4.1-0.20230718164431-9a2bf3000d16
+2023-10-06T09:21:54.2522412Z go: downloading github.com/prometheus/common v0.44.0
+2023-10-06T09:21:54.2559633Z go: downloading github.com/beorn7/perks v1.0.1
+2023-10-06T09:21:54.2632945Z go: downloading github.com/cespare/xxhash/v2 v2.2.0
+2023-10-06T09:21:54.2727651Z go: downloading github.com/cespare/xxhash v1.1.0
+2023-10-06T09:21:54.2788740Z go: downloading github.com/prometheus/procfs v0.11.1
+2023-10-06T09:21:54.2791851Z go: downloading google.golang.org/protobuf v1.31.0
+2023-10-06T09:21:54.4502186Z go: downloading golang.org/x/sys v0.11.0
+2023-10-06T09:21:54.4515761Z go: downloading github.com/pmezard/go-difflib v1.0.0
+2023-10-06T09:21:54.4561209Z go: downloading gopkg.in/yaml.v3 v3.0.1
+2023-10-06T09:21:54.4740535Z go: downloading github.com/spf13/pflag v1.0.5
+2023-10-06T09:21:54.4977583Z go: downloading github.com/fsnotify/fsnotify v1.6.0
+2023-10-06T09:21:54.5088296Z go: downloading github.com/mitchellh/mapstructure v1.5.0
+2023-10-06T09:21:54.5153739Z go: downloading github.com/spf13/afero v1.9.5
+2023-10-06T09:21:54.5369457Z go: downloading github.com/spf13/cast v1.5.1
+2023-10-06T09:21:54.5416205Z go: downloading github.com/spf13/jwalterweatherman v1.1.0
+2023-10-06T09:21:54.5461988Z go: downloading github.com/mattn/go-runewidth v0.0.8
+2023-10-06T09:21:54.5509995Z go: downloading github.com/mattn/go-colorable v0.1.12
+2023-10-06T09:21:54.5565821Z go: downloading github.com/mattn/go-isatty v0.0.16
+2023-10-06T09:21:54.5719895Z go: downloading github.com/matttproud/golang_protobuf_extensions v1.0.4
+2023-10-06T09:21:54.5808495Z go: downloading golang.org/x/text v0.9.0
+2023-10-06T09:21:55.2296371Z go: downloading github.com/subosito/gotenv v1.4.2
+2023-10-06T09:21:55.2297232Z go: downloading github.com/hashicorp/hcl v1.0.0
+2023-10-06T09:21:55.2556152Z go: downloading gopkg.in/ini.v1 v1.67.0
+2023-10-06T09:21:55.2581617Z go: downloading github.com/magiconair/properties v1.8.7
+2023-10-06T09:21:55.2681774Z go: downloading github.com/pelletier/go-toml/v2 v2.0.8
+2023-10-06T09:21:55.2727126Z go: downloading github.com/golang/protobuf v1.5.3
+2023-10-06T09:22:08.8066431Z ?   	github.com/hipages/php-fpm_exporter	[no test files]
+2023-10-06T09:22:08.8067191Z ?   	github.com/hipages/php-fpm_exporter/cmd	[no test files]
+2023-10-06T09:22:08.8956852Z ok  	github.com/hipages/php-fpm_exporter/phpfpm	0.005s	coverage: 24.5% of statements
+2023-10-06T09:22:08.9319464Z ##[group]Run sonarsource/sonarcloud-github-action@master
+2023-10-06T09:22:08.9319786Z with:
+2023-10-06T09:22:08.9320011Z   projectBaseDir: .
+2023-10-06T09:22:08.9320231Z env:
+2023-10-06T09:22:08.9320631Z   GITHUB_TOKEN: ***
+2023-10-06T09:22:08.9320934Z   SONAR_TOKEN: ***
+2023-10-06T09:22:08.9321154Z ##[endgroup]
+2023-10-06T09:22:08.9590049Z ##[command]/usr/bin/docker run --name ba71e545f1b7147bc9eb724e406b49bc4_90211e --label 94351b --workdir /github/workspace --rm -e "GITHUB_TOKEN" -e "SONAR_TOKEN" -e "INPUT_ARGS" -e "INPUT_PROJECTBASEDIR" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/php-fpm_exporter/php-fpm_exporter":"/github/workspace" 94351b:a71e545f1b7147bc9eb724e406b49bc4
+2023-10-06T09:22:09.9737552Z INFO: Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+2023-10-06T09:22:09.9747454Z INFO: Project root configuration file: /github/workspace/sonar-project.properties
+2023-10-06T09:22:10.0040654Z INFO: SonarScanner 5.0.1.3006
+2023-10-06T09:22:10.0046618Z INFO: Java 17.0.8 Alpine (64-bit)
+2023-10-06T09:22:10.0046985Z INFO: Linux 6.2.0-1012-azure amd64
+2023-10-06T09:22:10.2579707Z INFO: User cache: /opt/sonar-scanner/.sonar/cache
+2023-10-06T09:22:12.0808572Z INFO: Analyzing on SonarCloud
+2023-10-06T09:22:12.0810775Z INFO: Default locale: "en_US", source code encoding: "UTF-8" (analysis is platform dependent)
+2023-10-06T09:22:12.5992869Z INFO: Load global settings
+2023-10-06T09:22:12.8509533Z INFO: Load global settings (done) | time=254ms
+2023-10-06T09:22:12.8553689Z INFO: Server id: 1BD809FA-AWHW8ct9-T_TB3XqouNu
+2023-10-06T09:22:12.8655408Z INFO: User cache: /opt/sonar-scanner/.sonar/cache
+2023-10-06T09:22:12.8792667Z INFO: Loading required plugins
+2023-10-06T09:22:12.8800016Z INFO: Load plugins index
+2023-10-06T09:22:13.0369248Z INFO: Load plugins index (done) | time=157ms
+2023-10-06T09:22:13.0375662Z INFO: Load/download plugins
+2023-10-06T09:22:14.6975585Z INFO: Load/download plugins (done) | time=1659ms
+2023-10-06T09:22:15.1697864Z INFO: Loaded core extensions: developer-scanner
+2023-10-06T09:22:15.6197476Z INFO: Found an active CI vendor: 'Github Actions'
+2023-10-06T09:22:15.6287466Z INFO: Load project settings for component key: 'hipages_php-fpm_exporter'
+2023-10-06T09:22:15.7681638Z INFO: Load project settings for component key: 'hipages_php-fpm_exporter' (done) | time=139ms
+2023-10-06T09:22:15.7749226Z INFO: Process project properties
+2023-10-06T09:22:15.7821206Z INFO: Execute project builders
+2023-10-06T09:22:15.7838756Z INFO: Execute project builders (done) | time=2ms
+2023-10-06T09:22:15.7864782Z INFO: Project key: hipages_php-fpm_exporter
+2023-10-06T09:22:15.7869785Z INFO: Base dir: /github/workspace
+2023-10-06T09:22:15.7874432Z INFO: Working dir: /github/workspace/.scannerwork
+2023-10-06T09:22:15.8603281Z INFO: Load project branches
+2023-10-06T09:22:16.0857998Z INFO: Load project branches (done) | time=226ms
+2023-10-06T09:22:16.0892938Z INFO: Check ALM binding of project 'hipages_php-fpm_exporter'
+2023-10-06T09:22:16.2783601Z INFO: Detected project binding: BOUND
+2023-10-06T09:22:16.2791291Z INFO: Check ALM binding of project 'hipages_php-fpm_exporter' (done) | time=191ms
+2023-10-06T09:22:16.2816107Z INFO: Load project pull requests
+2023-10-06T09:22:16.4125095Z INFO: Load project pull requests (done) | time=130ms
+2023-10-06T09:22:16.4156161Z INFO: Load branch configuration
+2023-10-06T09:22:16.4170616Z INFO: Github event: pull_request_target
+2023-10-06T09:22:16.4181960Z INFO: Load branch configuration (done) | time=2ms
+2023-10-06T09:22:16.4246021Z INFO: Load quality profiles
+2023-10-06T09:22:16.6636974Z INFO: Load quality profiles (done) | time=239ms
+2023-10-06T09:22:16.6724517Z INFO: Load active rules
+2023-10-06T09:22:24.9904119Z INFO: Load active rules (done) | time=8317ms
+2023-10-06T09:22:25.1580467Z INFO: Organization key: hipages
+2023-10-06T09:22:25.1792978Z INFO: Load project repositories
+2023-10-06T09:22:25.3440403Z INFO: Load project repositories (done) | time=165ms
+2023-10-06T09:22:25.3662708Z INFO: Indexing files...
+2023-10-06T09:22:25.3663048Z INFO: Project configuration:
+2023-10-06T09:22:25.3670608Z INFO:   Excluded sources: **/build-wrapper-dump.json, **/*_test.go, **/vendor/**, **/testdata/*, **/*_test.go
+2023-10-06T09:22:25.3671402Z INFO:   Included tests: **/*_test.go
+2023-10-06T09:22:25.3672085Z INFO:   Excluded tests: **/vendor/**
+2023-10-06T09:22:25.5169515Z INFO: 23 files indexed
+2023-10-06T09:22:25.5174296Z INFO: 24 files ignored because of inclusion/exclusion patterns
+2023-10-06T09:22:25.5177923Z INFO: 1 file ignored because of scm ignore settings
+2023-10-06T09:22:25.6527532Z INFO: Loading plugins for detected languages
+2023-10-06T09:22:25.6536286Z INFO: Load/download plugins
+2023-10-06T09:22:25.7303513Z INFO: Load/download plugins (done) | time=76ms
+2023-10-06T09:22:25.7846430Z INFO: Quality profile for go: Sonar way
+2023-10-06T09:22:25.7848277Z INFO: Quality profile for json: Sonar way
+2023-10-06T09:22:25.7849925Z INFO: Quality profile for yaml: Sonar way
+2023-10-06T09:22:25.7852169Z INFO: ------------- Run sensors on module hipages_php-fpm_exporter
+2023-10-06T09:22:25.9028448Z INFO: Load metrics repository
+2023-10-06T09:22:26.0373506Z INFO: Load metrics repository (done) | time=134ms
+2023-10-06T09:22:26.0452036Z INFO: Sensor cache enabled
+2023-10-06T09:22:26.0480037Z INFO: Load sensor cache
+2023-10-06T09:22:26.3471766Z INFO: Load sensor cache (404) | time=299ms
+2023-10-06T09:22:28.6385124Z INFO: Sensor IaC CloudFormation Sensor [iac]
+2023-10-06T09:22:28.6955922Z INFO: 0 source files to be analyzed
+2023-10-06T09:22:28.7012806Z INFO: 0/0 source files have been analyzed
+2023-10-06T09:22:28.7016388Z INFO: Sensor IaC CloudFormation Sensor [iac] (done) | time=64ms
+2023-10-06T09:22:28.7022137Z INFO: Sensor IaC Kubernetes Sensor [iac]
+2023-10-06T09:22:28.7096961Z INFO: 0 source files to be analyzed
+2023-10-06T09:22:28.7100363Z INFO: 0/0 source files have been analyzed
+2023-10-06T09:22:28.7103477Z INFO: Sensor IaC Kubernetes Sensor [iac] (done) | time=8ms
+2023-10-06T09:22:28.7108463Z INFO: Sensor IaC AzureResourceManager Sensor [iac]
+2023-10-06T09:22:28.7139213Z INFO: 0 source files to be analyzed
+2023-10-06T09:22:28.8508160Z INFO: 0/0 source files have been analyzed
+2023-10-06T09:22:28.8508648Z INFO: Sensor IaC AzureResourceManager Sensor [iac] (done) | time=140ms
+2023-10-06T09:22:28.8509088Z INFO: Sensor C# Project Type Information [csharp]
+2023-10-06T09:22:28.8526176Z INFO: Sensor C# Project Type Information [csharp] (done) | time=2ms
+2023-10-06T09:22:28.8533030Z INFO: Sensor C# Analysis Log [csharp]
+2023-10-06T09:22:28.8666274Z INFO: Sensor C# Analysis Log [csharp] (done) | time=14ms
+2023-10-06T09:22:28.8673005Z INFO: Sensor C# Properties [csharp]
+2023-10-06T09:22:28.8678854Z INFO: Sensor C# Properties [csharp] (done) | time=1ms
+2023-10-06T09:22:28.8688425Z INFO: Sensor TextAndSecretsSensor [text]
+2023-10-06T09:22:29.2966334Z INFO: 14 source files to be analyzed
+2023-10-06T09:22:29.8650852Z INFO: 14/14 source files have been analyzed
+2023-10-06T09:22:29.8658376Z INFO: Sensor TextAndSecretsSensor [text] (done) | time=997ms
+2023-10-06T09:22:29.8662689Z INFO: Sensor VB.NET Project Type Information [vbnet]
+2023-10-06T09:22:29.8674032Z INFO: Sensor VB.NET Project Type Information [vbnet] (done) | time=1ms
+2023-10-06T09:22:29.8678821Z INFO: Sensor VB.NET Analysis Log [vbnet]
+2023-10-06T09:22:29.8807715Z INFO: Sensor VB.NET Analysis Log [vbnet] (done) | time=13ms
+2023-10-06T09:22:29.8812456Z INFO: Sensor VB.NET Properties [vbnet]
+2023-10-06T09:22:29.8816221Z INFO: Sensor VB.NET Properties [vbnet] (done) | time=1ms
+2023-10-06T09:22:29.8820880Z INFO: Sensor JaCoCo XML Report Importer [jacoco]
+2023-10-06T09:22:29.8833610Z INFO: 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+2023-10-06T09:22:29.8841267Z INFO: No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+2023-10-06T09:22:29.8843959Z INFO: Sensor JaCoCo XML Report Importer [jacoco] (done) | time=3ms
+2023-10-06T09:22:29.8848494Z INFO: Sensor Code Quality and Security for Go [go]
+2023-10-06T09:22:29.8964544Z INFO: 7 source files to be analyzed
+2023-10-06T09:22:30.2650653Z INFO: 7/7 source files have been analyzed
+2023-10-06T09:22:30.2654030Z INFO: Sensor Code Quality and Security for Go [go] (done) | time=381ms
+2023-10-06T09:22:30.2662166Z INFO: Sensor Go Cover sensor for Go coverage [go]
+2023-10-06T09:22:30.2672807Z INFO: Load coverage report from '/github/workspace/cover.out'
+2023-10-06T09:22:30.2852839Z INFO: Sensor Go Cover sensor for Go coverage [go] (done) | time=19ms
+2023-10-06T09:22:30.2858042Z INFO: Sensor JavaScript inside YAML analysis [javascript]
+2023-10-06T09:22:30.2912269Z INFO: No input files found for analysis
+2023-10-06T09:22:30.2918334Z INFO: Hit the cache for 0 out of 0
+2023-10-06T09:22:30.2931439Z INFO: Miss the cache for 0 out of 0
+2023-10-06T09:22:30.2935099Z INFO: Sensor JavaScript inside YAML analysis [javascript] (done) | time=8ms
+2023-10-06T09:22:30.2943377Z INFO: Sensor CSS Rules [javascript]
+2023-10-06T09:22:30.2948183Z INFO: No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
+2023-10-06T09:22:30.2950773Z INFO: Sensor CSS Rules [javascript] (done) | time=0ms
+2023-10-06T09:22:30.2955435Z INFO: Sensor ThymeLeaf template sensor [securityjavafrontend]
+2023-10-06T09:22:30.2962549Z INFO: Sensor ThymeLeaf template sensor [securityjavafrontend] (done) | time=0ms
+2023-10-06T09:22:30.2971619Z INFO: Sensor IaC Docker Sensor [iac]
+2023-10-06T09:22:30.3068980Z INFO: 0 source files to be analyzed
+2023-10-06T09:22:30.3364310Z INFO: 0/0 source files have been analyzed
+2023-10-06T09:22:30.3366719Z INFO: Sensor IaC Docker Sensor [iac] (done) | time=40ms
+2023-10-06T09:22:30.3375352Z INFO: Sensor Serverless configuration file sensor [security]
+2023-10-06T09:22:30.3384382Z INFO: 0 Serverless function entries were found in the project
+2023-10-06T09:22:30.3418563Z INFO: 0 Serverless function handlers were kept as entrypoints
+2023-10-06T09:22:30.3425415Z INFO: Sensor Serverless configuration file sensor [security] (done) | time=5ms
+2023-10-06T09:22:30.3429774Z INFO: Sensor AWS SAM template file sensor [security]
+2023-10-06T09:22:30.3512068Z INFO: Sensor AWS SAM template file sensor [security] (done) | time=8ms
+2023-10-06T09:22:30.3547558Z INFO: Sensor AWS SAM Inline template file sensor [security]
+2023-10-06T09:22:30.3578922Z INFO: Sensor AWS SAM Inline template file sensor [security] (done) | time=3ms
+2023-10-06T09:22:30.3587173Z INFO: Sensor javabugs [dbd]
+2023-10-06T09:22:30.3604603Z INFO: Reading IR files from: /github/workspace/.scannerwork/ir/java
+2023-10-06T09:22:30.3608259Z INFO: No IR files have been included for analysis.
+2023-10-06T09:22:30.3610235Z INFO: Sensor javabugs [dbd] (done) | time=2ms
+2023-10-06T09:22:30.3613970Z INFO: Sensor pythonbugs [dbd]
+2023-10-06T09:22:30.3621524Z INFO: Reading IR files from: /github/workspace/.scannerwork/ir/python
+2023-10-06T09:22:30.3623034Z INFO: No IR files have been included for analysis.
+2023-10-06T09:22:30.3626432Z INFO: Sensor pythonbugs [dbd] (done) | time=1ms
+2023-10-06T09:22:30.3629759Z INFO: Sensor JavaSecuritySensor [security]
+2023-10-06T09:22:30.3660186Z INFO: Enabled taint analysis rules: S2076, S2078, S2083, S2091, S2631, S3649, S5131, S5135, S5144, S5145, S5146, S5147, S5334, S5883, S6096, S6173, S6287, S6350, S6384, S6390, S6398, S6399, S6547, S6549
+2023-10-06T09:22:30.3674288Z INFO: Load type hierarchy and UCFGs: Starting
+2023-10-06T09:22:30.3675886Z INFO: Load type hierarchy: Starting
+2023-10-06T09:22:30.3678388Z INFO: Reading type hierarchy from: /github/workspace/.scannerwork/ucfg2/java
+2023-10-06T09:22:30.3680757Z INFO: Read 0 type definitions
+2023-10-06T09:22:30.3701285Z INFO: Load type hierarchy: Time spent was 00:00:00.002
+2023-10-06T09:22:30.3702980Z INFO: Load UCFGs: Starting
+2023-10-06T09:22:30.3706806Z INFO: Load UCFGs: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3712719Z INFO: Load type hierarchy and UCFGs: Time spent was 00:00:00.004
+2023-10-06T09:22:30.3714198Z INFO: No UCFGs have been included for analysis.
+2023-10-06T09:22:30.3726839Z INFO: java security sensor: Time spent was 00:00:00.007
+2023-10-06T09:22:30.3808707Z INFO: Sensor JavaSecuritySensor [security] (done) | time=18ms
+2023-10-06T09:22:30.3815473Z INFO: Sensor CSharpSecuritySensor [security]
+2023-10-06T09:22:30.3820892Z INFO: Enabled taint analysis rules: S2076, S2078, S2083, S2091, S2631, S3649, S5131, S5135, S5144, S5145, S5146, S5334, S5883, S6096, S6173, S6287, S6350, S6639, S6641
+2023-10-06T09:22:30.3822332Z INFO: Load type hierarchy and UCFGs: Starting
+2023-10-06T09:22:30.3824069Z INFO: Load type hierarchy: Starting
+2023-10-06T09:22:30.3826408Z INFO: Reading type hierarchy from: /github/workspace/ucfg_cs2
+2023-10-06T09:22:30.3828314Z INFO: Read 0 type definitions
+2023-10-06T09:22:30.3843752Z INFO: Load type hierarchy: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3845074Z INFO: Load UCFGs: Starting
+2023-10-06T09:22:30.3847805Z INFO: Load UCFGs: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3850290Z INFO: Load type hierarchy and UCFGs: Time spent was 00:00:00.002
+2023-10-06T09:22:30.3851852Z INFO: No UCFGs have been included for analysis.
+2023-10-06T09:22:30.3854217Z INFO: csharp security sensor: Time spent was 00:00:00.003
+2023-10-06T09:22:30.3858309Z INFO: Sensor CSharpSecuritySensor [security] (done) | time=4ms
+2023-10-06T09:22:30.3861831Z INFO: Sensor PhpSecuritySensor [security]
+2023-10-06T09:22:30.3874508Z INFO: Enabled taint analysis rules: S2076, S2078, S2083, S2091, S2631, S3649, S5131, S5135, S5144, S5145, S5146, S5334, S5335, S5883, S6173, S6287, S6350
+2023-10-06T09:22:30.3875885Z INFO: Load type hierarchy and UCFGs: Starting
+2023-10-06T09:22:30.3877545Z INFO: Load type hierarchy: Starting
+2023-10-06T09:22:30.3881395Z INFO: Reading type hierarchy from: /github/workspace/.scannerwork/ucfg2/php
+2023-10-06T09:22:30.3882981Z INFO: Read 0 type definitions
+2023-10-06T09:22:30.3885941Z INFO: Load type hierarchy: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3887468Z INFO: Load UCFGs: Starting
+2023-10-06T09:22:30.3892801Z INFO: Load UCFGs: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3895165Z INFO: Load type hierarchy and UCFGs: Time spent was 00:00:00.001
+2023-10-06T09:22:30.3896802Z INFO: No UCFGs have been included for analysis.
+2023-10-06T09:22:30.3899189Z INFO: php security sensor: Time spent was 00:00:00.002
+2023-10-06T09:22:30.3903311Z INFO: Sensor PhpSecuritySensor [security] (done) | time=5ms
+2023-10-06T09:22:30.3906616Z INFO: Sensor PythonSecuritySensor [security]
+2023-10-06T09:22:30.3909605Z INFO: Enabled taint analysis rules: S2076, S2078, S2083, S2091, S2631, S3649, S5131, S5135, S5144, S5145, S5146, S5147, S5334, S5496, S6287, S6350
+2023-10-06T09:22:30.3911315Z INFO: Load type hierarchy and UCFGs: Starting
+2023-10-06T09:22:30.3912850Z INFO: Load type hierarchy: Starting
+2023-10-06T09:22:30.3915320Z INFO: Reading type hierarchy from: /github/workspace/.scannerwork/ucfg2/python
+2023-10-06T09:22:30.3959152Z INFO: Read 0 type definitions
+2023-10-06T09:22:30.3959522Z INFO: Load type hierarchy: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3959841Z INFO: Load UCFGs: Starting
+2023-10-06T09:22:30.3960159Z INFO: Load UCFGs: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3960533Z INFO: Load type hierarchy and UCFGs: Time spent was 00:00:00.001
+2023-10-06T09:22:30.3960911Z INFO: No UCFGs have been included for analysis.
+2023-10-06T09:22:30.3961279Z INFO: python security sensor: Time spent was 00:00:00.002
+2023-10-06T09:22:30.3961670Z INFO: Sensor PythonSecuritySensor [security] (done) | time=3ms
+2023-10-06T09:22:30.3962309Z INFO: Sensor JsSecuritySensor [security]
+2023-10-06T09:22:30.3962757Z INFO: Enabled taint analysis rules: S5696, S5883, S6105, S5146, S5144, S5334, S2076, S6287, S6350, S5147, S6096, S5131, S3649, S2083, S2631
+2023-10-06T09:22:30.3963169Z INFO: Load type hierarchy and UCFGs: Starting
+2023-10-06T09:22:30.3963483Z INFO: Load type hierarchy: Starting
+2023-10-06T09:22:30.3964540Z INFO: Reading type hierarchy from: /github/workspace/.scannerwork/ucfg2/js
+2023-10-06T09:22:30.3964902Z INFO: Read 0 type definitions
+2023-10-06T09:22:30.3965236Z INFO: Load type hierarchy: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3965554Z INFO: Load UCFGs: Starting
+2023-10-06T09:22:30.3965855Z INFO: Load UCFGs: Time spent was 00:00:00.000
+2023-10-06T09:22:30.3966231Z INFO: Load type hierarchy and UCFGs: Time spent was 00:00:00.001
+2023-10-06T09:22:30.3967196Z INFO: No UCFGs have been included for analysis.
+2023-10-06T09:22:30.3970399Z INFO: js security sensor: Time spent was 00:00:00.002
+2023-10-06T09:22:30.3974036Z INFO: Sensor JsSecuritySensor [security] (done) | time=4ms
+2023-10-06T09:22:30.4009699Z INFO: ------------- Run sensors on project
+2023-10-06T09:22:30.4457108Z INFO: Sensor Analysis Warnings import [csharp]
+2023-10-06T09:22:30.4465729Z INFO: Sensor Analysis Warnings import [csharp] (done) | time=1ms
+2023-10-06T09:22:30.4469747Z INFO: Sensor Zero Coverage Sensor
+2023-10-06T09:22:30.4549815Z INFO: Sensor Zero Coverage Sensor (done) | time=8ms
+2023-10-06T09:22:30.4573433Z INFO: SCM Publisher SCM provider for this project is: git
+2023-10-06T09:22:30.4583888Z INFO: SCM Publisher 14 source files to be analyzed
+2023-10-06T09:22:30.4605819Z WARN: Shallow clone detected, no blame information will be provided. You can convert to non-shallow with 'git fetch --unshallow'.
+2023-10-06T09:22:30.4638450Z INFO: SCM Publisher 0/14 source files have been analyzed (done) | time=5ms
+2023-10-06T09:22:30.4640447Z WARN: Missing blame information for the following files:
+2023-10-06T09:22:30.4642447Z WARN:   * cmd/server.go
+2023-10-06T09:22:30.4644369Z WARN:   * test/docker-compose-local.yml
+2023-10-06T09:22:30.4645885Z WARN:   * test/docker-compose.yml
+2023-10-06T09:22:30.4647710Z WARN:   * test/docker-compose-e2e.yml
+2023-10-06T09:22:30.4649142Z WARN:   * test/prometheus.yml
+2023-10-06T09:22:30.4650877Z WARN:   * renovate.json
+2023-10-06T09:22:30.4652415Z WARN:   * phpfpm/exporter.go
+2023-10-06T09:22:30.4654156Z WARN:   * cmd/version.go
+2023-10-06T09:22:30.4655944Z WARN:   * grafana/kubernetes-php-fpm.json
+2023-10-06T09:22:30.4657522Z WARN:   * phpfpm/phpfpm.go
+2023-10-06T09:22:30.4659078Z WARN:   * cmd/root.go
+2023-10-06T09:22:30.4660802Z WARN:   * cmd/get.go
+2023-10-06T09:22:30.4665757Z WARN:   * main.go
+2023-10-06T09:22:30.4667698Z WARN:   * phpfpm/phpfpm_test.go
+2023-10-06T09:22:30.4669406Z WARN: This may lead to missing/broken features in SonarCloud
+2023-10-06T09:22:30.4747545Z INFO: CPD Executor Calculating CPD for 7 files
+2023-10-06T09:22:30.4834676Z INFO: CPD Executor CPD calculation finished (done) | time=9ms
+2023-10-06T09:22:30.6651282Z INFO: Analysis report generated in 180ms, dir size=373 KB
+2023-10-06T09:22:30.7180283Z INFO: Analysis report compressed in 52ms, zip size=78 KB
+2023-10-06T09:22:31.0606149Z INFO: Analysis report uploaded in 333ms
+2023-10-06T09:22:31.0652231Z INFO: ANALYSIS SUCCESSFUL, you can find the results at: https://sonarcloud.io/dashboard?id=hipages_php-fpm_exporter
+2023-10-06T09:22:31.0652936Z INFO: Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+2023-10-06T09:22:31.0653667Z INFO: More about the report processing at https://sonarcloud.io/api/ce/task?id=AYsES6-xSYTTyIg9DPvd
+2023-10-06T09:22:31.0720040Z INFO: Analysis total time: 15.902 s
+2023-10-06T09:22:31.0785362Z INFO: ------------------------------------------------------------------------
+2023-10-06T09:22:31.0787960Z INFO: EXECUTION SUCCESS
+2023-10-06T09:22:31.0789953Z INFO: ------------------------------------------------------------------------
+2023-10-06T09:22:31.0793235Z INFO: Total time: 21.108s
+2023-10-06T09:22:31.1566805Z INFO: Final Memory: 35M/120M
+2023-10-06T09:22:31.1567764Z INFO: ------------------------------------------------------------------------
+2023-10-06T09:22:31.7539142Z Post job cleanup.
+2023-10-06T09:22:31.8602463Z [command]/usr/bin/git version
+2023-10-06T09:22:31.8653449Z git version 2.42.0
+2023-10-06T09:22:31.8696145Z Temporarily overriding HOME='/home/runner/work/_temp/8ce93c3d-10d5-4b62-a9c0-31b9a790a636' before making global git config changes
+2023-10-06T09:22:31.8696961Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-06T09:22:31.8702468Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/php-fpm_exporter/php-fpm_exporter
+2023-10-06T09:22:31.8745297Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-06T09:22:31.8784243Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-06T09:22:31.9037280Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-06T09:22:31.9069726Z http.https://github.com/.extraheader
+2023-10-06T09:22:31.9082798Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-10-06T09:22:31.9121154Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-06T09:22:31.9458370Z Post job cleanup.
+2023-10-06T09:22:32.1041038Z [command]/opt/hostedtoolcache/go/1.17.13/x64/bin/go env GOMODCACHE
+2023-10-06T09:22:32.1104143Z [command]/opt/hostedtoolcache/go/1.17.13/x64/bin/go env GOCACHE
+2023-10-06T09:22:32.1140562Z /home/runner/go/pkg/mod
+2023-10-06T09:22:32.1182813Z /home/runner/.cache/go-build
+2023-10-06T09:22:32.1191163Z Primary key was not generated. Please check the log messages above for more errors or information
+2023-10-06T09:22:32.1445519Z Cleaning up orphan processes

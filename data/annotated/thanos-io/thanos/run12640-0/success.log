@@ -1,0 +1,737 @@
+2023-11-11T00:33:20.5983433Z Requested labels: ubuntu-latest
+2023-11-11T00:33:20.5983739Z Job defined at: thanos-io/thanos/.github/workflows/docs.yaml@refs/pull/6886/merge
+2023-11-11T00:33:20.5983906Z Waiting for a runner to pick up this job...
+2023-11-11T00:33:21.2886696Z Job is waiting for a hosted runner to come online.
+2023-11-11T00:33:24.7816389Z Job is about to start running on the hosted runner: GitHub Actions 106 (hosted)
+2023-11-11T00:33:27.6494379Z Current runner version: '2.311.0'
+2023-11-11T00:33:27.6526811Z ##[group]Operating System
+2023-11-11T00:33:27.6527634Z Ubuntu
+2023-11-11T00:33:27.6528045Z 22.04.3
+2023-11-11T00:33:27.6528586Z LTS
+2023-11-11T00:33:27.6529033Z ##[endgroup]
+2023-11-11T00:33:27.6529489Z ##[group]Runner Image
+2023-11-11T00:33:27.6530159Z Image: ubuntu-22.04
+2023-11-11T00:33:27.6530700Z Version: 20231030.2.0
+2023-11-11T00:33:27.6531947Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231030.2/images/linux/Ubuntu2204-Readme.md
+2023-11-11T00:33:27.6533945Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231030.2
+2023-11-11T00:33:27.6535095Z ##[endgroup]
+2023-11-11T00:33:27.6535582Z ##[group]Runner Image Provisioner
+2023-11-11T00:33:27.6536307Z 2.0.312.1
+2023-11-11T00:33:27.6536883Z ##[endgroup]
+2023-11-11T00:33:27.6539591Z ##[group]GITHUB_TOKEN Permissions
+2023-11-11T00:33:27.6541809Z Actions: read
+2023-11-11T00:33:27.6542363Z Checks: read
+2023-11-11T00:33:27.6543329Z Contents: read
+2023-11-11T00:33:27.6543945Z Deployments: read
+2023-11-11T00:33:27.6544541Z Discussions: read
+2023-11-11T00:33:27.6545070Z Issues: read
+2023-11-11T00:33:27.6545516Z Metadata: read
+2023-11-11T00:33:27.6546102Z Packages: read
+2023-11-11T00:33:27.6546613Z Pages: read
+2023-11-11T00:33:27.6547058Z PullRequests: read
+2023-11-11T00:33:27.6547679Z RepositoryProjects: read
+2023-11-11T00:33:27.6548303Z SecurityEvents: read
+2023-11-11T00:33:27.6548811Z Statuses: read
+2023-11-11T00:33:27.6549391Z ##[endgroup]
+2023-11-11T00:33:27.6553526Z Secret source: None
+2023-11-11T00:33:27.6554213Z Prepare workflow directory
+2023-11-11T00:33:27.7428108Z Prepare all required actions
+2023-11-11T00:33:27.7619096Z Getting action download info
+2023-11-11T00:33:28.1067779Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-11T00:33:28.2677586Z Download action repository 'actions/setup-go@v3' (SHA:6edd4406fa81c3da01a34fa6f6343087c207a568)
+2023-11-11T00:33:28.9013143Z Download action repository 'actions/cache@v3' (SHA:704facf57e6136b1bc63b828d79edcd491f0ee84)
+2023-11-11T00:33:29.1436660Z Complete job name: Documentation check
+2023-11-11T00:33:29.2431277Z ##[group]Run actions/checkout@v3
+2023-11-11T00:33:29.2431866Z with:
+2023-11-11T00:33:29.2432221Z   repository: thanos-io/thanos
+2023-11-11T00:33:29.2433204Z   token: ***
+2023-11-11T00:33:29.2433588Z   ssh-strict: true
+2023-11-11T00:33:29.2434007Z   persist-credentials: true
+2023-11-11T00:33:29.2434470Z   clean: true
+2023-11-11T00:33:29.2434889Z   sparse-checkout-cone-mode: true
+2023-11-11T00:33:29.2435414Z   fetch-depth: 1
+2023-11-11T00:33:29.2435780Z   fetch-tags: false
+2023-11-11T00:33:29.2436173Z   lfs: false
+2023-11-11T00:33:29.2436534Z   submodules: false
+2023-11-11T00:33:29.2436950Z   set-safe-directory: true
+2023-11-11T00:33:29.2437397Z env:
+2023-11-11T00:33:29.2437719Z   GOBIN: /tmp/.bin
+2023-11-11T00:33:29.2438094Z ##[endgroup]
+2023-11-11T00:33:29.5321981Z Syncing repository: thanos-io/thanos
+2023-11-11T00:33:29.5324424Z ##[group]Getting Git version info
+2023-11-11T00:33:29.5325323Z Working directory is '/home/runner/work/thanos/thanos'
+2023-11-11T00:33:29.5326454Z [command]/usr/bin/git version
+2023-11-11T00:33:29.5388219Z git version 2.42.0
+2023-11-11T00:33:29.5416649Z ##[endgroup]
+2023-11-11T00:33:29.5442254Z Temporarily overriding HOME='/home/runner/work/_temp/3ca3147f-2497-47cf-a6f5-198fdd93d0cd' before making global git config changes
+2023-11-11T00:33:29.5444431Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-11T00:33:29.5448356Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/thanos/thanos
+2023-11-11T00:33:29.5495543Z Deleting the contents of '/home/runner/work/thanos/thanos'
+2023-11-11T00:33:29.5500280Z ##[group]Initializing the repository
+2023-11-11T00:33:29.5504141Z [command]/usr/bin/git init /home/runner/work/thanos/thanos
+2023-11-11T00:33:29.5655373Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-11T00:33:29.5657322Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-11T00:33:29.5659167Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-11T00:33:29.5660199Z hint: 
+2023-11-11T00:33:29.5661207Z hint: 	git config --global init.defaultBranch <name>
+2023-11-11T00:33:29.5662026Z hint: 
+2023-11-11T00:33:29.5663135Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-11T00:33:29.5664562Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-11T00:33:29.5666284Z hint: 
+2023-11-11T00:33:29.5667088Z hint: 	git branch -m <name>
+2023-11-11T00:33:29.5672316Z Initialized empty Git repository in /home/runner/work/thanos/thanos/.git/
+2023-11-11T00:33:29.5682923Z [command]/usr/bin/git remote add origin https://github.com/thanos-io/thanos
+2023-11-11T00:33:29.5753172Z ##[endgroup]
+2023-11-11T00:33:29.5754255Z ##[group]Disabling automatic garbage collection
+2023-11-11T00:33:29.5755251Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-11T00:33:29.5779605Z ##[endgroup]
+2023-11-11T00:33:29.5780441Z ##[group]Setting up auth
+2023-11-11T00:33:29.5786869Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-11T00:33:29.5874890Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-11T00:33:29.6291102Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-11T00:33:29.6295112Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-11T00:33:29.6624984Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-11T00:33:29.6674162Z ##[endgroup]
+2023-11-11T00:33:29.6675207Z ##[group]Fetching the repository
+2023-11-11T00:33:29.6677770Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +2fb24a84b84511771a23943fbd46cfe7e56e5346:refs/remotes/pull/6886/merge
+2023-11-11T00:33:30.0487756Z remote: Enumerating objects: 1288, done.        
+2023-11-11T00:33:30.0488633Z remote: Counting objects:   0% (1/1288)        
+2023-11-11T00:33:30.0489444Z remote: Counting objects:   1% (13/1288)        
+2023-11-11T00:33:30.0490350Z remote: Counting objects:   2% (26/1288)        
+2023-11-11T00:33:30.0491119Z remote: Counting objects:   3% (39/1288)        
+2023-11-11T00:33:30.0491922Z remote: Counting objects:   4% (52/1288)        
+2023-11-11T00:33:30.0492783Z remote: Counting objects:   5% (65/1288)        
+2023-11-11T00:33:30.0493542Z remote: Counting objects:   6% (78/1288)        
+2023-11-11T00:33:30.0494347Z remote: Counting objects:   7% (91/1288)        
+2023-11-11T00:33:30.0495219Z remote: Counting objects:   8% (104/1288)        
+2023-11-11T00:33:30.0496025Z remote: Counting objects:   9% (116/1288)        
+2023-11-11T00:33:30.0496851Z remote: Counting objects:  10% (129/1288)        
+2023-11-11T00:33:30.0497738Z remote: Counting objects:  11% (142/1288)        
+2023-11-11T00:33:30.0498542Z remote: Counting objects:  12% (155/1288)        
+2023-11-11T00:33:30.0499296Z remote: Counting objects:  13% (168/1288)        
+2023-11-11T00:33:30.0500217Z remote: Counting objects:  14% (181/1288)        
+2023-11-11T00:33:30.0501017Z remote: Counting objects:  15% (194/1288)        
+2023-11-11T00:33:30.0501770Z remote: Counting objects:  16% (207/1288)        
+2023-11-11T00:33:30.0502646Z remote: Counting objects:  17% (219/1288)        
+2023-11-11T00:33:30.0503449Z remote: Counting objects:  18% (232/1288)        
+2023-11-11T00:33:30.0504198Z remote: Counting objects:  19% (245/1288)        
+2023-11-11T00:33:30.0505071Z remote: Counting objects:  20% (258/1288)        
+2023-11-11T00:33:30.0505979Z remote: Counting objects:  21% (271/1288)        
+2023-11-11T00:33:30.0507028Z remote: Counting objects:  22% (284/1288)        
+2023-11-11T00:33:30.0507915Z remote: Counting objects:  23% (297/1288)        
+2023-11-11T00:33:30.0508717Z remote: Counting objects:  24% (310/1288)        
+2023-11-11T00:33:30.0509490Z remote: Counting objects:  25% (322/1288)        
+2023-11-11T00:33:30.0510370Z remote: Counting objects:  26% (335/1288)        
+2023-11-11T00:33:30.0511165Z remote: Counting objects:  27% (348/1288)        
+2023-11-11T00:33:30.0511959Z remote: Counting objects:  28% (361/1288)        
+2023-11-11T00:33:30.0513013Z remote: Counting objects:  29% (374/1288)        
+2023-11-11T00:33:30.0513825Z remote: Counting objects:  30% (387/1288)        
+2023-11-11T00:33:30.0514587Z remote: Counting objects:  31% (400/1288)        
+2023-11-11T00:33:30.0515445Z remote: Counting objects:  32% (413/1288)        
+2023-11-11T00:33:30.0516265Z remote: Counting objects:  33% (426/1288)        
+2023-11-11T00:33:30.0517059Z remote: Counting objects:  34% (438/1288)        
+2023-11-11T00:33:30.0517876Z remote: Counting objects:  35% (451/1288)        
+2023-11-11T00:33:30.0518701Z remote: Counting objects:  36% (464/1288)        
+2023-11-11T00:33:30.0519524Z remote: Counting objects:  37% (477/1288)        
+2023-11-11T00:33:30.0520334Z remote: Counting objects:  38% (490/1288)        
+2023-11-11T00:33:30.0521156Z remote: Counting objects:  39% (503/1288)        
+2023-11-11T00:33:30.0521954Z remote: Counting objects:  40% (516/1288)        
+2023-11-11T00:33:30.0522762Z remote: Counting objects:  41% (529/1288)        
+2023-11-11T00:33:30.0523580Z remote: Counting objects:  42% (541/1288)        
+2023-11-11T00:33:30.0524379Z remote: Counting objects:  43% (554/1288)        
+2023-11-11T00:33:30.0525197Z remote: Counting objects:  44% (567/1288)        
+2023-11-11T00:33:30.0526009Z remote: Counting objects:  45% (580/1288)        
+2023-11-11T00:33:30.0526803Z remote: Counting objects:  46% (593/1288)        
+2023-11-11T00:33:30.0527611Z remote: Counting objects:  47% (606/1288)        
+2023-11-11T00:33:30.0528437Z remote: Counting objects:  48% (619/1288)        
+2023-11-11T00:33:30.0529456Z remote: Counting objects:  49% (632/1288)        
+2023-11-11T00:33:30.0530294Z remote: Counting objects:  50% (644/1288)        
+2023-11-11T00:33:30.0531091Z remote: Counting objects:  51% (657/1288)        
+2023-11-11T00:33:30.0531903Z remote: Counting objects:  52% (670/1288)        
+2023-11-11T00:33:30.0532722Z remote: Counting objects:  53% (683/1288)        
+2023-11-11T00:33:30.0533526Z remote: Counting objects:  54% (696/1288)        
+2023-11-11T00:33:30.0534336Z remote: Counting objects:  55% (709/1288)        
+2023-11-11T00:33:30.0535191Z remote: Counting objects:  56% (722/1288)        
+2023-11-11T00:33:30.0535934Z remote: Counting objects:  57% (735/1288)        
+2023-11-11T00:33:30.0536755Z remote: Counting objects:  58% (748/1288)        
+2023-11-11T00:33:30.0537623Z remote: Counting objects:  59% (760/1288)        
+2023-11-11T00:33:30.0538391Z remote: Counting objects:  60% (773/1288)        
+2023-11-11T00:33:30.0539226Z remote: Counting objects:  61% (786/1288)        
+2023-11-11T00:33:30.0540084Z remote: Counting objects:  62% (799/1288)        
+2023-11-11T00:33:30.0540835Z remote: Counting objects:  63% (812/1288)        
+2023-11-11T00:33:30.0541682Z remote: Counting objects:  64% (825/1288)        
+2023-11-11T00:33:30.0542550Z remote: Counting objects:  65% (838/1288)        
+2023-11-11T00:33:30.0543360Z remote: Counting objects:  66% (851/1288)        
+2023-11-11T00:33:30.0544109Z remote: Counting objects:  67% (863/1288)        
+2023-11-11T00:33:30.0544961Z remote: Counting objects:  68% (876/1288)        
+2023-11-11T00:33:30.0545774Z remote: Counting objects:  69% (889/1288)        
+2023-11-11T00:33:30.0546522Z remote: Counting objects:  70% (902/1288)        
+2023-11-11T00:33:30.0547380Z remote: Counting objects:  71% (915/1288)        
+2023-11-11T00:33:30.0548223Z remote: Counting objects:  72% (928/1288)        
+2023-11-11T00:33:30.0548971Z remote: Counting objects:  73% (941/1288)        
+2023-11-11T00:33:30.0550035Z remote: Counting objects:  74% (954/1288)        
+2023-11-11T00:33:30.0550874Z remote: Counting objects:  75% (966/1288)        
+2023-11-11T00:33:30.0551620Z remote: Counting objects:  76% (979/1288)        
+2023-11-11T00:33:30.0552486Z remote: Counting objects:  77% (992/1288)        
+2023-11-11T00:33:30.0553716Z remote: Counting objects:  78% (1005/1288)        
+2023-11-11T00:33:30.0554667Z remote: Counting objects:  79% (1018/1288)        
+2023-11-11T00:33:30.0555468Z remote: Counting objects:  80% (1031/1288)        
+2023-11-11T00:33:30.0556297Z remote: Counting objects:  81% (1044/1288)        
+2023-11-11T00:33:30.0557193Z remote: Counting objects:  82% (1057/1288)        
+2023-11-11T00:33:30.0558051Z remote: Counting objects:  83% (1070/1288)        
+2023-11-11T00:33:30.0558880Z remote: Counting objects:  84% (1082/1288)        
+2023-11-11T00:33:30.0559772Z remote: Counting objects:  85% (1095/1288)        
+2023-11-11T00:33:30.0560564Z remote: Counting objects:  86% (1108/1288)        
+2023-11-11T00:33:30.0561399Z remote: Counting objects:  87% (1121/1288)        
+2023-11-11T00:33:30.0562308Z remote: Counting objects:  88% (1134/1288)        
+2023-11-11T00:33:30.0563088Z remote: Counting objects:  89% (1147/1288)        
+2023-11-11T00:33:30.0563908Z remote: Counting objects:  90% (1160/1288)        
+2023-11-11T00:33:30.0564805Z remote: Counting objects:  91% (1173/1288)        
+2023-11-11T00:33:30.0565580Z remote: Counting objects:  92% (1185/1288)        
+2023-11-11T00:33:30.0566411Z remote: Counting objects:  93% (1198/1288)        
+2023-11-11T00:33:30.0567320Z remote: Counting objects:  94% (1211/1288)        
+2023-11-11T00:33:30.0568166Z remote: Counting objects:  95% (1224/1288)        
+2023-11-11T00:33:30.0568937Z remote: Counting objects:  96% (1237/1288)        
+2023-11-11T00:33:30.0705700Z remote: Counting objects:  97% (1250/1288)        
+2023-11-11T00:33:30.0706525Z remote: Counting objects:  98% (1263/1288)        
+2023-11-11T00:33:30.0707249Z remote: Counting objects:  99% (1276/1288)        
+2023-11-11T00:33:30.0707957Z remote: Counting objects: 100% (1288/1288)        
+2023-11-11T00:33:30.0708999Z remote: Counting objects: 100% (1288/1288), done.        
+2023-11-11T00:33:30.0709774Z remote: Compressing objects:   0% (1/1189)        
+2023-11-11T00:33:30.0754816Z remote: Compressing objects:   1% (12/1189)        
+2023-11-11T00:33:30.0757185Z remote: Compressing objects:   2% (24/1189)        
+2023-11-11T00:33:30.0758151Z remote: Compressing objects:   3% (36/1189)        
+2023-11-11T00:33:30.0759060Z remote: Compressing objects:   4% (48/1189)        
+2023-11-11T00:33:30.0759981Z remote: Compressing objects:   5% (60/1189)        
+2023-11-11T00:33:30.0760884Z remote: Compressing objects:   6% (72/1189)        
+2023-11-11T00:33:30.0761803Z remote: Compressing objects:   7% (84/1189)        
+2023-11-11T00:33:30.0762713Z remote: Compressing objects:   8% (96/1189)        
+2023-11-11T00:33:30.0763647Z remote: Compressing objects:   9% (108/1189)        
+2023-11-11T00:33:30.0764574Z remote: Compressing objects:  10% (119/1189)        
+2023-11-11T00:33:30.0765497Z remote: Compressing objects:  11% (131/1189)        
+2023-11-11T00:33:30.0766416Z remote: Compressing objects:  12% (143/1189)        
+2023-11-11T00:33:30.0767325Z remote: Compressing objects:  13% (155/1189)        
+2023-11-11T00:33:30.0768226Z remote: Compressing objects:  14% (167/1189)        
+2023-11-11T00:33:30.0769131Z remote: Compressing objects:  15% (179/1189)        
+2023-11-11T00:33:30.0770039Z remote: Compressing objects:  16% (191/1189)        
+2023-11-11T00:33:30.0770940Z remote: Compressing objects:  17% (203/1189)        
+2023-11-11T00:33:30.0771849Z remote: Compressing objects:  18% (215/1189)        
+2023-11-11T00:33:30.0772764Z remote: Compressing objects:  19% (226/1189)        
+2023-11-11T00:33:30.0773671Z remote: Compressing objects:  20% (238/1189)        
+2023-11-11T00:33:30.0774577Z remote: Compressing objects:  21% (250/1189)        
+2023-11-11T00:33:30.0775824Z remote: Compressing objects:  22% (262/1189)        
+2023-11-11T00:33:30.0776739Z remote: Compressing objects:  23% (274/1189)        
+2023-11-11T00:33:30.0777659Z remote: Compressing objects:  24% (286/1189)        
+2023-11-11T00:33:30.0778580Z remote: Compressing objects:  25% (298/1189)        
+2023-11-11T00:33:30.0781170Z remote: Compressing objects:  26% (310/1189)        
+2023-11-11T00:33:30.0782004Z remote: Compressing objects:  27% (322/1189)        
+2023-11-11T00:33:30.0782761Z remote: Compressing objects:  28% (333/1189)        
+2023-11-11T00:33:30.0784345Z remote: Compressing objects:  29% (345/1189)        
+2023-11-11T00:33:30.0785254Z remote: Compressing objects:  30% (357/1189)        
+2023-11-11T00:33:30.0786005Z remote: Compressing objects:  31% (369/1189)        
+2023-11-11T00:33:30.0786732Z remote: Compressing objects:  32% (381/1189)        
+2023-11-11T00:33:30.0787477Z remote: Compressing objects:  33% (393/1189)        
+2023-11-11T00:33:30.0788209Z remote: Compressing objects:  34% (405/1189)        
+2023-11-11T00:33:30.0788937Z remote: Compressing objects:  35% (417/1189)        
+2023-11-11T00:33:30.0789672Z remote: Compressing objects:  36% (429/1189)        
+2023-11-11T00:33:30.0790401Z remote: Compressing objects:  37% (440/1189)        
+2023-11-11T00:33:30.0791114Z remote: Compressing objects:  38% (452/1189)        
+2023-11-11T00:33:30.0791848Z remote: Compressing objects:  39% (464/1189)        
+2023-11-11T00:33:30.0792875Z remote: Compressing objects:  40% (476/1189)        
+2023-11-11T00:33:30.0793607Z remote: Compressing objects:  41% (488/1189)        
+2023-11-11T00:33:30.0794341Z remote: Compressing objects:  42% (500/1189)        
+2023-11-11T00:33:30.0795074Z remote: Compressing objects:  43% (512/1189)        
+2023-11-11T00:33:30.0795804Z remote: Compressing objects:  44% (524/1189)        
+2023-11-11T00:33:30.0796538Z remote: Compressing objects:  45% (536/1189)        
+2023-11-11T00:33:30.0797282Z remote: Compressing objects:  46% (547/1189)        
+2023-11-11T00:33:30.0798033Z remote: Compressing objects:  47% (559/1189)        
+2023-11-11T00:33:30.0798765Z remote: Compressing objects:  48% (571/1189)        
+2023-11-11T00:33:30.0799712Z remote: Compressing objects:  49% (583/1189)        
+2023-11-11T00:33:30.0800467Z remote: Compressing objects:  50% (595/1189)        
+2023-11-11T00:33:30.0801191Z remote: Compressing objects:  51% (607/1189)        
+2023-11-11T00:33:30.0801929Z remote: Compressing objects:  52% (619/1189)        
+2023-11-11T00:33:30.0802669Z remote: Compressing objects:  53% (631/1189)        
+2023-11-11T00:33:30.0803406Z remote: Compressing objects:  54% (643/1189)        
+2023-11-11T00:33:30.0804150Z remote: Compressing objects:  55% (654/1189)        
+2023-11-11T00:33:30.0804887Z remote: Compressing objects:  56% (666/1189)        
+2023-11-11T00:33:30.0805621Z remote: Compressing objects:  57% (678/1189)        
+2023-11-11T00:33:30.0806366Z remote: Compressing objects:  58% (690/1189)        
+2023-11-11T00:33:30.0807102Z remote: Compressing objects:  59% (702/1189)        
+2023-11-11T00:33:30.0807835Z remote: Compressing objects:  60% (714/1189)        
+2023-11-11T00:33:30.0808576Z remote: Compressing objects:  61% (726/1189)        
+2023-11-11T00:33:30.0809319Z remote: Compressing objects:  62% (738/1189)        
+2023-11-11T00:33:30.0810040Z remote: Compressing objects:  63% (750/1189)        
+2023-11-11T00:33:30.0810777Z remote: Compressing objects:  64% (761/1189)        
+2023-11-11T00:33:30.0811522Z remote: Compressing objects:  65% (773/1189)        
+2023-11-11T00:33:30.0812244Z remote: Compressing objects:  66% (785/1189)        
+2023-11-11T00:33:30.0813004Z remote: Compressing objects:  67% (797/1189)        
+2023-11-11T00:33:30.0813733Z remote: Compressing objects:  68% (809/1189)        
+2023-11-11T00:33:30.0814465Z remote: Compressing objects:  69% (821/1189)        
+2023-11-11T00:33:30.0815190Z remote: Compressing objects:  70% (833/1189)        
+2023-11-11T00:33:30.0815931Z remote: Compressing objects:  71% (845/1189)        
+2023-11-11T00:33:30.0816785Z remote: Compressing objects:  72% (857/1189)        
+2023-11-11T00:33:30.0817510Z remote: Compressing objects:  73% (868/1189)        
+2023-11-11T00:33:30.0818252Z remote: Compressing objects:  74% (880/1189)        
+2023-11-11T00:33:30.0818994Z remote: Compressing objects:  75% (892/1189)        
+2023-11-11T00:33:30.0819723Z remote: Compressing objects:  76% (904/1189)        
+2023-11-11T00:33:30.0820468Z remote: Compressing objects:  77% (916/1189)        
+2023-11-11T00:33:30.0821213Z remote: Compressing objects:  78% (928/1189)        
+2023-11-11T00:33:30.0821938Z remote: Compressing objects:  79% (940/1189)        
+2023-11-11T00:33:30.0822677Z remote: Compressing objects:  80% (952/1189)        
+2023-11-11T00:33:30.0823417Z remote: Compressing objects:  81% (964/1189)        
+2023-11-11T00:33:30.0824140Z remote: Compressing objects:  82% (975/1189)        
+2023-11-11T00:33:30.0824877Z remote: Compressing objects:  83% (987/1189)        
+2023-11-11T00:33:30.0825615Z remote: Compressing objects:  84% (999/1189)        
+2023-11-11T00:33:30.0826357Z remote: Compressing objects:  85% (1011/1189)        
+2023-11-11T00:33:30.0827123Z remote: Compressing objects:  86% (1023/1189)        
+2023-11-11T00:33:30.0827932Z remote: Compressing objects:  87% (1035/1189)        
+2023-11-11T00:33:30.0828695Z remote: Compressing objects:  88% (1047/1189)        
+2023-11-11T00:33:30.0829547Z remote: Compressing objects:  89% (1059/1189)        
+2023-11-11T00:33:30.0830320Z remote: Compressing objects:  90% (1071/1189)        
+2023-11-11T00:33:30.0831081Z remote: Compressing objects:  91% (1082/1189)        
+2023-11-11T00:33:30.0831839Z remote: Compressing objects:  92% (1094/1189)        
+2023-11-11T00:33:30.0832755Z remote: Compressing objects:  93% (1106/1189)        
+2023-11-11T00:33:30.0833512Z remote: Compressing objects:  94% (1118/1189)        
+2023-11-11T00:33:30.0834266Z remote: Compressing objects:  95% (1130/1189)        
+2023-11-11T00:33:30.0835033Z remote: Compressing objects:  96% (1142/1189)        
+2023-11-11T00:33:30.0835785Z remote: Compressing objects:  97% (1154/1189)        
+2023-11-11T00:33:30.0836679Z remote: Compressing objects:  98% (1166/1189)        
+2023-11-11T00:33:30.0837458Z remote: Compressing objects:  99% (1178/1189)        
+2023-11-11T00:33:30.0838200Z remote: Compressing objects: 100% (1189/1189)        
+2023-11-11T00:33:30.0839027Z remote: Compressing objects: 100% (1189/1189), done.        
+2023-11-11T00:33:30.1223218Z Receiving objects:   0% (1/1288)
+2023-11-11T00:33:30.1434732Z Receiving objects:   1% (13/1288)
+2023-11-11T00:33:30.1466258Z Receiving objects:   2% (26/1288)
+2023-11-11T00:33:30.1787493Z Receiving objects:   3% (39/1288)
+2023-11-11T00:33:30.1788114Z Receiving objects:   4% (52/1288)
+2023-11-11T00:33:30.1790665Z Receiving objects:   5% (65/1288)
+2023-11-11T00:33:30.1812009Z Receiving objects:   6% (78/1288)
+2023-11-11T00:33:30.1908592Z Receiving objects:   7% (91/1288)
+2023-11-11T00:33:30.1935774Z Receiving objects:   8% (104/1288)
+2023-11-11T00:33:30.1945347Z Receiving objects:   9% (116/1288)
+2023-11-11T00:33:30.2767226Z Receiving objects:  10% (129/1288)
+2023-11-11T00:33:30.2944774Z Receiving objects:  11% (142/1288)
+2023-11-11T00:33:30.2973475Z Receiving objects:  12% (155/1288)
+2023-11-11T00:33:30.3113068Z Receiving objects:  13% (168/1288)
+2023-11-11T00:33:30.5230395Z Receiving objects:  14% (181/1288)
+2023-11-11T00:33:30.5873220Z Receiving objects:  15% (194/1288)
+2023-11-11T00:33:30.5922039Z Receiving objects:  16% (207/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.5932397Z Receiving objects:  17% (219/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.5948334Z Receiving objects:  18% (232/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.5959910Z Receiving objects:  19% (245/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.5977628Z Receiving objects:  20% (258/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.5987409Z Receiving objects:  21% (271/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.5992430Z Receiving objects:  22% (284/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.5998292Z Receiving objects:  23% (297/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6007744Z Receiving objects:  24% (310/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6023472Z Receiving objects:  25% (322/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6032443Z Receiving objects:  26% (335/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6035647Z Receiving objects:  27% (348/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6038609Z Receiving objects:  28% (361/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6045490Z Receiving objects:  29% (374/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6053120Z Receiving objects:  30% (387/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6058066Z Receiving objects:  31% (400/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6060788Z Receiving objects:  32% (413/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6062489Z Receiving objects:  33% (426/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6069542Z Receiving objects:  34% (438/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6081698Z Receiving objects:  35% (451/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6097964Z Receiving objects:  36% (464/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6104531Z Receiving objects:  37% (477/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6451318Z Receiving objects:  38% (490/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6458320Z Receiving objects:  39% (503/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6466568Z Receiving objects:  40% (516/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6488991Z Receiving objects:  41% (529/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6499424Z Receiving objects:  42% (541/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6507843Z Receiving objects:  43% (554/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6513845Z Receiving objects:  44% (567/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6518914Z Receiving objects:  45% (580/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6522778Z Receiving objects:  46% (593/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6526593Z Receiving objects:  47% (606/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6530742Z Receiving objects:  48% (619/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6537364Z Receiving objects:  49% (632/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6542574Z Receiving objects:  50% (644/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6545429Z Receiving objects:  51% (657/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6557621Z Receiving objects:  52% (670/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6574040Z Receiving objects:  53% (683/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6584076Z Receiving objects:  54% (696/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6590245Z Receiving objects:  55% (709/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6601874Z Receiving objects:  56% (722/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6616863Z Receiving objects:  57% (735/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6626295Z Receiving objects:  58% (748/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6638150Z Receiving objects:  59% (760/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6646708Z Receiving objects:  60% (773/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6650373Z Receiving objects:  61% (786/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6693401Z Receiving objects:  62% (799/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6703025Z Receiving objects:  63% (812/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6709888Z Receiving objects:  64% (825/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6722899Z Receiving objects:  65% (838/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6737755Z Receiving objects:  66% (851/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6747680Z Receiving objects:  67% (863/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6754254Z Receiving objects:  68% (876/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.6758060Z Receiving objects:  69% (889/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.7684763Z Receiving objects:  70% (902/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.7696611Z Receiving objects:  71% (915/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.8908770Z Receiving objects:  72% (928/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9019617Z Receiving objects:  73% (941/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9025269Z Receiving objects:  74% (954/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9039417Z Receiving objects:  75% (966/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9048107Z Receiving objects:  76% (979/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9058662Z Receiving objects:  77% (992/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9068363Z Receiving objects:  78% (1005/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9076625Z Receiving objects:  79% (1018/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9080588Z Receiving objects:  80% (1031/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9086328Z Receiving objects:  81% (1044/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9092529Z Receiving objects:  82% (1057/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9101340Z Receiving objects:  83% (1070/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9106708Z Receiving objects:  84% (1082/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9112276Z Receiving objects:  85% (1095/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9133238Z Receiving objects:  86% (1108/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9140133Z Receiving objects:  87% (1121/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9150805Z Receiving objects:  88% (1134/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9176217Z Receiving objects:  89% (1147/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9184263Z Receiving objects:  90% (1160/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9189609Z Receiving objects:  91% (1173/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9194607Z Receiving objects:  92% (1185/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9217483Z Receiving objects:  93% (1198/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9291159Z Receiving objects:  94% (1211/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9368923Z Receiving objects:  95% (1224/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9418991Z Receiving objects:  96% (1237/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9458579Z Receiving objects:  97% (1250/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9501175Z Receiving objects:  98% (1263/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9519315Z Receiving objects:  99% (1276/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9520536Z remote: Total 1288 (delta 106), reused 599 (delta 36), pack-reused 0        
+2023-11-11T00:33:30.9547106Z Receiving objects: 100% (1288/1288), 15.20 MiB | 30.40 MiB/s
+2023-11-11T00:33:30.9548390Z Receiving objects: 100% (1288/1288), 26.14 MiB | 29.57 MiB/s, done.
+2023-11-11T00:33:30.9558054Z Resolving deltas:   0% (0/106)
+2023-11-11T00:33:30.9582267Z Resolving deltas:   1% (2/106)
+2023-11-11T00:33:30.9590210Z Resolving deltas:   2% (3/106)
+2023-11-11T00:33:30.9590753Z Resolving deltas:   3% (4/106)
+2023-11-11T00:33:30.9591311Z Resolving deltas:   4% (5/106)
+2023-11-11T00:33:30.9591821Z Resolving deltas:   5% (6/106)
+2023-11-11T00:33:30.9601837Z Resolving deltas:   6% (7/106)
+2023-11-11T00:33:30.9602315Z Resolving deltas:   7% (8/106)
+2023-11-11T00:33:30.9602888Z Resolving deltas:   8% (9/106)
+2023-11-11T00:33:30.9603415Z Resolving deltas:   9% (10/106)
+2023-11-11T00:33:30.9603950Z Resolving deltas:  10% (11/106)
+2023-11-11T00:33:30.9604490Z Resolving deltas:  11% (12/106)
+2023-11-11T00:33:30.9605009Z Resolving deltas:  12% (13/106)
+2023-11-11T00:33:30.9605532Z Resolving deltas:  13% (14/106)
+2023-11-11T00:33:30.9606060Z Resolving deltas:  14% (15/106)
+2023-11-11T00:33:30.9606594Z Resolving deltas:  15% (16/106)
+2023-11-11T00:33:30.9607109Z Resolving deltas:  16% (17/106)
+2023-11-11T00:33:30.9609011Z Resolving deltas:  17% (19/106)
+2023-11-11T00:33:30.9616586Z Resolving deltas:  18% (20/106)
+2023-11-11T00:33:30.9618004Z Resolving deltas:  19% (21/106)
+2023-11-11T00:33:30.9619047Z Resolving deltas:  20% (22/106)
+2023-11-11T00:33:30.9620111Z Resolving deltas:  21% (23/106)
+2023-11-11T00:33:30.9621109Z Resolving deltas:  22% (24/106)
+2023-11-11T00:33:30.9622013Z Resolving deltas:  23% (25/106)
+2023-11-11T00:33:30.9622699Z Resolving deltas:  24% (26/106)
+2023-11-11T00:33:30.9625842Z Resolving deltas:  25% (27/106)
+2023-11-11T00:33:30.9631238Z Resolving deltas:  26% (28/106)
+2023-11-11T00:33:30.9633236Z Resolving deltas:  27% (29/106)
+2023-11-11T00:33:30.9637264Z Resolving deltas:  28% (30/106)
+2023-11-11T00:33:30.9639552Z Resolving deltas:  29% (31/106)
+2023-11-11T00:33:30.9644642Z Resolving deltas:  30% (32/106)
+2023-11-11T00:33:30.9660077Z Resolving deltas:  31% (33/106)
+2023-11-11T00:33:30.9664357Z Resolving deltas:  32% (34/106)
+2023-11-11T00:33:30.9668333Z Resolving deltas:  33% (35/106)
+2023-11-11T00:33:30.9676504Z Resolving deltas:  34% (37/106)
+2023-11-11T00:33:30.9684409Z Resolving deltas:  35% (38/106)
+2023-11-11T00:33:30.9692444Z Resolving deltas:  36% (39/106)
+2023-11-11T00:33:30.9702582Z Resolving deltas:  37% (40/106)
+2023-11-11T00:33:30.9705418Z Resolving deltas:  38% (41/106)
+2023-11-11T00:33:30.9707705Z Resolving deltas:  39% (42/106)
+2023-11-11T00:33:30.9709398Z Resolving deltas:  40% (43/106)
+2023-11-11T00:33:30.9713009Z Resolving deltas:  41% (44/106)
+2023-11-11T00:33:30.9716891Z Resolving deltas:  42% (45/106)
+2023-11-11T00:33:30.9722149Z Resolving deltas:  43% (46/106)
+2023-11-11T00:33:30.9727300Z Resolving deltas:  44% (47/106)
+2023-11-11T00:33:30.9730388Z Resolving deltas:  45% (48/106)
+2023-11-11T00:33:30.9734601Z Resolving deltas:  46% (49/106)
+2023-11-11T00:33:30.9738841Z Resolving deltas:  47% (50/106)
+2023-11-11T00:33:30.9739788Z Resolving deltas:  48% (51/106)
+2023-11-11T00:33:30.9743231Z Resolving deltas:  49% (52/106)
+2023-11-11T00:33:30.9746437Z Resolving deltas:  50% (53/106)
+2023-11-11T00:33:30.9747416Z Resolving deltas:  51% (55/106)
+2023-11-11T00:33:30.9748369Z Resolving deltas:  52% (56/106)
+2023-11-11T00:33:30.9749648Z Resolving deltas:  53% (57/106)
+2023-11-11T00:33:30.9750511Z Resolving deltas:  54% (58/106)
+2023-11-11T00:33:30.9751817Z Resolving deltas:  55% (59/106)
+2023-11-11T00:33:30.9752950Z Resolving deltas:  56% (60/106)
+2023-11-11T00:33:30.9753998Z Resolving deltas:  57% (61/106)
+2023-11-11T00:33:30.9755263Z Resolving deltas:  58% (62/106)
+2023-11-11T00:33:30.9756275Z Resolving deltas:  59% (63/106)
+2023-11-11T00:33:30.9757682Z Resolving deltas:  60% (64/106)
+2023-11-11T00:33:30.9760502Z Resolving deltas:  61% (65/106)
+2023-11-11T00:33:30.9761863Z Resolving deltas:  62% (66/106)
+2023-11-11T00:33:30.9762936Z Resolving deltas:  63% (67/106)
+2023-11-11T00:33:30.9764176Z Resolving deltas:  64% (68/106)
+2023-11-11T00:33:30.9765116Z Resolving deltas:  65% (69/106)
+2023-11-11T00:33:30.9766766Z Resolving deltas:  66% (70/106)
+2023-11-11T00:33:30.9796515Z Resolving deltas:  67% (72/106)
+2023-11-11T00:33:30.9799289Z Resolving deltas:  69% (74/106)
+2023-11-11T00:33:30.9803089Z Resolving deltas:  70% (75/106)
+2023-11-11T00:33:30.9803804Z Resolving deltas:  71% (76/106)
+2023-11-11T00:33:30.9804508Z Resolving deltas:  72% (77/106)
+2023-11-11T00:33:30.9805011Z Resolving deltas:  73% (78/106)
+2023-11-11T00:33:30.9810461Z Resolving deltas:  74% (79/106)
+2023-11-11T00:33:30.9811352Z Resolving deltas:  75% (80/106)
+2023-11-11T00:33:30.9811844Z Resolving deltas:  76% (81/106)
+2023-11-11T00:33:30.9812285Z Resolving deltas:  77% (82/106)
+2023-11-11T00:33:30.9814954Z Resolving deltas:  78% (83/106)
+2023-11-11T00:33:30.9815664Z Resolving deltas:  79% (84/106)
+2023-11-11T00:33:30.9819812Z Resolving deltas:  80% (85/106)
+2023-11-11T00:33:30.9820547Z Resolving deltas:  81% (86/106)
+2023-11-11T00:33:30.9821178Z Resolving deltas:  82% (87/106)
+2023-11-11T00:33:30.9824538Z Resolving deltas:  83% (88/106)
+2023-11-11T00:33:30.9825255Z Resolving deltas:  84% (90/106)
+2023-11-11T00:33:30.9829368Z Resolving deltas:  85% (91/106)
+2023-11-11T00:33:30.9830106Z Resolving deltas:  86% (92/106)
+2023-11-11T00:33:30.9830749Z Resolving deltas:  87% (93/106)
+2023-11-11T00:33:30.9834245Z Resolving deltas:  88% (94/106)
+2023-11-11T00:33:30.9834936Z Resolving deltas:  89% (95/106)
+2023-11-11T00:33:30.9835609Z Resolving deltas:  90% (96/106)
+2023-11-11T00:33:30.9838746Z Resolving deltas:  91% (97/106)
+2023-11-11T00:33:30.9839582Z Resolving deltas:  92% (98/106)
+2023-11-11T00:33:30.9840060Z Resolving deltas:  93% (99/106)
+2023-11-11T00:33:30.9843102Z Resolving deltas:  94% (100/106)
+2023-11-11T00:33:30.9843845Z Resolving deltas:  95% (101/106)
+2023-11-11T00:33:30.9844482Z Resolving deltas:  96% (102/106)
+2023-11-11T00:33:30.9844975Z Resolving deltas:  97% (103/106)
+2023-11-11T00:33:30.9845432Z Resolving deltas:  98% (104/106)
+2023-11-11T00:33:30.9860550Z Resolving deltas:  99% (105/106)
+2023-11-11T00:33:30.9861368Z Resolving deltas: 100% (106/106)
+2023-11-11T00:33:30.9862179Z Resolving deltas: 100% (106/106), done.
+2023-11-11T00:33:31.0359261Z From https://github.com/thanos-io/thanos
+2023-11-11T00:33:31.0360787Z  * [new ref]         2fb24a84b84511771a23943fbd46cfe7e56e5346 -> pull/6886/merge
+2023-11-11T00:33:31.0384731Z ##[endgroup]
+2023-11-11T00:33:31.0387506Z ##[group]Determining the checkout info
+2023-11-11T00:33:31.0388446Z ##[endgroup]
+2023-11-11T00:33:31.0389181Z ##[group]Checking out the ref
+2023-11-11T00:33:31.0395309Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/6886/merge
+2023-11-11T00:33:31.3354047Z Note: switching to 'refs/remotes/pull/6886/merge'.
+2023-11-11T00:33:31.3354566Z 
+2023-11-11T00:33:31.3355301Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-11-11T00:33:31.3356990Z changes and commit them, and you can discard any commits you make in this
+2023-11-11T00:33:31.3357978Z state without impacting any branches by switching back to a branch.
+2023-11-11T00:33:31.3358517Z 
+2023-11-11T00:33:31.3358888Z If you want to create a new branch to retain commits you create, you may
+2023-11-11T00:33:31.3360019Z do so (now or later) by using -c with the switch command. Example:
+2023-11-11T00:33:31.3360791Z 
+2023-11-11T00:33:31.3361039Z   git switch -c <new-branch-name>
+2023-11-11T00:33:31.3361360Z 
+2023-11-11T00:33:31.3361525Z Or undo this operation with:
+2023-11-11T00:33:31.3361809Z 
+2023-11-11T00:33:31.3361939Z   git switch -
+2023-11-11T00:33:31.3362156Z 
+2023-11-11T00:33:31.3362561Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-11-11T00:33:31.3363161Z 
+2023-11-11T00:33:31.3363838Z HEAD is now at 2fb24a8 Merge d93eccf785cfdbe69ef2f0869ea958d7e57e70d3 into c74a050a190486addc1ea1ca4b522462fc7ec680
+2023-11-11T00:33:31.3379587Z ##[endgroup]
+2023-11-11T00:33:31.3427402Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-11T00:33:31.3460578Z '2fb24a84b84511771a23943fbd46cfe7e56e5346'
+2023-11-11T00:33:31.3810223Z ##[group]Run actions/setup-go@v3
+2023-11-11T00:33:31.3810678Z with:
+2023-11-11T00:33:31.3810966Z   go-version: 1.21.x
+2023-11-11T00:33:31.3811358Z   check-latest: false
+2023-11-11T00:33:31.3811899Z   token: ***
+2023-11-11T00:33:31.3812195Z   cache: false
+2023-11-11T00:33:31.3812507Z env:
+2023-11-11T00:33:31.3812794Z   GOBIN: /tmp/.bin
+2023-11-11T00:33:31.3813117Z ##[endgroup]
+2023-11-11T00:33:31.5603157Z Setup go version spec 1.21.x
+2023-11-11T00:33:31.5659892Z Found in cache @ /opt/hostedtoolcache/go/1.21.3/x64
+2023-11-11T00:33:31.5670393Z Added go to the path
+2023-11-11T00:33:31.6296512Z Successfully set up Go version 1.21.x
+2023-11-11T00:33:31.6385693Z go version go1.21.3 linux/amd64
+2023-11-11T00:33:31.6386319Z 
+2023-11-11T00:33:31.6393601Z ##[group]go env
+2023-11-11T00:33:31.8262812Z GO111MODULE=''
+2023-11-11T00:33:31.8307360Z GOARCH='amd64'
+2023-11-11T00:33:31.8307801Z GOBIN='/tmp/.bin'
+2023-11-11T00:33:31.8308253Z GOCACHE='/home/runner/.cache/go-build'
+2023-11-11T00:33:31.8308882Z GOENV='/home/runner/.config/go/env'
+2023-11-11T00:33:31.8309425Z GOEXE=''
+2023-11-11T00:33:31.8309750Z GOEXPERIMENT=''
+2023-11-11T00:33:31.8310388Z GOFLAGS=''
+2023-11-11T00:33:31.8310724Z GOHOSTARCH='amd64'
+2023-11-11T00:33:31.8311098Z GOHOSTOS='linux'
+2023-11-11T00:33:31.8311450Z GOINSECURE=''
+2023-11-11T00:33:31.8311849Z GOMODCACHE='/home/runner/go/pkg/mod'
+2023-11-11T00:33:31.8312330Z GONOPROXY=''
+2023-11-11T00:33:31.8312930Z GONOSUMDB=''
+2023-11-11T00:33:31.8313321Z GOOS='linux'
+2023-11-11T00:33:31.8313695Z GOPATH='/home/runner/go'
+2023-11-11T00:33:31.8314122Z GOPRIVATE=''
+2023-11-11T00:33:31.8314585Z GOPROXY='https://proxy.golang.org,direct'
+2023-11-11T00:33:31.8315833Z GOROOT='/opt/hostedtoolcache/go/1.21.3/x64'
+2023-11-11T00:33:31.8316408Z GOSUMDB='sum.golang.org'
+2023-11-11T00:33:31.8316794Z GOTMPDIR=''
+2023-11-11T00:33:31.8317155Z GOTOOLCHAIN='auto'
+2023-11-11T00:33:31.8317807Z GOTOOLDIR='/opt/hostedtoolcache/go/1.21.3/x64/pkg/tool/linux_amd64'
+2023-11-11T00:33:31.8318469Z GOVCS=''
+2023-11-11T00:33:31.8318815Z GOVERSION='go1.21.3'
+2023-11-11T00:33:31.8319198Z GCCGO='gccgo'
+2023-11-11T00:33:31.8319530Z GOAMD64='v1'
+2023-11-11T00:33:31.8319870Z AR='ar'
+2023-11-11T00:33:31.8320173Z CC='gcc'
+2023-11-11T00:33:31.8320477Z CXX='g++'
+2023-11-11T00:33:31.8320808Z CGO_ENABLED='1'
+2023-11-11T00:33:31.8321280Z GOMOD='/home/runner/work/thanos/thanos/go.mod'
+2023-11-11T00:33:31.8321788Z GOWORK=''
+2023-11-11T00:33:31.8322134Z CGO_CFLAGS='-O2 -g'
+2023-11-11T00:33:31.8322510Z CGO_CPPFLAGS=''
+2023-11-11T00:33:31.8322881Z CGO_CXXFLAGS='-O2 -g'
+2023-11-11T00:33:31.8323290Z CGO_FFLAGS='-O2 -g'
+2023-11-11T00:33:31.8323679Z CGO_LDFLAGS='-O2 -g'
+2023-11-11T00:33:31.8324075Z PKG_CONFIG='pkg-config'
+2023-11-11T00:33:31.8325451Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3138099531=/tmp/go-build -gno-record-gcc-switches'
+2023-11-11T00:33:31.8326567Z 
+2023-11-11T00:33:31.8327057Z ##[endgroup]
+2023-11-11T00:33:32.0619773Z ##[group]Run actions/cache@v3
+2023-11-11T00:33:32.0620197Z with:
+2023-11-11T00:33:32.0620507Z   path: ~/go/pkg/mod
+2023-11-11T00:33:32.0621197Z   key: Linux-go-8282f65565a0d8736a248cbcf21d4a48344c094ff6286b926289ef1bd0550087
+2023-11-11T00:33:32.0622007Z   restore-keys: Linux-go-
+
+2023-11-11T00:33:32.0622439Z   enableCrossOsArchive: false
+2023-11-11T00:33:32.0622875Z   fail-on-cache-miss: false
+2023-11-11T00:33:32.0623272Z   lookup-only: false
+2023-11-11T00:33:32.0623605Z env:
+2023-11-11T00:33:32.0623889Z   GOBIN: /tmp/.bin
+2023-11-11T00:33:32.0624211Z ##[endgroup]
+2023-11-11T00:33:33.5932686Z Received 54525952 of 1648551734 (3.3%), 51.9 MBs/sec
+2023-11-11T00:33:34.5960930Z Received 243269632 of 1648551734 (14.8%), 115.8 MBs/sec
+2023-11-11T00:33:35.6036273Z Received 461373440 of 1648551734 (28.0%), 146.1 MBs/sec
+2023-11-11T00:33:36.6049968Z Received 687865856 of 1648551734 (41.7%), 163.5 MBs/sec
+2023-11-11T00:33:37.6070603Z Received 918552576 of 1648551734 (55.7%), 174.7 MBs/sec
+2023-11-11T00:33:38.6073075Z Received 1161822208 of 1648551734 (70.5%), 184.2 MBs/sec
+2023-11-11T00:33:39.6073771Z Received 1396703232 of 1648551734 (84.7%), 189.9 MBs/sec
+2023-11-11T00:33:40.6182005Z Received 1627389952 of 1648551734 (98.7%), 193.6 MBs/sec
+2023-11-11T00:33:40.6919328Z Cache Size: ~1572 MB (1648551734 B)
+2023-11-11T00:33:40.6963523Z [command]/usr/bin/tar -xf /home/runner/work/_temp/62eaab5d-e4e6-4366-9568-a767cccc8532/cache.tzst -P -C /home/runner/work/thanos/thanos --use-compress-program unzstd
+2023-11-11T00:33:41.6205792Z Received 1648551734 of 1648551734 (100.0%), 174.2 MBs/sec
+2023-11-11T00:34:28.5706459Z Cache restored successfully
+2023-11-11T00:34:29.2244255Z Cache restored from key: Linux-go-8282f65565a0d8736a248cbcf21d4a48344c094ff6286b926289ef1bd0550087
+2023-11-11T00:34:30.3157807Z ##[group]Run actions/cache@v3
+2023-11-11T00:34:30.3158353Z with:
+2023-11-11T00:34:30.3158645Z   path: .mdoxcache
+2023-11-11T00:34:30.3159374Z   key: Linux-mdox-ff12c5437eebeb6f9dc525991483b5965c5b8e23fcd609b22dbd193156412222
+2023-11-11T00:34:30.3160226Z   restore-keys: Linux-mdox-
+
+2023-11-11T00:34:30.3160670Z   enableCrossOsArchive: false
+2023-11-11T00:34:30.3161113Z   fail-on-cache-miss: false
+2023-11-11T00:34:30.3161778Z   lookup-only: false
+2023-11-11T00:34:30.3162120Z env:
+2023-11-11T00:34:30.3162408Z   GOBIN: /tmp/.bin
+2023-11-11T00:34:30.3162745Z ##[endgroup]
+2023-11-11T00:34:31.0393748Z Cache Size: ~0 MB (24989 B)
+2023-11-11T00:34:31.0426551Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4a81ad2a-7622-4710-951b-149ce5266ccb/cache.tzst -P -C /home/runner/work/thanos/thanos --use-compress-program unzstd
+2023-11-11T00:34:31.0527059Z Cache restored successfully
+2023-11-11T00:34:31.0638208Z Cache restored from key: Linux-mdox-d658b35882037e777ba7acf13f403a367595aabba9b77c429df5ac8f59f949db
+2023-11-11T00:34:31.0759619Z ##[group]Run make check-docs
+2023-11-11T00:34:31.0760162Z [36;1mmake check-docs[0m
+2023-11-11T00:34:31.0853578Z shell: /usr/bin/bash -e {0}
+2023-11-11T00:34:31.0854041Z env:
+2023-11-11T00:34:31.0854359Z   GOBIN: /tmp/.bin
+2023-11-11T00:34:31.0854721Z ##[endgroup]
+2023-11-11T00:35:06.4106408Z all modules verified
+2023-11-11T00:35:06.4156759Z (re)installing /tmp/.bin/promu-v0.5.0
+2023-11-11T00:35:27.5827795Z >> building Thanos binary in /tmp/.bin
+2023-11-11T00:35:27.5955593Z  >   thanos
+2023-11-11T00:37:08.6950506Z (re)installing /tmp/.bin/jb-v0.5.1
+2023-11-11T00:37:10.5838221Z rm -rf mixin/vendor
+2023-11-11T00:37:10.5859540Z cd mixin && /tmp/.bin/jb-v0.5.1 install
+2023-11-11T00:37:11.3026180Z GET https://github.com/grafana/grafonnet-lib/archive/daad85cf3fad3580e58029414630e29956aefe21.tar.gz 200
+2023-11-11T00:37:11.9462091Z GET https://github.com/grafana/jsonnet-libs/archive/4d4b5b1ce01003547a110f93cc86b8b7afb282a6.tar.gz 200
+2023-11-11T00:37:12.1492216Z (re)installing /tmp/.bin/jsonnetfmt-v0.18.0
+2023-11-11T00:37:15.8557574Z find . -name 'vendor' -prune -o -name '*.libsonnet' -print -o -name '*.jsonnet' -print | \
+2023-11-11T00:37:15.8559805Z 	xargs -n 1 -- /tmp/.bin/jsonnetfmt-v0.18.0 -n 2 --max-blank-lines 2 --string-style s --comment-style s -i
+2023-11-11T00:37:15.9638611Z (re)installing /tmp/.bin/jsonnet-v0.18.0
+2023-11-11T00:37:16.3545354Z (re)installing /tmp/.bin/gojsontoyaml-v0.1.0
+2023-11-11T00:37:16.6487186Z /tmp/.bin/jsonnet-v0.18.0 mixin/alerts.jsonnet | /tmp/.bin/gojsontoyaml-v0.1.0 > examples/alerts/alerts.yaml
+2023-11-11T00:37:16.9622900Z /tmp/.bin/jsonnet-v0.18.0 mixin/rules.jsonnet | /tmp/.bin/gojsontoyaml-v0.1.0 > examples/alerts/rules.yaml
+2023-11-11T00:37:17.0388982Z rm -rf examples/dashboards/*.json
+2023-11-11T00:37:17.0411023Z /tmp/.bin/jsonnet-v0.18.0 -J mixin/vendor -m examples/dashboards mixin/dashboards.jsonnet
+2023-11-11T00:37:17.7573678Z examples/dashboards/bucket-replicate.json
+2023-11-11T00:37:17.7576423Z examples/dashboards/compact.json
+2023-11-11T00:37:17.7578998Z examples/dashboards/overview.json
+2023-11-11T00:37:17.7582146Z examples/dashboards/query-frontend.json
+2023-11-11T00:37:17.7584387Z examples/dashboards/query.json
+2023-11-11T00:37:17.7586767Z examples/dashboards/receive.json
+2023-11-11T00:37:17.7589571Z examples/dashboards/rule.json
+2023-11-11T00:37:17.7592008Z examples/dashboards/sidecar.json
+2023-11-11T00:37:17.7594601Z examples/dashboards/store.json
+2023-11-11T00:37:17.7608540Z rm -rf examples/tmp/
+2023-11-11T00:37:17.7620816Z mkdir -p examples/tmp/
+2023-11-11T00:37:17.7640597Z /tmp/.bin/jsonnet-v0.18.0 -J mixin/vendor -m examples/tmp/ mixin/separated-alerts.jsonnet | xargs -I{} sh -c 'cat {} | /tmp/.bin/gojsontoyaml-v0.1.0 > {}.yaml; rm -f {}' -- {}
+2023-11-11T00:37:18.0987750Z (re)installing /tmp/.bin/promdoc-v0.8.0
+2023-11-11T00:37:21.7910799Z /tmp/.bin/promdoc-v0.8.0 generate  examples/alerts/alerts.yaml -i mixin -o mixin/runbook.md
+2023-11-11T00:37:21.8042378Z (re)installing /tmp/.bin/mdox-v0.9.1-0.20220713110358-25b9abcf90a0
+2023-11-11T00:38:09.4227443Z >> checking docs
+2023-11-11T00:38:09.4259280Z PATH="/home/runner/go/bin:/opt/hostedtoolcache/go/1.21.3/x64/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/snap/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/tmp/.bin" /tmp/.bin/mdox-v0.9.1-0.20220713110358-25b9abcf90a0 fmt -l --links.localize.address-regex="https://thanos.io/.*" --links.validate.config-file=.mdox.validate.yaml docs/sharding.md docs/integrations.md docs/proposals-done/202106-proposals-process.md docs/proposals-done/201901-read-write-operations-bucket.md docs/proposals-done/README.md docs/proposals-done/202001-thanos-query-health-handling.md docs/proposals-done/202004-embedd-cortex-frontend.md docs/proposals-done/201909-thanos-sharding.md docs/proposals-done/201912-thanos-binary-index-header.md docs/proposals-done/202203-grpc-query-api.md docs/proposals-done/202003-thanos-rules-federation.md docs/proposals-done/201809-gossip-removal.md docs/proposals-done/202005-scalable-rule-storage.md docs/proposals-done/201812-thanos-remote-receive.md docs/proposals-done/202005-query-logging.md docs/proposals-done/202005-version-documentation.md docs/getting-started.md docs/proposals-accepted/202205-vertical-query-sharding.md docs/proposals-accepted/202301-distributed-query-execution.md docs/proposals-accepted/202107-protobuf-openapi-httpapi.md docs/proposals-accepted/202206-active-series-limiting-hashring.md docs/proposals-accepted/README.md docs/proposals-accepted/202012-deletions-object-storage.md docs/proposals-accepted/202209-receive-tenant-external-labels.md docs/proposals-accepted/202304-query-path-tenancy.md docs/proposals-accepted/202106-automated-per-endpoint-mTLS.md docs/proposals-accepted/20221129-avoid-global-sort.md docs/proposals-accepted/202108-more-granular-query-performance-metrics.md docs/proposals-accepted/202012-receive-split.md docs/proposals-accepted/202101-endpoint-discovery.md docs/README.md docs/operating/cross-cluster-tls-communication.md docs/operating/modify-objstore-data.md docs/operating/https.md docs/operating/compactor-backlog.md docs/operating/binary-index-header.md docs/operating/multi-tenancy.md docs/operating/README.md docs/operating/use-cases.md docs/operating/troubleshooting.md docs/operating/reverse-proxy.md docs/blog/2023-06-02-lfx-mentorship-query-observability.md docs/blog/2022-09-08-thanos-at-medallia.md docs/blog/welcome.md docs/blog/2023-06-08-thanos-at-aiven.md docs/proposals-rejected/201807-store-instance-high-availability.md docs/proposals-rejected/README.md docs/proposals-rejected/201807-config.md docs/design.md docs/quick-tutorial.md docs/service-discovery.md docs/governance.md docs/contributing/how-to-contribute-to-docs.md docs/contributing/community.md docs/contributing/how-to-change-go-version.md docs/contributing/README.md docs/contributing/proposal-process.md docs/contributing/coding-style-guide.md docs/contributing/mentorship.md docs/storage.md docs/logging.md docs/components/sidecar.md docs/components/query.md docs/components/tools.md docs/components/README.md docs/components/store.md docs/components/query-frontend.md docs/components/receive.md docs/components/compact.md docs/components/rule.md docs/tracing.md docs/release-process.md examples/dashboards/dashboards.md examples/alerts/alerts.md mixin/README.md mixin/lib/thanos-grafana-builder/README.md CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md MAINTAINERS.md README.md SECURITY.md
+2023-11-11T00:40:52.4228704Z make white-noise-cleanup
+2023-11-11T00:40:52.4244177Z make[1]: Entering directory '/home/runner/work/thanos/thanos'
+2023-11-11T00:40:52.4418955Z >> cleaning up white noise
+2023-11-11T00:40:52.5093146Z make[1]: Leaving directory '/home/runner/work/thanos/thanos'
+2023-11-11T00:40:52.5400844Z ##[group]Run make check-examples
+2023-11-11T00:40:52.5401358Z [36;1mmake check-examples[0m
+2023-11-11T00:40:52.5443361Z shell: /usr/bin/bash -e {0}
+2023-11-11T00:40:52.5443807Z env:
+2023-11-11T00:40:52.5444114Z   GOBIN: /tmp/.bin
+2023-11-11T00:40:52.5444475Z ##[endgroup]
+2023-11-11T00:40:52.5664661Z rm -rf mixin/vendor
+2023-11-11T00:40:52.5683094Z cd mixin && /tmp/.bin/jb-v0.5.1 install
+2023-11-11T00:40:53.4384160Z GET https://github.com/grafana/grafonnet-lib/archive/daad85cf3fad3580e58029414630e29956aefe21.tar.gz 200
+2023-11-11T00:40:53.8284806Z GET https://github.com/grafana/jsonnet-libs/archive/4d4b5b1ce01003547a110f93cc86b8b7afb282a6.tar.gz 200
+2023-11-11T00:40:54.0135817Z find . -name 'vendor' -prune -o -name '*.libsonnet' -print -o -name '*.jsonnet' -print | \
+2023-11-11T00:40:54.0137429Z 	xargs -n 1 -- /tmp/.bin/jsonnetfmt-v0.18.0 -n 2 --max-blank-lines 2 --string-style s --comment-style s -i
+2023-11-11T00:40:54.1236634Z rm -rf examples/dashboards/*.json
+2023-11-11T00:40:54.1237716Z /tmp/.bin/jsonnet-v0.18.0 -J mixin/vendor -m examples/dashboards mixin/dashboards.jsonnet
+2023-11-11T00:40:54.8971231Z examples/dashboards/bucket-replicate.json
+2023-11-11T00:40:54.8974396Z examples/dashboards/compact.json
+2023-11-11T00:40:54.8976936Z examples/dashboards/overview.json
+2023-11-11T00:40:54.8985357Z examples/dashboards/query-frontend.json
+2023-11-11T00:40:54.8987754Z examples/dashboards/query.json
+2023-11-11T00:40:54.8990142Z examples/dashboards/receive.json
+2023-11-11T00:40:54.8997237Z examples/dashboards/rule.json
+2023-11-11T00:40:54.8999781Z examples/dashboards/sidecar.json
+2023-11-11T00:40:54.9002129Z examples/dashboards/store.json
+2023-11-11T00:40:54.9017733Z rm -rf examples/tmp/
+2023-11-11T00:40:54.9031652Z mkdir -p examples/tmp/
+2023-11-11T00:40:54.9045505Z /tmp/.bin/jsonnet-v0.18.0 -J mixin/vendor -m examples/tmp/ mixin/separated-alerts.jsonnet | xargs -I{} sh -c 'cat {} | /tmp/.bin/gojsontoyaml-v0.1.0 > {}.yaml; rm -f {}' -- {}
+2023-11-11T00:40:55.2473176Z /tmp/.bin/promdoc-v0.8.0 generate  examples/alerts/alerts.yaml -i mixin -o mixin/runbook.md
+2023-11-11T00:40:55.2605948Z (re)installing /tmp/.bin/promtool-v0.47.0
+2023-11-11T00:42:53.8884313Z /tmp/.bin/promtool-v0.47.0 check rules examples/alerts/alerts.yaml examples/alerts/rules.yaml
+2023-11-11T00:42:53.9294158Z Checking examples/alerts/alerts.yaml
+2023-11-11T00:42:53.9444217Z   SUCCESS: 48 rules found
+2023-11-11T00:42:53.9447488Z 
+2023-11-11T00:42:53.9450473Z Checking examples/alerts/rules.yaml
+2023-11-11T00:42:53.9488838Z   SUCCESS: 16 rules found
+2023-11-11T00:42:53.9499342Z 
+2023-11-11T00:42:53.9523085Z /tmp/.bin/promtool-v0.47.0 test rules examples/alerts/tests.yaml
+2023-11-11T00:42:53.9921271Z Unit Testing:  examples/alerts/tests.yaml
+2023-11-11T00:42:54.3618907Z   SUCCESS
+2023-11-11T00:42:54.3621720Z 
+2023-11-11T00:42:54.5620932Z Post job cleanup.
+2023-11-11T00:42:54.7437497Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/thanos/thanos --files-from manifest.txt --use-compress-program zstdmt
+2023-11-11T00:42:55.2070155Z Cache Size: ~0 MB (25065 B)
+2023-11-11T00:42:55.4179153Z Cache saved successfully
+2023-11-11T00:42:55.4189872Z Cache saved with key: Linux-mdox-ff12c5437eebeb6f9dc525991483b5965c5b8e23fcd609b22dbd193156412222
+2023-11-11T00:42:55.6034406Z Post job cleanup.
+2023-11-11T00:42:55.7566931Z Cache hit occurred on the primary key Linux-go-8282f65565a0d8736a248cbcf21d4a48344c094ff6286b926289ef1bd0550087, not saving cache.
+2023-11-11T00:42:55.7719489Z Post job cleanup.
+2023-11-11T00:42:55.9546655Z Post job cleanup.
+2023-11-11T00:42:56.0652514Z [command]/usr/bin/git version
+2023-11-11T00:42:56.0706826Z git version 2.42.0
+2023-11-11T00:42:56.0761761Z Temporarily overriding HOME='/home/runner/work/_temp/ec31da25-837f-47d9-81bd-7a1c1f0351ed' before making global git config changes
+2023-11-11T00:42:56.0766434Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-11T00:42:56.0774977Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/thanos/thanos
+2023-11-11T00:42:56.0852758Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-11T00:42:56.0918363Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-11T00:42:56.1219099Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-11T00:42:56.1253044Z http.https://github.com/.extraheader
+2023-11-11T00:42:56.1269250Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-11T00:42:56.1316361Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-11T00:42:56.1869723Z Cleaning up orphan processes

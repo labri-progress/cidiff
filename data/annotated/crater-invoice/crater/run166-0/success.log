@@ -1,0 +1,651 @@
+2023-08-24T05:51:47.8552722Z Requested labels: ubuntu-latest
+2023-08-24T05:51:47.8552877Z Job defined at: crater-invoice/crater/.github/workflows/uffizzi-preview.yml@refs/heads/master
+2023-08-24T05:51:47.8552981Z Waiting for a runner to pick up this job...
+2023-08-24T05:51:48.0192709Z Job is waiting for a hosted runner to come online.
+2023-08-24T05:51:51.6860240Z Job is about to start running on the hosted runner: GitHub Actions 3 (hosted)
+2023-08-24T05:51:54.2788947Z Current runner version: '2.308.0'
+2023-08-24T05:51:54.2818189Z ##[group]Operating System
+2023-08-24T05:51:54.2818712Z Ubuntu
+2023-08-24T05:51:54.2819028Z 22.04.3
+2023-08-24T05:51:54.2819333Z LTS
+2023-08-24T05:51:54.2819599Z ##[endgroup]
+2023-08-24T05:51:54.2819991Z ##[group]Runner Image
+2023-08-24T05:51:54.2820370Z Image: ubuntu-22.04
+2023-08-24T05:51:54.2820673Z Version: 20230821.1.0
+2023-08-24T05:51:54.2821221Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20230821.1/images/linux/Ubuntu2204-Readme.md
+2023-08-24T05:51:54.2821912Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20230821.1
+2023-08-24T05:51:54.2822377Z ##[endgroup]
+2023-08-24T05:51:54.2822753Z ##[group]Runner Image Provisioner
+2023-08-24T05:51:54.2823126Z 2.0.266.1
+2023-08-24T05:51:54.2823451Z ##[endgroup]
+2023-08-24T05:51:54.2824502Z ##[group]GITHUB_TOKEN Permissions
+2023-08-24T05:51:54.2825170Z Actions: write
+2023-08-24T05:51:54.2825537Z Checks: write
+2023-08-24T05:51:54.2826036Z Contents: write
+2023-08-24T05:51:54.2826520Z Deployments: write
+2023-08-24T05:51:54.2826882Z Discussions: write
+2023-08-24T05:51:54.2827239Z Issues: write
+2023-08-24T05:51:54.2827579Z Metadata: read
+2023-08-24T05:51:54.2827924Z Packages: write
+2023-08-24T05:51:54.2828217Z Pages: write
+2023-08-24T05:51:54.2828573Z PullRequests: write
+2023-08-24T05:51:54.2828958Z RepositoryProjects: write
+2023-08-24T05:51:54.2829326Z SecurityEvents: write
+2023-08-24T05:51:54.2829682Z Statuses: write
+2023-08-24T05:51:54.2830019Z ##[endgroup]
+2023-08-24T05:51:54.2833691Z Secret source: Actions
+2023-08-24T05:51:54.2834221Z Prepare workflow directory
+2023-08-24T05:51:54.3579261Z Prepare all required actions
+2023-08-24T05:51:54.3776727Z Getting action download info
+2023-08-24T05:51:54.5655206Z Download action repository 'actions/github-script@v6' (SHA:d7906e4ad0b1822421a7e6a35d5ca353c962f410)
+2023-08-24T05:51:54.8740759Z Download action repository 'actions/cache@v3' (SHA:88522ab9f39a2ea568f7027eddc7d8d8bc9d59c8)
+2023-08-24T05:51:55.2540555Z Complete job name: Cache Compose File
+2023-08-24T05:51:55.3519185Z ##[group]Run actions/github-script@v6
+2023-08-24T05:51:55.3519550Z with:
+2023-08-24T05:51:55.3521011Z   script: let allArtifacts = await github.rest.actions.listWorkflowRunArtifacts({
+   owner: context.repo.owner,
+   repo: context.repo.repo,
+   run_id: context.payload.workflow_run.id,
+});
+let matchArtifact = allArtifacts.data.artifacts.filter((artifact) => {
+  return artifact.name == "preview-spec"
+})[0];
+let download = await github.rest.actions.downloadArtifact({
+   owner: context.repo.owner,
+   repo: context.repo.repo,
+   artifact_id: matchArtifact.id,
+   archive_format: 'zip',
+});
+let fs = require('fs');
+fs.writeFileSync(`${process.env.GITHUB_WORKSPACE}/preview-spec.zip`, Buffer.from(download.data));
+
+2023-08-24T05:51:55.3522763Z   github-token: ***
+2023-08-24T05:51:55.3523036Z   debug: false
+2023-08-24T05:51:55.3523331Z   user-agent: actions/github-script
+2023-08-24T05:51:55.3523648Z   result-encoding: json
+2023-08-24T05:51:55.3523925Z   retries: 0
+2023-08-24T05:51:55.3524287Z   retry-exempt-status-codes: 400,401,403,404,422
+2023-08-24T05:51:55.3524589Z ##[endgroup]
+2023-08-24T05:51:56.0145800Z ##[group]Run unzip preview-spec.zip
+2023-08-24T05:51:56.0146239Z [36;1munzip preview-spec.zip[0m
+2023-08-24T05:51:56.0201967Z shell: /usr/bin/bash -e {0}
+2023-08-24T05:51:56.0202285Z ##[endgroup]
+2023-08-24T05:51:56.0668096Z Archive:  preview-spec.zip
+2023-08-24T05:51:56.0668524Z   inflating: event.json              
+2023-08-24T05:51:56.0697073Z ##[group]Run echo 'EVENT_JSON<<EOF' >> $GITHUB_ENV
+2023-08-24T05:51:56.0697477Z [36;1mecho 'EVENT_JSON<<EOF' >> $GITHUB_ENV[0m
+2023-08-24T05:51:56.0697799Z [36;1mcat event.json >> $GITHUB_ENV[0m
+2023-08-24T05:51:56.0698106Z [36;1mecho 'EOF' >> $GITHUB_ENV[0m
+2023-08-24T05:51:56.0749823Z shell: /usr/bin/bash -e {0}
+2023-08-24T05:51:56.0750118Z ##[endgroup]
+2023-08-24T05:51:56.1097145Z ##[group]Run echo "PR_NUMBER=1262" >> $GITHUB_ENV
+2023-08-24T05:51:56.1097547Z [36;1mecho "PR_NUMBER=1262" >> $GITHUB_ENV[0m
+2023-08-24T05:51:56.1149092Z shell: /usr/bin/bash -e {0}
+2023-08-24T05:51:56.1149393Z env:
+2023-08-24T05:51:56.1199764Z   EVENT_JSON: {
+  "action": "closed",
+  "number": 1262,
+  "organization": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/93989578?v=4",
+    "description": "",
+    "events_url": "https://api.github.com/orgs/crater-invoice/events",
+    "hooks_url": "https://api.github.com/orgs/crater-invoice/hooks",
+    "id": 93989578,
+    "issues_url": "https://api.github.com/orgs/crater-invoice/issues",
+    "login": "crater-invoice",
+    "members_url": "https://api.github.com/orgs/crater-invoice/members{/member}",
+    "node_id": "O_kgDOBZoqyg",
+    "public_members_url": "https://api.github.com/orgs/crater-invoice/public_members{/member}",
+    "repos_url": "https://api.github.com/orgs/crater-invoice/repos",
+    "url": "https://api.github.com/orgs/crater-invoice"
+  },
+  "pull_request": {
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/crater-invoice/crater/issues/1262/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/crater-invoice/crater/pulls/1262/commits"
+      },
+      "html": {
+        "href": "https://github.com/crater-invoice/crater/pull/1262"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/crater-invoice/crater/issues/1262"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/crater-invoice/crater/pulls/comments{/number}"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/crater-invoice/crater/pulls/1262/comments"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/crater-invoice/crater/pulls/1262"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/crater-invoice/crater/statuses/9d49d7f1b15a53a1333047ec44a2ce8039624072"
+      }
+    },
+    "active_lock_reason": null,
+    "additions": 7,
+    "assignee": null,
+    "assignees": [],
+    "author_association": "CONTRIBUTOR",
+    "auto_merge": null,
+    "base": {
+      "label": "crater-invoice:dark-mode",
+      "ref": "dark-mode",
+      "repo": {
+        "allow_auto_merge": false,
+        "allow_forking": true,
+        "allow_merge_commit": true,
+        "allow_rebase_merge": true,
+        "allow_squash_merge": true,
+        "allow_update_branch": false,
+        "archive_url": "https://api.github.com/repos/crater-invoice/crater/{archive_format}{/ref}",
+        "archived": false,
+        "assignees_url": "https://api.github.com/repos/crater-invoice/crater/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/crater-invoice/crater/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/crater-invoice/crater/branches{/branch}",
+        "clone_url": "https://github.com/crater-invoice/crater.git",
+        "collaborators_url": "https://api.github.com/repos/crater-invoice/crater/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/crater-invoice/crater/comments{/number}",
+        "commits_url": "https://api.github.com/repos/crater-invoice/crater/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/crater-invoice/crater/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/crater-invoice/crater/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/crater-invoice/crater/contributors",
+        "created_at": "2019-11-20T07:09:02Z",
+        "default_branch": "master",
+        "delete_branch_on_merge": false,
+        "deployments_url": "https://api.github.com/repos/crater-invoice/crater/deployments",
+        "description": "Open Source Invoicing Solution for Individuals & Businesses",
+        "disabled": false,
+        "downloads_url": "https://api.github.com/repos/crater-invoice/crater/downloads",
+        "events_url": "https://api.github.com/repos/crater-invoice/crater/events",
+        "fork": false,
+        "forks": 1412,
+        "forks_count": 1412,
+        "forks_url": "https://api.github.com/repos/crater-invoice/crater/forks",
+        "full_name": "crater-invoice/crater",
+        "git_commits_url": "https://api.github.com/repos/crater-invoice/crater/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/crater-invoice/crater/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/crater-invoice/crater/git/tags{/sha}",
+        "git_url": "git://github.com/crater-invoice/crater.git",
+        "has_discussions": true,
+        "has_downloads": true,
+        "has_issues": true,
+        "has_pages": false,
+        "has_projects": true,
+        "has_wiki": true,
+        "homepage": "https://craterapp.com",
+        "hooks_url": "https://api.github.com/repos/crater-invoice/crater/hooks",
+        "html_url": "https://github.com/crater-invoice/crater",
+        "id": 222873550,
+        "is_template": false,
+        "issue_comment_url": "https://api.github.com/repos/crater-invoice/crater/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/crater-invoice/crater/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/crater-invoice/crater/issues{/number}",
+        "keys_url": "https://api.github.com/repos/crater-invoice/crater/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/crater-invoice/crater/labels{/name}",
+        "language": "PHP",
+        "languages_url": "https://api.github.com/repos/crater-invoice/crater/languages",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "node_id": "MDc6TGljZW5zZTE=",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0"
+        },
+        "merge_commit_message": "PR_TITLE",
+        "merge_commit_title": "MERGE_MESSAGE",
+        "merges_url": "https://api.github.com/repos/crater-invoice/crater/merges",
+        "milestones_url": "https://api.github.com/repos/crater-invoice/crater/milestones{/number}",
+        "mirror_url": null,
+        "name": "crater",
+        "node_id": "MDEwOlJlcG9zaXRvcnkyMjI4NzM1NTA=",
+        "notifications_url": "https://api.github.com/repos/crater-invoice/crater/notifications{?since,all,participating}",
+        "open_issues": 405,
+        "open_issues_count": 405,
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/93989578?v=4",
+          "events_url": "https://api.github.com/users/crater-invoice/events{/privacy}",
+          "followers_url": "https://api.github.com/users/crater-invoice/followers",
+          "following_url": "https://api.github.com/users/crater-invoice/following{/other_user}",
+          "gists_url": "https://api.github.com/users/crater-invoice/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/crater-invoice",
+          "id": 93989578,
+          "login": "crater-invoice",
+          "node_id": "O_kgDOBZoqyg",
+          "organizations_url": "https://api.github.com/users/crater-invoice/orgs",
+          "received_events_url": "https://api.github.com/users/crater-invoice/received_events",
+          "repos_url": "https://api.github.com/users/crater-invoice/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/crater-invoice/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/crater-invoice/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/crater-invoice"
+        },
+        "private": false,
+        "pulls_url": "https://api.github.com/repos/crater-invoice/crater/pulls{/number}",
+        "pushed_at": "2023-08-24T05:51:27Z",
+        "releases_url": "https://api.github.com/repos/crater-invoice/crater/releases{/id}",
+        "size": 45862,
+        "squash_merge_commit_message": "COMMIT_MESSAGES",
+        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+        "ssh_url": "git@github.com:crater-invoice/crater.git",
+        "stargazers_count": 7224,
+        "stargazers_url": "https://api.github.com/repos/crater-invoice/crater/stargazers",
+        "statuses_url": "https://api.github.com/repos/crater-invoice/crater/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/crater-invoice/crater/subscribers",
+        "subscription_url": "https://api.github.com/repos/crater-invoice/crater/subscription",
+        "svn_url": "https://github.com/crater-invoice/crater",
+        "tags_url": "https://api.github.com/repos/crater-invoice/crater/tags",
+        "teams_url": "https://api.github.com/repos/crater-invoice/crater/teams",
+        "topics": [
+          "invoices",
+          "javascript",
+          "laravel",
+          "laravel-framework",
+          "payment",
+          "php",
+          "vue"
+        ],
+        "trees_url": "https://api.github.com/repos/crater-invoice/crater/git/trees{/sha}",
+        "updated_at": "2023-08-24T04:09:56Z",
+        "url": "https://api.github.com/repos/crater-invoice/crater",
+        "use_squash_pr_title_as_default": false,
+        "visibility": "public",
+        "watchers": 7224,
+        "watchers_count": 7224,
+        "web_commit_signoff_required": false
+      },
+      "sha": "d1ab4a8021d747e90bd4de410f9c8d5013816571",
+      "user": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/93989578?v=4",
+        "events_url": "https://api.github.com/users/crater-invoice/events{/privacy}",
+        "followers_url": "https://api.github.com/users/crater-invoice/followers",
+        "following_url": "https://api.github.com/users/crater-invoice/following{/other_user}",
+        "gists_url": "https://api.github.com/users/crater-invoice/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/crater-invoice",
+        "id": 93989578,
+        "login": "crater-invoice",
+        "node_id": "O_kgDOBZoqyg",
+        "organizations_url": "https://api.github.com/users/crater-invoice/orgs",
+        "received_events_url": "https://api.github.com/users/crater-invoice/received_events",
+        "repos_url": "https://api.github.com/users/crater-invoice/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/crater-invoice/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/crater-invoice/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/crater-invoice"
+      }
+    },
+    "body": null,
+    "changed_files": 1,
+    "closed_at": "2023-08-24T05:51:28Z",
+    "comments": 1,
+    "comments_url": "https://api.github.com/repos/crater-invoice/crater/issues/1262/comments",
+    "commits": 1,
+    "commits_url": "https://api.github.com/repos/crater-invoice/crater/pulls/1262/commits",
+    "created_at": "2023-08-23T08:53:24Z",
+    "deletions": 0,
+    "diff_url": "https://github.com/crater-invoice/crater/pull/1262.diff",
+    "draft": false,
+    "head": {
+      "label": "crater-invoice:dark-switch-fix",
+      "ref": "dark-switch-fix",
+      "repo": {
+        "allow_auto_merge": false,
+        "allow_forking": true,
+        "allow_merge_commit": true,
+        "allow_rebase_merge": true,
+        "allow_squash_merge": true,
+        "allow_update_branch": false,
+        "archive_url": "https://api.github.com/repos/crater-invoice/crater/{archive_format}{/ref}",
+        "archived": false,
+        "assignees_url": "https://api.github.com/repos/crater-invoice/crater/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/crater-invoice/crater/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/crater-invoice/crater/branches{/branch}",
+        "clone_url": "https://github.com/crater-invoice/crater.git",
+        "collaborators_url": "https://api.github.com/repos/crater-invoice/crater/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/crater-invoice/crater/comments{/number}",
+        "commits_url": "https://api.github.com/repos/crater-invoice/crater/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/crater-invoice/crater/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/crater-invoice/crater/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/crater-invoice/crater/contributors",
+        "created_at": "2019-11-20T07:09:02Z",
+        "default_branch": "master",
+        "delete_branch_on_merge": false,
+        "deployments_url": "https://api.github.com/repos/crater-invoice/crater/deployments",
+        "description": "Open Source Invoicing Solution for Individuals & Businesses",
+        "disabled": false,
+        "downloads_url": "https://api.github.com/repos/crater-invoice/crater/downloads",
+        "events_url": "https://api.github.com/repos/crater-invoice/crater/events",
+        "fork": false,
+        "forks": 1412,
+        "forks_count": 1412,
+        "forks_url": "https://api.github.com/repos/crater-invoice/crater/forks",
+        "full_name": "crater-invoice/crater",
+        "git_commits_url": "https://api.github.com/repos/crater-invoice/crater/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/crater-invoice/crater/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/crater-invoice/crater/git/tags{/sha}",
+        "git_url": "git://github.com/crater-invoice/crater.git",
+        "has_discussions": true,
+        "has_downloads": true,
+        "has_issues": true,
+        "has_pages": false,
+        "has_projects": true,
+        "has_wiki": true,
+        "homepage": "https://craterapp.com",
+        "hooks_url": "https://api.github.com/repos/crater-invoice/crater/hooks",
+        "html_url": "https://github.com/crater-invoice/crater",
+        "id": 222873550,
+        "is_template": false,
+        "issue_comment_url": "https://api.github.com/repos/crater-invoice/crater/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/crater-invoice/crater/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/crater-invoice/crater/issues{/number}",
+        "keys_url": "https://api.github.com/repos/crater-invoice/crater/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/crater-invoice/crater/labels{/name}",
+        "language": "PHP",
+        "languages_url": "https://api.github.com/repos/crater-invoice/crater/languages",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "node_id": "MDc6TGljZW5zZTE=",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0"
+        },
+        "merge_commit_message": "PR_TITLE",
+        "merge_commit_title": "MERGE_MESSAGE",
+        "merges_url": "https://api.github.com/repos/crater-invoice/crater/merges",
+        "milestones_url": "https://api.github.com/repos/crater-invoice/crater/milestones{/number}",
+        "mirror_url": null,
+        "name": "crater",
+        "node_id": "MDEwOlJlcG9zaXRvcnkyMjI4NzM1NTA=",
+        "notifications_url": "https://api.github.com/repos/crater-invoice/crater/notifications{?since,all,participating}",
+        "open_issues": 405,
+        "open_issues_count": 405,
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/93989578?v=4",
+          "events_url": "https://api.github.com/users/crater-invoice/events{/privacy}",
+          "followers_url": "https://api.github.com/users/crater-invoice/followers",
+          "following_url": "https://api.github.com/users/crater-invoice/following{/other_user}",
+          "gists_url": "https://api.github.com/users/crater-invoice/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/crater-invoice",
+          "id": 93989578,
+          "login": "crater-invoice",
+          "node_id": "O_kgDOBZoqyg",
+          "organizations_url": "https://api.github.com/users/crater-invoice/orgs",
+          "received_events_url": "https://api.github.com/users/crater-invoice/received_events",
+          "repos_url": "https://api.github.com/users/crater-invoice/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/crater-invoice/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/crater-invoice/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/crater-invoice"
+        },
+        "private": false,
+        "pulls_url": "https://api.github.com/repos/crater-invoice/crater/pulls{/number}",
+        "pushed_at": "2023-08-24T05:51:27Z",
+        "releases_url": "https://api.github.com/repos/crater-invoice/crater/releases{/id}",
+        "size": 45862,
+        "squash_merge_commit_message": "COMMIT_MESSAGES",
+        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+        "ssh_url": "git@github.com:crater-invoice/crater.git",
+        "stargazers_count": 7224,
+        "stargazers_url": "https://api.github.com/repos/crater-invoice/crater/stargazers",
+        "statuses_url": "https://api.github.com/repos/crater-invoice/crater/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/crater-invoice/crater/subscribers",
+        "subscription_url": "https://api.github.com/repos/crater-invoice/crater/subscription",
+        "svn_url": "https://github.com/crater-invoice/crater",
+        "tags_url": "https://api.github.com/repos/crater-invoice/crater/tags",
+        "teams_url": "https://api.github.com/repos/crater-invoice/crater/teams",
+        "topics": [
+          "invoices",
+          "javascript",
+          "laravel",
+          "laravel-framework",
+          "payment",
+          "php",
+          "vue"
+        ],
+        "trees_url": "https://api.github.com/repos/crater-invoice/crater/git/trees{/sha}",
+        "updated_at": "2023-08-24T04:09:56Z",
+        "url": "https://api.github.com/repos/crater-invoice/crater",
+        "use_squash_pr_title_as_default": false,
+        "visibility": "public",
+        "watchers": 7224,
+        "watchers_count": 7224,
+        "web_commit_signoff_required": false
+      },
+      "sha": "9d49d7f1b15a53a1333047ec44a2ce8039624072",
+      "user": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/93989578?v=4",
+        "events_url": "https://api.github.com/users/crater-invoice/events{/privacy}",
+        "followers_url": "https://api.github.com/users/crater-invoice/followers",
+        "following_url": "https://api.github.com/users/crater-invoice/following{/other_user}",
+        "gists_url": "https://api.github.com/users/crater-invoice/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/crater-invoice",
+        "id": 93989578,
+        "login": "crater-invoice",
+        "node_id": "O_kgDOBZoqyg",
+        "organizations_url": "https://api.github.com/users/crater-invoice/orgs",
+        "received_events_url": "https://api.github.com/users/crater-invoice/received_events",
+        "repos_url": "https://api.github.com/users/crater-invoice/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/crater-invoice/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/crater-invoice/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/crater-invoice"
+      }
+    },
+    "html_url": "https://github.com/crater-invoice/crater/pull/1262",
+    "id": 1486019222,
+    "issue_url": "https://api.github.com/repos/crater-invoice/crater/issues/1262",
+    "labels": [],
+    "locked": false,
+    "maintainer_can_modify": false,
+    "merge_commit_sha": "7b9c7c3528665ba34aafeb646ab20320f2e786e7",
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "merged": true,
+    "merged_at": "2023-08-24T05:51:28Z",
+    "merged_by": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/8002555?v=4",
+      "events_url": "https://api.github.com/users/mohitpanjwani/events{/privacy}",
+      "followers_url": "https://api.github.com/users/mohitpanjwani/followers",
+      "following_url": "https://api.github.com/users/mohitpanjwani/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mohitpanjwani/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/mohitpanjwani",
+      "id": 8002555,
+      "login": "mohitpanjwani",
+      "node_id": "MDQ6VXNlcjgwMDI1NTU=",
+      "organizations_url": "https://api.github.com/users/mohitpanjwani/orgs",
+      "received_events_url": "https://api.github.com/users/mohitpanjwani/received_events",
+      "repos_url": "https://api.github.com/users/mohitpanjwani/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/mohitpanjwani/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mohitpanjwani/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/mohitpanjwani"
+    },
+    "milestone": null,
+    "node_id": "PR_kwDODUjHzs5YktqW",
+    "number": 1262,
+    "patch_url": "https://github.com/crater-invoice/crater/pull/1262.patch",
+    "rebaseable": null,
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "review_comment_url": "https://api.github.com/repos/crater-invoice/crater/pulls/comments{/number}",
+    "review_comments": 0,
+    "review_comments_url": "https://api.github.com/repos/crater-invoice/crater/pulls/1262/comments",
+    "state": "closed",
+    "statuses_url": "https://api.github.com/repos/crater-invoice/crater/statuses/9d49d7f1b15a53a1333047ec44a2ce8039624072",
+    "title": "fix switch problem in mobile and installation step",
+    "updated_at": "2023-08-24T05:51:28Z",
+    "url": "https://api.github.com/repos/crater-invoice/crater/pulls/1262",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/76934250?v=4",
+      "events_url": "https://api.github.com/users/yashkanakiya/events{/privacy}",
+      "followers_url": "https://api.github.com/users/yashkanakiya/followers",
+      "following_url": "https://api.github.com/users/yashkanakiya/following{/other_user}",
+      "gists_url": "https://api.github.com/users/yashkanakiya/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/yashkanakiya",
+      "id": 76934250,
+      "login": "yashkanakiya",
+      "node_id": "MDQ6VXNlcjc2OTM0MjUw",
+      "organizations_url": "https://api.github.com/users/yashkanakiya/orgs",
+      "received_events_url": "https://api.github.com/users/yashkanakiya/received_events",
+      "repos_url": "https://api.github.com/users/yashkanakiya/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/yashkanakiya/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/yashkanakiya/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/yashkanakiya"
+    }
+  },
+  "repository": {
+    "allow_forking": true,
+    "archive_url": "https://api.github.com/repos/crater-invoice/crater/{archive_format}{/ref}",
+    "archived": false,
+    "assignees_url": "https://api.github.com/repos/crater-invoice/crater/assignees{/user}",
+    "blobs_url": "https://api.github.com/repos/crater-invoice/crater/git/blobs{/sha}",
+    "branches_url": "https://api.github.com/repos/crater-invoice/crater/branches{/branch}",
+    "clone_url": "https://github.com/crater-invoice/crater.git",
+    "collaborators_url": "https://api.github.com/repos/crater-invoice/crater/collaborators{/collaborator}",
+    "comments_url": "https://api.github.com/repos/crater-invoice/crater/comments{/number}",
+    "commits_url": "https://api.github.com/repos/crater-invoice/crater/commits{/sha}",
+    "compare_url": "https://api.github.com/repos/crater-invoice/crater/compare/{base}...{head}",
+    "contents_url": "https://api.github.com/repos/crater-invoice/crater/contents/{+path}",
+    "contributors_url": "https://api.github.com/repos/crater-invoice/crater/contributors",
+    "created_at": "2019-11-20T07:09:02Z",
+    "default_branch": "master",
+    "deployments_url": "https://api.github.com/repos/crater-invoice/crater/deployments",
+    "description": "Open Source Invoicing Solution for Individuals & Businesses",
+    "disabled": false,
+    "downloads_url": "https://api.github.com/repos/crater-invoice/crater/downloads",
+    "events_url": "https://api.github.com/repos/crater-invoice/crater/events",
+    "fork": false,
+    "forks": 1412,
+    "forks_count": 1412,
+    "forks_url": "https://api.github.com/repos/crater-invoice/crater/forks",
+    "full_name": "crater-invoice/crater",
+    "git_commits_url": "https://api.github.com/repos/crater-invoice/crater/git/commits{/sha}",
+    "git_refs_url": "https://api.github.com/repos/crater-invoice/crater/git/refs{/sha}",
+    "git_tags_url": "https://api.github.com/repos/crater-invoice/crater/git/tags{/sha}",
+    "git_url": "git://github.com/crater-invoice/crater.git",
+    "has_discussions": true,
+    "has_downloads": true,
+    "has_issues": true,
+    "has_pages": false,
+    "has_projects": true,
+    "has_wiki": true,
+    "homepage": "https://craterapp.com",
+    "hooks_url": "https://api.github.com/repos/crater-invoice/crater/hooks",
+    "html_url": "https://github.com/crater-invoice/crater",
+    "id": 222873550,
+    "is_template": false,
+    "issue_comment_url": "https://api.github.com/repos/crater-invoice/crater/issues/comments{/number}",
+    "issue_events_url": "https://api.github.com/repos/crater-invoice/crater/issues/events{/number}",
+    "issues_url": "https://api.github.com/repos/crater-invoice/crater/issues{/number}",
+    "keys_url": "https://api.github.com/repos/crater-invoice/crater/keys{/key_id}",
+    "labels_url": "https://api.github.com/repos/crater-invoice/crater/labels{/name}",
+    "language": "PHP",
+    "languages_url": "https://api.github.com/repos/crater-invoice/crater/languages",
+    "license": {
+      "key": "agpl-3.0",
+      "name": "GNU Affero General Public License v3.0",
+      "node_id": "MDc6TGljZW5zZTE=",
+      "spdx_id": "AGPL-3.0",
+      "url": "https://api.github.com/licenses/agpl-3.0"
+    },
+    "merges_url": "https://api.github.com/repos/crater-invoice/crater/merges",
+    "milestones_url": "https://api.github.com/repos/crater-invoice/crater/milestones{/number}",
+    "mirror_url": null,
+    "name": "crater",
+    "node_id": "MDEwOlJlcG9zaXRvcnkyMjI4NzM1NTA=",
+    "notifications_url": "https://api.github.com/repos/crater-invoice/crater/notifications{?since,all,participating}",
+    "open_issues": 405,
+    "open_issues_count": 405,
+    "owner": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/93989578?v=4",
+      "events_url": "https://api.github.com/users/crater-invoice/events{/privacy}",
+      "followers_url": "https://api.github.com/users/crater-invoice/followers",
+      "following_url": "https://api.github.com/users/crater-invoice/following{/other_user}",
+      "gists_url": "https://api.github.com/users/crater-invoice/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/crater-invoice",
+      "id": 93989578,
+      "login": "crater-invoice",
+      "node_id": "O_kgDOBZoqyg",
+      "organizations_url": "https://api.github.com/users/crater-invoice/orgs",
+      "received_events_url": "https://api.github.com/users/crater-invoice/received_events",
+      "repos_url": "https://api.github.com/users/crater-invoice/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/crater-invoice/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/crater-invoice/subscriptions",
+      "type": "Organization",
+      "url": "https://api.github.com/users/crater-invoice"
+    },
+    "private": false,
+    "pulls_url": "https://api.github.com/repos/crater-invoice/crater/pulls{/number}",
+    "pushed_at": "2023-08-24T05:51:27Z",
+    "releases_url": "https://api.github.com/repos/crater-invoice/crater/releases{/id}",
+    "size": 45862,
+    "ssh_url": "git@github.com:crater-invoice/crater.git",
+    "stargazers_count": 7224,
+    "stargazers_url": "https://api.github.com/repos/crater-invoice/crater/stargazers",
+    "statuses_url": "https://api.github.com/repos/crater-invoice/crater/statuses/{sha}",
+    "subscribers_url": "https://api.github.com/repos/crater-invoice/crater/subscribers",
+    "subscription_url": "https://api.github.com/repos/crater-invoice/crater/subscription",
+    "svn_url": "https://github.com/crater-invoice/crater",
+    "tags_url": "https://api.github.com/repos/crater-invoice/crater/tags",
+    "teams_url": "https://api.github.com/repos/crater-invoice/crater/teams",
+    "topics": [
+      "invoices",
+      "javascript",
+      "laravel",
+      "laravel-framework",
+      "payment",
+      "php",
+      "vue"
+    ],
+    "trees_url": "https://api.github.com/repos/crater-invoice/crater/git/trees{/sha}",
+    "updated_at": "2023-08-24T04:09:56Z",
+    "url": "https://api.github.com/repos/crater-invoice/crater",
+    "visibility": "public",
+    "watchers": 7224,
+    "watchers_count": 7224,
+    "web_commit_signoff_required": false
+  },
+  "sender": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/8002555?v=4",
+    "events_url": "https://api.github.com/users/mohitpanjwani/events{/privacy}",
+    "followers_url": "https://api.github.com/users/mohitpanjwani/followers",
+    "following_url": "https://api.github.com/users/mohitpanjwani/following{/other_user}",
+    "gists_url": "https://api.github.com/users/mohitpanjwani/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/mohitpanjwani",
+    "id": 8002555,
+    "login": "mohitpanjwani",
+    "node_id": "MDQ6VXNlcjgwMDI1NTU=",
+    "organizations_url": "https://api.github.com/users/mohitpanjwani/orgs",
+    "received_events_url": "https://api.github.com/users/mohitpanjwani/received_events",
+    "repos_url": "https://api.github.com/users/mohitpanjwani/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/mohitpanjwani/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/mohitpanjwani/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/mohitpanjwani"
+  }
+}
+2023-08-24T05:51:56.1250988Z ##[endgroup]
+2023-08-24T05:51:56.1495978Z Evaluate and set job outputs
+2023-08-24T05:51:56.1508636Z Set output 'pr-number'
+2023-08-24T05:51:56.1509780Z Cleaning up orphan processes

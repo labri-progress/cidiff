@@ -1,0 +1,947 @@
+2023-07-13T10:10:22.7833515Z Requested labels: ubuntu-20.04
+2023-07-13T10:10:22.7833798Z Job defined at: illacloud/illa/.github/workflows/cd.yml@refs/tags/v1.2.14
+2023-07-13T10:10:22.7833891Z Waiting for a runner to pick up this job...
+2023-07-13T10:10:24.8378161Z Job is waiting for a hosted runner to come online.
+2023-07-13T10:10:25.6750666Z Job is about to start running on the hosted runner: GitHub Actions 4 (hosted)
+2023-07-13T10:10:27.9516998Z Current runner version: '2.306.0'
+2023-07-13T10:10:27.9543224Z ##[group]Operating System
+2023-07-13T10:10:27.9543727Z Ubuntu
+2023-07-13T10:10:27.9543960Z 20.04.6
+2023-07-13T10:10:27.9544224Z LTS
+2023-07-13T10:10:27.9544586Z ##[endgroup]
+2023-07-13T10:10:27.9544850Z ##[group]Runner Image
+2023-07-13T10:10:27.9545204Z Image: ubuntu-20.04
+2023-07-13T10:10:27.9545517Z Version: 20230702.1.0
+2023-07-13T10:10:27.9545963Z Included Software: https://github.com/actions/runner-images/blob/ubuntu20/20230702.1/images/linux/Ubuntu2004-Readme.md
+2023-07-13T10:10:27.9546618Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu20%2F20230702.1
+2023-07-13T10:10:27.9547040Z ##[endgroup]
+2023-07-13T10:10:27.9547371Z ##[group]Runner Image Provisioner
+2023-07-13T10:10:27.9547646Z 2.0.238.1
+2023-07-13T10:10:27.9547962Z ##[endgroup]
+2023-07-13T10:10:27.9548810Z ##[group]GITHUB_TOKEN Permissions
+2023-07-13T10:10:27.9549431Z Actions: write
+2023-07-13T10:10:27.9549688Z Checks: write
+2023-07-13T10:10:27.9550241Z Contents: write
+2023-07-13T10:10:27.9550601Z Deployments: write
+2023-07-13T10:10:27.9550905Z Discussions: write
+2023-07-13T10:10:27.9551239Z Issues: write
+2023-07-13T10:10:27.9551488Z Metadata: read
+2023-07-13T10:10:27.9551813Z Packages: write
+2023-07-13T10:10:27.9552120Z Pages: write
+2023-07-13T10:10:27.9552381Z PullRequests: write
+2023-07-13T10:10:27.9552750Z RepositoryProjects: write
+2023-07-13T10:10:27.9553093Z SecurityEvents: write
+2023-07-13T10:10:27.9553365Z Statuses: write
+2023-07-13T10:10:27.9553674Z ##[endgroup]
+2023-07-13T10:10:27.9557310Z Secret source: Actions
+2023-07-13T10:10:27.9557728Z Prepare workflow directory
+2023-07-13T10:10:28.0310741Z Prepare all required actions
+2023-07-13T10:10:28.0502315Z Getting action download info
+2023-07-13T10:10:28.3436067Z Download action repository 'actions/checkout@v2' (SHA:ee0669bd1cc54295c223e0bb666b733df41de1c5)
+2023-07-13T10:10:28.9793480Z Download action repository 'actions-rs/toolchain@v1' (SHA:16499b5e05bf2e26879000db0c1d13f7e13fa3af)
+2023-07-13T10:10:29.5835556Z Download action repository 'styfle/cancel-workflow-action@0.5.0' (SHA:148d9a848c6acaf90a3ec30bc5062f646f8a4163)
+2023-07-13T10:10:30.1043396Z Download action repository 'actions-rs/clippy-check@v1' (SHA:b5b5f21f4797c02da247df37026fcd0a5024aa4d)
+2023-07-13T10:10:30.6876745Z Download action repository 'softprops/action-gh-release@v1' (SHA:de2c0eb89ae2a093876385947365aca7b0e5f844)
+2023-07-13T10:10:31.2585035Z Complete job name: build-linux
+2023-07-13T10:10:31.3697150Z ##[group]Run actions/checkout@v2
+2023-07-13T10:10:31.3697429Z with:
+2023-07-13T10:10:31.3697626Z   repository: illacloud/illa
+2023-07-13T10:10:31.3698094Z   token: ***
+2023-07-13T10:10:31.3698288Z   ssh-strict: true
+2023-07-13T10:10:31.3698523Z   persist-credentials: true
+2023-07-13T10:10:31.3698745Z   clean: true
+2023-07-13T10:10:31.3698931Z   fetch-depth: 1
+2023-07-13T10:10:31.3699117Z   lfs: false
+2023-07-13T10:10:31.3699294Z   submodules: false
+2023-07-13T10:10:31.3699508Z   set-safe-directory: true
+2023-07-13T10:10:31.3699723Z ##[endgroup]
+2023-07-13T10:10:31.6258257Z Syncing repository: illacloud/illa
+2023-07-13T10:10:31.6259856Z ##[group]Getting Git version info
+2023-07-13T10:10:31.6260303Z Working directory is '/home/runner/work/illa/illa'
+2023-07-13T10:10:31.6260777Z [command]/usr/bin/git version
+2023-07-13T10:10:31.6377744Z git version 2.41.0
+2023-07-13T10:10:31.6403845Z ##[endgroup]
+2023-07-13T10:10:31.6420899Z Temporarily overriding HOME='/home/runner/work/_temp/420c31f7-4b3c-41fb-b7ed-43b840d40745' before making global git config changes
+2023-07-13T10:10:31.6423522Z Adding repository directory to the temporary git global config as a safe directory
+2023-07-13T10:10:31.6429406Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/illa/illa
+2023-07-13T10:10:31.6475592Z Deleting the contents of '/home/runner/work/illa/illa'
+2023-07-13T10:10:31.6481655Z ##[group]Initializing the repository
+2023-07-13T10:10:31.6486006Z [command]/usr/bin/git init /home/runner/work/illa/illa
+2023-07-13T10:10:31.6560019Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-07-13T10:10:31.6560646Z hint: is subject to change. To configure the initial branch name to use in all
+2023-07-13T10:10:31.6561010Z hint: of your new repositories, which will suppress this warning, call:
+2023-07-13T10:10:31.6561288Z hint: 
+2023-07-13T10:10:31.6561612Z hint: 	git config --global init.defaultBranch <name>
+2023-07-13T10:10:31.6561853Z hint: 
+2023-07-13T10:10:31.6562192Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-07-13T10:10:31.6562612Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-07-13T10:10:31.6562870Z hint: 
+2023-07-13T10:10:31.6563101Z hint: 	git branch -m <name>
+2023-07-13T10:10:31.6577277Z Initialized empty Git repository in /home/runner/work/illa/illa/.git/
+2023-07-13T10:10:31.6589838Z [command]/usr/bin/git remote add origin https://github.com/illacloud/illa
+2023-07-13T10:10:31.6640170Z ##[endgroup]
+2023-07-13T10:10:31.6640619Z ##[group]Disabling automatic garbage collection
+2023-07-13T10:10:31.6643502Z [command]/usr/bin/git config --local gc.auto 0
+2023-07-13T10:10:31.6674685Z ##[endgroup]
+2023-07-13T10:10:31.6675358Z ##[group]Setting up auth
+2023-07-13T10:10:31.6682352Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-07-13T10:10:31.6715580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-07-13T10:10:31.7047580Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-07-13T10:10:31.7080218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-07-13T10:10:31.7299872Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-07-13T10:10:31.7339989Z ##[endgroup]
+2023-07-13T10:10:31.7340732Z ##[group]Fetching the repository
+2023-07-13T10:10:31.7349274Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +9071763b941d893eeba612ab2f1bebbe7af25cd1:refs/tags/v1.2.14
+2023-07-13T10:10:32.0538418Z remote: Enumerating objects: 34, done.        
+2023-07-13T10:10:32.0539747Z remote: Counting objects:   2% (1/34)        
+2023-07-13T10:10:32.0540093Z remote: Counting objects:   5% (2/34)        
+2023-07-13T10:10:32.0540348Z remote: Counting objects:   8% (3/34)        
+2023-07-13T10:10:32.0540595Z remote: Counting objects:  11% (4/34)        
+2023-07-13T10:10:32.0540821Z remote: Counting objects:  14% (5/34)        
+2023-07-13T10:10:32.0541069Z remote: Counting objects:  17% (6/34)        
+2023-07-13T10:10:32.0541312Z remote: Counting objects:  20% (7/34)        
+2023-07-13T10:10:32.0541538Z remote: Counting objects:  23% (8/34)        
+2023-07-13T10:10:32.0541788Z remote: Counting objects:  26% (9/34)        
+2023-07-13T10:10:32.0542028Z remote: Counting objects:  29% (10/34)        
+2023-07-13T10:10:32.0542259Z remote: Counting objects:  32% (11/34)        
+2023-07-13T10:10:32.0542490Z remote: Counting objects:  35% (12/34)        
+2023-07-13T10:10:32.0542726Z remote: Counting objects:  38% (13/34)        
+2023-07-13T10:10:32.0542961Z remote: Counting objects:  41% (14/34)        
+2023-07-13T10:10:32.0543203Z remote: Counting objects:  44% (15/34)        
+2023-07-13T10:10:32.0543481Z remote: Counting objects:  47% (16/34)        
+2023-07-13T10:10:32.0543715Z remote: Counting objects:  50% (17/34)        
+2023-07-13T10:10:32.0543936Z remote: Counting objects:  52% (18/34)        
+2023-07-13T10:10:32.0544160Z remote: Counting objects:  55% (19/34)        
+2023-07-13T10:10:32.0544391Z remote: Counting objects:  58% (20/34)        
+2023-07-13T10:10:32.0544612Z remote: Counting objects:  61% (21/34)        
+2023-07-13T10:10:32.0544846Z remote: Counting objects:  64% (22/34)        
+2023-07-13T10:10:32.0545229Z remote: Counting objects:  67% (23/34)        
+2023-07-13T10:10:32.0545459Z remote: Counting objects:  70% (24/34)        
+2023-07-13T10:10:32.0545679Z remote: Counting objects:  73% (25/34)        
+2023-07-13T10:10:32.0545907Z remote: Counting objects:  76% (26/34)        
+2023-07-13T10:10:32.0546135Z remote: Counting objects:  79% (27/34)        
+2023-07-13T10:10:32.0546355Z remote: Counting objects:  82% (28/34)        
+2023-07-13T10:10:32.0546592Z remote: Counting objects:  85% (29/34)        
+2023-07-13T10:10:32.0546822Z remote: Counting objects:  88% (30/34)        
+2023-07-13T10:10:32.0547039Z remote: Counting objects:  91% (31/34)        
+2023-07-13T10:10:32.0547269Z remote: Counting objects:  94% (32/34)        
+2023-07-13T10:10:32.0547497Z remote: Counting objects:  97% (33/34)        
+2023-07-13T10:10:32.0547721Z remote: Counting objects: 100% (34/34)        
+2023-07-13T10:10:32.0547964Z remote: Counting objects: 100% (34/34), done.        
+2023-07-13T10:10:32.0548256Z remote: Compressing objects:   3% (1/31)        
+2023-07-13T10:10:32.0548516Z remote: Compressing objects:   6% (2/31)        
+2023-07-13T10:10:32.0548757Z remote: Compressing objects:   9% (3/31)        
+2023-07-13T10:10:32.0548999Z remote: Compressing objects:  12% (4/31)        
+2023-07-13T10:10:32.0549245Z remote: Compressing objects:  16% (5/31)        
+2023-07-13T10:10:32.0549486Z remote: Compressing objects:  19% (6/31)        
+2023-07-13T10:10:32.0549723Z remote: Compressing objects:  22% (7/31)        
+2023-07-13T10:10:32.0549962Z remote: Compressing objects:  25% (8/31)        
+2023-07-13T10:10:32.0550190Z remote: Compressing objects:  29% (9/31)        
+2023-07-13T10:10:32.0550438Z remote: Compressing objects:  32% (10/31)        
+2023-07-13T10:10:32.0550691Z remote: Compressing objects:  35% (11/31)        
+2023-07-13T10:10:32.0550936Z remote: Compressing objects:  38% (12/31)        
+2023-07-13T10:10:32.0551179Z remote: Compressing objects:  41% (13/31)        
+2023-07-13T10:10:32.0551421Z remote: Compressing objects:  45% (14/31)        
+2023-07-13T10:10:32.0551660Z remote: Compressing objects:  48% (15/31)        
+2023-07-13T10:10:32.0551898Z remote: Compressing objects:  51% (16/31)        
+2023-07-13T10:10:32.0552138Z remote: Compressing objects:  54% (17/31)        
+2023-07-13T10:10:32.0552375Z remote: Compressing objects:  58% (18/31)        
+2023-07-13T10:10:32.0552701Z remote: Compressing objects:  61% (19/31)        
+2023-07-13T10:10:32.0552945Z remote: Compressing objects:  64% (20/31)        
+2023-07-13T10:10:32.0553178Z remote: Compressing objects:  67% (21/31)        
+2023-07-13T10:10:32.0553406Z remote: Compressing objects:  70% (22/31)        
+2023-07-13T10:10:32.0553652Z remote: Compressing objects:  74% (23/31)        
+2023-07-13T10:10:32.0553891Z remote: Compressing objects:  77% (24/31)        
+2023-07-13T10:10:32.0554134Z remote: Compressing objects:  80% (25/31)        
+2023-07-13T10:10:32.0554364Z remote: Compressing objects:  83% (26/31)        
+2023-07-13T10:10:32.0554604Z remote: Compressing objects:  87% (27/31)        
+2023-07-13T10:10:32.0554846Z remote: Compressing objects:  90% (28/31)        
+2023-07-13T10:10:32.0555072Z remote: Compressing objects:  93% (29/31)        
+2023-07-13T10:10:32.0555324Z remote: Compressing objects:  96% (30/31)        
+2023-07-13T10:10:32.0555560Z remote: Compressing objects: 100% (31/31)        
+2023-07-13T10:10:32.0555827Z remote: Compressing objects: 100% (31/31), done.        
+2023-07-13T10:10:32.0871576Z remote: Total 34 (delta 4), reused 14 (delta 1), pack-reused 0        
+2023-07-13T10:10:32.0944979Z From https://github.com/illacloud/illa
+2023-07-13T10:10:32.0945812Z  * [new ref]         9071763b941d893eeba612ab2f1bebbe7af25cd1 -> v1.2.14
+2023-07-13T10:10:32.0971659Z ##[endgroup]
+2023-07-13T10:10:32.0972314Z ##[group]Determining the checkout info
+2023-07-13T10:10:32.0973848Z ##[endgroup]
+2023-07-13T10:10:32.0974384Z ##[group]Checking out the ref
+2023-07-13T10:10:32.0978894Z [command]/usr/bin/git checkout --progress --force refs/tags/v1.2.14
+2023-07-13T10:10:32.1036973Z Note: switching to 'refs/tags/v1.2.14'.
+2023-07-13T10:10:32.1037443Z 
+2023-07-13T10:10:32.1038121Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-07-13T10:10:32.1038661Z changes and commit them, and you can discard any commits you make in this
+2023-07-13T10:10:32.1039825Z state without impacting any branches by switching back to a branch.
+2023-07-13T10:10:32.1040420Z 
+2023-07-13T10:10:32.1040710Z If you want to create a new branch to retain commits you create, you may
+2023-07-13T10:10:32.1041147Z do so (now or later) by using -c with the switch command. Example:
+2023-07-13T10:10:32.1041411Z 
+2023-07-13T10:10:32.1041667Z   git switch -c <new-branch-name>
+2023-07-13T10:10:32.1041822Z 
+2023-07-13T10:10:32.1041920Z Or undo this operation with:
+2023-07-13T10:10:32.1042161Z 
+2023-07-13T10:10:32.1042386Z   git switch -
+2023-07-13T10:10:32.1042508Z 
+2023-07-13T10:10:32.1042684Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-07-13T10:10:32.1042970Z 
+2023-07-13T10:10:32.1043295Z HEAD is now at 9071763 chore(deps): Update denpendcies for SoC 2(#83)
+2023-07-13T10:10:32.1048863Z ##[endgroup]
+2023-07-13T10:10:32.1105697Z [command]/usr/bin/git log -1 --format='%H'
+2023-07-13T10:10:32.1135983Z '9071763b941d893eeba612ab2f1bebbe7af25cd1'
+2023-07-13T10:10:32.1474377Z ##[group]Run actions-rs/toolchain@v1
+2023-07-13T10:10:32.1474620Z with:
+2023-07-13T10:10:32.1474799Z   toolchain: stable
+2023-07-13T10:10:32.1474983Z   default: true
+2023-07-13T10:10:32.1475152Z   override: true
+2023-07-13T10:10:32.1475361Z   components: clippy, rustfmt
+2023-07-13T10:10:32.1475559Z ##[endgroup]
+2023-07-13T10:10:32.2838920Z [command]/home/runner/.cargo/bin/rustup show
+2023-07-13T10:10:32.3148763Z Default host: x86_64-unknown-linux-gnu
+2023-07-13T10:10:32.3151932Z rustup home:  /home/runner/.rustup
+2023-07-13T10:10:32.3153226Z 
+2023-07-13T10:10:32.3808359Z stable-x86_64-unknown-linux-gnu (default)
+2023-07-13T10:10:32.4850411Z rustc 1.70.0 (90c541806 2023-05-31)
+2023-07-13T10:10:32.4885267Z [command]/home/runner/.cargo/bin/rustup -V
+2023-07-13T10:10:32.4925266Z rustup 1.26.0 (5af9b9484 2023-04-05)
+2023-07-13T10:10:32.4926827Z info: This is the version for the rustup toolchain manager, not the rustc compiler.
+2023-07-13T10:10:32.5414128Z info: The currently active `rustc` version is `rustc 1.70.0 (90c541806 2023-05-31)`
+2023-07-13T10:10:32.5436278Z Installed rustup 1.26.0 support components
+2023-07-13T10:10:32.5439289Z [command]/home/runner/.cargo/bin/rustup toolchain install stable --component clippy --component rustfmt
+2023-07-13T10:10:32.6235067Z info: syncing channel updates for 'stable-x86_64-unknown-linux-gnu'
+2023-07-13T10:10:32.8068423Z info: latest update on 2023-06-01, rust version 1.70.0 (90c541806 2023-05-31)
+2023-07-13T10:10:32.8379191Z info: component 'clippy' for target 'x86_64-unknown-linux-gnu' is up to date
+2023-07-13T10:10:32.8379996Z info: component 'rustfmt' for target 'x86_64-unknown-linux-gnu' is up to date
+2023-07-13T10:10:32.8394849Z 
+2023-07-13T10:10:32.8531563Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.70.0 (90c541806 2023-05-31)
+2023-07-13T10:10:32.8532014Z 
+2023-07-13T10:10:32.8532355Z info: checking for self-update
+2023-07-13T10:10:32.8652496Z warning: tool `rust-analyzer` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-07-13T10:10:32.8653308Z warning: tool `rustfmt` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-07-13T10:10:32.8654172Z warning: tool `cargo-fmt` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-07-13T10:10:32.8670748Z [command]/home/runner/.cargo/bin/rustup default stable
+2023-07-13T10:10:32.8720974Z info: using existing install for 'stable-x86_64-unknown-linux-gnu'
+2023-07-13T10:10:32.8731693Z info: default toolchain set to 'stable-x86_64-unknown-linux-gnu'
+2023-07-13T10:10:32.8737083Z 
+2023-07-13T10:10:32.8866015Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.70.0 (90c541806 2023-05-31)
+2023-07-13T10:10:32.8866468Z 
+2023-07-13T10:10:32.8878813Z [command]/home/runner/.cargo/bin/rustup override set stable
+2023-07-13T10:10:32.8929243Z info: using existing install for 'stable-x86_64-unknown-linux-gnu'
+2023-07-13T10:10:32.8932387Z info: override toolchain for '/home/runner/work/illa/illa' set to 'stable-x86_64-unknown-linux-gnu'
+2023-07-13T10:10:32.8937118Z 
+2023-07-13T10:10:32.9068600Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.70.0 (90c541806 2023-05-31)
+2023-07-13T10:10:32.9069112Z 
+2023-07-13T10:10:32.9079811Z ##[group]Gathering installed versions
+2023-07-13T10:10:32.9086917Z [command]/home/runner/.cargo/bin/rustc -V
+2023-07-13T10:10:32.9599565Z rustc 1.70.0 (90c541806 2023-05-31)
+2023-07-13T10:10:32.9625673Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-07-13T10:10:32.9637475Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-07-13T10:10:32.9638496Z [command]/home/runner/.cargo/bin/cargo -V
+2023-07-13T10:10:33.0323817Z cargo 1.70.0 (ec8a8a0ca 2023-04-25)
+2023-07-13T10:10:33.0325596Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-07-13T10:10:33.0327698Z [command]/home/runner/.cargo/bin/rustup -V
+2023-07-13T10:10:33.0365265Z rustup 1.26.0 (5af9b9484 2023-04-05)
+2023-07-13T10:10:33.0366193Z info: This is the version for the rustup toolchain manager, not the rustc compiler.
+2023-07-13T10:10:33.0848483Z info: The currently active `rustc` version is `rustc 1.70.0 (90c541806 2023-05-31)`
+2023-07-13T10:10:33.0858621Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-07-13T10:10:33.0859778Z ##[endgroup]
+2023-07-13T10:10:33.0951329Z ##[group]Run styfle/cancel-workflow-action@0.5.0
+2023-07-13T10:10:33.0951566Z with:
+2023-07-13T10:10:33.0951996Z   access_token: ***
+2023-07-13T10:10:33.0952181Z ##[endgroup]
+2023-07-13T10:10:33.1563392Z {
+2023-07-13T10:10:33.1564119Z   eventName: 'push',
+2023-07-13T10:10:33.1564618Z   sha: '9071763b941d893eeba612ab2f1bebbe7af25cd1',
+2023-07-13T10:10:33.1565174Z   headSha: '9071763b941d893eeba612ab2f1bebbe7af25cd1',
+2023-07-13T10:10:33.1565557Z   branch: '1.2.14',
+2023-07-13T10:10:33.1565877Z   owner: 'illacloud',
+2023-07-13T10:10:33.1566202Z   repo: 'illa',
+2023-07-13T10:10:33.1566560Z   GITHUB_RUN_ID: '5541824462'
+2023-07-13T10:10:33.1566815Z }
+2023-07-13T10:10:33.1567115Z Found token: yes
+2023-07-13T10:10:33.4324228Z Found workflow_id: [33961372]
+2023-07-13T10:10:33.6850320Z Found 0 runs total.
+2023-07-13T10:10:33.6851817Z Found 0 runs in progress.
+2023-07-13T10:10:33.6854298Z Cancel Complete.
+2023-07-13T10:10:33.6944848Z ##[group]Run cargo fmt  -- --check
+2023-07-13T10:10:33.6945167Z [36;1mcargo fmt  -- --check[0m
+2023-07-13T10:10:33.7001514Z shell: /usr/bin/bash -e {0}
+2023-07-13T10:10:33.7001748Z ##[endgroup]
+2023-07-13T10:10:35.7337254Z ##[group]Run actions-rs/clippy-check@v1
+2023-07-13T10:10:35.7337493Z with:
+2023-07-13T10:10:35.7337909Z   token: ***
+2023-07-13T10:10:35.7338102Z   args: -- -Dclippy::all
+2023-07-13T10:10:35.7338296Z   use-cross: false
+2023-07-13T10:10:35.7338473Z   name: clippy
+2023-07-13T10:10:35.7338645Z ##[endgroup]
+2023-07-13T10:10:36.0990499Z ##[group]Executing cargo clippy (JSON output)
+2023-07-13T10:10:36.1012660Z [command]/home/runner/.cargo/bin/cargo clippy --message-format=json -- -Dclippy::all
+2023-07-13T10:10:36.7803997Z     Updating crates.io index
+2023-07-13T10:10:37.8906870Z  Downloading crates ...
+2023-07-13T10:10:38.0858437Z   Downloaded clap_derive v4.3.2
+2023-07-13T10:10:38.0937057Z   Downloaded clap_lex v0.5.0
+2023-07-13T10:10:38.0973531Z   Downloaded futures-sink v0.3.28
+2023-07-13T10:10:38.0985626Z   Downloaded hex v0.4.3
+2023-07-13T10:10:38.1003353Z   Downloaded dirs-next v2.0.0
+2023-07-13T10:10:38.1017918Z   Downloaded fnv v1.0.7
+2023-07-13T10:10:38.1033512Z   Downloaded hyperlocal v0.8.0
+2023-07-13T10:10:38.1054403Z   Downloaded is-terminal v0.4.9
+2023-07-13T10:10:38.1067124Z   Downloaded httpdate v1.0.2
+2023-07-13T10:10:38.1082377Z   Downloaded number_prefix v0.4.0
+2023-07-13T10:10:38.1094253Z   Downloaded futures-task v0.3.28
+2023-07-13T10:10:38.1111148Z   Downloaded ident_case v1.0.1
+2023-07-13T10:10:38.1120478Z   Downloaded dirs v5.0.1
+2023-07-13T10:10:38.1140367Z   Downloaded option-ext v0.2.0
+2023-07-13T10:10:38.1157660Z   Downloaded num_cpus v1.16.0
+2023-07-13T10:10:38.1201074Z   Downloaded parking_lot_core v0.9.8
+2023-07-13T10:10:38.1238525Z   Downloaded utf8parse v0.2.1
+2023-07-13T10:10:38.1257760Z   Downloaded want v0.3.1
+2023-07-13T10:10:38.1274038Z   Downloaded slab v0.4.8
+2023-07-13T10:10:38.1295172Z   Downloaded thiserror v1.0.43
+2023-07-13T10:10:38.1365382Z   Downloaded unicode-width v0.1.10
+2023-07-13T10:10:38.1405400Z   Downloaded unicode-ident v1.0.10
+2023-07-13T10:10:38.1456466Z   Downloaded url v2.4.0
+2023-07-13T10:10:38.1503628Z   Downloaded uuid v1.4.0
+2023-07-13T10:10:38.1559347Z   Downloaded tokio-util v0.7.8
+2023-07-13T10:10:38.1634971Z   Downloaded portable-atomic v1.4.0
+2023-07-13T10:10:38.1708735Z   Downloaded unicode-normalization v0.1.22
+2023-07-13T10:10:38.1766555Z   Downloaded serde_with v1.14.0
+2023-07-13T10:10:38.1842409Z   Downloaded hyper v0.14.27
+2023-07-13T10:10:38.1950760Z   Downloaded syn v1.0.109
+2023-07-13T10:10:38.2091054Z   Downloaded syn v2.0.25
+2023-07-13T10:10:38.2218457Z   Downloaded linux-raw-sys v0.4.3
+2023-07-13T10:10:38.2612554Z   Downloaded libc v0.2.147
+2023-07-13T10:10:38.2958295Z   Downloaded rustix v0.38.4
+2023-07-13T10:10:38.3210869Z   Downloaded idna v0.4.0
+2023-07-13T10:10:38.3310863Z   Downloaded clap_builder v4.3.11
+2023-07-13T10:10:38.3394774Z   Downloaded serde_json v1.0.102
+2023-07-13T10:10:38.3482104Z   Downloaded h2 v0.3.20
+2023-07-13T10:10:38.3565945Z   Downloaded hashbrown v0.12.3
+2023-07-13T10:10:38.3619645Z   Downloaded futures-util v0.3.28
+2023-07-13T10:10:38.3752612Z   Downloaded tokio v1.29.1
+2023-07-13T10:10:38.4178435Z   Downloaded csv v1.2.2
+2023-07-13T10:10:38.4489755Z   Downloaded tracing v0.1.37
+2023-07-13T10:10:38.4536216Z   Downloaded serde_derive v1.0.171
+2023-07-13T10:10:38.4567283Z   Downloaded encode_unicode v1.0.0
+2023-07-13T10:10:38.4599697Z   Downloaded serde v1.0.171
+2023-07-13T10:10:38.4640621Z   Downloaded pin-project v1.1.2
+2023-07-13T10:10:38.4755823Z   Downloaded mio v0.8.8
+2023-07-13T10:10:38.4819645Z   Downloaded memchr v2.5.0
+2023-07-13T10:10:38.4866060Z   Downloaded http v0.2.9
+2023-07-13T10:10:38.4913842Z   Downloaded darling_core v0.13.4
+2023-07-13T10:10:38.4960658Z   Downloaded clap v4.3.11
+2023-07-13T10:10:38.5044486Z   Downloaded bytes v1.4.0
+2023-07-13T10:10:38.5086312Z   Downloaded bollard-stubs v1.42.0-rc.3
+2023-07-13T10:10:38.5108736Z   Downloaded bollard v0.13.0
+2023-07-13T10:10:38.5173487Z   Downloaded base64 v0.13.1
+2023-07-13T10:10:38.5208876Z   Downloaded anyhow v1.0.71
+2023-07-13T10:10:38.5248468Z   Downloaded unicode-bidi v0.3.13
+2023-07-13T10:10:38.5276813Z   Downloaded tracing-core v0.1.31
+2023-07-13T10:10:38.5309693Z   Downloaded socket2 v0.4.9
+2023-07-13T10:10:38.5332185Z   Downloaded ryu v1.0.14
+2023-07-13T10:10:38.5365548Z   Downloaded pin-project-lite v0.2.10
+2023-07-13T10:10:38.5412501Z   Downloaded once_cell v1.18.0
+2023-07-13T10:10:38.5440259Z   Downloaded futures-core v0.3.28
+2023-07-13T10:10:38.5455330Z   Downloaded bitflags v2.3.3
+2023-07-13T10:10:38.5482739Z   Downloaded tokio-macros v2.1.0
+2023-07-13T10:10:38.5493760Z   Downloaded tinyvec v1.6.0
+2023-07-13T10:10:38.5527049Z   Downloaded thiserror-impl v1.0.43
+2023-07-13T10:10:38.5540519Z   Downloaded term v0.7.0
+2023-07-13T10:10:38.5575586Z   Downloaded smallvec v1.11.0
+2023-07-13T10:10:38.5599511Z   Downloaded quote v1.0.29
+2023-07-13T10:10:38.5627874Z   Downloaded proc-macro2 v1.0.64
+2023-07-13T10:10:38.5657359Z   Downloaded prettytable-rs v0.10.0
+2023-07-13T10:10:38.5683136Z   Downloaded pin-project-internal v1.1.2
+2023-07-13T10:10:38.5700522Z   Downloaded indicatif v0.17.5
+2023-07-13T10:10:38.5741999Z   Downloaded heck v0.4.1
+2023-07-13T10:10:38.5755276Z   Downloaded dirs-sys v0.4.1
+2023-07-13T10:10:38.5767568Z   Downloaded csv-core v0.1.10
+2023-07-13T10:10:38.5784150Z   Downloaded anstyle-parse v0.2.1
+2023-07-13T10:10:38.5802481Z   Downloaded anstream v0.3.2
+2023-07-13T10:10:38.5822815Z   Downloaded scopeguard v1.1.0
+2023-07-13T10:10:38.5834034Z   Downloaded httparse v1.8.0
+2023-07-13T10:10:38.5856951Z   Downloaded serde_with_macros v1.5.2
+2023-07-13T10:10:38.5870424Z   Downloaded pin-utils v0.1.0
+2023-07-13T10:10:38.5881355Z   Downloaded percent-encoding v2.3.0
+2023-07-13T10:10:38.5889369Z   Downloaded dirs-sys-next v0.1.2
+2023-07-13T10:10:38.5899750Z   Downloaded darling_macro v0.13.4
+2023-07-13T10:10:38.5905558Z   Downloaded colorchoice v1.0.0
+2023-07-13T10:10:38.5914319Z   Downloaded cfg-if v1.0.0
+2023-07-13T10:10:38.5924889Z   Downloaded anstyle v1.0.1
+2023-07-13T10:10:38.5939801Z   Downloaded signal-hook-registry v1.4.1
+2023-07-13T10:10:38.5952005Z   Downloaded parking_lot v0.12.1
+2023-07-13T10:10:38.5978110Z   Downloaded autocfg v1.1.0
+2023-07-13T10:10:38.5992302Z   Downloaded try-lock v0.2.4
+2023-07-13T10:10:38.6000307Z   Downloaded tower-service v0.3.2
+2023-07-13T10:10:38.6008138Z   Downloaded tinyvec_macros v0.1.1
+2023-07-13T10:10:38.6015965Z   Downloaded strsim v0.10.0
+2023-07-13T10:10:38.6029146Z   Downloaded serde_urlencoded v0.7.1
+2023-07-13T10:10:38.6044867Z   Downloaded itoa v1.0.8
+2023-07-13T10:10:38.6058068Z   Downloaded indexmap v1.9.3
+2023-07-13T10:10:38.6095175Z   Downloaded lock_api v0.4.10
+2023-07-13T10:10:38.6111365Z   Downloaded lazy_static v1.4.0
+2023-07-13T10:10:38.6123086Z   Downloaded getrandom v0.2.10
+2023-07-13T10:10:38.6153795Z   Downloaded darling v0.13.4
+2023-07-13T10:10:38.6180057Z   Downloaded console v0.15.7
+2023-07-13T10:10:38.6209804Z   Downloaded log v0.4.19
+2023-07-13T10:10:38.6235102Z   Downloaded form_urlencoded v1.2.0
+2023-07-13T10:10:38.6243627Z   Downloaded futures-macro v0.3.28
+2023-07-13T10:10:38.6254270Z   Downloaded futures-channel v0.3.28
+2023-07-13T10:10:38.6276148Z   Downloaded anstyle-query v1.0.0
+2023-07-13T10:10:38.6287401Z   Downloaded http-body v0.4.5
+2023-07-13T10:10:38.6974662Z    Compiling proc-macro2 v1.0.64
+2023-07-13T10:10:38.6975226Z    Compiling unicode-ident v1.0.10
+2023-07-13T10:10:40.9507309Z {"reason":"compiler-artifact","package_id":"unicode-ident 1.0.10 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-ident-1.0.10/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"unicode-ident","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-ident-1.0.10/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libunicode_ident-ec5e4ee68761ecad.rlib","/home/runner/work/illa/illa/target/debug/deps/libunicode_ident-ec5e4ee68761ecad.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:40.9509521Z    Compiling quote v1.0.29
+2023-07-13T10:10:42.0123095Z {"reason":"compiler-artifact","package_id":"quote 1.0.29 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/quote-1.0.29/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/quote-1.0.29/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","proc-macro"],"filenames":["/home/runner/work/illa/illa/target/debug/build/quote-27610debc1cd079d/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:42.0130306Z {"reason":"compiler-artifact","package_id":"proc-macro2 1.0.64 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.64/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.64/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","proc-macro"],"filenames":["/home/runner/work/illa/illa/target/debug/build/proc-macro2-5f50de3aeb085305/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:42.1377206Z {"reason":"build-script-executed","package_id":"proc-macro2 1.0.64 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["wrap_proc_macro"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/proc-macro2-e41418945d022660/out"}
+2023-07-13T10:10:42.1378660Z {"reason":"build-script-executed","package_id":"quote 1.0.29 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/quote-209c2b02ce039e87/out"}
+2023-07-13T10:10:42.1381185Z    Compiling libc v0.2.147
+2023-07-13T10:10:42.5030735Z {"reason":"compiler-artifact","package_id":"libc 0.2.147 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/libc-0.2.147/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/libc-0.2.147/build.rs","edition":"2015","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/libc-95d263483cb50658/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:42.5567812Z {"reason":"build-script-executed","package_id":"libc 0.2.147 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["freebsd11","libc_priv_mod_use","libc_union","libc_const_size_of","libc_align","libc_int128","libc_core_cvoid","libc_packedN","libc_cfg_target_vendor","libc_non_exhaustive","libc_long_array","libc_ptr_addr_of","libc_underscore_const_names","libc_const_extern_fn"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/libc-0197b66b208618b7/out"}
+2023-07-13T10:10:43.0166269Z {"reason":"compiler-artifact","package_id":"libc 0.2.147 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/libc-0.2.147/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"libc","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/libc-0.2.147/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/liblibc-1387e99b1f910c69.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:43.0484362Z {"reason":"compiler-artifact","package_id":"proc-macro2 1.0.64 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.64/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"proc-macro2","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.64/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","proc-macro"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libproc_macro2-2ab26be253111cd2.rlib","/home/runner/work/illa/illa/target/debug/deps/libproc_macro2-2ab26be253111cd2.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:43.0486781Z    Compiling autocfg v1.1.0
+2023-07-13T10:10:43.3137248Z {"reason":"compiler-artifact","package_id":"quote 1.0.29 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/quote-1.0.29/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"quote","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/quote-1.0.29/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","proc-macro"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libquote-782e5119fa976885.rlib","/home/runner/work/illa/illa/target/debug/deps/libquote-782e5119fa976885.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:43.3139214Z    Compiling syn v2.0.25
+2023-07-13T10:10:43.4251990Z {"reason":"compiler-artifact","package_id":"autocfg 1.1.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/autocfg-1.1.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"autocfg","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/autocfg-1.1.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libautocfg-81babb8c7645e162.rlib","/home/runner/work/illa/illa/target/debug/deps/libautocfg-81babb8c7645e162.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:43.4254012Z     Checking cfg-if v1.0.0
+2023-07-13T10:10:43.4847601Z {"reason":"compiler-artifact","package_id":"cfg-if 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/cfg-if-1.0.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"cfg-if","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/cfg-if-1.0.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libcfg_if-ae36e954baa4286e.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:43.4849476Z     Checking itoa v1.0.8
+2023-07-13T10:10:43.6045896Z {"reason":"compiler-artifact","package_id":"itoa 1.0.8 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/itoa-1.0.8/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"itoa","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/itoa-1.0.8/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libitoa-37d4c07f2dfd3def.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:43.6047835Z    Compiling lock_api v0.4.10
+2023-07-13T10:10:43.8310931Z {"reason":"compiler-artifact","package_id":"lock_api 0.4.10 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/lock_api-0.4.10/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/lock_api-0.4.10/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["atomic_usize","default"],"filenames":["/home/runner/work/illa/illa/target/debug/build/lock_api-551b6fc2aa84e93c/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:43.8313312Z    Compiling syn v1.0.109
+2023-07-13T10:10:44.1650358Z {"reason":"compiler-artifact","package_id":"syn 1.0.109 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-1.0.109/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-1.0.109/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["clone-impls","default","derive","extra-traits","full","parsing","printing","proc-macro","quote"],"filenames":["/home/runner/work/illa/illa/target/debug/build/syn-3405b4973d7287a5/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:44.1667217Z    Compiling serde v1.0.171
+2023-07-13T10:10:44.4684522Z {"reason":"compiler-artifact","package_id":"serde 1.0.171 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.171/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.171/build.rs","edition":"2015","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","derive","serde_derive","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/serde-caa3abe4496746b5/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:44.4686561Z    Compiling parking_lot_core v0.9.8
+2023-07-13T10:10:44.7462726Z {"reason":"compiler-artifact","package_id":"parking_lot_core 0.9.8 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/parking_lot_core-0.9.8/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/parking_lot_core-0.9.8/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/build/parking_lot_core-84ce1e2f7dea7521/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:44.7465183Z    Compiling futures-core v0.3.28
+2023-07-13T10:10:44.9895560Z {"reason":"compiler-artifact","package_id":"futures-core 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-core-0.3.28/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-core-0.3.28/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/futures-core-2974106b42bba68e/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:44.9898024Z     Checking pin-project-lite v0.2.10
+2023-07-13T10:10:45.0581298Z {"reason":"compiler-artifact","package_id":"pin-project-lite 0.2.10 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-project-lite-0.2.10/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"pin-project-lite","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-project-lite-0.2.10/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libpin_project_lite-bc7c9c9c30238662.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:45.0614639Z {"reason":"build-script-executed","package_id":"futures-core 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/futures-core-2fca484c364a26f4/out"}
+2023-07-13T10:10:45.0644790Z {"reason":"build-script-executed","package_id":"parking_lot_core 0.9.8 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/parking_lot_core-e382555a49b01679/out"}
+2023-07-13T10:10:45.1174536Z {"reason":"build-script-executed","package_id":"serde 1.0.171 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/serde-e092d2f479a021a2/out"}
+2023-07-13T10:10:45.1707501Z {"reason":"build-script-executed","package_id":"syn 1.0.109 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["syn_disable_nightly_tests"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/syn-858fb15dbe985c9a/out"}
+2023-07-13T10:10:45.3018349Z {"reason":"build-script-executed","package_id":"lock_api 0.4.10 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["has_const_fn_trait_bound"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/lock_api-941a3582a5caa504/out"}
+2023-07-13T10:10:45.3019981Z     Checking bytes v1.4.0
+2023-07-13T10:10:45.6176106Z {"reason":"compiler-artifact","package_id":"bytes 1.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bytes-1.4.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"bytes","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bytes-1.4.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libbytes-8154dd7099bd8bb8.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:45.6178380Z     Checking smallvec v1.11.0
+2023-07-13T10:10:45.7722176Z {"reason":"compiler-artifact","package_id":"smallvec 1.11.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/smallvec-1.11.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"smallvec","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/smallvec-1.11.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libsmallvec-23e8409b65ce64b6.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:45.7724515Z     Checking once_cell v1.18.0
+2023-07-13T10:10:45.9282561Z {"reason":"compiler-artifact","package_id":"once_cell 1.18.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/once_cell-1.18.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"once_cell","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/once_cell-1.18.0/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","race","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libonce_cell-edef91fad646a184.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:45.9284696Z     Checking scopeguard v1.1.0
+2023-07-13T10:10:45.9997551Z {"reason":"compiler-artifact","package_id":"scopeguard 1.1.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/scopeguard-1.1.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"scopeguard","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/scopeguard-1.1.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libscopeguard-36cdeeaed6b4a347.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:46.1609377Z {"reason":"compiler-artifact","package_id":"lock_api 0.4.10 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/lock_api-0.4.10/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"lock_api","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/lock_api-0.4.10/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["atomic_usize","default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/liblock_api-073ffecc981ce2a4.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:46.3228256Z {"reason":"compiler-artifact","package_id":"parking_lot_core 0.9.8 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/parking_lot_core-0.9.8/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"parking_lot_core","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/parking_lot_core-0.9.8/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libparking_lot_core-d9f44ddfba6ab6ff.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:47.2294549Z {"reason":"compiler-artifact","package_id":"syn 2.0.25 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-2.0.25/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"syn","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-2.0.25/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["clone-impls","default","derive","full","parsing","printing","proc-macro","quote","visit-mut"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libsyn-6678037c406ec9cc.rlib","/home/runner/work/illa/illa/target/debug/deps/libsyn-6678037c406ec9cc.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:47.2296106Z    Compiling serde_derive v1.0.171
+2023-07-13T10:10:50.9272964Z {"reason":"compiler-artifact","package_id":"syn 1.0.109 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-1.0.109/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"syn","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-1.0.109/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["clone-impls","default","derive","extra-traits","full","parsing","printing","proc-macro","quote"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libsyn-34294aef1a8f08d3.rlib","/home/runner/work/illa/illa/target/debug/deps/libsyn-34294aef1a8f08d3.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:51.0177079Z {"reason":"compiler-artifact","package_id":"futures-core 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-core-0.3.28/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"futures-core","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-core-0.3.28/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfutures_core-6186cd3a72fa51b9.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:51.0179171Z    Compiling tokio v1.29.1
+2023-07-13T10:10:51.1029758Z {"reason":"compiler-artifact","package_id":"serde_derive 1.0.171 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_derive-1.0.171/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"serde_derive","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_derive-1.0.171/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libserde_derive-d78a2d6db4382123.so"],"executable":null,"fresh":false}
+2023-07-13T10:10:51.2811516Z {"reason":"compiler-artifact","package_id":"tokio 1.29.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.29.1/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.29.1/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["bytes","default","fs","full","io-std","io-util","libc","macros","mio","net","num_cpus","parking_lot","process","rt","rt-multi-thread","signal","signal-hook-registry","socket2","sync","time","tokio-macros"],"filenames":["/home/runner/work/illa/illa/target/debug/build/tokio-3b0496adfd48dbf7/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:51.2813819Z    Compiling slab v0.4.8
+2023-07-13T10:10:51.5144323Z {"reason":"compiler-artifact","package_id":"slab 0.4.8 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/slab-0.4.8/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/slab-0.4.8/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/slab-58417ca3c418de35/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:51.5146113Z    Compiling rustix v0.38.4
+2023-07-13T10:10:51.8487495Z {"reason":"compiler-artifact","package_id":"rustix 0.38.4 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/rustix-0.38.4/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/rustix-0.38.4/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std","termios","use-libc-auxv"],"filenames":["/home/runner/work/illa/illa/target/debug/build/rustix-b5aeba0fa4fbd8c0/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:51.8489067Z    Compiling fnv v1.0.7
+2023-07-13T10:10:51.9219569Z {"reason":"compiler-artifact","package_id":"fnv 1.0.7 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/fnv-1.0.7/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"fnv","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/fnv-1.0.7/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfnv-a8ae9cf21d77ae3f.rlib","/home/runner/work/illa/illa/target/debug/deps/libfnv-a8ae9cf21d77ae3f.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:51.9221169Z    Compiling strsim v0.10.0
+2023-07-13T10:10:52.2495645Z {"reason":"compiler-artifact","package_id":"strsim 0.10.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/strsim-0.10.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"strsim","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/strsim-0.10.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libstrsim-6e35c0cade67f0dd.rlib","/home/runner/work/illa/illa/target/debug/deps/libstrsim-6e35c0cade67f0dd.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:52.2497369Z    Compiling futures-task v0.3.28
+2023-07-13T10:10:52.4931252Z {"reason":"compiler-artifact","package_id":"futures-task 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-task-0.3.28/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-task-0.3.28/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/futures-task-b1225451e7b8d95c/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:52.4932933Z    Compiling ident_case v1.0.1
+2023-07-13T10:10:52.5847069Z {"reason":"compiler-artifact","package_id":"ident_case 1.0.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/ident_case-1.0.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"ident_case","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/ident_case-1.0.1/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libident_case-dbe272e3a653771b.rlib","/home/runner/work/illa/illa/target/debug/deps/libident_case-dbe272e3a653771b.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:52.5848623Z    Compiling darling_core v0.13.4
+2023-07-13T10:10:52.9188448Z {"reason":"compiler-artifact","package_id":"serde 1.0.171 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.171/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"serde","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.171/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","derive","serde_derive","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libserde-33445446d707f356.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:52.9221152Z {"reason":"build-script-executed","package_id":"futures-task 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/futures-task-659a50caaf2938b7/out"}
+2023-07-13T10:10:53.0801644Z {"reason":"build-script-executed","package_id":"rustix 0.38.4 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["linux_raw","linux_like","linux_kernel"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/rustix-058083ff8101d7e8/out"}
+2023-07-13T10:10:53.1933633Z {"reason":"build-script-executed","package_id":"slab 0.4.8 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/slab-955b4671ba16ea47/out"}
+2023-07-13T10:10:53.3066527Z {"reason":"build-script-executed","package_id":"tokio 1.29.1 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/tokio-37b65251f2f0e127/out"}
+2023-07-13T10:10:53.3068500Z    Compiling tokio-macros v2.1.0
+2023-07-13T10:10:54.2162728Z {"reason":"compiler-artifact","package_id":"tokio-macros 2.1.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-macros-2.1.0/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"tokio-macros","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-macros-2.1.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtokio_macros-bc3f7189c5d7c3d6.so"],"executable":null,"fresh":false}
+2023-07-13T10:10:54.2164108Z     Checking parking_lot v0.12.1
+2023-07-13T10:10:54.3693250Z {"reason":"compiler-artifact","package_id":"parking_lot 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/parking_lot-0.12.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"parking_lot","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/parking_lot-0.12.1/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libparking_lot-795d0cb2c3dbf455.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:54.3694661Z     Checking tracing-core v0.1.31
+2023-07-13T10:10:54.7512416Z {"reason":"compiler-artifact","package_id":"tracing-core 0.1.31 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tracing-core-0.1.31/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"tracing-core","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tracing-core-0.1.31/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["once_cell","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtracing_core-44a5415bc8a861c0.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:54.7514210Z    Compiling indexmap v1.9.3
+2023-07-13T10:10:54.8974159Z {"reason":"compiler-artifact","package_id":"darling_core 0.13.4 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/darling_core-0.13.4/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"darling_core","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/darling_core-0.13.4/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["strsim","suggestions"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libdarling_core-7675c7b503512442.rlib","/home/runner/work/illa/illa/target/debug/deps/libdarling_core-7675c7b503512442.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:54.8975922Z     Checking signal-hook-registry v1.4.1
+2023-07-13T10:10:54.9998120Z {"reason":"compiler-artifact","package_id":"indexmap 1.9.3 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/indexmap-1.9.3/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/indexmap-1.9.3/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/indexmap-515b8cbf52f10067/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.0000163Z     Checking mio v0.8.8
+2023-07-13T10:10:55.0370238Z {"reason":"compiler-artifact","package_id":"signal-hook-registry 1.4.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/signal-hook-registry-1.4.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"signal-hook-registry","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/signal-hook-registry-1.4.1/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libsignal_hook_registry-4e6e7ae225f77b70.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.0372777Z     Checking num_cpus v1.16.0
+2023-07-13T10:10:55.1509934Z {"reason":"compiler-artifact","package_id":"num_cpus 1.16.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/num_cpus-1.16.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"num_cpus","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/num_cpus-1.16.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libnum_cpus-088edc7ac8ad7812.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.1517470Z     Checking socket2 v0.4.9
+2023-07-13T10:10:55.2604057Z {"reason":"compiler-artifact","package_id":"mio 0.8.8 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/mio-0.8.8/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"mio","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/mio-0.8.8/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["net","os-ext","os-poll"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libmio-00e5eb9bea96002f.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.2606202Z     Checking bitflags v2.3.3
+2023-07-13T10:10:55.3521514Z {"reason":"compiler-artifact","package_id":"socket2 0.4.9 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/socket2-0.4.9/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"socket2","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/socket2-0.4.9/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["all"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libsocket2-ca638819866d05ee.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.3805075Z {"reason":"compiler-artifact","package_id":"bitflags 2.3.3 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bitflags-2.3.3/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"bitflags","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bitflags-2.3.3/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libbitflags-7572e9ec90e77adb.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.3807148Z     Checking linux-raw-sys v0.4.3
+2023-07-13T10:10:55.4252650Z {"reason":"compiler-artifact","package_id":"fnv 1.0.7 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/fnv-1.0.7/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"fnv","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/fnv-1.0.7/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfnv-12a36e0187c553c9.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.4254701Z    Compiling futures-util v0.3.28
+2023-07-13T10:10:55.6707149Z {"reason":"compiler-artifact","package_id":"futures-util 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-util-0.3.28/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-util-0.3.28/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","async-await","async-await-macro","default","futures-macro","slab","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/futures-util-bfd0ac3169d1469a/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:55.6733367Z {"reason":"build-script-executed","package_id":"futures-util 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/futures-util-26dd8d060f7f1bd9/out"}
+2023-07-13T10:10:55.6734565Z     Checking http v0.2.9
+2023-07-13T10:10:55.6921412Z {"reason":"compiler-artifact","package_id":"linux-raw-sys 0.4.3 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/linux-raw-sys-0.4.3/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"linux-raw-sys","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/linux-raw-sys-0.4.3/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["errno","general","ioctl","no_std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/liblinux_raw_sys-36dc1ccd2c3a06bc.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:56.1325324Z {"reason":"compiler-artifact","package_id":"rustix 0.38.4 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/rustix-0.38.4/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"rustix","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/rustix-0.38.4/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std","termios","use-libc-auxv"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/librustix-09ab2c8c65b19f6c.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:56.1996779Z {"reason":"compiler-artifact","package_id":"http 0.2.9 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/http-0.2.9/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"http","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/http-0.2.9/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhttp-bebf653dbc0f3863.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:56.2032732Z {"reason":"build-script-executed","package_id":"indexmap 1.9.3 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["has_std"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/indexmap-7ea63ce371b1b528/out"}
+2023-07-13T10:10:56.2034016Z    Compiling darling_macro v0.13.4
+2023-07-13T10:10:56.9551562Z {"reason":"compiler-artifact","package_id":"darling_macro 0.13.4 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/darling_macro-0.13.4/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"darling_macro","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/darling_macro-0.13.4/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libdarling_macro-290199ccf13b4ad4.so"],"executable":null,"fresh":false}
+2023-07-13T10:10:56.9553695Z     Checking tracing v0.1.37
+2023-07-13T10:10:57.0858712Z {"reason":"compiler-artifact","package_id":"tracing 0.1.37 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tracing-0.1.37/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"tracing","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tracing-0.1.37/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtracing-0f2924d69ee48a72.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:57.2064363Z {"reason":"compiler-artifact","package_id":"slab 0.4.8 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/slab-0.4.8/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"slab","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/slab-0.4.8/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libslab-06bddb4bd4aea003.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:57.3119355Z {"reason":"compiler-artifact","package_id":"futures-task 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-task-0.3.28/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"futures-task","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-task-0.3.28/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfutures_task-8c39aae8cb544614.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:57.3120817Z    Compiling futures-macro v0.3.28
+2023-07-13T10:10:58.3669193Z {"reason":"compiler-artifact","package_id":"futures-macro 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-macro-0.3.28/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"futures-macro","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-macro-0.3.28/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfutures_macro-003d2084bb7cd16b.so"],"executable":null,"fresh":false}
+2023-07-13T10:10:58.3670884Z    Compiling futures-channel v0.3.28
+2023-07-13T10:10:58.6068252Z {"reason":"compiler-artifact","package_id":"futures-channel 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-channel-0.3.28/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-channel-0.3.28/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/futures-channel-84dd6f774ef5125b/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:58.6069799Z     Checking pin-utils v0.1.0
+2023-07-13T10:10:58.6676674Z {"reason":"compiler-artifact","package_id":"pin-utils 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-utils-0.1.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"pin-utils","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-utils-0.1.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libpin_utils-93030c7c9e423fda.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:58.6678186Z     Checking tinyvec_macros v0.1.1
+2023-07-13T10:10:58.7287647Z {"reason":"compiler-artifact","package_id":"tinyvec_macros 0.1.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tinyvec_macros-0.1.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"tinyvec_macros","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tinyvec_macros-0.1.1/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtinyvec_macros-0abf3c542f44395a.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:58.7289025Z     Checking hashbrown v0.12.3
+2023-07-13T10:10:59.1240337Z {"reason":"compiler-artifact","package_id":"hashbrown 0.12.3 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hashbrown-0.12.3/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"hashbrown","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hashbrown-0.12.3/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["raw"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhashbrown-af16c517cfe93752.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:59.1241678Z    Compiling httparse v1.8.0
+2023-07-13T10:10:59.1594137Z {"reason":"compiler-artifact","package_id":"tokio 1.29.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.29.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"tokio","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-1.29.1/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["bytes","default","fs","full","io-std","io-util","libc","macros","mio","net","num_cpus","parking_lot","process","rt","rt-multi-thread","signal","signal-hook-registry","socket2","sync","time","tokio-macros"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtokio-28cc3dbf6790e9c4.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:59.1600476Z     Checking ryu v1.0.14
+2023-07-13T10:10:59.2735923Z {"reason":"compiler-artifact","package_id":"ryu 1.0.14 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/ryu-1.0.14/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"ryu","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/ryu-1.0.14/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libryu-8c2cbfc5de60d3ca.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:59.2738106Z     Checking futures-sink v0.3.28
+2023-07-13T10:10:59.3484928Z {"reason":"compiler-artifact","package_id":"futures-sink 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-sink-0.3.28/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"futures-sink","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-sink-0.3.28/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfutures_sink-ef353493ecab9ef3.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:59.3486439Z    Compiling memchr v2.5.0
+2023-07-13T10:10:59.3966202Z {"reason":"compiler-artifact","package_id":"httparse 1.8.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/httparse-1.8.0/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/httparse-1.8.0/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/httparse-a9fb204ce9943c34/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:59.3999492Z {"reason":"build-script-executed","package_id":"httparse 1.8.0 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["httparse_simd"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/httparse-7f3b9a8e68ddcbc5/out"}
+2023-07-13T10:10:59.4000383Z     Checking tokio-util v0.7.8
+2023-07-13T10:10:59.6439674Z {"reason":"compiler-artifact","package_id":"memchr 2.5.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/memchr-2.5.0/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/memchr-2.5.0/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/build/memchr-dcf9b1bccbccd89c/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:10:59.6474843Z {"reason":"build-script-executed","package_id":"memchr 2.5.0 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["memchr_runtime_simd","memchr_runtime_sse2","memchr_runtime_sse42","memchr_runtime_avx"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/memchr-2e9129bec3cac976/out"}
+2023-07-13T10:10:59.7400520Z {"reason":"compiler-artifact","package_id":"tokio-util 0.7.8 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-util-0.7.8/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"tokio-util","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tokio-util-0.7.8/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["codec","default","tracing"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtokio_util-c65a7202fda56f13.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:10:59.7402440Z     Checking tinyvec v1.6.0
+2023-07-13T10:10:59.9423540Z {"reason":"compiler-artifact","package_id":"indexmap 1.9.3 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/indexmap-1.9.3/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"indexmap","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/indexmap-1.9.3/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libindexmap-79fac20cae26d8cf.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.3813840Z {"reason":"compiler-artifact","package_id":"tinyvec 1.6.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tinyvec-1.6.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"tinyvec","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tinyvec-1.6.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","tinyvec_macros"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtinyvec-687d70230132ad39.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.3840131Z {"reason":"build-script-executed","package_id":"futures-channel 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/futures-channel-6c54851913594d79/out"}
+2023-07-13T10:11:00.3841911Z    Compiling darling v0.13.4
+2023-07-13T10:11:00.4511538Z {"reason":"compiler-artifact","package_id":"darling 0.13.4 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/darling-0.13.4/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"darling","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/darling-0.13.4/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","suggestions"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libdarling-5ecbb4e7f39a16fb.rlib","/home/runner/work/illa/illa/target/debug/deps/libdarling-5ecbb4e7f39a16fb.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.4514127Z     Checking is-terminal v0.4.9
+2023-07-13T10:11:00.5158033Z {"reason":"compiler-artifact","package_id":"is-terminal 0.4.9 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/is-terminal-0.4.9/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"is-terminal","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/is-terminal-0.4.9/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libis_terminal-f12609d1031e5ff9.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.5160344Z     Checking utf8parse v0.2.1
+2023-07-13T10:11:00.5904769Z {"reason":"compiler-artifact","package_id":"utf8parse 0.2.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/utf8parse-0.2.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"utf8parse","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/utf8parse-0.2.1/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libutf8parse-e2281648a72ad40f.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.5907488Z     Checking try-lock v0.2.4
+2023-07-13T10:11:00.6632904Z {"reason":"compiler-artifact","package_id":"try-lock 0.2.4 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/try-lock-0.2.4/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"try-lock","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/try-lock-0.2.4/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtry_lock-c0f64a544d6afff5.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.6635636Z     Checking percent-encoding v2.3.0
+2023-07-13T10:11:00.7673804Z {"reason":"compiler-artifact","package_id":"percent-encoding 2.3.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/percent-encoding-2.3.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"percent-encoding","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/percent-encoding-2.3.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libpercent_encoding-7899a948e8487851.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.7676282Z     Checking form_urlencoded v1.2.0
+2023-07-13T10:11:00.8656787Z {"reason":"compiler-artifact","package_id":"form_urlencoded 1.2.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/form_urlencoded-1.2.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"form_urlencoded","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/form_urlencoded-1.2.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":false},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libform_urlencoded-99314a91d1baf81e.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.8666076Z     Checking want v0.3.1
+2023-07-13T10:11:00.9527174Z {"reason":"compiler-artifact","package_id":"want 0.3.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/want-0.3.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"want","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/want-0.3.1/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libwant-0bba4c2f76a2ce1b.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:00.9529521Z     Checking anstyle-parse v0.2.1
+2023-07-13T10:11:01.0703231Z {"reason":"compiler-artifact","package_id":"anstyle-parse 0.2.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstyle-parse-0.2.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"anstyle-parse","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstyle-parse-0.2.1/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","utf8"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libanstyle_parse-323abffd3a82ae3c.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:01.0705876Z    Compiling serde_with_macros v1.5.2
+2023-07-13T10:11:01.2297589Z {"reason":"compiler-artifact","package_id":"futures-util 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-util-0.3.28/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"futures-util","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-util-0.3.28/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","async-await","async-await-macro","default","futures-macro","slab","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfutures_util-60e5ee384c5db9d9.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:01.2305180Z     Checking h2 v0.3.20
+2023-07-13T10:11:02.1762252Z {"reason":"compiler-artifact","package_id":"serde_with_macros 1.5.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_with_macros-1.5.2/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"serde_with_macros","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_with_macros-1.5.2/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libserde_with_macros-0f14af691e291f24.so"],"executable":null,"fresh":false}
+2023-07-13T10:11:02.3223385Z {"reason":"compiler-artifact","package_id":"futures-channel 0.3.28 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-channel-0.3.28/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"futures-channel","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/futures-channel-0.3.28/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libfutures_channel-1bfa2905e55bc83b.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:02.3224874Z     Checking unicode-normalization v0.1.22
+2023-07-13T10:11:02.7090660Z {"reason":"compiler-artifact","package_id":"unicode-normalization 0.1.22 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-normalization-0.1.22/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"unicode-normalization","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-normalization-0.1.22/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libunicode_normalization-e8e048108a0add76.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:02.9065139Z {"reason":"compiler-artifact","package_id":"h2 0.3.20 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/h2-0.3.20/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"h2","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/h2-0.3.20/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libh2-1a24d40bb5ccddb7.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:02.9602496Z {"reason":"compiler-artifact","package_id":"memchr 2.5.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/memchr-2.5.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"memchr","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/memchr-2.5.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libmemchr-4715e64d5a9656cb.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:02.9607113Z     Checking http-body v0.4.5
+2023-07-13T10:11:03.1052865Z {"reason":"compiler-artifact","package_id":"http-body 0.4.5 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/http-body-0.4.5/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"http-body","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/http-body-0.4.5/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhttp_body-2afb1dfbab0ed0a9.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:03.1054661Z    Compiling pin-project-internal v1.1.2
+2023-07-13T10:11:03.2784511Z {"reason":"compiler-artifact","package_id":"httparse 1.8.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/httparse-1.8.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"httparse","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/httparse-1.8.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhttparse-6fe37cb7585e52ce.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:03.2786484Z     Checking dirs-sys-next v0.1.2
+2023-07-13T10:11:03.3697418Z {"reason":"compiler-artifact","package_id":"dirs-sys-next 0.1.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-sys-next-0.1.2/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"dirs-sys-next","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-sys-next-0.1.2/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libdirs_sys_next-745169b881dea069.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:03.3699476Z    Compiling thiserror v1.0.43
+2023-07-13T10:11:03.6709571Z {"reason":"compiler-artifact","package_id":"thiserror 1.0.43 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/thiserror-1.0.43/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/thiserror-1.0.43/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/build/thiserror-172c06957e4b1e56/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:11:03.6714584Z     Checking anstyle v1.0.1
+2023-07-13T10:11:03.8108723Z {"reason":"compiler-artifact","package_id":"anstyle 1.0.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstyle-1.0.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"anstyle","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstyle-1.0.1/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libanstyle-b5441e274f878947.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:03.8111090Z     Checking tower-service v0.3.2
+2023-07-13T10:11:03.8788978Z {"reason":"compiler-artifact","package_id":"tower-service 0.3.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tower-service-0.3.2/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"tower-service","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/tower-service-0.3.2/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libtower_service-556c717ba4e5d16a.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:03.8791028Z     Checking httpdate v1.0.2
+2023-07-13T10:11:03.9913919Z {"reason":"compiler-artifact","package_id":"httpdate 1.0.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/httpdate-1.0.2/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"httpdate","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/httpdate-1.0.2/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhttpdate-6119ec308a3ab223.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:03.9916167Z     Checking anstyle-query v1.0.0
+2023-07-13T10:11:04.0604073Z {"reason":"compiler-artifact","package_id":"anstyle-query 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstyle-query-1.0.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"anstyle-query","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstyle-query-1.0.0/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libanstyle_query-a0a7f05f0bd9302f.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:04.0606339Z     Checking colorchoice v1.0.0
+2023-07-13T10:11:04.1307341Z {"reason":"compiler-artifact","package_id":"colorchoice 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/colorchoice-1.0.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"colorchoice","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/colorchoice-1.0.0/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libcolorchoice-09bd004427910362.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:04.1309637Z     Checking lazy_static v1.4.0
+2023-07-13T10:11:04.2033429Z {"reason":"compiler-artifact","package_id":"lazy_static 1.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/lazy_static-1.4.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"lazy_static","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/lazy_static-1.4.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/liblazy_static-cd679013bdac2197.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:04.2035539Z    Compiling serde_json v1.0.102
+2023-07-13T10:11:04.4997837Z {"reason":"compiler-artifact","package_id":"serde_json 1.0.102 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_json-1.0.102/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_json-1.0.102/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/serde_json-e95e5768e2197a6c/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:11:04.4999873Z     Checking unicode-bidi v0.3.13
+2023-07-13T10:11:04.5195133Z {"reason":"compiler-artifact","package_id":"pin-project-internal 1.1.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-project-internal-1.1.2/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"pin-project-internal","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-project-internal-1.1.2/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libpin_project_internal-4fc50a5f1ca7b3fe.so"],"executable":null,"fresh":false}
+2023-07-13T10:11:04.5197209Z     Checking unicode-width v0.1.10
+2023-07-13T10:11:04.5992665Z {"reason":"compiler-artifact","package_id":"unicode-width 0.1.10 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-width-0.1.10/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"unicode-width","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-width-0.1.10/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libunicode_width-23aa1e5447d7f13c.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:04.5994707Z    Compiling portable-atomic v1.4.0
+2023-07-13T10:11:04.7207771Z {"reason":"compiler-artifact","package_id":"unicode-bidi 0.3.13 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-bidi-0.3.13/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"unicode_bidi","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-bidi-0.3.13/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["hardcoded-data","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libunicode_bidi-d0090f3f4b0d2b25.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:04.7210304Z     Checking idna v0.4.0
+2023-07-13T10:11:05.0538052Z {"reason":"compiler-artifact","package_id":"idna 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/idna-0.4.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"idna","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/idna-0.4.0/src/lib.rs","edition":"2018","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libidna-1aaee67105060190.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:05.0540595Z     Checking pin-project v1.1.2
+2023-07-13T10:11:05.0759032Z {"reason":"compiler-artifact","package_id":"portable-atomic 1.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/portable-atomic-1.4.0/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/portable-atomic-1.4.0/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","fallback"],"filenames":["/home/runner/work/illa/illa/target/debug/build/portable-atomic-bbf097d6d167571d/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:11:05.1215934Z {"reason":"compiler-artifact","package_id":"pin-project 1.1.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-project-1.1.2/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"pin-project","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/pin-project-1.1.2/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libpin_project-1fa76bb9ec5b2c97.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:05.1308434Z {"reason":"build-script-executed","package_id":"portable-atomic 1.4.0 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["portable_atomic_llvm_16"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/portable-atomic-438a1125850484c3/out"}
+2023-07-13T10:11:05.1309966Z     Checking anstream v0.3.2
+2023-07-13T10:11:05.1747568Z {"reason":"build-script-executed","package_id":"serde_json 1.0.102 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["limb_width_64"],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/serde_json-5c54307e91550070/out"}
+2023-07-13T10:11:05.1749275Z     Checking hyper v0.14.27
+2023-07-13T10:11:05.2743202Z {"reason":"compiler-artifact","package_id":"anstream 0.3.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstream-0.3.2/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"anstream","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anstream-0.3.2/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["auto","default","wincon"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libanstream-571c870eeed8d555.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:05.3403136Z {"reason":"build-script-executed","package_id":"thiserror 1.0.43 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/thiserror-23d41cdb81053656/out"}
+2023-07-13T10:11:05.3405050Z     Checking dirs-next v2.0.0
+2023-07-13T10:11:05.4112338Z {"reason":"compiler-artifact","package_id":"dirs-next 2.0.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-next-2.0.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"dirs-next","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-next-2.0.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libdirs_next-5a4d02d21da9b51a.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:05.4114730Z     Checking csv-core v0.1.10
+2023-07-13T10:11:05.5497712Z {"reason":"compiler-artifact","package_id":"csv-core 0.1.10 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/csv-core-0.1.10/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"csv-core","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/csv-core-0.1.10/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libcsv_core-8077910de37e5268.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:05.5499771Z     Checking serde_with v1.14.0
+2023-07-13T10:11:06.5914479Z {"reason":"compiler-artifact","package_id":"serde_with 1.14.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_with-1.14.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"serde_with","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_with-1.14.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","macros","serde_with_macros"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libserde_with-adbb51a683ddd3f2.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:06.5916843Z    Compiling thiserror-impl v1.0.43
+2023-07-13T10:11:07.0346195Z {"reason":"compiler-artifact","package_id":"hyper 0.14.27 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hyper-0.14.27/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"hyper","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hyper-0.14.27/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["client","default","h2","http1","http2","runtime","server","socket2","stream","tcp"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhyper-7971536cdde43c29.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:07.0348522Z     Checking clap_lex v0.5.0
+2023-07-13T10:11:07.1537094Z {"reason":"compiler-artifact","package_id":"clap_lex 0.5.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap_lex-0.5.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"clap_lex","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap_lex-0.5.0/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libclap_lex-39b46a10621cb64c.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:07.2658071Z {"reason":"compiler-artifact","package_id":"strsim 0.10.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/strsim-0.10.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"strsim","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/strsim-0.10.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libstrsim-b44c245fac5d3a59.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:07.2663246Z     Checking option-ext v0.2.0
+2023-07-13T10:11:07.3350968Z {"reason":"compiler-artifact","package_id":"option-ext 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/option-ext-0.2.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"option-ext","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/option-ext-0.2.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/liboption_ext-152ad98f70d65ff9.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:07.3353229Z     Checking hex v0.4.3
+2023-07-13T10:11:07.5208564Z {"reason":"compiler-artifact","package_id":"hex 0.4.3 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hex-0.4.3/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"hex","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hex-0.4.3/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["alloc","default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhex-7c86b849664b13a4.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:07.5213524Z    Compiling anyhow v1.0.71
+2023-07-13T10:11:07.8300437Z {"reason":"compiler-artifact","package_id":"anyhow 1.0.71 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anyhow-1.0.71/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anyhow-1.0.71/build.rs","edition":"2018","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/build/anyhow-468936f54551b270/build-script-build"],"executable":null,"fresh":false}
+2023-07-13T10:11:07.8305084Z    Compiling heck v0.4.1
+2023-07-13T10:11:08.0348455Z {"reason":"compiler-artifact","package_id":"heck 0.4.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/heck-0.4.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"heck","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/heck-0.4.1/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libheck-444fcf5f701334c6.rlib","/home/runner/work/illa/illa/target/debug/deps/libheck-444fcf5f701334c6.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:08.0350745Z    Compiling clap_derive v4.3.2
+2023-07-13T10:11:08.0873075Z {"reason":"compiler-artifact","package_id":"thiserror-impl 1.0.43 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/thiserror-impl-1.0.43/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"thiserror-impl","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/thiserror-impl-1.0.43/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libthiserror_impl-952e71e9846540f0.so"],"executable":null,"fresh":false}
+2023-07-13T10:11:08.1567550Z {"reason":"compiler-artifact","package_id":"thiserror 1.0.43 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/thiserror-1.0.43/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"thiserror","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/thiserror-1.0.43/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libthiserror-5c4b65e8d5f4a70c.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:08.2866254Z {"reason":"build-script-executed","package_id":"anyhow 1.0.71 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/home/runner/work/illa/illa/target/debug/build/anyhow-af5d3ea3ba6a1f3b/out"}
+2023-07-13T10:11:08.2868525Z     Checking hyperlocal v0.8.0
+2023-07-13T10:11:08.4058927Z {"reason":"compiler-artifact","package_id":"hyperlocal 0.8.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hyperlocal-0.8.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"hyperlocal","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/hyperlocal-0.8.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["client","default","server"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libhyperlocal-980a0eb458fd7888.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:08.4063864Z     Checking dirs-sys v0.4.1
+2023-07-13T10:11:08.4970345Z {"reason":"compiler-artifact","package_id":"dirs-sys 0.4.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-sys-0.4.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"dirs-sys","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-sys-0.4.1/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libdirs_sys-a2cfe06f7df7ee14.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:08.4972490Z     Checking clap_builder v4.3.11
+2023-07-13T10:11:09.6724218Z {"reason":"compiler-artifact","package_id":"clap_builder 4.3.11 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap_builder-4.3.11/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"clap_builder","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap_builder-4.3.11/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["color","error-context","help","std","suggestions","usage"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libclap_builder-944d975fd7fbd7db.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:09.6726566Z     Checking bollard-stubs v1.42.0-rc.3
+2023-07-13T10:11:10.2101787Z {"reason":"compiler-artifact","package_id":"clap_derive 4.3.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap_derive-4.3.2/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"clap_derive","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap_derive-4.3.2/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libclap_derive-b786010d5f2c8464.so"],"executable":null,"fresh":false}
+2023-07-13T10:11:10.2103622Z     Checking csv v1.2.2
+2023-07-13T10:11:10.5559541Z {"reason":"compiler-artifact","package_id":"csv 1.2.2 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/csv-1.2.2/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"csv","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/csv-1.2.2/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libcsv-69cdca7b4d80ab1e.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:10.5561006Z     Checking term v0.7.0
+2023-07-13T10:11:10.7586437Z {"reason":"compiler-artifact","package_id":"term 0.7.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/term-0.7.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"term","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/term-0.7.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libterm-28ab20ee52e83f8b.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:11.3330508Z {"reason":"compiler-artifact","package_id":"serde_json 1.0.102 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_json-1.0.102/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"serde_json","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_json-1.0.102/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libserde_json-120eac39833ae96b.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:11.7285528Z {"reason":"compiler-artifact","package_id":"portable-atomic 1.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/portable-atomic-1.4.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"portable-atomic","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/portable-atomic-1.4.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","fallback"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libportable_atomic-a9cdda03cc188e89.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:11.7287231Z     Checking url v2.4.0
+2023-07-13T10:11:12.0817424Z {"reason":"compiler-artifact","package_id":"url 2.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/url-2.4.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"url","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/url-2.4.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/liburl-6d4b6df41e023647.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:12.0818980Z     Checking console v0.15.7
+2023-07-13T10:11:12.3182440Z {"reason":"compiler-artifact","package_id":"console 0.15.7 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/console-0.15.7/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"console","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/console-0.15.7/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["ansi-parsing","unicode-width"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libconsole-5d0b82a105bb794b.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:12.3183934Z     Checking serde_urlencoded v0.7.1
+2023-07-13T10:11:12.4951685Z {"reason":"compiler-artifact","package_id":"serde_urlencoded 0.7.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_urlencoded-0.7.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"serde_urlencoded","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_urlencoded-0.7.1/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":false},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libserde_urlencoded-d777deec1f7177d4.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:12.4953209Z     Checking getrandom v0.2.10
+2023-07-13T10:11:12.6038988Z {"reason":"compiler-artifact","package_id":"getrandom 0.2.10 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/getrandom-0.2.10/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"getrandom","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/getrandom-0.2.10/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libgetrandom-f4b0a5e9ad0a845e.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:12.6040410Z     Checking base64 v0.13.1
+2023-07-13T10:11:12.7834452Z {"reason":"compiler-artifact","package_id":"base64 0.13.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/base64-0.13.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"base64","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/base64-0.13.1/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libbase64-8bad1971e5ad7bdc.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:12.7836047Z     Checking log v0.4.19
+2023-07-13T10:11:12.8976549Z {"reason":"compiler-artifact","package_id":"log 0.4.19 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/log-0.4.19/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"log","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/log-0.4.19/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/liblog-61989431e84cf36b.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:12.8978094Z     Checking number_prefix v0.4.0
+2023-07-13T10:11:12.9896225Z {"reason":"compiler-artifact","package_id":"number_prefix 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/number_prefix-0.4.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"number_prefix","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/number_prefix-0.4.0/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libnumber_prefix-2b7918ed64c007bd.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:12.9897702Z     Checking encode_unicode v1.0.0
+2023-07-13T10:11:13.2497043Z {"reason":"compiler-artifact","package_id":"encode_unicode 1.0.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/encode_unicode-1.0.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"encode_unicode","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/encode_unicode-1.0.0/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libencode_unicode-c96023db78427812.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:13.2499665Z     Checking prettytable-rs v0.10.0
+2023-07-13T10:11:13.4752526Z {"reason":"compiler-artifact","package_id":"prettytable-rs 0.10.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/prettytable-rs-0.10.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"prettytable","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/prettytable-rs-0.10.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["csv","default","win_crlf"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libprettytable-6ca40e629d4d0575.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:13.4755157Z     Checking indicatif v0.17.5
+2023-07-13T10:11:13.7568441Z {"reason":"compiler-artifact","package_id":"indicatif 0.17.5 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/indicatif-0.17.5/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"indicatif","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/indicatif-0.17.5/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","unicode-width"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libindicatif-431fe02ebdca0b98.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:13.7571013Z     Checking uuid v1.4.0
+2023-07-13T10:11:13.9424743Z {"reason":"compiler-artifact","package_id":"uuid 1.4.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/uuid-1.4.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"uuid","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/uuid-1.4.0/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","getrandom","rng","std","v4"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libuuid-a3b894fec9d652e2.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:13.9429898Z     Checking clap v4.3.11
+2023-07-13T10:11:14.0078127Z {"reason":"compiler-artifact","package_id":"clap 4.3.11 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap-4.3.11/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"clap","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/clap-4.3.11/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["color","default","derive","error-context","help","std","suggestions","usage"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libclap-c7879f18d4f576b7.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:14.0080321Z     Checking dirs v5.0.1
+2023-07-13T10:11:14.0786334Z {"reason":"compiler-artifact","package_id":"dirs 5.0.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-5.0.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"dirs","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dirs-5.0.1/src/lib.rs","edition":"2015","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libdirs-b4a5220ca70edbe0.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:14.2335405Z {"reason":"compiler-artifact","package_id":"anyhow 1.0.71 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anyhow-1.0.71/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"anyhow","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/anyhow-1.0.71/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","std"],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libanyhow-ce1f80dfe089c497.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:14.8584966Z {"reason":"compiler-artifact","package_id":"bollard-stubs 1.42.0-rc.3 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bollard-stubs-1.42.0-rc.3/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"bollard-stubs","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bollard-stubs-1.42.0-rc.3/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libbollard_stubs-f4cc64ff21b4555e.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:14.8589701Z     Checking bollard v0.13.0
+2023-07-13T10:11:16.1527960Z {"reason":"compiler-artifact","package_id":"bollard 0.13.0 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bollard-0.13.0/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"bollard","src_path":"/home/runner/.cargo/registry/src/index.crates.io-6f17d22bba15001f/bollard-0.13.0/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libbollard-bb7e6fe577c085d3.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:16.1529465Z     Checking illa v1.2.14 (/home/runner/work/illa/illa)
+2023-07-13T10:11:17.5319380Z {"reason":"compiler-artifact","package_id":"illa 1.2.14 (path+file:///home/runner/work/illa/illa)","manifest_path":"/home/runner/work/illa/illa/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"illa","src_path":"/home/runner/work/illa/illa/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libilla-aee67f7f770a0561.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:17.7574057Z {"reason":"compiler-artifact","package_id":"illa 1.2.14 (path+file:///home/runner/work/illa/illa)","manifest_path":"/home/runner/work/illa/illa/Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"illa","src_path":"/home/runner/work/illa/illa/src/main.rs","edition":"2021","doc":false,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/home/runner/work/illa/illa/target/debug/deps/libilla-17ceaed808053087.rmeta"],"executable":null,"fresh":false}
+2023-07-13T10:11:17.7582192Z {"reason":"build-finished","success":true}
+2023-07-13T10:11:17.7667880Z     Finished dev [unoptimized + debuginfo] target(s) in 41.53s
+2023-07-13T10:11:17.7873293Z ##[endgroup]
+2023-07-13T10:11:17.7876045Z Clippy results: 0 ICE, 0 errors, 0 warnings, 0 notes, 0 help
+2023-07-13T10:11:18.8389415Z ##[group]Run cargo test
+2023-07-13T10:11:18.8389728Z [36;1mcargo test[0m
+2023-07-13T10:11:18.8441422Z shell: /usr/bin/bash -e {0}
+2023-07-13T10:11:18.8441721Z ##[endgroup]
+2023-07-13T10:11:19.1244273Z    Compiling libc v0.2.147
+2023-07-13T10:11:19.1245195Z    Compiling cfg-if v1.0.0
+2023-07-13T10:11:19.1910839Z    Compiling fnv v1.0.7
+2023-07-13T10:11:19.2635260Z    Compiling itoa v1.0.8
+2023-07-13T10:11:19.3740673Z    Compiling strsim v0.10.0
+2023-07-13T10:11:19.6174907Z    Compiling pin-project-lite v0.2.10
+2023-07-13T10:11:19.6895340Z    Compiling bytes v1.4.0
+2023-07-13T10:11:19.8495841Z    Compiling smallvec v1.11.0
+2023-07-13T10:11:20.0315312Z    Compiling once_cell v1.18.0
+2023-07-13T10:11:20.2438641Z    Compiling scopeguard v1.1.0
+2023-07-13T10:11:20.2839415Z    Compiling parking_lot_core v0.9.8
+2023-07-13T10:11:20.3181675Z    Compiling lock_api v0.4.10
+2023-07-13T10:11:20.5036322Z    Compiling serde v1.0.171
+2023-07-13T10:11:20.6457468Z    Compiling futures-core v0.3.28
+2023-07-13T10:11:20.7792967Z    Compiling darling_core v0.13.4
+2023-07-13T10:11:22.8517327Z    Compiling parking_lot v0.12.1
+2023-07-13T10:11:22.9986339Z    Compiling tracing-core v0.1.31
+2023-07-13T10:11:23.3492207Z    Compiling signal-hook-registry v1.4.1
+2023-07-13T10:11:23.7102811Z    Compiling socket2 v0.4.9
+2023-07-13T10:11:23.8697158Z    Compiling mio v0.8.8
+2023-07-13T10:11:24.1883871Z    Compiling num_cpus v1.16.0
+2023-07-13T10:11:24.4853140Z    Compiling bitflags v2.3.3
+2023-07-13T10:11:24.6690260Z    Compiling linux-raw-sys v0.4.3
+2023-07-13T10:11:24.6836586Z    Compiling tokio v1.29.1
+2023-07-13T10:11:25.1209739Z    Compiling rustix v0.38.4
+2023-07-13T10:11:25.8375554Z    Compiling tracing v0.1.37
+2023-07-13T10:11:26.0479351Z    Compiling darling_macro v0.13.4
+2023-07-13T10:11:26.8132282Z    Compiling slab v0.4.8
+2023-07-13T10:11:26.9433151Z    Compiling futures-task v0.3.28
+2023-07-13T10:11:27.1000548Z    Compiling http v0.2.9
+2023-07-13T10:11:28.3158789Z    Compiling pin-utils v0.1.0
+2023-07-13T10:11:28.3812796Z    Compiling ryu v1.0.14
+2023-07-13T10:11:28.5762621Z    Compiling futures-sink v0.3.28
+2023-07-13T10:11:28.6543300Z    Compiling tinyvec_macros v0.1.1
+2023-07-13T10:11:28.7166416Z    Compiling hashbrown v0.12.3
+2023-07-13T10:11:29.2022088Z    Compiling indexmap v1.9.3
+2023-07-13T10:11:29.5697468Z    Compiling tinyvec v1.6.0
+2023-07-13T10:11:30.3345113Z    Compiling tokio-util v0.7.8
+2023-07-13T10:11:30.9251357Z    Compiling futures-util v0.3.28
+2023-07-13T10:11:31.9602000Z    Compiling darling v0.13.4
+2023-07-13T10:11:32.0269131Z    Compiling is-terminal v0.4.9
+2023-07-13T10:11:32.0948132Z    Compiling percent-encoding v2.3.0
+2023-07-13T10:11:32.3103014Z    Compiling utf8parse v0.2.1
+2023-07-13T10:11:32.4004191Z    Compiling try-lock v0.2.4
+2023-07-13T10:11:32.4773496Z    Compiling want v0.3.1
+2023-07-13T10:11:32.6146652Z    Compiling anstyle-parse v0.2.1
+2023-07-13T10:11:32.6420013Z    Compiling h2 v0.3.20
+2023-07-13T10:11:32.7935217Z    Compiling form_urlencoded v1.2.0
+2023-07-13T10:11:32.9789662Z    Compiling serde_with_macros v1.5.2
+2023-07-13T10:11:34.0906846Z    Compiling memchr v2.5.0
+2023-07-13T10:11:34.6315180Z    Compiling httparse v1.8.0
+2023-07-13T10:11:35.0041480Z    Compiling futures-channel v0.3.28
+2023-07-13T10:11:35.1834108Z    Compiling unicode-normalization v0.1.22
+2023-07-13T10:11:35.6963206Z    Compiling http-body v0.4.5
+2023-07-13T10:11:35.8755521Z    Compiling dirs-sys-next v0.1.2
+2023-07-13T10:11:36.2531299Z    Compiling lazy_static v1.4.0
+2023-07-13T10:11:36.2670346Z    Compiling tower-service v0.3.2
+2023-07-13T10:11:36.3388100Z    Compiling unicode-width v0.1.10
+2023-07-13T10:11:36.3444904Z    Compiling anstyle v1.0.1
+2023-07-13T10:11:36.4235326Z    Compiling colorchoice v1.0.0
+2023-07-13T10:11:36.5177623Z    Compiling anstyle-query v1.0.0
+2023-07-13T10:11:36.5782629Z    Compiling unicode-bidi v0.3.13
+2023-07-13T10:11:36.5913572Z    Compiling httpdate v1.0.2
+2023-07-13T10:11:36.8543339Z    Compiling idna v0.4.0
+2023-07-13T10:11:37.4316035Z    Compiling hyper v0.14.27
+2023-07-13T10:11:37.6409461Z    Compiling anstream v0.3.2
+2023-07-13T10:11:38.0577644Z    Compiling pin-project v1.1.2
+2023-07-13T10:11:38.1272793Z    Compiling dirs-next v2.0.0
+2023-07-13T10:11:38.2204607Z    Compiling csv-core v0.1.10
+2023-07-13T10:11:38.4910343Z    Compiling serde_with v1.14.0
+2023-07-13T10:11:39.8213882Z    Compiling hex v0.4.3
+2023-07-13T10:11:40.0691780Z    Compiling clap_lex v0.5.0
+2023-07-13T10:11:40.3499273Z    Compiling option-ext v0.2.0
+2023-07-13T10:11:40.4192028Z    Compiling dirs-sys v0.4.1
+2023-07-13T10:11:40.7935537Z    Compiling clap_builder v4.3.11
+2023-07-13T10:11:41.2363337Z    Compiling hyperlocal v0.8.0
+2023-07-13T10:11:41.5195703Z    Compiling thiserror v1.0.43
+2023-07-13T10:11:41.5980976Z    Compiling bollard-stubs v1.42.0-rc.3
+2023-07-13T10:11:45.7181343Z    Compiling csv v1.2.2
+2023-07-13T10:11:46.3623779Z    Compiling term v0.7.0
+2023-07-13T10:11:47.2009239Z    Compiling portable-atomic v1.4.0
+2023-07-13T10:11:47.8362538Z    Compiling serde_json v1.0.102
+2023-07-13T10:11:48.5465250Z    Compiling url v2.4.0
+2023-07-13T10:11:49.1572324Z    Compiling console v0.15.7
+2023-07-13T10:11:49.5618210Z    Compiling serde_urlencoded v0.7.1
+2023-07-13T10:11:49.7932917Z    Compiling getrandom v0.2.10
+2023-07-13T10:11:49.9789362Z    Compiling log v0.4.19
+2023-07-13T10:11:49.9792844Z    Compiling number_prefix v0.4.0
+2023-07-13T10:11:50.0974152Z    Compiling encode_unicode v1.0.0
+2023-07-13T10:11:50.1923306Z    Compiling base64 v0.13.1
+2023-07-13T10:11:50.4996156Z    Compiling bollard v0.13.0
+2023-07-13T10:11:50.5778696Z    Compiling prettytable-rs v0.10.0
+2023-07-13T10:11:51.3715770Z    Compiling indicatif v0.17.5
+2023-07-13T10:11:52.5813538Z    Compiling uuid v1.4.0
+2023-07-13T10:11:52.8980761Z    Compiling clap v4.3.11
+2023-07-13T10:11:52.9640973Z    Compiling anyhow v1.0.71
+2023-07-13T10:11:53.3240453Z    Compiling dirs v5.0.1
+2023-07-13T10:11:53.4184640Z    Compiling illa v1.2.14 (/home/runner/work/illa/illa)
+2023-07-13T10:11:57.6538695Z     Finished test [unoptimized + debuginfo] target(s) in 38.76s
+2023-07-13T10:11:57.6584511Z      Running unittests src/lib.rs (target/debug/deps/illa-defe8149ef79b7c7)
+2023-07-13T10:11:57.6599408Z 
+2023-07-13T10:11:57.6599713Z running 0 tests
+2023-07-13T10:11:57.6602857Z 
+2023-07-13T10:11:57.6603178Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2023-07-13T10:11:57.6603430Z 
+2023-07-13T10:11:57.6607697Z      Running unittests src/main.rs (target/debug/deps/illa-409275386ab18a55)
+2023-07-13T10:11:57.6619841Z 
+2023-07-13T10:11:57.6620428Z running 0 tests
+2023-07-13T10:11:57.6622815Z 
+2023-07-13T10:11:57.6623194Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2023-07-13T10:11:57.6623592Z 
+2023-07-13T10:11:57.6628301Z    Doc-tests illa
+2023-07-13T10:11:58.8204991Z 
+2023-07-13T10:11:58.8205414Z running 0 tests
+2023-07-13T10:11:58.8205723Z 
+2023-07-13T10:11:58.8206008Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2023-07-13T10:11:58.8206319Z 
+2023-07-13T10:11:58.8261555Z ##[group]Run cargo build --all --release
+2023-07-13T10:11:58.8261826Z [36;1mcargo build --all --release[0m
+2023-07-13T10:11:58.8313655Z shell: /usr/bin/bash -e {0}
+2023-07-13T10:11:58.8313876Z ##[endgroup]
+2023-07-13T10:11:58.9577589Z    Compiling proc-macro2 v1.0.64
+2023-07-13T10:11:58.9578162Z    Compiling unicode-ident v1.0.10
+2023-07-13T10:11:59.0574681Z    Compiling quote v1.0.29
+2023-07-13T10:11:59.4058687Z    Compiling libc v0.2.147
+2023-07-13T10:11:59.9925074Z    Compiling syn v2.0.25
+2023-07-13T10:12:00.7175899Z    Compiling autocfg v1.1.0
+2023-07-13T10:12:01.0479614Z    Compiling cfg-if v1.0.0
+2023-07-13T10:12:01.1120101Z    Compiling itoa v1.0.8
+2023-07-13T10:12:01.2297978Z    Compiling lock_api v0.4.10
+2023-07-13T10:12:01.4586353Z    Compiling futures-core v0.3.28
+2023-07-13T10:12:01.7026448Z    Compiling syn v1.0.109
+2023-07-13T10:12:02.0279460Z    Compiling serde v1.0.171
+2023-07-13T10:12:02.3309615Z    Compiling pin-project-lite v0.2.10
+2023-07-13T10:12:02.4040352Z    Compiling parking_lot_core v0.9.8
+2023-07-13T10:12:02.9001915Z    Compiling bytes v1.4.0
+2023-07-13T10:12:03.7954124Z    Compiling once_cell v1.18.0
+2023-07-13T10:12:03.8798549Z    Compiling serde_derive v1.0.171
+2023-07-13T10:12:04.0552454Z    Compiling scopeguard v1.1.0
+2023-07-13T10:12:04.1334991Z    Compiling smallvec v1.11.0
+2023-07-13T10:12:09.7140263Z    Compiling slab v0.4.8
+2023-07-13T10:12:09.9486515Z    Compiling tokio v1.29.1
+2023-07-13T10:12:10.1033757Z    Compiling strsim v0.10.0
+2023-07-13T10:12:10.2161300Z    Compiling rustix v0.38.4
+2023-07-13T10:12:10.4221033Z    Compiling futures-task v0.3.28
+2023-07-13T10:12:10.5675751Z    Compiling ident_case v1.0.1
+2023-07-13T10:12:10.6625502Z    Compiling fnv v1.0.7
+2023-07-13T10:12:10.7369004Z    Compiling darling_core v0.13.4
+2023-07-13T10:12:11.0254205Z    Compiling parking_lot v0.12.1
+2023-07-13T10:12:12.3460337Z    Compiling tracing-core v0.1.31
+2023-07-13T10:12:12.9783645Z    Compiling tokio-macros v2.1.0
+2023-07-13T10:12:13.6715281Z    Compiling indexmap v1.9.3
+2023-07-13T10:12:13.8716741Z    Compiling mio v0.8.8
+2023-07-13T10:12:13.8971644Z    Compiling signal-hook-registry v1.4.1
+2023-07-13T10:12:14.9017903Z    Compiling num_cpus v1.16.0
+2023-07-13T10:12:15.1003718Z    Compiling socket2 v0.4.9
+2023-07-13T10:12:16.0820083Z    Compiling linux-raw-sys v0.4.3
+2023-07-13T10:12:16.0931856Z    Compiling bitflags v2.3.3
+2023-07-13T10:12:16.3732085Z    Compiling futures-util v0.3.28
+2023-07-13T10:12:16.7212844Z    Compiling http v0.2.9
+2023-07-13T10:12:19.1292799Z    Compiling darling_macro v0.13.4
+2023-07-13T10:12:19.8650798Z    Compiling tracing v0.1.37
+2023-07-13T10:12:20.6920341Z    Compiling futures-macro v0.3.28
+2023-07-13T10:12:21.7392377Z    Compiling httparse v1.8.0
+2023-07-13T10:12:22.0061067Z    Compiling futures-sink v0.3.28
+2023-07-13T10:12:22.0885289Z    Compiling hashbrown v0.12.3
+2023-07-13T10:12:22.5982378Z    Compiling ryu v1.0.14
+2023-07-13T10:12:22.9030742Z    Compiling futures-channel v0.3.28
+2023-07-13T10:12:23.1483191Z    Compiling tinyvec_macros v0.1.1
+2023-07-13T10:12:23.2127254Z    Compiling pin-utils v0.1.0
+2023-07-13T10:12:23.2774805Z    Compiling memchr v2.5.0
+2023-07-13T10:12:25.4629736Z    Compiling tinyvec v1.6.0
+2023-07-13T10:12:26.7209684Z    Compiling tokio-util v0.7.8
+2023-07-13T10:12:27.8945105Z    Compiling darling v0.13.4
+2023-07-13T10:12:27.9608292Z    Compiling is-terminal v0.4.9
+2023-07-13T10:12:28.0312401Z    Compiling percent-encoding v2.3.0
+2023-07-13T10:12:28.3417359Z    Compiling utf8parse v0.2.1
+2023-07-13T10:12:28.4386133Z    Compiling try-lock v0.2.4
+2023-07-13T10:12:28.5203507Z    Compiling want v0.3.1
+2023-07-13T10:12:28.6853842Z    Compiling anstyle-parse v0.2.1
+2023-07-13T10:12:28.8841938Z    Compiling form_urlencoded v1.2.0
+2023-07-13T10:12:29.2056704Z    Compiling serde_with_macros v1.5.2
+2023-07-13T10:12:30.8832759Z    Compiling h2 v0.3.20
+2023-07-13T10:12:35.3939280Z    Compiling unicode-normalization v0.1.22
+2023-07-13T10:12:37.0641875Z    Compiling http-body v0.4.5
+2023-07-13T10:12:37.2652535Z    Compiling pin-project-internal v1.1.2
+2023-07-13T10:12:38.6454427Z    Compiling dirs-sys-next v0.1.2
+2023-07-13T10:12:39.3199772Z    Compiling unicode-bidi v0.3.13
+2023-07-13T10:12:39.6009181Z    Compiling httpdate v1.0.2
+2023-07-13T10:12:40.0358510Z    Compiling anstyle-query v1.0.0
+2023-07-13T10:12:40.1148448Z    Compiling anstyle v1.0.1
+2023-07-13T10:12:40.4136400Z    Compiling unicode-width v0.1.10
+2023-07-13T10:12:40.5006477Z    Compiling portable-atomic v1.4.0
+2023-07-13T10:12:40.9753995Z    Compiling tower-service v0.3.2
+2023-07-13T10:12:41.0476110Z    Compiling colorchoice v1.0.0
+2023-07-13T10:12:41.1376091Z    Compiling serde_json v1.0.102
+2023-07-13T10:12:41.2174167Z    Compiling lazy_static v1.4.0
+2023-07-13T10:12:41.2947534Z    Compiling thiserror v1.0.43
+2023-07-13T10:12:41.4906753Z    Compiling anstream v0.3.2
+2023-07-13T10:12:41.6563265Z    Compiling hyper v0.14.27
+2023-07-13T10:12:42.1209452Z    Compiling idna v0.4.0
+2023-07-13T10:12:44.0621940Z    Compiling dirs-next v2.0.0
+2023-07-13T10:12:44.2167365Z    Compiling pin-project v1.1.2
+2023-07-13T10:12:44.2894676Z    Compiling csv-core v0.1.10
+2023-07-13T10:12:44.7669211Z    Compiling serde_with v1.14.0
+2023-07-13T10:12:46.3374038Z    Compiling thiserror-impl v1.0.43
+2023-07-13T10:12:47.8301030Z    Compiling anyhow v1.0.71
+2023-07-13T10:12:48.1386363Z    Compiling heck v0.4.1
+2023-07-13T10:12:49.4348899Z    Compiling clap_lex v0.5.0
+2023-07-13T10:12:49.8515177Z    Compiling hex v0.4.3
+2023-07-13T10:12:50.1153910Z    Compiling option-ext v0.2.0
+2023-07-13T10:12:50.1891657Z    Compiling dirs-sys v0.4.1
+2023-07-13T10:12:50.8587540Z    Compiling hyperlocal v0.8.0
+2023-07-13T10:12:50.9236213Z    Compiling clap_builder v4.3.11
+2023-07-13T10:12:51.7388198Z    Compiling clap_derive v4.3.2
+2023-07-13T10:12:54.1035516Z    Compiling bollard-stubs v1.42.0-rc.3
+2023-07-13T10:13:03.5006522Z    Compiling csv v1.2.2
+2023-07-13T10:13:04.6029779Z    Compiling term v0.7.0
+2023-07-13T10:13:04.6384680Z    Compiling url v2.4.0
+2023-07-13T10:13:08.0007592Z    Compiling console v0.15.7
+2023-07-13T10:13:09.7780014Z    Compiling serde_urlencoded v0.7.1
+2023-07-13T10:13:10.0690218Z    Compiling getrandom v0.2.10
+2023-07-13T10:13:10.2915585Z    Compiling encode_unicode v1.0.0
+2023-07-13T10:13:10.9721912Z    Compiling number_prefix v0.4.0
+2023-07-13T10:13:11.0952552Z    Compiling log v0.4.19
+2023-07-13T10:13:11.1044507Z    Compiling base64 v0.13.1
+2023-07-13T10:13:11.3626572Z    Compiling bollard v0.13.0
+2023-07-13T10:13:11.5809156Z    Compiling indicatif v0.17.5
+2023-07-13T10:13:15.4979276Z    Compiling prettytable-rs v0.10.0
+2023-07-13T10:13:17.7952999Z    Compiling uuid v1.4.0
+2023-07-13T10:13:18.8896730Z    Compiling clap v4.3.11
+2023-07-13T10:13:18.9578401Z    Compiling dirs v5.0.1
+2023-07-13T10:13:19.1177946Z    Compiling illa v1.2.14 (/home/runner/work/illa/illa)
+2023-07-13T10:13:59.9953760Z     Finished release [optimized] target(s) in 2m 01s
+2023-07-13T10:14:00.0071508Z ##[group]Run echo ::set-output name=RELEASE::illa-x86_64-linux
+2023-07-13T10:14:00.0071850Z [36;1mecho ::set-output name=RELEASE::illa-x86_64-linux[0m
+2023-07-13T10:14:00.0123823Z shell: /usr/bin/bash -e {0}
+2023-07-13T10:14:00.0124049Z ##[endgroup]
+2023-07-13T10:14:00.0197458Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-07-13T10:14:00.0253001Z ##[group]Run mkdir $NAME
+2023-07-13T10:14:00.0253387Z [36;1mmkdir $NAME[0m
+2023-07-13T10:14:00.0253600Z [36;1mmv target/release/illa $NAME/[0m
+2023-07-13T10:14:00.0253827Z [36;1mcp README.md $NAME/[0m
+2023-07-13T10:14:00.0254034Z [36;1mcp LICENSE $NAME/[0m
+2023-07-13T10:14:00.0254247Z [36;1mtar -zcvf $NAME.tar.gz $NAME/[0m
+2023-07-13T10:14:00.0254511Z [36;1msha256sum -b --tag $NAME.tar.gz > $NAME.checksum[0m
+2023-07-13T10:14:00.0300757Z shell: /usr/bin/bash -e {0}
+2023-07-13T10:14:00.0300981Z env:
+2023-07-13T10:14:00.0301173Z   NAME: illa-x86_64-linux
+2023-07-13T10:14:00.0301381Z ##[endgroup]
+2023-07-13T10:14:00.0446652Z illa-x86_64-linux/
+2023-07-13T10:14:00.0449407Z illa-x86_64-linux/illa
+2023-07-13T10:14:00.5989061Z illa-x86_64-linux/README.md
+2023-07-13T10:14:00.5989706Z illa-x86_64-linux/LICENSE
+2023-07-13T10:14:00.6356572Z ##[group]Run softprops/action-gh-release@v1
+2023-07-13T10:14:00.6356812Z with:
+2023-07-13T10:14:00.6357062Z   files: illa-x86_64-linux.tar.gz
+illa-x86_64-linux.checksum
+
+2023-07-13T10:14:00.6357499Z   token: ***
+2023-07-13T10:14:00.6357698Z env:
+2023-07-13T10:14:00.6357981Z   GITHUB_TOKEN: ***
+2023-07-13T10:14:00.6358180Z ##[endgroup]
+2023-07-13T10:14:01.5963146Z ⬆️ Uploading illa-x86_64-linux.tar.gz...
+2023-07-13T10:14:01.5983049Z ⬆️ Uploading illa-x86_64-linux.checksum...
+2023-07-13T10:14:02.5263078Z 🎉 Release ready at https://github.com/illacloud/illa/releases/tag/v1.2.14
+2023-07-13T10:14:02.5389352Z Post job cleanup.
+2023-07-13T10:14:02.6702419Z [command]/usr/bin/git version
+2023-07-13T10:14:02.6754733Z git version 2.41.0
+2023-07-13T10:14:02.6812102Z Temporarily overriding HOME='/home/runner/work/_temp/09cd261c-5cae-4455-b0ab-4937f12a0dab' before making global git config changes
+2023-07-13T10:14:02.6817238Z Adding repository directory to the temporary git global config as a safe directory
+2023-07-13T10:14:02.6825121Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/illa/illa
+2023-07-13T10:14:02.6870077Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-07-13T10:14:02.6905464Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-07-13T10:14:02.7129236Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-07-13T10:14:02.7160348Z http.https://github.com/.extraheader
+2023-07-13T10:14:02.7172542Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-07-13T10:14:02.7208057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-07-13T10:14:02.7667847Z Cleaning up orphan processes

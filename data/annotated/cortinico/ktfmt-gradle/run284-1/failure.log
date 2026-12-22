@@ -1,0 +1,576 @@
+2023-11-07T23:48:33.4484879Z Requested labels: macos-latest
+2023-11-07T23:48:33.4485073Z Job defined at: cortinico/ktfmt-gradle/.github/workflows/pre-merge.yaml@refs/pull/220/merge
+2023-11-07T23:48:33.4485199Z Waiting for a runner to pick up this job...
+2023-11-07T23:48:34.8543558Z Job is waiting for a hosted runner to come online.
+2023-11-07T23:48:38.7866893Z Job is about to start running on the hosted runner: GitHub Actions 2 (hosted)
+2023-11-07T23:52:33.4797540Z Current runner version: '2.311.0'
+2023-11-07T23:52:33.4826610Z ##[group]Operating System
+2023-11-07T23:52:33.4827280Z macOS
+2023-11-07T23:52:33.4827610Z 12.6.9
+2023-11-07T23:52:33.4827910Z 21G726
+2023-11-07T23:52:33.4828250Z ##[endgroup]
+2023-11-07T23:52:33.4828620Z ##[group]Runner Image
+2023-11-07T23:52:33.4829060Z Image: macos-12
+2023-11-07T23:52:33.4829450Z Version: 20231029.1
+2023-11-07T23:52:33.4830660Z Included Software: https://github.com/actions/runner-images/blob/macOS-12/20231029.1/images/macos/macos-12-Readme.md
+2023-11-07T23:52:33.4832550Z Image Release: https://github.com/actions/runner-images/releases/tag/macOS-12%2F20231029.1
+2023-11-07T23:52:33.4833660Z ##[endgroup]
+2023-11-07T23:52:33.4834070Z ##[group]Runner Image Provisioner
+2023-11-07T23:52:33.4834590Z 2.0.312.1
+2023-11-07T23:52:33.4834920Z ##[endgroup]
+2023-11-07T23:52:33.4837860Z ##[group]GITHUB_TOKEN Permissions
+2023-11-07T23:52:33.4839460Z Actions: write
+2023-11-07T23:52:33.4839860Z Checks: write
+2023-11-07T23:52:33.4840350Z Contents: write
+2023-11-07T23:52:33.4840780Z Deployments: write
+2023-11-07T23:52:33.4841210Z Discussions: write
+2023-11-07T23:52:33.4841610Z Issues: write
+2023-11-07T23:52:33.4841980Z Metadata: read
+2023-11-07T23:52:33.4842360Z Packages: write
+2023-11-07T23:52:33.4842750Z Pages: write
+2023-11-07T23:52:33.4843140Z PullRequests: write
+2023-11-07T23:52:33.4843590Z RepositoryProjects: write
+2023-11-07T23:52:33.4844090Z SecurityEvents: write
+2023-11-07T23:52:33.4844530Z Statuses: write
+2023-11-07T23:52:33.4844930Z ##[endgroup]
+2023-11-07T23:52:33.4848770Z Secret source: Actions
+2023-11-07T23:52:33.4849360Z Prepare workflow directory
+2023-11-07T23:52:33.5596950Z Prepare all required actions
+2023-11-07T23:52:33.5775830Z Getting action download info
+2023-11-07T23:52:33.7980900Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-07T23:52:34.3612860Z Download action repository 'actions/setup-java@v3' (SHA:0ab4596768b603586c0de567f2430c30f5b0d2b0)
+2023-11-07T23:52:35.6947780Z Download action repository 'gradle/gradle-build-action@v2' (SHA:842c587ad8aa4c68eeba24c396e15af4c2e9f30a)
+2023-11-07T23:52:37.0039540Z Download action repository 'actions/upload-artifact@v3' (SHA:a8a3f3ad30e3422c9c7b888a15615d19a852ae32)
+2023-11-07T23:52:37.2142490Z Complete job name: gradle (macos-latest)
+2023-11-07T23:52:37.3103310Z ##[group]Run actions/checkout@v3
+2023-11-07T23:52:37.3103860Z with:
+2023-11-07T23:52:37.3104600Z   repository: cortinico/ktfmt-gradle
+2023-11-07T23:52:37.3105370Z   token: ***
+2023-11-07T23:52:37.3105700Z   ssh-strict: true
+2023-11-07T23:52:37.3106060Z   persist-credentials: true
+2023-11-07T23:52:37.3106480Z   clean: true
+2023-11-07T23:52:37.3106840Z   sparse-checkout-cone-mode: true
+2023-11-07T23:52:37.3107300Z   fetch-depth: 1
+2023-11-07T23:52:37.3107650Z   fetch-tags: false
+2023-11-07T23:52:37.3108000Z   lfs: false
+2023-11-07T23:52:37.3108320Z   submodules: false
+2023-11-07T23:52:37.3108690Z   set-safe-directory: true
+2023-11-07T23:52:37.3109100Z ##[endgroup]
+2023-11-07T23:52:37.5662960Z Syncing repository: cortinico/ktfmt-gradle
+2023-11-07T23:52:37.5666260Z ##[group]Getting Git version info
+2023-11-07T23:52:37.5668080Z Working directory is '/Users/runner/work/ktfmt-gradle/ktfmt-gradle'
+2023-11-07T23:52:37.5669440Z [command]/usr/local/bin/git version
+2023-11-07T23:52:37.5842370Z git version 2.42.0
+2023-11-07T23:52:37.5869830Z ##[endgroup]
+2023-11-07T23:52:37.5887910Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a0513ea1-e7ad-4cb7-95c3-712e59118f92/.gitconfig'
+2023-11-07T23:52:37.5908020Z Temporarily overriding HOME='/Users/runner/work/_temp/a0513ea1-e7ad-4cb7-95c3-712e59118f92' before making global git config changes
+2023-11-07T23:52:37.5909890Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-07T23:52:37.5913420Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/ktfmt-gradle/ktfmt-gradle
+2023-11-07T23:52:37.6029640Z Deleting the contents of '/Users/runner/work/ktfmt-gradle/ktfmt-gradle'
+2023-11-07T23:52:37.6036580Z ##[group]Initializing the repository
+2023-11-07T23:52:37.6041620Z [command]/usr/local/bin/git init /Users/runner/work/ktfmt-gradle/ktfmt-gradle
+2023-11-07T23:52:37.6257590Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-07T23:52:37.6259220Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-07T23:52:37.6260570Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-07T23:52:37.6261390Z hint: 
+2023-11-07T23:52:37.6262000Z hint: 	git config --global init.defaultBranch <name>
+2023-11-07T23:52:37.6262760Z hint: 
+2023-11-07T23:52:37.6263490Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-07T23:52:37.6264690Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-07T23:52:37.6265780Z hint: 
+2023-11-07T23:52:37.6266220Z hint: 	git branch -m <name>
+2023-11-07T23:52:37.6284140Z Initialized empty Git repository in /Users/runner/work/ktfmt-gradle/ktfmt-gradle/.git/
+2023-11-07T23:52:37.6297500Z [command]/usr/local/bin/git remote add origin https://github.com/cortinico/ktfmt-gradle
+2023-11-07T23:52:37.6393290Z ##[endgroup]
+2023-11-07T23:52:37.6394140Z ##[group]Disabling automatic garbage collection
+2023-11-07T23:52:37.6396290Z [command]/usr/local/bin/git config --local gc.auto 0
+2023-11-07T23:52:37.6484560Z ##[endgroup]
+2023-11-07T23:52:37.6485370Z ##[group]Setting up auth
+2023-11-07T23:52:37.6493550Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-07T23:52:37.6573530Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-07T23:52:37.8316830Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-07T23:52:37.8417540Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-07T23:52:37.9444790Z [command]/usr/local/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-07T23:52:37.9621430Z ##[endgroup]
+2023-11-07T23:52:37.9623610Z ##[group]Fetching the repository
+2023-11-07T23:52:37.9627640Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +3a5292d72b7bf886cea98454f0f0747ba5a0e451:refs/remotes/pull/220/merge
+2023-11-07T23:52:38.5483750Z remote: Enumerating objects: 117, done.        
+2023-11-07T23:52:38.6010750Z remote: Counting objects:   0% (1/117)        
+2023-11-07T23:52:38.6012830Z remote: Counting objects:   1% (2/117)        
+2023-11-07T23:52:38.6014660Z remote: Counting objects:   2% (3/117)        
+2023-11-07T23:52:38.6016390Z remote: Counting objects:   3% (4/117)        
+2023-11-07T23:52:38.6018010Z remote: Counting objects:   4% (5/117)        
+2023-11-07T23:52:38.6019890Z remote: Counting objects:   5% (6/117)        
+2023-11-07T23:52:38.6021640Z remote: Counting objects:   6% (8/117)        
+2023-11-07T23:52:38.6023330Z remote: Counting objects:   7% (9/117)        
+2023-11-07T23:52:38.6026230Z remote: Counting objects:   8% (10/117)        
+2023-11-07T23:52:38.6035310Z remote: Counting objects:   9% (11/117)        
+2023-11-07T23:52:38.6037520Z remote: Counting objects:  10% (12/117)        
+2023-11-07T23:52:38.6040630Z remote: Counting objects:  11% (13/117)        
+2023-11-07T23:52:38.6047560Z remote: Counting objects:  12% (15/117)        
+2023-11-07T23:52:38.6049170Z remote: Counting objects:  13% (16/117)        
+2023-11-07T23:52:38.6051110Z remote: Counting objects:  14% (17/117)        
+2023-11-07T23:52:38.6052680Z remote: Counting objects:  15% (18/117)        
+2023-11-07T23:52:38.6054420Z remote: Counting objects:  16% (19/117)        
+2023-11-07T23:52:38.6059020Z remote: Counting objects:  17% (20/117)        
+2023-11-07T23:52:38.6061060Z remote: Counting objects:  18% (22/117)        
+2023-11-07T23:52:38.6062640Z remote: Counting objects:  19% (23/117)        
+2023-11-07T23:52:38.6064380Z remote: Counting objects:  20% (24/117)        
+2023-11-07T23:52:38.6065960Z remote: Counting objects:  21% (25/117)        
+2023-11-07T23:52:38.6067520Z remote: Counting objects:  22% (26/117)        
+2023-11-07T23:52:38.6069290Z remote: Counting objects:  23% (27/117)        
+2023-11-07T23:52:38.6071730Z remote: Counting objects:  24% (29/117)        
+2023-11-07T23:52:38.6073310Z remote: Counting objects:  25% (30/117)        
+2023-11-07T23:52:38.6075080Z remote: Counting objects:  26% (31/117)        
+2023-11-07T23:52:38.6076610Z remote: Counting objects:  27% (32/117)        
+2023-11-07T23:52:38.6078310Z remote: Counting objects:  28% (33/117)        
+2023-11-07T23:52:38.6080070Z remote: Counting objects:  29% (34/117)        
+2023-11-07T23:52:38.6081630Z remote: Counting objects:  30% (36/117)        
+2023-11-07T23:52:38.6083230Z remote: Counting objects:  31% (37/117)        
+2023-11-07T23:52:38.6088950Z remote: Counting objects:  32% (38/117)        
+2023-11-07T23:52:38.6090700Z remote: Counting objects:  33% (39/117)        
+2023-11-07T23:52:38.6092270Z remote: Counting objects:  34% (40/117)        
+2023-11-07T23:52:38.6094060Z remote: Counting objects:  35% (41/117)        
+2023-11-07T23:52:38.6095660Z remote: Counting objects:  36% (43/117)        
+2023-11-07T23:52:38.6097360Z remote: Counting objects:  37% (44/117)        
+2023-11-07T23:52:38.6099050Z remote: Counting objects:  38% (45/117)        
+2023-11-07T23:52:38.6100650Z remote: Counting objects:  39% (46/117)        
+2023-11-07T23:52:38.6102370Z remote: Counting objects:  40% (47/117)        
+2023-11-07T23:52:38.6104040Z remote: Counting objects:  41% (48/117)        
+2023-11-07T23:52:38.6105630Z remote: Counting objects:  42% (50/117)        
+2023-11-07T23:52:38.6108210Z remote: Counting objects:  43% (51/117)        
+2023-11-07T23:52:38.6121590Z remote: Counting objects:  44% (52/117)        
+2023-11-07T23:52:38.6123220Z remote: Counting objects:  45% (53/117)        
+2023-11-07T23:52:38.6125070Z remote: Counting objects:  46% (54/117)        
+2023-11-07T23:52:38.6126680Z remote: Counting objects:  47% (55/117)        
+2023-11-07T23:52:38.6128730Z remote: Counting objects:  48% (57/117)        
+2023-11-07T23:52:38.6130710Z remote: Counting objects:  49% (58/117)        
+2023-11-07T23:52:38.6132360Z remote: Counting objects:  50% (59/117)        
+2023-11-07T23:52:38.6133990Z remote: Counting objects:  51% (60/117)        
+2023-11-07T23:52:38.6135850Z remote: Counting objects:  52% (61/117)        
+2023-11-07T23:52:38.6137500Z remote: Counting objects:  53% (63/117)        
+2023-11-07T23:52:38.6139140Z remote: Counting objects:  54% (64/117)        
+2023-11-07T23:52:38.6140980Z remote: Counting objects:  55% (65/117)        
+2023-11-07T23:52:38.6142600Z remote: Counting objects:  56% (66/117)        
+2023-11-07T23:52:38.6144230Z remote: Counting objects:  57% (67/117)        
+2023-11-07T23:52:38.6146090Z remote: Counting objects:  58% (68/117)        
+2023-11-07T23:52:38.6147700Z remote: Counting objects:  59% (70/117)        
+2023-11-07T23:52:38.6149340Z remote: Counting objects:  60% (71/117)        
+2023-11-07T23:52:38.6151180Z remote: Counting objects:  61% (72/117)        
+2023-11-07T23:52:38.6152820Z remote: Counting objects:  62% (73/117)        
+2023-11-07T23:52:38.6154420Z remote: Counting objects:  63% (74/117)        
+2023-11-07T23:52:38.6156590Z remote: Counting objects:  64% (75/117)        
+2023-11-07T23:52:38.6158300Z remote: Counting objects:  65% (77/117)        
+2023-11-07T23:52:38.6159630Z remote: Counting objects:  66% (78/117)        
+2023-11-07T23:52:38.6161310Z remote: Counting objects:  67% (79/117)        
+2023-11-07T23:52:38.6162800Z remote: Counting objects:  68% (80/117)        
+2023-11-07T23:52:38.6164260Z remote: Counting objects:  69% (81/117)        
+2023-11-07T23:52:38.6165960Z remote: Counting objects:  70% (82/117)        
+2023-11-07T23:52:38.6167930Z remote: Counting objects:  71% (84/117)        
+2023-11-07T23:52:38.6169520Z remote: Counting objects:  72% (85/117)        
+2023-11-07T23:52:38.6171080Z remote: Counting objects:  73% (86/117)        
+2023-11-07T23:52:38.6172570Z remote: Counting objects:  74% (87/117)        
+2023-11-07T23:52:38.6174190Z remote: Counting objects:  75% (88/117)        
+2023-11-07T23:52:38.6175770Z remote: Counting objects:  76% (89/117)        
+2023-11-07T23:52:38.6177230Z remote: Counting objects:  77% (91/117)        
+2023-11-07T23:52:38.6178800Z remote: Counting objects:  78% (92/117)        
+2023-11-07T23:52:38.6180450Z remote: Counting objects:  79% (93/117)        
+2023-11-07T23:52:38.6181930Z remote: Counting objects:  80% (94/117)        
+2023-11-07T23:52:38.6183630Z remote: Counting objects:  81% (95/117)        
+2023-11-07T23:52:38.6185650Z remote: Counting objects:  82% (96/117)        
+2023-11-07T23:52:38.6187170Z remote: Counting objects:  83% (98/117)        
+2023-11-07T23:52:38.6188840Z remote: Counting objects:  84% (99/117)        
+2023-11-07T23:52:38.6191660Z remote: Counting objects:  85% (100/117)        
+2023-11-07T23:52:38.6219170Z remote: Counting objects:  86% (101/117)        
+2023-11-07T23:52:38.6221090Z remote: Counting objects:  87% (102/117)        
+2023-11-07T23:52:38.6222630Z remote: Counting objects:  88% (103/117)        
+2023-11-07T23:52:38.6224200Z remote: Counting objects:  89% (105/117)        
+2023-11-07T23:52:38.6225780Z remote: Counting objects:  90% (106/117)        
+2023-11-07T23:52:38.6231570Z remote: Counting objects:  91% (107/117)        
+2023-11-07T23:52:38.6236810Z remote: Counting objects:  92% (108/117)        
+2023-11-07T23:52:38.6240590Z remote: Counting objects:  93% (109/117)        
+2023-11-07T23:52:38.6242150Z remote: Counting objects:  94% (110/117)        
+2023-11-07T23:52:38.6243630Z remote: Counting objects:  95% (112/117)        
+2023-11-07T23:52:38.6245210Z remote: Counting objects:  96% (113/117)        
+2023-11-07T23:52:38.6246780Z remote: Counting objects:  97% (114/117)        
+2023-11-07T23:52:38.6248310Z remote: Counting objects:  98% (115/117)        
+2023-11-07T23:52:38.6249910Z remote: Counting objects:  99% (116/117)        
+2023-11-07T23:52:38.6251470Z remote: Counting objects: 100% (117/117)        
+2023-11-07T23:52:38.6254590Z remote: Counting objects: 100% (117/117), done.        
+2023-11-07T23:52:38.6256350Z remote: Compressing objects:   1% (1/90)        
+2023-11-07T23:52:38.6257930Z remote: Compressing objects:   2% (2/90)        
+2023-11-07T23:52:38.6259690Z remote: Compressing objects:   3% (3/90)        
+2023-11-07T23:52:38.6262260Z remote: Compressing objects:   4% (4/90)        
+2023-11-07T23:52:38.6263740Z remote: Compressing objects:   5% (5/90)        
+2023-11-07T23:52:38.6265200Z remote: Compressing objects:   6% (6/90)        
+2023-11-07T23:52:38.6266620Z remote: Compressing objects:   7% (7/90)        
+2023-11-07T23:52:38.6268030Z remote: Compressing objects:   8% (8/90)        
+2023-11-07T23:52:38.6269460Z remote: Compressing objects:  10% (9/90)        
+2023-11-07T23:52:38.6270870Z remote: Compressing objects:  11% (10/90)        
+2023-11-07T23:52:38.6273280Z remote: Compressing objects:  12% (11/90)        
+2023-11-07T23:52:38.6274740Z remote: Compressing objects:  13% (12/90)        
+2023-11-07T23:52:38.6276370Z remote: Compressing objects:  14% (13/90)        
+2023-11-07T23:52:38.6277810Z remote: Compressing objects:  15% (14/90)        
+2023-11-07T23:52:38.6279460Z remote: Compressing objects:  16% (15/90)        
+2023-11-07T23:52:38.6281620Z remote: Compressing objects:  17% (16/90)        
+2023-11-07T23:52:38.6283440Z remote: Compressing objects:  18% (17/90)        
+2023-11-07T23:52:38.6285270Z remote: Compressing objects:  20% (18/90)        
+2023-11-07T23:52:38.6286990Z remote: Compressing objects:  21% (19/90)        
+2023-11-07T23:52:38.6289210Z remote: Compressing objects:  22% (20/90)        
+2023-11-07T23:52:38.6290900Z remote: Compressing objects:  23% (21/90)        
+2023-11-07T23:52:38.6293350Z remote: Compressing objects:  24% (22/90)        
+2023-11-07T23:52:38.6295000Z remote: Compressing objects:  25% (23/90)        
+2023-11-07T23:52:38.6296450Z remote: Compressing objects:  26% (24/90)        
+2023-11-07T23:52:38.6297920Z remote: Compressing objects:  27% (25/90)        
+2023-11-07T23:52:38.6299370Z remote: Compressing objects:  28% (26/90)        
+2023-11-07T23:52:38.6300890Z remote: Compressing objects:  30% (27/90)        
+2023-11-07T23:52:38.6302350Z remote: Compressing objects:  31% (28/90)        
+2023-11-07T23:52:38.6304210Z remote: Compressing objects:  32% (29/90)        
+2023-11-07T23:52:38.6305580Z remote: Compressing objects:  33% (30/90)        
+2023-11-07T23:52:38.6307020Z remote: Compressing objects:  34% (31/90)        
+2023-11-07T23:52:38.6308440Z remote: Compressing objects:  35% (32/90)        
+2023-11-07T23:52:38.6309870Z remote: Compressing objects:  36% (33/90)        
+2023-11-07T23:52:38.6311300Z remote: Compressing objects:  37% (34/90)        
+2023-11-07T23:52:38.6312740Z remote: Compressing objects:  38% (35/90)        
+2023-11-07T23:52:38.6314240Z remote: Compressing objects:  40% (36/90)        
+2023-11-07T23:52:38.6315660Z remote: Compressing objects:  41% (37/90)        
+2023-11-07T23:52:38.6320100Z remote: Compressing objects:  42% (38/90)        
+2023-11-07T23:52:38.6330350Z remote: Compressing objects:  43% (39/90)        
+2023-11-07T23:52:38.6332390Z remote: Compressing objects:  44% (40/90)        
+2023-11-07T23:52:38.6335990Z remote: Compressing objects:  45% (41/90)        
+2023-11-07T23:52:38.6337950Z remote: Compressing objects:  46% (42/90)        
+2023-11-07T23:52:38.6339920Z remote: Compressing objects:  47% (43/90)        
+2023-11-07T23:52:38.6341880Z remote: Compressing objects:  48% (44/90)        
+2023-11-07T23:52:38.6343840Z remote: Compressing objects:  50% (45/90)        
+2023-11-07T23:52:38.6345790Z remote: Compressing objects:  51% (46/90)        
+2023-11-07T23:52:38.6347760Z remote: Compressing objects:  52% (47/90)        
+2023-11-07T23:52:38.6349730Z remote: Compressing objects:  53% (48/90)        
+2023-11-07T23:52:38.6351780Z remote: Compressing objects:  54% (49/90)        
+2023-11-07T23:52:38.6353730Z remote: Compressing objects:  55% (50/90)        
+2023-11-07T23:52:38.6355780Z remote: Compressing objects:  56% (51/90)        
+2023-11-07T23:52:38.6358370Z remote: Compressing objects:  57% (52/90)        
+2023-11-07T23:52:38.6360410Z remote: Compressing objects:  58% (53/90)        
+2023-11-07T23:52:38.6362370Z remote: Compressing objects:  60% (54/90)        
+2023-11-07T23:52:38.6364330Z remote: Compressing objects:  61% (55/90)        
+2023-11-07T23:52:38.6366280Z remote: Compressing objects:  62% (56/90)        
+2023-11-07T23:52:38.6368220Z remote: Compressing objects:  63% (57/90)        
+2023-11-07T23:52:38.6370310Z remote: Compressing objects:  64% (58/90)        
+2023-11-07T23:52:38.6372220Z remote: Compressing objects:  65% (59/90)        
+2023-11-07T23:52:38.6374120Z remote: Compressing objects:  66% (60/90)        
+2023-11-07T23:52:38.6376040Z remote: Compressing objects:  67% (61/90)        
+2023-11-07T23:52:38.6377940Z remote: Compressing objects:  68% (62/90)        
+2023-11-07T23:52:38.6380010Z remote: Compressing objects:  70% (63/90)        
+2023-11-07T23:52:38.6381990Z remote: Compressing objects:  71% (64/90)        
+2023-11-07T23:52:38.6383790Z remote: Compressing objects:  72% (65/90)        
+2023-11-07T23:52:38.6385240Z remote: Compressing objects:  73% (66/90)        
+2023-11-07T23:52:38.6386690Z remote: Compressing objects:  74% (67/90)        
+2023-11-07T23:52:38.6388160Z remote: Compressing objects:  75% (68/90)        
+2023-11-07T23:52:38.6389810Z remote: Compressing objects:  76% (69/90)        
+2023-11-07T23:52:38.6391290Z remote: Compressing objects:  77% (70/90)        
+2023-11-07T23:52:38.6392780Z remote: Compressing objects:  78% (71/90)        
+2023-11-07T23:52:38.6394270Z remote: Compressing objects:  80% (72/90)        
+2023-11-07T23:52:38.6395760Z remote: Compressing objects:  81% (73/90)        
+2023-11-07T23:52:38.6400900Z remote: Compressing objects:  82% (74/90)        
+2023-11-07T23:52:38.6404420Z remote: Compressing objects:  83% (75/90)        
+2023-11-07T23:52:38.6406540Z remote: Compressing objects:  84% (76/90)        
+2023-11-07T23:52:38.6408370Z remote: Compressing objects:  85% (77/90)        
+2023-11-07T23:52:38.6411370Z remote: Compressing objects:  86% (78/90)        
+2023-11-07T23:52:38.6413710Z remote: Compressing objects:  87% (79/90)        
+2023-11-07T23:52:38.6415520Z remote: Compressing objects:  88% (80/90)        
+2023-11-07T23:52:38.6417330Z remote: Compressing objects:  90% (81/90)        
+2023-11-07T23:52:38.6419130Z remote: Compressing objects:  91% (82/90)        
+2023-11-07T23:52:38.6421330Z remote: Compressing objects:  92% (83/90)        
+2023-11-07T23:52:38.6423100Z remote: Compressing objects:  93% (84/90)        
+2023-11-07T23:52:38.6424870Z remote: Compressing objects:  94% (85/90)        
+2023-11-07T23:52:38.6427690Z remote: Compressing objects:  95% (86/90)        
+2023-11-07T23:52:38.6432350Z remote: Compressing objects:  96% (87/90)        
+2023-11-07T23:52:38.6434180Z remote: Compressing objects:  97% (88/90)        
+2023-11-07T23:52:38.6435980Z remote: Compressing objects:  98% (89/90)        
+2023-11-07T23:52:38.6439020Z remote: Compressing objects: 100% (90/90)        
+2023-11-07T23:52:38.6441000Z remote: Compressing objects: 100% (90/90), done.        
+2023-11-07T23:52:38.6442710Z Receiving objects:   0% (1/117)
+2023-11-07T23:52:38.6444240Z Receiving objects:   1% (2/117)
+2023-11-07T23:52:38.6445910Z Receiving objects:   2% (3/117)
+2023-11-07T23:52:38.6447300Z Receiving objects:   3% (4/117)
+2023-11-07T23:52:38.6448670Z Receiving objects:   4% (5/117)
+2023-11-07T23:52:38.6450050Z Receiving objects:   5% (6/117)
+2023-11-07T23:52:38.6451440Z Receiving objects:   6% (8/117)
+2023-11-07T23:52:38.6452820Z Receiving objects:   7% (9/117)
+2023-11-07T23:52:38.6454190Z Receiving objects:   8% (10/117)
+2023-11-07T23:52:38.6455580Z Receiving objects:   9% (11/117)
+2023-11-07T23:52:38.6457180Z Receiving objects:  10% (12/117)
+2023-11-07T23:52:38.6460230Z Receiving objects:  11% (13/117)
+2023-11-07T23:52:38.6463360Z Receiving objects:  12% (15/117)
+2023-11-07T23:52:38.6465280Z Receiving objects:  13% (16/117)
+2023-11-07T23:52:38.6891300Z Receiving objects:  14% (17/117)
+2023-11-07T23:52:38.6899710Z Receiving objects:  15% (18/117)
+2023-11-07T23:52:38.7199120Z Receiving objects:  16% (19/117)
+2023-11-07T23:52:38.7844110Z Receiving objects:  17% (20/117)
+2023-11-07T23:52:38.7877700Z Receiving objects:  18% (22/117)
+2023-11-07T23:52:38.7909850Z Receiving objects:  19% (23/117)
+2023-11-07T23:52:38.7940220Z Receiving objects:  20% (24/117)
+2023-11-07T23:52:38.7968120Z Receiving objects:  21% (25/117)
+2023-11-07T23:52:38.8000040Z Receiving objects:  22% (26/117)
+2023-11-07T23:52:38.8032470Z Receiving objects:  23% (27/117)
+2023-11-07T23:52:38.8060670Z Receiving objects:  24% (29/117)
+2023-11-07T23:52:38.8088850Z Receiving objects:  25% (30/117)
+2023-11-07T23:52:38.8118510Z Receiving objects:  26% (31/117)
+2023-11-07T23:52:38.8232380Z Receiving objects:  27% (32/117)
+2023-11-07T23:52:38.8233840Z Receiving objects:  28% (33/117)
+2023-11-07T23:52:38.8235410Z Receiving objects:  29% (34/117)
+2023-11-07T23:52:38.8236970Z Receiving objects:  30% (36/117)
+2023-11-07T23:52:38.8238560Z Receiving objects:  31% (37/117)
+2023-11-07T23:52:38.8240110Z Receiving objects:  32% (38/117)
+2023-11-07T23:52:38.8241640Z Receiving objects:  33% (39/117)
+2023-11-07T23:52:38.8243190Z Receiving objects:  34% (40/117)
+2023-11-07T23:52:38.8245280Z Receiving objects:  35% (41/117)
+2023-11-07T23:52:38.8246850Z Receiving objects:  36% (43/117)
+2023-11-07T23:52:38.8248390Z Receiving objects:  37% (44/117)
+2023-11-07T23:52:38.8249920Z Receiving objects:  38% (45/117)
+2023-11-07T23:52:38.8251460Z Receiving objects:  39% (46/117)
+2023-11-07T23:52:38.8259410Z Receiving objects:  40% (47/117)
+2023-11-07T23:52:38.8289400Z Receiving objects:  41% (48/117)
+2023-11-07T23:52:38.8317370Z Receiving objects:  42% (50/117)
+2023-11-07T23:52:38.8321790Z Receiving objects:  43% (51/117)
+2023-11-07T23:52:38.8323390Z Receiving objects:  44% (52/117)
+2023-11-07T23:52:38.8324940Z Receiving objects:  45% (53/117)
+2023-11-07T23:52:38.8326480Z Receiving objects:  46% (54/117)
+2023-11-07T23:52:38.8328040Z Receiving objects:  47% (55/117)
+2023-11-07T23:52:38.8329760Z Receiving objects:  48% (57/117)
+2023-11-07T23:52:38.8331150Z Receiving objects:  49% (58/117)
+2023-11-07T23:52:38.8332540Z Receiving objects:  50% (59/117)
+2023-11-07T23:52:38.8333950Z Receiving objects:  51% (60/117)
+2023-11-07T23:52:38.8335340Z Receiving objects:  52% (61/117)
+2023-11-07T23:52:38.8336910Z Receiving objects:  53% (63/117)
+2023-11-07T23:52:38.8338310Z Receiving objects:  54% (64/117)
+2023-11-07T23:52:38.8340270Z remote: Total 117 (delta 5), reused 74 (delta 1), pack-reused 0        
+2023-11-07T23:52:38.8341980Z Receiving objects:  55% (65/117)
+2023-11-07T23:52:38.8343380Z Receiving objects:  56% (66/117)
+2023-11-07T23:52:38.8344860Z Receiving objects:  57% (67/117)
+2023-11-07T23:52:38.8346270Z Receiving objects:  58% (68/117)
+2023-11-07T23:52:38.8347670Z Receiving objects:  59% (70/117)
+2023-11-07T23:52:38.8349070Z Receiving objects:  60% (71/117)
+2023-11-07T23:52:38.8350160Z Receiving objects:  61% (72/117)
+2023-11-07T23:52:38.8351600Z Receiving objects:  62% (73/117)
+2023-11-07T23:52:38.8353000Z Receiving objects:  63% (74/117)
+2023-11-07T23:52:38.8354400Z Receiving objects:  64% (75/117)
+2023-11-07T23:52:38.8355800Z Receiving objects:  65% (77/117)
+2023-11-07T23:52:38.8357190Z Receiving objects:  66% (78/117)
+2023-11-07T23:52:38.8358570Z Receiving objects:  67% (79/117)
+2023-11-07T23:52:38.8359960Z Receiving objects:  68% (80/117)
+2023-11-07T23:52:38.8361350Z Receiving objects:  69% (81/117)
+2023-11-07T23:52:38.8362730Z Receiving objects:  70% (82/117)
+2023-11-07T23:52:38.8364120Z Receiving objects:  71% (84/117)
+2023-11-07T23:52:38.8365530Z Receiving objects:  72% (85/117)
+2023-11-07T23:52:38.8366900Z Receiving objects:  73% (86/117)
+2023-11-07T23:52:38.8368300Z Receiving objects:  74% (87/117)
+2023-11-07T23:52:38.8369700Z Receiving objects:  75% (88/117)
+2023-11-07T23:52:38.8371090Z Receiving objects:  76% (89/117)
+2023-11-07T23:52:38.8372470Z Receiving objects:  77% (91/117)
+2023-11-07T23:52:38.8373860Z Receiving objects:  78% (92/117)
+2023-11-07T23:52:38.8378890Z Receiving objects:  79% (93/117)
+2023-11-07T23:52:38.8381480Z Receiving objects:  80% (94/117)
+2023-11-07T23:52:38.8382910Z Receiving objects:  81% (95/117)
+2023-11-07T23:52:38.8384330Z Receiving objects:  82% (96/117)
+2023-11-07T23:52:38.8385720Z Receiving objects:  83% (98/117)
+2023-11-07T23:52:38.8387110Z Receiving objects:  84% (99/117)
+2023-11-07T23:52:38.8388510Z Receiving objects:  85% (100/117)
+2023-11-07T23:52:38.8389910Z Receiving objects:  86% (101/117)
+2023-11-07T23:52:38.8391310Z Receiving objects:  87% (102/117)
+2023-11-07T23:52:38.8392710Z Receiving objects:  88% (103/117)
+2023-11-07T23:52:38.8394200Z Receiving objects:  89% (105/117)
+2023-11-07T23:52:38.8395600Z Receiving objects:  90% (106/117)
+2023-11-07T23:52:38.8397020Z Receiving objects:  91% (107/117)
+2023-11-07T23:52:38.8398430Z Receiving objects:  92% (108/117)
+2023-11-07T23:52:38.8399830Z Receiving objects:  93% (109/117)
+2023-11-07T23:52:38.8401220Z Receiving objects:  94% (110/117)
+2023-11-07T23:52:38.8402630Z Receiving objects:  95% (112/117)
+2023-11-07T23:52:38.8404280Z Receiving objects:  96% (113/117)
+2023-11-07T23:52:38.8405780Z Receiving objects:  97% (114/117)
+2023-11-07T23:52:38.8407600Z Receiving objects:  98% (115/117)
+2023-11-07T23:52:38.8409620Z Receiving objects:  99% (116/117)
+2023-11-07T23:52:38.8411620Z Receiving objects: 100% (117/117)
+2023-11-07T23:52:38.8413760Z Receiving objects: 100% (117/117), 103.04 KiB | 1.07 MiB/s, done.
+2023-11-07T23:52:38.8416130Z Resolving deltas:   0% (0/5)
+2023-11-07T23:52:38.8418050Z Resolving deltas:  20% (1/5)
+2023-11-07T23:52:38.8419980Z Resolving deltas:  40% (2/5)
+2023-11-07T23:52:38.8422510Z Resolving deltas:  60% (3/5)
+2023-11-07T23:52:38.8425230Z Resolving deltas:  80% (4/5)
+2023-11-07T23:52:38.8428770Z Resolving deltas: 100% (5/5)
+2023-11-07T23:52:38.8431080Z Resolving deltas: 100% (5/5), done.
+2023-11-07T23:52:38.8433360Z From https://github.com/cortinico/ktfmt-gradle
+2023-11-07T23:52:38.8538150Z  * [new ref]         3a5292d72b7bf886cea98454f0f0747ba5a0e451 -> pull/220/merge
+2023-11-07T23:52:38.8632050Z ##[endgroup]
+2023-11-07T23:52:38.8663570Z ##[group]Determining the checkout info
+2023-11-07T23:52:38.8698160Z ##[endgroup]
+2023-11-07T23:52:38.8726710Z ##[group]Checking out the ref
+2023-11-07T23:52:38.8755230Z [command]/usr/local/bin/git checkout --progress --force refs/remotes/pull/220/merge
+2023-11-07T23:52:38.8788140Z HEAD is now at 3a5292d Merge 768333edc7892b82ebcf23379e617c577bb64a68 into 0aabc2e0ae984993580a12d672aa260a99430e08
+2023-11-07T23:52:38.8877630Z ##[endgroup]
+2023-11-07T23:52:38.9016340Z [command]/usr/local/bin/git log -1 --format='%H'
+2023-11-07T23:52:38.9057150Z '3a5292d72b7bf886cea98454f0f0747ba5a0e451'
+2023-11-07T23:52:38.9668350Z ##[group]Run actions/setup-java@v3
+2023-11-07T23:52:38.9668930Z with:
+2023-11-07T23:52:38.9669250Z   distribution: zulu
+2023-11-07T23:52:38.9669630Z   java-version: 17
+2023-11-07T23:52:38.9670010Z   java-package: jdk
+2023-11-07T23:52:38.9670380Z   check-latest: false
+2023-11-07T23:52:38.9670770Z   server-id: github
+2023-11-07T23:52:38.9671160Z   server-username: GITHUB_ACTOR
+2023-11-07T23:52:38.9671640Z   server-password: GITHUB_TOKEN
+2023-11-07T23:52:38.9672130Z   overwrite-settings: true
+2023-11-07T23:52:38.9672560Z   job-status: success
+2023-11-07T23:52:38.9673230Z   token: ***
+2023-11-07T23:52:38.9673550Z ##[endgroup]
+2023-11-07T23:52:39.3237290Z ##[group]Installed distributions
+2023-11-07T23:52:39.3270340Z Trying to resolve the latest version from remote
+2023-11-07T23:52:39.4404210Z Resolved latest version as 17.0.9+8
+2023-11-07T23:52:39.4405020Z Trying to download...
+2023-11-07T23:52:39.4406700Z Downloading Java 17.0.9+8 (Zulu) from https://cdn.azul.com/zulu/bin/zulu17.46.19-ca-jdk17.0.9-macosx_x64.tar.gz ...
+2023-11-07T23:52:44.2150400Z Extracting Java archive...
+2023-11-07T23:52:44.2357850Z [command]/usr/bin/tar xz -C /Users/runner/work/_temp/b742ed76-8289-40fa-b857-6779079da5d4 -f /Users/runner/work/_temp/24b5a26b-ea0f-4852-b8a8-29d1f194ebfa
+2023-11-07T23:52:50.0740520Z Java 17.0.9+8 was downloaded
+2023-11-07T23:52:50.0741030Z Setting Java 17.0.9+8 as the default
+2023-11-07T23:52:50.0765390Z Creating toolchains.xml for JDK version 17 from zulu
+2023-11-07T23:52:50.0853840Z Writing to /Users/runner/.m2/toolchains.xml
+2023-11-07T23:52:50.0857060Z 
+2023-11-07T23:52:50.0857730Z Java configuration:
+2023-11-07T23:52:50.0858460Z   Distribution: zulu
+2023-11-07T23:52:50.0858890Z   Version: 17.0.9+8
+2023-11-07T23:52:50.0859730Z   Path: /Users/runner/hostedtoolcache/Java_Zulu_jdk/17.0.9-8/x64
+2023-11-07T23:52:50.0860300Z 
+2023-11-07T23:52:50.0861200Z ##[endgroup]
+2023-11-07T23:52:50.0894170Z Creating settings.xml with server-id: github
+2023-11-07T23:52:50.0894950Z Writing to /Users/runner/.m2/settings.xml
+2023-11-07T23:52:50.1177690Z ##[group]Run gradle/gradle-build-action@v2
+2023-11-07T23:52:50.1178350Z with:
+2023-11-07T23:52:50.1178720Z   cache-disabled: false
+2023-11-07T23:52:50.1252590Z   cache-read-only: true
+2023-11-07T23:52:50.1253060Z   cache-write-only: false
+2023-11-07T23:52:50.1253520Z   cache-overwrite-existing: false
+2023-11-07T23:52:50.1254120Z   gradle-home-cache-includes: caches
+notifications
+
+2023-11-07T23:52:50.1254790Z   generate-job-summary: true
+2023-11-07T23:52:50.1255280Z   dependency-graph: disabled
+2023-11-07T23:52:50.1255790Z   gradle-home-cache-strict-match: false
+2023-11-07T23:52:50.1256440Z   workflow-job-context: {
+  "os": "macos-latest"
+}
+2023-11-07T23:52:50.1257100Z   gradle-home-cache-cleanup: false
+2023-11-07T23:52:50.1257920Z   github-token: ***
+2023-11-07T23:52:50.1258330Z env:
+2023-11-07T23:52:50.1258890Z   JAVA_HOME: /Users/runner/hostedtoolcache/Java_Zulu_jdk/17.0.9-8/x64
+2023-11-07T23:52:50.1259990Z   JAVA_HOME_17_X64: /Users/runner/hostedtoolcache/Java_Zulu_jdk/17.0.9-8/x64
+2023-11-07T23:52:50.1260760Z ##[endgroup]
+2023-11-07T23:52:50.4895400Z ##[group]Restore Gradle state from cache
+2023-11-07T23:52:50.7024790Z Gradle User Home cache not found. Will initialize empty.
+2023-11-07T23:52:50.7025870Z ##[endgroup]
+2023-11-07T23:52:50.7211080Z ##[group]Run ./gradlew preMerge --continue
+2023-11-07T23:52:50.7211880Z [36;1m./gradlew preMerge --continue[0m
+2023-11-07T23:52:50.7383640Z shell: /bin/bash -e {0}
+2023-11-07T23:52:50.7384130Z env:
+2023-11-07T23:52:50.7384820Z   JAVA_HOME: /Users/runner/hostedtoolcache/Java_Zulu_jdk/17.0.9-8/x64
+2023-11-07T23:52:50.7385880Z   JAVA_HOME_17_X64: /Users/runner/hostedtoolcache/Java_Zulu_jdk/17.0.9-8/x64
+2023-11-07T23:52:50.7386750Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2023-11-07T23:52:50.7387500Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2023-11-07T23:52:50.7388090Z ##[endgroup]
+2023-11-07T23:52:50.9254510Z Downloading https://services.gradle.org/distributions/gradle-8.4-all.zip
+2023-11-07T23:52:58.1719740Z ....................10%....................20%....................30%.....................40%....................50%....................60%.....................70%....................80%....................90%.....................100%
+2023-11-07T23:53:09.1750350Z Starting a Gradle Daemon (subsequent builds will be faster)
+2023-11-07T23:54:18.3013910Z 
+2023-11-07T23:54:18.3138710Z > Configure project :plugin-build
+2023-11-07T23:54:18.3140600Z w: file:///Users/runner/work/ktfmt-gradle/ktfmt-gradle/plugin-build/build.gradle.kts:39:24: 'getter for buildDir: File!' is deprecated. Deprecated in Java
+2023-11-07T23:54:52.7948860Z 
+2023-11-07T23:54:52.8326420Z > Configure project :
+2023-11-07T23:54:52.9202750Z w: file:///Users/runner/work/ktfmt-gradle/ktfmt-gradle/build.gradle.kts:30:24: 'getter for buildDir: File!' is deprecated. Deprecated in Java
+2023-11-07T23:55:15.2659810Z 
+2023-11-07T23:55:15.2668240Z > Task :plugin-build:plugin:persistKtmftVersion
+2023-11-07T23:55:15.3108250Z > Task :plugin-build:plugin:pluginDescriptors
+2023-11-07T23:55:15.3118060Z > Task :plugin-build:plugin:processResources
+2023-11-07T23:55:29.3909170Z > Task :plugin-build:plugin:compileKotlin
+2023-11-07T23:55:31.0740440Z w: Language version 1.4 is deprecated and its support will be removed in a future version of Kotlin
+2023-11-07T23:55:31.1903250Z 
+2023-11-07T23:55:31.1931970Z > Task :plugin-build:plugin:compileJava NO-SOURCE
+2023-11-07T23:55:31.1940630Z > Task :plugin-build:plugin:classes
+2023-11-07T23:55:31.1971600Z > Task :plugin-build:plugin:jar
+2023-11-07T23:55:41.6350830Z 
+2023-11-07T23:55:41.6721460Z > Configure project :example
+2023-11-07T23:55:41.6807230Z ksp-1.9.20-1.0.14 is too new for kotlin-1.9.10. Please upgrade kotlin-gradle-plugin to 1.9.20.
+2023-11-07T23:55:41.7010640Z ksp-1.9.20-1.0.14 is too new for kotlin-1.9.10. Please upgrade kotlin-gradle-plugin to 1.9.20.
+2023-11-07T23:55:41.8834610Z ksp-1.9.20-1.0.14 is too new for kotlin-1.9.10. Please upgrade kotlin-gradle-plugin to 1.9.20.
+2023-11-07T23:55:41.8911520Z ksp-1.9.20-1.0.14 is too new for kotlin-1.9.10. Please upgrade kotlin-gradle-plugin to 1.9.20.
+2023-11-07T23:55:47.5594230Z 
+2023-11-07T23:55:47.5719320Z FAILURE: Build failed with an exception.
+2023-11-07T23:55:47.5719820Z 
+2023-11-07T23:55:47.5722160Z 
+2023-11-07T23:55:47.5722960Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+2023-11-07T23:55:47.5724970Z * What went wrong:
+2023-11-07T23:55:47.5725450Z 
+2023-11-07T23:55:47.5727010Z Circular dependency between the following tasks:
+2023-11-07T23:55:47.5728780Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2023-11-07T23:55:47.5778410Z :example:classes
+2023-11-07T23:55:47.5779070Z 
+2023-11-07T23:55:47.5780670Z For more on this, please refer to https://docs.gradle.org/8.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2023-11-07T23:55:47.5787150Z +--- :example:compileJava
+2023-11-07T23:55:47.5788230Z 5 actionable tasks: 5 executed
+2023-11-07T23:55:47.5789590Z |    \--- :example:compileKotlin
+2023-11-07T23:55:47.5797850Z |         +--- :example:kspKotlin
+2023-11-07T23:55:47.5807030Z |         |    +--- :example:ktfmtCheckMain
+2023-11-07T23:55:47.5809940Z |         |    |    \--- :example:kspKotlin (*)
+2023-11-07T23:55:47.5860800Z |         |    \--- :example:ktfmtCheckTest
+2023-11-07T23:55:47.5865810Z |         |         \--- :example:kspTestKotlin
+2023-11-07T23:55:47.5870180Z |         |              +--- :example:classes (*)
+2023-11-07T23:55:47.5896910Z |         |              +--- :example:compileJava (*)
+2023-11-07T23:55:47.5900200Z |         |              +--- :example:compileKotlin (*)
+2023-11-07T23:55:47.5901060Z |         |              +--- :example:ktfmtCheckMain (*)
+2023-11-07T23:55:47.5901990Z |         |              \--- :example:ktfmtCheckTest (*)
+2023-11-07T23:55:47.5902800Z |         +--- :example:ktfmtCheckMain (*)
+2023-11-07T23:55:47.5903460Z |         \--- :example:ktfmtCheckTest (*)
+2023-11-07T23:55:47.5904310Z \--- :example:processResources
+2023-11-07T23:55:47.5904920Z      \--- :example:kspKotlin (*)
+2023-11-07T23:55:47.5905260Z 
+2023-11-07T23:55:47.5905730Z (*) - details omitted (listed previously)
+2023-11-07T23:55:47.5906630Z 
+2023-11-07T23:55:47.5906650Z 
+2023-11-07T23:55:47.5906800Z * Try:
+2023-11-07T23:55:47.5907620Z > Run with --stacktrace option to get the stack trace.
+2023-11-07T23:55:47.5908860Z > Run with --info or --debug option to get more log output.
+2023-11-07T23:55:47.5909960Z > Run with --scan to get full insights.
+2023-11-07T23:55:47.5911320Z > Get more help at https://help.gradle.org.
+2023-11-07T23:55:47.5911820Z 
+2023-11-07T23:55:47.5911980Z BUILD FAILED in 2m 56s
+2023-11-07T23:55:48.7740580Z ##[error]Process completed with exit code 1.
+2023-11-07T23:55:48.7949420Z ##[group]Run actions/upload-artifact@v3
+2023-11-07T23:55:48.7950780Z with:
+2023-11-07T23:55:48.7951780Z   name: test-results-macos-latest
+2023-11-07T23:55:48.7953830Z   path: plugin-build/plugin/build/reports/tests/
+2023-11-07T23:55:48.7955050Z   if-no-files-found: warn
+2023-11-07T23:55:48.7956550Z env:
+2023-11-07T23:55:48.7957470Z   JAVA_HOME: /Users/runner/hostedtoolcache/Java_Zulu_jdk/17.0.9-8/x64
+2023-11-07T23:55:48.7959860Z   JAVA_HOME_17_X64: /Users/runner/hostedtoolcache/Java_Zulu_jdk/17.0.9-8/x64
+2023-11-07T23:55:48.7961370Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2023-11-07T23:55:48.7962370Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2023-11-07T23:55:48.7963630Z ##[endgroup]
+2023-11-07T23:55:48.9019140Z ##[warning]No files were found with the provided path: plugin-build/plugin/build/reports/tests/. No artifacts will be uploaded.
+2023-11-07T23:55:48.9329970Z Post job cleanup.
+2023-11-07T23:55:49.1647640Z In final post-action step, saving state and writing summary
+2023-11-07T23:55:49.1671420Z Cache is read-only: will not save state for use in subsequent builds.
+2023-11-07T23:55:49.1682500Z Writing job summary
+2023-11-07T23:55:49.1939700Z Post job cleanup.
+2023-11-07T23:55:49.4227480Z Post job cleanup.
+2023-11-07T23:55:49.5416530Z [command]/usr/local/bin/git version
+2023-11-07T23:55:49.5503640Z git version 2.42.0
+2023-11-07T23:55:49.5549360Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/24adafd8-2f5b-476e-92ac-f70a899cad18/.gitconfig'
+2023-11-07T23:55:49.5570480Z Temporarily overriding HOME='/Users/runner/work/_temp/24adafd8-2f5b-476e-92ac-f70a899cad18' before making global git config changes
+2023-11-07T23:55:49.5572360Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-07T23:55:49.5576950Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/ktfmt-gradle/ktfmt-gradle
+2023-11-07T23:55:49.5681940Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-07T23:55:49.5763100Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-07T23:55:49.6716630Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-07T23:55:49.6795670Z http.https://github.com/.extraheader
+2023-11-07T23:55:49.6810300Z [command]/usr/local/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-07T23:55:49.6898820Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-07T23:55:49.8428830Z Cleaning up orphan processes
+2023-11-07T23:55:50.1309410Z Terminate orphan process: pid (4816) (java)
+2023-11-07T23:55:50.1841820Z Terminate orphan process: pid (4584) (java)

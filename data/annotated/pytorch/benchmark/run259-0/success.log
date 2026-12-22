@@ -1,0 +1,1346 @@
+2023-11-09T16:04:57.3037378Z Requested labels: self-hosted, a100-runner
+2023-11-09T16:04:57.3037624Z Job defined at: pytorch/benchmark/.github/workflows/v3-nightly.yml@refs/heads/main
+2023-11-09T16:04:57.3037760Z Waiting for a runner to pick up this job...
+2023-11-09T16:11:10.9335914Z Job is about to start running on the runner: gha-gcp-a100-runner-6db8w-5vgbh (organization)
+2023-11-09T16:11:31.5144740Z Current runner version: '2.311.0'
+2023-11-09T16:11:31.5152588Z Runner name: 'gha-gcp-a100-runner-6db8w-5vgbh'
+2023-11-09T16:11:31.5153622Z Runner group name: 'Default'
+2023-11-09T16:11:31.5154829Z Machine name: 'gha-gcp-a100-runner-6db8w-5vgbh'
+2023-11-09T16:11:31.5160037Z ##[group]GITHUB_TOKEN Permissions
+2023-11-09T16:11:31.5162764Z Actions: write
+2023-11-09T16:11:31.5163472Z Checks: write
+2023-11-09T16:11:31.5164013Z Contents: write
+2023-11-09T16:11:31.5164750Z Deployments: write
+2023-11-09T16:11:31.5165366Z Discussions: write
+2023-11-09T16:11:31.5165941Z Issues: write
+2023-11-09T16:11:31.5166500Z Metadata: read
+2023-11-09T16:11:31.5167053Z Packages: write
+2023-11-09T16:11:31.5167555Z Pages: write
+2023-11-09T16:11:31.5168136Z PullRequests: write
+2023-11-09T16:11:31.5168853Z RepositoryProjects: write
+2023-11-09T16:11:31.5169536Z SecurityEvents: write
+2023-11-09T16:11:31.5170171Z Statuses: write
+2023-11-09T16:11:31.5170730Z ##[endgroup]
+2023-11-09T16:11:31.5175704Z Secret source: Actions
+2023-11-09T16:11:31.5176706Z Prepare workflow directory
+2023-11-09T16:11:31.6342638Z Prepare all required actions
+2023-11-09T16:11:31.6544225Z Getting action download info
+2023-11-09T16:11:31.9556133Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-09T16:11:33.4672614Z Download action repository 'peter-evans/create-issue-from-file@v4' (SHA:433e51abf769039ee20ba1293a088ca19d573b7f)
+2023-11-09T16:11:33.9614726Z Download action repository 'actions/upload-artifact@v3' (SHA:a8a3f3ad30e3422c9c7b888a15615d19a852ae32)
+2023-11-09T16:11:34.4914337Z Complete job name: run-benchmark
+2023-11-09T16:11:34.5433522Z A job started hook has been configured by the self-hosted runner administrator
+2023-11-09T16:11:34.5626782Z ##[group]Run '/etc/arc/hooks/job-started.sh'
+2023-11-09T16:11:34.5660479Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-09T16:11:34.5661318Z ##[endgroup]
+2023-11-09T16:11:34.5961710Z [0;37m2023-11-09 16:11:34.591  DEBUG --- Running ARC Job Started Hooks[0m
+2023-11-09T16:11:34.5963079Z [0;37m2023-11-09 16:11:34.593  DEBUG --- Running hook: /etc/arc/hooks/job-started.d/update-status[0m
+2023-11-09T16:11:34.6403637Z ##[group]Run actions/checkout@v3
+2023-11-09T16:11:34.6404170Z with:
+2023-11-09T16:11:34.6404496Z   ref: v3.0
+2023-11-09T16:11:34.6404828Z   path: benchmark
+2023-11-09T16:11:34.6405210Z   repository: pytorch/benchmark
+2023-11-09T16:11:34.6405968Z   token: ***
+2023-11-09T16:11:34.6406304Z   ssh-strict: true
+2023-11-09T16:11:34.6406689Z   persist-credentials: true
+2023-11-09T16:11:34.6407110Z   clean: true
+2023-11-09T16:11:34.6407485Z   sparse-checkout-cone-mode: true
+2023-11-09T16:11:34.6407961Z   fetch-depth: 1
+2023-11-09T16:11:34.6408504Z   fetch-tags: false
+2023-11-09T16:11:34.6408876Z   lfs: false
+2023-11-09T16:11:34.6409195Z   submodules: false
+2023-11-09T16:11:34.6409579Z   set-safe-directory: true
+2023-11-09T16:11:34.6409988Z env:
+2023-11-09T16:11:34.6410311Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:11:34.6410767Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:11:34.6411453Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:11:34.6412115Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:11:34.6413133Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:11:34.6413831Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:11:34.6414463Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:11:34.6414883Z   IS_GHA: 1
+2023-11-09T16:11:34.6415238Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:11:34.6415736Z ##[endgroup]
+2023-11-09T16:11:34.7670693Z Syncing repository: pytorch/benchmark
+2023-11-09T16:11:34.7672949Z ##[group]Getting Git version info
+2023-11-09T16:11:34.7673879Z Working directory is '/runner/_work/benchmark/benchmark/benchmark'
+2023-11-09T16:11:34.7674901Z [command]/usr/bin/git version
+2023-11-09T16:11:34.7675349Z git version 2.42.0
+2023-11-09T16:11:34.7676958Z ##[endgroup]
+2023-11-09T16:11:34.7692520Z Temporarily overriding HOME='/runner/_work/_temp/4cbdd1f5-91a2-43a3-b718-2990fb06db44' before making global git config changes
+2023-11-09T16:11:34.7694239Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-09T16:11:34.7698054Z [command]/usr/bin/git config --global --add safe.directory /runner/_work/benchmark/benchmark/benchmark
+2023-11-09T16:11:34.7742572Z ##[group]Initializing the repository
+2023-11-09T16:11:34.7746186Z [command]/usr/bin/git init /runner/_work/benchmark/benchmark/benchmark
+2023-11-09T16:11:34.7788135Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-09T16:11:34.7789315Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-09T16:11:34.7790341Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-09T16:11:34.7791036Z hint: 
+2023-11-09T16:11:34.7791706Z hint: 	git config --global init.defaultBranch <name>
+2023-11-09T16:11:34.7792296Z hint: 
+2023-11-09T16:11:34.7792943Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-09T16:11:34.7794017Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-09T16:11:34.7794753Z hint: 
+2023-11-09T16:11:34.7795153Z hint: 	git branch -m <name>
+2023-11-09T16:11:34.7798243Z Initialized empty Git repository in /runner/_work/benchmark/benchmark/benchmark/.git/
+2023-11-09T16:11:34.7807579Z [command]/usr/bin/git remote add origin https://github.com/pytorch/benchmark
+2023-11-09T16:11:34.7851652Z ##[endgroup]
+2023-11-09T16:11:34.7852365Z ##[group]Disabling automatic garbage collection
+2023-11-09T16:11:34.7855204Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-09T16:11:34.7892957Z ##[endgroup]
+2023-11-09T16:11:34.7893598Z ##[group]Setting up auth
+2023-11-09T16:11:34.7900900Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-09T16:11:34.7939610Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-09T16:11:34.8281790Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-09T16:11:34.8318712Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-09T16:11:34.8638047Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-09T16:11:34.8682594Z ##[endgroup]
+2023-11-09T16:11:34.8683271Z ##[group]Fetching the repository
+2023-11-09T16:11:34.8692119Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/heads/v3.0*:refs/remotes/origin/v3.0* +refs/tags/v3.0*:refs/tags/v3.0*
+2023-11-09T16:11:35.2964200Z remote: Enumerating objects: 1093, done.        
+2023-11-09T16:11:35.2964949Z remote: Counting objects:   0% (1/1093)        
+2023-11-09T16:11:35.2965583Z remote: Counting objects:   1% (11/1093)        
+2023-11-09T16:11:35.2966255Z remote: Counting objects:   2% (22/1093)        
+2023-11-09T16:11:35.2966881Z remote: Counting objects:   3% (33/1093)        
+2023-11-09T16:11:35.2967484Z remote: Counting objects:   4% (44/1093)        
+2023-11-09T16:11:35.2968090Z remote: Counting objects:   5% (55/1093)        
+2023-11-09T16:11:35.2968758Z remote: Counting objects:   6% (66/1093)        
+2023-11-09T16:11:35.2969357Z remote: Counting objects:   7% (77/1093)        
+2023-11-09T16:11:35.2969962Z remote: Counting objects:   8% (88/1093)        
+2023-11-09T16:11:35.2970552Z remote: Counting objects:   9% (99/1093)        
+2023-11-09T16:11:35.2971395Z remote: Counting objects:  10% (110/1093)        
+2023-11-09T16:11:35.2972025Z remote: Counting objects:  11% (121/1093)        
+2023-11-09T16:11:35.2972647Z remote: Counting objects:  12% (132/1093)        
+2023-11-09T16:11:35.2973257Z remote: Counting objects:  13% (143/1093)        
+2023-11-09T16:11:35.2973873Z remote: Counting objects:  14% (154/1093)        
+2023-11-09T16:11:35.2974843Z remote: Counting objects:  15% (164/1093)        
+2023-11-09T16:11:35.2975688Z remote: Counting objects:  16% (175/1093)        
+2023-11-09T16:11:35.2976334Z remote: Counting objects:  17% (186/1093)        
+2023-11-09T16:11:35.2976931Z remote: Counting objects:  18% (197/1093)        
+2023-11-09T16:11:35.2977524Z remote: Counting objects:  19% (208/1093)        
+2023-11-09T16:11:35.2978127Z remote: Counting objects:  20% (219/1093)        
+2023-11-09T16:11:35.2978799Z remote: Counting objects:  21% (230/1093)        
+2023-11-09T16:11:35.2979402Z remote: Counting objects:  22% (241/1093)        
+2023-11-09T16:11:35.2980004Z remote: Counting objects:  23% (252/1093)        
+2023-11-09T16:11:35.2980606Z remote: Counting objects:  24% (263/1093)        
+2023-11-09T16:11:35.2981311Z remote: Counting objects:  25% (274/1093)        
+2023-11-09T16:11:35.2981922Z remote: Counting objects:  26% (285/1093)        
+2023-11-09T16:11:35.2982530Z remote: Counting objects:  27% (296/1093)        
+2023-11-09T16:11:35.2983187Z remote: Counting objects:  28% (307/1093)        
+2023-11-09T16:11:35.2983787Z remote: Counting objects:  29% (317/1093)        
+2023-11-09T16:11:35.2984405Z remote: Counting objects:  30% (328/1093)        
+2023-11-09T16:11:35.2985028Z remote: Counting objects:  31% (339/1093)        
+2023-11-09T16:11:35.2985639Z remote: Counting objects:  32% (350/1093)        
+2023-11-09T16:11:35.2986247Z remote: Counting objects:  33% (361/1093)        
+2023-11-09T16:11:35.2986903Z remote: Counting objects:  34% (372/1093)        
+2023-11-09T16:11:35.2987507Z remote: Counting objects:  35% (383/1093)        
+2023-11-09T16:11:35.2988110Z remote: Counting objects:  36% (394/1093)        
+2023-11-09T16:11:35.2988754Z remote: Counting objects:  37% (405/1093)        
+2023-11-09T16:11:35.2989356Z remote: Counting objects:  38% (416/1093)        
+2023-11-09T16:11:35.2989954Z remote: Counting objects:  39% (427/1093)        
+2023-11-09T16:11:35.2990554Z remote: Counting objects:  40% (438/1093)        
+2023-11-09T16:11:35.2991233Z remote: Counting objects:  41% (449/1093)        
+2023-11-09T16:11:35.2992094Z remote: Counting objects:  42% (460/1093)        
+2023-11-09T16:11:35.2992700Z remote: Counting objects:  43% (470/1093)        
+2023-11-09T16:11:35.2993307Z remote: Counting objects:  44% (481/1093)        
+2023-11-09T16:11:35.2993914Z remote: Counting objects:  45% (492/1093)        
+2023-11-09T16:11:35.2994526Z remote: Counting objects:  46% (503/1093)        
+2023-11-09T16:11:35.2995132Z remote: Counting objects:  47% (514/1093)        
+2023-11-09T16:11:35.2995736Z remote: Counting objects:  48% (525/1093)        
+2023-11-09T16:11:35.2996337Z remote: Counting objects:  49% (536/1093)        
+2023-11-09T16:11:35.2996937Z remote: Counting objects:  50% (547/1093)        
+2023-11-09T16:11:35.2997534Z remote: Counting objects:  51% (558/1093)        
+2023-11-09T16:11:35.2998133Z remote: Counting objects:  52% (569/1093)        
+2023-11-09T16:11:35.2998773Z remote: Counting objects:  53% (580/1093)        
+2023-11-09T16:11:35.2999392Z remote: Counting objects:  54% (591/1093)        
+2023-11-09T16:11:35.3000012Z remote: Counting objects:  55% (602/1093)        
+2023-11-09T16:11:35.3000621Z remote: Counting objects:  56% (613/1093)        
+2023-11-09T16:11:35.3001295Z remote: Counting objects:  57% (624/1093)        
+2023-11-09T16:11:35.3001900Z remote: Counting objects:  58% (634/1093)        
+2023-11-09T16:11:35.3002501Z remote: Counting objects:  59% (645/1093)        
+2023-11-09T16:11:35.3003130Z remote: Counting objects:  60% (656/1093)        
+2023-11-09T16:11:35.3003729Z remote: Counting objects:  61% (667/1093)        
+2023-11-09T16:11:35.3004331Z remote: Counting objects:  62% (678/1093)        
+2023-11-09T16:11:35.3004917Z remote: Counting objects:  63% (689/1093)        
+2023-11-09T16:11:35.3005615Z remote: Counting objects:  64% (700/1093)        
+2023-11-09T16:11:35.3006223Z remote: Counting objects:  65% (711/1093)        
+2023-11-09T16:11:35.3006809Z remote: Counting objects:  66% (722/1093)        
+2023-11-09T16:11:35.3007578Z remote: Counting objects:  67% (733/1093)        
+2023-11-09T16:11:35.3008319Z remote: Counting objects:  68% (744/1093)        
+2023-11-09T16:11:35.3008974Z remote: Counting objects:  69% (755/1093)        
+2023-11-09T16:11:35.3009583Z remote: Counting objects:  70% (766/1093)        
+2023-11-09T16:11:35.3010187Z remote: Counting objects:  71% (777/1093)        
+2023-11-09T16:11:35.3010789Z remote: Counting objects:  72% (787/1093)        
+2023-11-09T16:11:35.3011468Z remote: Counting objects:  73% (798/1093)        
+2023-11-09T16:11:35.3012072Z remote: Counting objects:  74% (809/1093)        
+2023-11-09T16:11:35.3012674Z remote: Counting objects:  75% (820/1093)        
+2023-11-09T16:11:35.3013282Z remote: Counting objects:  76% (831/1093)        
+2023-11-09T16:11:35.3013892Z remote: Counting objects:  77% (842/1093)        
+2023-11-09T16:11:35.3014505Z remote: Counting objects:  78% (853/1093)        
+2023-11-09T16:11:35.3015117Z remote: Counting objects:  79% (864/1093)        
+2023-11-09T16:11:35.3015733Z remote: Counting objects:  80% (875/1093)        
+2023-11-09T16:11:35.3016345Z remote: Counting objects:  81% (886/1093)        
+2023-11-09T16:11:35.3016951Z remote: Counting objects:  82% (897/1093)        
+2023-11-09T16:11:35.3017553Z remote: Counting objects:  83% (908/1093)        
+2023-11-09T16:11:35.3018159Z remote: Counting objects:  84% (919/1093)        
+2023-11-09T16:11:35.3018804Z remote: Counting objects:  85% (930/1093)        
+2023-11-09T16:11:35.3019394Z remote: Counting objects:  86% (940/1093)        
+2023-11-09T16:11:35.3019995Z remote: Counting objects:  87% (951/1093)        
+2023-11-09T16:11:35.3020605Z remote: Counting objects:  88% (962/1093)        
+2023-11-09T16:11:35.3021272Z remote: Counting objects:  89% (973/1093)        
+2023-11-09T16:11:35.3021882Z remote: Counting objects:  90% (984/1093)        
+2023-11-09T16:11:35.3022485Z remote: Counting objects:  91% (995/1093)        
+2023-11-09T16:11:35.3023098Z remote: Counting objects:  92% (1006/1093)        
+2023-11-09T16:11:35.3023742Z remote: Counting objects:  93% (1017/1093)        
+2023-11-09T16:11:35.3024517Z remote: Counting objects:  94% (1028/1093)        
+2023-11-09T16:11:35.3025160Z remote: Counting objects:  95% (1039/1093)        
+2023-11-09T16:11:35.3025799Z remote: Counting objects:  96% (1050/1093)        
+2023-11-09T16:11:35.3026420Z remote: Counting objects:  97% (1061/1093)        
+2023-11-09T16:11:35.3027049Z remote: Counting objects:  98% (1072/1093)        
+2023-11-09T16:11:35.3027680Z remote: Counting objects:  99% (1083/1093)        
+2023-11-09T16:11:35.3028309Z remote: Counting objects: 100% (1093/1093)        
+2023-11-09T16:11:35.3029031Z remote: Counting objects: 100% (1093/1093), done.        
+2023-11-09T16:11:35.3029708Z remote: Compressing objects:   0% (1/893)        
+2023-11-09T16:11:35.3030337Z remote: Compressing objects:   1% (9/893)        
+2023-11-09T16:11:35.3030968Z remote: Compressing objects:   2% (18/893)        
+2023-11-09T16:11:35.3031700Z remote: Compressing objects:   3% (27/893)        
+2023-11-09T16:11:35.3032349Z remote: Compressing objects:   4% (36/893)        
+2023-11-09T16:11:35.3032979Z remote: Compressing objects:   5% (45/893)        
+2023-11-09T16:11:35.3044033Z remote: Compressing objects:   6% (54/893)        
+2023-11-09T16:11:35.3047737Z remote: Compressing objects:   7% (63/893)        
+2023-11-09T16:11:35.3055675Z remote: Compressing objects:   8% (72/893)        
+2023-11-09T16:11:35.3070648Z remote: Compressing objects:   9% (81/893)        
+2023-11-09T16:11:35.3082645Z remote: Compressing objects:  10% (90/893)        
+2023-11-09T16:11:35.3097270Z remote: Compressing objects:  11% (99/893)        
+2023-11-09T16:11:35.3110855Z remote: Compressing objects:  12% (108/893)        
+2023-11-09T16:11:35.3204517Z remote: Compressing objects:  13% (117/893)        
+2023-11-09T16:11:35.3205185Z remote: Compressing objects:  14% (126/893)        
+2023-11-09T16:11:35.3205826Z remote: Compressing objects:  15% (134/893)        
+2023-11-09T16:11:35.3206726Z remote: Compressing objects:  16% (143/893)        
+2023-11-09T16:11:35.3207384Z remote: Compressing objects:  17% (152/893)        
+2023-11-09T16:11:35.3211832Z remote: Compressing objects:  18% (161/893)        
+2023-11-09T16:11:35.3226277Z remote: Compressing objects:  19% (170/893)        
+2023-11-09T16:11:35.3245960Z remote: Compressing objects:  20% (179/893)        
+2023-11-09T16:11:35.3254655Z remote: Compressing objects:  21% (188/893)        
+2023-11-09T16:11:35.3267455Z remote: Compressing objects:  22% (197/893)        
+2023-11-09T16:11:35.3286466Z remote: Compressing objects:  23% (206/893)        
+2023-11-09T16:11:35.3287125Z remote: Compressing objects:  24% (215/893)        
+2023-11-09T16:11:35.3295642Z remote: Compressing objects:  25% (224/893)        
+2023-11-09T16:11:35.3325949Z remote: Compressing objects:  26% (233/893)        
+2023-11-09T16:11:35.3343659Z remote: Compressing objects:  27% (242/893)        
+2023-11-09T16:11:35.3359539Z remote: Compressing objects:  28% (251/893)        
+2023-11-09T16:11:35.3361578Z remote: Compressing objects:  29% (259/893)        
+2023-11-09T16:11:35.3364389Z remote: Compressing objects:  30% (268/893)        
+2023-11-09T16:11:35.3365152Z remote: Compressing objects:  31% (277/893)        
+2023-11-09T16:11:35.3374881Z remote: Compressing objects:  32% (286/893)        
+2023-11-09T16:11:35.3385383Z remote: Compressing objects:  33% (295/893)        
+2023-11-09T16:11:35.3394692Z remote: Compressing objects:  34% (304/893)        
+2023-11-09T16:11:35.3406272Z remote: Compressing objects:  35% (313/893)        
+2023-11-09T16:11:35.3418653Z remote: Compressing objects:  36% (322/893)        
+2023-11-09T16:11:35.3437768Z remote: Compressing objects:  37% (331/893)        
+2023-11-09T16:11:35.3472524Z remote: Compressing objects:  38% (340/893)        
+2023-11-09T16:11:35.3479994Z remote: Compressing objects:  39% (349/893)        
+2023-11-09T16:11:35.3484027Z remote: Compressing objects:  40% (358/893)        
+2023-11-09T16:11:35.3491387Z remote: Compressing objects:  41% (367/893)        
+2023-11-09T16:11:35.3492155Z remote: Compressing objects:  42% (376/893)        
+2023-11-09T16:11:35.3545281Z remote: Compressing objects:  43% (384/893)        
+2023-11-09T16:11:35.3550912Z remote: Compressing objects:  44% (393/893)        
+2023-11-09T16:11:35.3553249Z remote: Compressing objects:  45% (402/893)        
+2023-11-09T16:11:35.3555394Z remote: Compressing objects:  46% (411/893)        
+2023-11-09T16:11:35.3566966Z remote: Compressing objects:  47% (420/893)        
+2023-11-09T16:11:35.3580261Z remote: Compressing objects:  48% (429/893)        
+2023-11-09T16:11:35.3588719Z remote: Compressing objects:  49% (438/893)        
+2023-11-09T16:11:35.3600725Z remote: Compressing objects:  50% (447/893)        
+2023-11-09T16:11:35.3617551Z remote: Compressing objects:  51% (456/893)        
+2023-11-09T16:11:35.3650853Z remote: Compressing objects:  52% (465/893)        
+2023-11-09T16:11:35.3651778Z remote: Compressing objects:  53% (474/893)        
+2023-11-09T16:11:35.3652743Z remote: Compressing objects:  54% (483/893)        
+2023-11-09T16:11:35.3658423Z remote: Compressing objects:  55% (492/893)        
+2023-11-09T16:11:35.3659284Z remote: Compressing objects:  56% (501/893)        
+2023-11-09T16:11:35.3661644Z remote: Compressing objects:  57% (510/893)        
+2023-11-09T16:11:35.3675069Z remote: Compressing objects:  58% (518/893)        
+2023-11-09T16:11:35.3686158Z remote: Compressing objects:  59% (527/893)        
+2023-11-09T16:11:35.3686927Z remote: Compressing objects:  60% (536/893)        
+2023-11-09T16:11:35.3687690Z remote: Compressing objects:  61% (545/893)        
+2023-11-09T16:11:35.3703059Z remote: Compressing objects:  62% (554/893)        
+2023-11-09T16:11:35.3703841Z remote: Compressing objects:  63% (563/893)        
+2023-11-09T16:11:35.3704621Z remote: Compressing objects:  64% (572/893)        
+2023-11-09T16:11:35.3705365Z remote: Compressing objects:  65% (581/893)        
+2023-11-09T16:11:35.3706114Z remote: Compressing objects:  66% (590/893)        
+2023-11-09T16:11:35.3707104Z remote: Compressing objects:  67% (599/893)        
+2023-11-09T16:11:35.3707870Z remote: Compressing objects:  68% (608/893)        
+2023-11-09T16:11:35.3708670Z remote: Compressing objects:  69% (617/893)        
+2023-11-09T16:11:35.3709460Z remote: Compressing objects:  70% (626/893)        
+2023-11-09T16:11:35.3710162Z remote: Compressing objects:  71% (635/893)        
+2023-11-09T16:11:35.3715668Z remote: Compressing objects:  72% (643/893)        
+2023-11-09T16:11:35.3725406Z remote: Compressing objects:  73% (652/893)        
+2023-11-09T16:11:35.3726163Z remote: Compressing objects:  74% (661/893)        
+2023-11-09T16:11:35.3738579Z remote: Compressing objects:  75% (670/893)        
+2023-11-09T16:11:35.3750863Z remote: Compressing objects:  76% (679/893)        
+2023-11-09T16:11:35.3751727Z remote: Compressing objects:  77% (688/893)        
+2023-11-09T16:11:35.3752554Z remote: Compressing objects:  78% (697/893)        
+2023-11-09T16:11:35.3753309Z remote: Compressing objects:  79% (706/893)        
+2023-11-09T16:11:35.3754092Z remote: Compressing objects:  80% (715/893)        
+2023-11-09T16:11:35.3754842Z remote: Compressing objects:  81% (724/893)        
+2023-11-09T16:11:35.3755584Z remote: Compressing objects:  82% (733/893)        
+2023-11-09T16:11:35.3756363Z remote: Compressing objects:  83% (742/893)        
+2023-11-09T16:11:35.3757071Z remote: Compressing objects:  84% (751/893)        
+2023-11-09T16:11:35.3757816Z remote: Compressing objects:  85% (760/893)        
+2023-11-09T16:11:35.3758648Z remote: Compressing objects:  86% (768/893)        
+2023-11-09T16:11:35.3759392Z remote: Compressing objects:  87% (777/893)        
+2023-11-09T16:11:35.3760146Z remote: Compressing objects:  88% (786/893)        
+2023-11-09T16:11:35.3760922Z remote: Compressing objects:  89% (795/893)        
+2023-11-09T16:11:35.3761772Z remote: Compressing objects:  90% (804/893)        
+2023-11-09T16:11:35.3762553Z remote: Compressing objects:  91% (813/893)        
+2023-11-09T16:11:35.3767417Z remote: Compressing objects:  92% (822/893)        
+2023-11-09T16:11:35.3768388Z remote: Compressing objects:  93% (831/893)        
+2023-11-09T16:11:35.3769244Z remote: Compressing objects:  94% (840/893)        
+2023-11-09T16:11:35.3769992Z remote: Compressing objects:  95% (849/893)        
+2023-11-09T16:11:35.3770749Z remote: Compressing objects:  96% (858/893)        
+2023-11-09T16:11:35.3771802Z remote: Compressing objects:  97% (867/893)        
+2023-11-09T16:11:35.3772568Z remote: Compressing objects:  98% (876/893)        
+2023-11-09T16:11:35.3773342Z remote: Compressing objects:  99% (885/893)        
+2023-11-09T16:11:35.3774086Z remote: Compressing objects: 100% (893/893)        
+2023-11-09T16:11:35.3774862Z remote: Compressing objects: 100% (893/893), done.        
+2023-11-09T16:11:35.3799144Z Receiving objects:   0% (1/1093)
+2023-11-09T16:11:35.3803805Z Receiving objects:   1% (11/1093)
+2023-11-09T16:11:35.3806972Z Receiving objects:   2% (22/1093)
+2023-11-09T16:11:35.4027239Z Receiving objects:   3% (33/1093)
+2023-11-09T16:11:35.4032638Z Receiving objects:   4% (44/1093)
+2023-11-09T16:11:35.4278627Z Receiving objects:   5% (55/1093)
+2023-11-09T16:11:35.4286694Z Receiving objects:   6% (66/1093)
+2023-11-09T16:11:35.4289976Z Receiving objects:   7% (77/1093)
+2023-11-09T16:11:35.4326937Z Receiving objects:   8% (88/1093)
+2023-11-09T16:11:35.4327551Z Receiving objects:   9% (99/1093)
+2023-11-09T16:11:35.4519466Z Receiving objects:  10% (110/1093)
+2023-11-09T16:11:35.4525402Z Receiving objects:  11% (121/1093)
+2023-11-09T16:11:35.4528482Z Receiving objects:  12% (132/1093)
+2023-11-09T16:11:35.4533359Z Receiving objects:  13% (143/1093)
+2023-11-09T16:11:35.4763889Z Receiving objects:  14% (154/1093)
+2023-11-09T16:11:35.4764593Z Receiving objects:  15% (164/1093)
+2023-11-09T16:11:35.4767565Z Receiving objects:  16% (175/1093)
+2023-11-09T16:11:35.4770559Z Receiving objects:  17% (186/1093)
+2023-11-09T16:11:35.4775728Z Receiving objects:  18% (197/1093)
+2023-11-09T16:11:35.4780335Z Receiving objects:  19% (208/1093)
+2023-11-09T16:11:35.4782895Z Receiving objects:  20% (219/1093)
+2023-11-09T16:11:35.4784015Z Receiving objects:  21% (230/1093)
+2023-11-09T16:11:35.4815196Z Receiving objects:  22% (241/1093)
+2023-11-09T16:11:35.4816352Z Receiving objects:  23% (252/1093)
+2023-11-09T16:11:35.5015341Z Receiving objects:  24% (263/1093)
+2023-11-09T16:11:35.5019903Z Receiving objects:  25% (274/1093)
+2023-11-09T16:11:35.5020998Z Receiving objects:  26% (285/1093)
+2023-11-09T16:11:35.5026192Z Receiving objects:  27% (296/1093)
+2023-11-09T16:11:35.5028849Z Receiving objects:  28% (307/1093)
+2023-11-09T16:11:35.5062618Z Receiving objects:  29% (317/1093)
+2023-11-09T16:11:35.5063315Z Receiving objects:  30% (328/1093)
+2023-11-09T16:11:35.5066475Z Receiving objects:  31% (339/1093)
+2023-11-09T16:11:35.5258252Z Receiving objects:  32% (350/1093)
+2023-11-09T16:11:35.5261823Z Receiving objects:  33% (361/1093)
+2023-11-09T16:11:35.5269849Z Receiving objects:  34% (372/1093)
+2023-11-09T16:11:35.5273602Z Receiving objects:  35% (383/1093)
+2023-11-09T16:11:35.5274767Z Receiving objects:  36% (394/1093)
+2023-11-09T16:11:35.5275358Z Receiving objects:  37% (405/1093)
+2023-11-09T16:11:35.5306493Z Receiving objects:  38% (416/1093)
+2023-11-09T16:11:35.5307359Z Receiving objects:  39% (427/1093)
+2023-11-09T16:11:35.5503740Z Receiving objects:  40% (438/1093)
+2023-11-09T16:11:35.5520992Z Receiving objects:  41% (449/1093)
+2023-11-09T16:11:35.5555480Z Receiving objects:  42% (460/1093)
+2023-11-09T16:11:35.5556853Z Receiving objects:  43% (470/1093)
+2023-11-09T16:11:35.5745470Z Receiving objects:  44% (481/1093)
+2023-11-09T16:11:35.5746650Z Receiving objects:  45% (492/1093)
+2023-11-09T16:11:35.5747692Z Receiving objects:  46% (503/1093)
+2023-11-09T16:11:35.5748366Z Receiving objects:  47% (514/1093)
+2023-11-09T16:11:35.5748986Z Receiving objects:  48% (525/1093)
+2023-11-09T16:11:35.5749617Z Receiving objects:  49% (536/1093)
+2023-11-09T16:11:35.5798193Z Receiving objects:  50% (547/1093)
+2023-11-09T16:11:35.5798921Z Receiving objects:  51% (558/1093)
+2023-11-09T16:11:35.5803237Z Receiving objects:  52% (569/1093)
+2023-11-09T16:11:35.5808903Z Receiving objects:  53% (580/1093)
+2023-11-09T16:11:35.5811349Z Receiving objects:  54% (591/1093)
+2023-11-09T16:11:35.5815824Z Receiving objects:  55% (602/1093)
+2023-11-09T16:11:35.5988064Z Receiving objects:  56% (613/1093)
+2023-11-09T16:11:35.5990933Z Receiving objects:  57% (624/1093)
+2023-11-09T16:11:35.5996166Z Receiving objects:  58% (634/1093)
+2023-11-09T16:11:35.6533000Z Receiving objects:  59% (645/1093)
+2023-11-09T16:11:35.6717327Z Receiving objects:  60% (656/1093)
+2023-11-09T16:11:35.6725495Z Receiving objects:  61% (667/1093)
+2023-11-09T16:11:35.6846338Z Receiving objects:  62% (678/1093)
+2023-11-09T16:11:35.6846880Z Receiving objects:  63% (689/1093)
+2023-11-09T16:11:35.6847370Z Receiving objects:  64% (700/1093)
+2023-11-09T16:11:35.6847876Z Receiving objects:  65% (711/1093)
+2023-11-09T16:11:35.6848460Z Receiving objects:  66% (722/1093)
+2023-11-09T16:11:35.6849061Z Receiving objects:  67% (733/1093)
+2023-11-09T16:11:35.6849548Z Receiving objects:  68% (744/1093)
+2023-11-09T16:11:35.6850077Z Receiving objects:  69% (755/1093)
+2023-11-09T16:11:35.6850578Z Receiving objects:  70% (766/1093)
+2023-11-09T16:11:35.6851062Z Receiving objects:  71% (777/1093)
+2023-11-09T16:11:35.6966832Z Receiving objects:  72% (787/1093)
+2023-11-09T16:11:35.7472533Z Receiving objects:  73% (798/1093)
+2023-11-09T16:11:35.7475868Z Receiving objects:  74% (809/1093)
+2023-11-09T16:11:35.7478067Z Receiving objects:  75% (820/1093)
+2023-11-09T16:11:35.7483385Z Receiving objects:  76% (831/1093)
+2023-11-09T16:11:35.7523963Z Receiving objects:  77% (842/1093)
+2023-11-09T16:11:35.7708030Z Receiving objects:  78% (853/1093)
+2023-11-09T16:11:35.7709838Z Receiving objects:  79% (864/1093)
+2023-11-09T16:11:35.7710342Z Receiving objects:  80% (875/1093)
+2023-11-09T16:11:35.7713785Z Receiving objects:  81% (886/1093)
+2023-11-09T16:11:35.7722113Z Receiving objects:  82% (897/1093)
+2023-11-09T16:11:35.7724097Z Receiving objects:  83% (908/1093)
+2023-11-09T16:11:35.7725879Z Receiving objects:  84% (919/1093)
+2023-11-09T16:11:35.8210982Z Receiving objects:  85% (930/1093)
+2023-11-09T16:11:35.8219695Z Receiving objects:  86% (940/1093)
+2023-11-09T16:11:35.8224664Z Receiving objects:  87% (951/1093)
+2023-11-09T16:11:35.8229338Z Receiving objects:  88% (962/1093)
+2023-11-09T16:11:35.8253676Z Receiving objects:  89% (973/1093)
+2023-11-09T16:11:35.8259115Z Receiving objects:  90% (984/1093)
+2023-11-09T16:11:35.8261024Z Receiving objects:  91% (995/1093)
+2023-11-09T16:11:35.8440744Z Receiving objects:  92% (1006/1093)
+2023-11-09T16:11:35.8445672Z Receiving objects:  93% (1017/1093)
+2023-11-09T16:11:35.8452048Z Receiving objects:  94% (1028/1093)
+2023-11-09T16:11:35.8456856Z Receiving objects:  95% (1039/1093)
+2023-11-09T16:11:35.8459079Z Receiving objects:  96% (1050/1093)
+2023-11-09T16:11:35.8474454Z Receiving objects:  97% (1061/1093)
+2023-11-09T16:11:35.8475831Z Receiving objects:  98% (1072/1093)
+2023-11-09T16:11:35.8476887Z remote: Total 1093 (delta 189), reused 687 (delta 146), pack-reused 0        
+2023-11-09T16:11:35.8483697Z Receiving objects:  99% (1083/1093)
+2023-11-09T16:11:35.8484212Z Receiving objects: 100% (1093/1093)
+2023-11-09T16:11:35.8484943Z Receiving objects: 100% (1093/1093), 1.70 MiB | 3.63 MiB/s, done.
+2023-11-09T16:11:35.8487307Z Resolving deltas:   0% (0/189)
+2023-11-09T16:11:35.8490621Z Resolving deltas:   1% (2/189)
+2023-11-09T16:11:35.8493261Z Resolving deltas:   2% (4/189)
+2023-11-09T16:11:35.8493780Z Resolving deltas:   3% (6/189)
+2023-11-09T16:11:35.8497393Z Resolving deltas:   4% (8/189)
+2023-11-09T16:11:35.8497863Z Resolving deltas:   5% (10/189)
+2023-11-09T16:11:35.8498339Z Resolving deltas:   6% (12/189)
+2023-11-09T16:11:35.8498859Z Resolving deltas:   7% (14/189)
+2023-11-09T16:11:35.8499311Z Resolving deltas:   8% (16/189)
+2023-11-09T16:11:35.8499783Z Resolving deltas:   9% (18/189)
+2023-11-09T16:11:35.8500252Z Resolving deltas:  10% (19/189)
+2023-11-09T16:11:35.8500716Z Resolving deltas:  11% (21/189)
+2023-11-09T16:11:35.8501343Z Resolving deltas:  12% (23/189)
+2023-11-09T16:11:35.8502052Z Resolving deltas:  13% (25/189)
+2023-11-09T16:11:35.8502524Z Resolving deltas:  14% (27/189)
+2023-11-09T16:11:35.8502994Z Resolving deltas:  15% (29/189)
+2023-11-09T16:11:35.8503483Z Resolving deltas:  16% (31/189)
+2023-11-09T16:11:35.8503939Z Resolving deltas:  17% (33/189)
+2023-11-09T16:11:35.8504385Z Resolving deltas:  18% (35/189)
+2023-11-09T16:11:35.8504844Z Resolving deltas:  19% (36/189)
+2023-11-09T16:11:35.8505305Z Resolving deltas:  20% (38/189)
+2023-11-09T16:11:35.8505768Z Resolving deltas:  21% (40/189)
+2023-11-09T16:11:35.8506221Z Resolving deltas:  22% (43/189)
+2023-11-09T16:11:35.8506679Z Resolving deltas:  23% (45/189)
+2023-11-09T16:11:35.8507131Z Resolving deltas:  24% (46/189)
+2023-11-09T16:11:35.8507584Z Resolving deltas:  25% (48/189)
+2023-11-09T16:11:35.8508034Z Resolving deltas:  26% (50/189)
+2023-11-09T16:11:35.8508514Z Resolving deltas:  27% (52/189)
+2023-11-09T16:11:35.8508985Z Resolving deltas:  28% (53/189)
+2023-11-09T16:11:35.8509445Z Resolving deltas:  29% (56/189)
+2023-11-09T16:11:35.8509920Z Resolving deltas:  30% (57/189)
+2023-11-09T16:11:35.8510383Z Resolving deltas:  31% (59/189)
+2023-11-09T16:11:35.8510836Z Resolving deltas:  32% (61/189)
+2023-11-09T16:11:35.8511390Z Resolving deltas:  33% (63/189)
+2023-11-09T16:11:35.8511856Z Resolving deltas:  34% (65/189)
+2023-11-09T16:11:35.8512315Z Resolving deltas:  35% (67/189)
+2023-11-09T16:11:35.8512775Z Resolving deltas:  36% (69/189)
+2023-11-09T16:11:35.8513221Z Resolving deltas:  37% (70/189)
+2023-11-09T16:11:35.8513703Z Resolving deltas:  38% (73/189)
+2023-11-09T16:11:35.8514164Z Resolving deltas:  39% (74/189)
+2023-11-09T16:11:35.8514805Z Resolving deltas:  40% (76/189)
+2023-11-09T16:11:35.8515272Z Resolving deltas:  41% (78/189)
+2023-11-09T16:11:35.8515738Z Resolving deltas:  42% (80/189)
+2023-11-09T16:11:35.8516201Z Resolving deltas:  43% (82/189)
+2023-11-09T16:11:35.8516655Z Resolving deltas:  44% (84/189)
+2023-11-09T16:11:35.8517294Z Resolving deltas:  45% (86/189)
+2023-11-09T16:11:35.8517759Z Resolving deltas:  46% (87/189)
+2023-11-09T16:11:35.8518208Z Resolving deltas:  47% (89/189)
+2023-11-09T16:11:35.8518722Z Resolving deltas:  48% (91/189)
+2023-11-09T16:11:35.8519395Z Resolving deltas:  49% (93/189)
+2023-11-09T16:11:35.8519857Z Resolving deltas:  50% (95/189)
+2023-11-09T16:11:35.8520318Z Resolving deltas:  51% (97/189)
+2023-11-09T16:11:35.8524501Z Resolving deltas:  52% (99/189)
+2023-11-09T16:11:35.8525052Z Resolving deltas:  53% (101/189)
+2023-11-09T16:11:35.8525532Z Resolving deltas:  54% (103/189)
+2023-11-09T16:11:35.8526006Z Resolving deltas:  55% (104/189)
+2023-11-09T16:11:35.8526472Z Resolving deltas:  56% (106/189)
+2023-11-09T16:11:35.8526932Z Resolving deltas:  57% (108/189)
+2023-11-09T16:11:35.8527393Z Resolving deltas:  58% (110/189)
+2023-11-09T16:11:35.8527843Z Resolving deltas:  59% (112/189)
+2023-11-09T16:11:35.8528353Z Resolving deltas:  60% (114/189)
+2023-11-09T16:11:35.8528822Z Resolving deltas:  61% (116/189)
+2023-11-09T16:11:35.8529307Z Resolving deltas:  62% (118/189)
+2023-11-09T16:11:35.8529774Z Resolving deltas:  63% (120/189)
+2023-11-09T16:11:35.8538557Z Resolving deltas:  64% (121/189)
+2023-11-09T16:11:35.8539075Z Resolving deltas:  65% (123/189)
+2023-11-09T16:11:35.8539563Z Resolving deltas:  66% (125/189)
+2023-11-09T16:11:35.8540025Z Resolving deltas:  67% (127/189)
+2023-11-09T16:11:35.8540487Z Resolving deltas:  68% (129/189)
+2023-11-09T16:11:35.8540949Z Resolving deltas:  69% (131/189)
+2023-11-09T16:11:35.8541498Z Resolving deltas:  70% (133/189)
+2023-11-09T16:11:35.8541969Z Resolving deltas:  71% (135/189)
+2023-11-09T16:11:35.8542436Z Resolving deltas:  72% (137/189)
+2023-11-09T16:11:35.8542899Z Resolving deltas:  73% (138/189)
+2023-11-09T16:11:35.8543364Z Resolving deltas:  74% (140/189)
+2023-11-09T16:11:35.8543822Z Resolving deltas:  75% (142/189)
+2023-11-09T16:11:35.8544278Z Resolving deltas:  76% (144/189)
+2023-11-09T16:11:35.8544736Z Resolving deltas:  77% (146/189)
+2023-11-09T16:11:35.8545203Z Resolving deltas:  78% (148/189)
+2023-11-09T16:11:35.8545650Z Resolving deltas:  79% (150/189)
+2023-11-09T16:11:35.8546364Z Resolving deltas:  80% (152/189)
+2023-11-09T16:11:35.8546840Z Resolving deltas:  81% (154/189)
+2023-11-09T16:11:35.8547307Z Resolving deltas:  82% (155/189)
+2023-11-09T16:11:35.8547775Z Resolving deltas:  83% (157/189)
+2023-11-09T16:11:35.8548293Z Resolving deltas:  84% (159/189)
+2023-11-09T16:11:35.8548762Z Resolving deltas:  85% (162/189)
+2023-11-09T16:11:35.8549228Z Resolving deltas:  86% (163/189)
+2023-11-09T16:11:35.8549690Z Resolving deltas:  87% (165/189)
+2023-11-09T16:11:35.8550139Z Resolving deltas:  88% (167/189)
+2023-11-09T16:11:35.8550605Z Resolving deltas:  89% (169/189)
+2023-11-09T16:11:35.8551069Z Resolving deltas:  90% (171/189)
+2023-11-09T16:11:35.8551613Z Resolving deltas:  91% (172/189)
+2023-11-09T16:11:35.8552079Z Resolving deltas:  92% (174/189)
+2023-11-09T16:11:35.8552542Z Resolving deltas:  93% (176/189)
+2023-11-09T16:11:35.8553003Z Resolving deltas:  94% (178/189)
+2023-11-09T16:11:35.8553475Z Resolving deltas:  95% (180/189)
+2023-11-09T16:11:35.8553917Z Resolving deltas:  96% (182/189)
+2023-11-09T16:11:35.8554381Z Resolving deltas:  97% (184/189)
+2023-11-09T16:11:35.8554843Z Resolving deltas:  98% (186/189)
+2023-11-09T16:11:35.8555302Z Resolving deltas:  99% (188/189)
+2023-11-09T16:11:35.8555760Z Resolving deltas: 100% (189/189)
+2023-11-09T16:11:35.8556237Z Resolving deltas: 100% (189/189), done.
+2023-11-09T16:11:35.8713926Z From https://github.com/pytorch/benchmark
+2023-11-09T16:11:35.8714829Z  * [new branch]      v3.0       -> origin/v3.0
+2023-11-09T16:11:35.8744071Z ##[endgroup]
+2023-11-09T16:11:35.8744761Z ##[group]Determining the checkout info
+2023-11-09T16:11:35.8751053Z [command]/usr/bin/git branch --list --remote origin/v3.0
+2023-11-09T16:11:35.8784680Z   origin/v3.0
+2023-11-09T16:11:35.8790282Z ##[endgroup]
+2023-11-09T16:11:35.8790940Z ##[group]Checking out the ref
+2023-11-09T16:11:35.8795577Z [command]/usr/bin/git checkout --progress --force -B v3.0 refs/remotes/origin/v3.0
+2023-11-09T16:11:35.9453626Z Switched to a new branch 'v3.0'
+2023-11-09T16:11:35.9454308Z branch 'v3.0' set up to track 'origin/v3.0'.
+2023-11-09T16:11:35.9460639Z ##[endgroup]
+2023-11-09T16:11:35.9508196Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-09T16:11:35.9540139Z 'b0f27dc9a79c4c92c1ec62305da1da24907938f8'
+2023-11-09T16:11:35.9668025Z ##[group]Run sudo nvidia-smi -pm 1
+2023-11-09T16:11:35.9668653Z [36;1msudo nvidia-smi -pm 1[0m
+2023-11-09T16:11:35.9669151Z [36;1msudo nvidia-smi -ac 1215,1410[0m
+2023-11-09T16:11:35.9669647Z [36;1mnvidia-smi[0m
+2023-11-09T16:11:35.9682841Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:11:35.9683294Z env:
+2023-11-09T16:11:35.9683631Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:11:35.9684097Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:11:35.9684596Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:11:35.9685087Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:11:35.9686331Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:11:35.9687054Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:11:35.9687688Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:11:35.9688113Z   IS_GHA: 1
+2023-11-09T16:11:35.9688553Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:11:35.9689030Z ##[endgroup]
+2023-11-09T16:11:35.9969804Z Persistence mode is already Enabled for GPU 00000000:00:04.0.
+2023-11-09T16:11:35.9970468Z All done.
+2023-11-09T16:11:36.0316886Z Applications clocks set to "(MEM 1215, SM 1410)" for GPU 00000000:00:04.0
+2023-11-09T16:11:36.0317622Z All done.
+2023-11-09T16:11:36.0492958Z Thu Nov  9 16:11:36 2023       
+2023-11-09T16:11:36.0493886Z +-----------------------------------------------------------------------------+
+2023-11-09T16:11:36.0494883Z | NVIDIA-SMI 525.105.17   Driver Version: 525.105.17   CUDA Version: 12.0     |
+2023-11-09T16:11:36.0495828Z |-------------------------------+----------------------+----------------------+
+2023-11-09T16:11:36.0496800Z | GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+2023-11-09T16:11:36.0497884Z | Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+2023-11-09T16:11:36.0498775Z |                               |                      |               MIG M. |
+2023-11-09T16:11:36.0499419Z |===============================+======================+======================|
+2023-11-09T16:11:36.0642054Z |   0  NVIDIA A100-SXM...  On   | 00000000:00:04.0 Off |                    0 |
+2023-11-09T16:11:36.0671858Z | N/A   32C    P0    43W / 400W |      0MiB / 40960MiB |      0%      Default |
+2023-11-09T16:11:36.0672677Z |                               |                      |             Disabled |
+2023-11-09T16:11:36.0673539Z +-------------------------------+----------------------+----------------------+
+2023-11-09T16:11:36.0674215Z                                                                                
+2023-11-09T16:11:36.0674982Z +-----------------------------------------------------------------------------+
+2023-11-09T16:11:36.0675723Z | Processes:                                                                  |
+2023-11-09T16:11:36.0676547Z |  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+2023-11-09T16:11:36.0677343Z |        ID   ID                                                   Usage      |
+2023-11-09T16:11:36.0678024Z |=============================================================================|
+2023-11-09T16:11:36.0678830Z |  No running processes found                                                 |
+2023-11-09T16:11:36.0679731Z +-----------------------------------------------------------------------------+
+2023-11-09T16:11:36.3167777Z ##[group]Run CONDA_ENV=${BASE_CONDA_ENV} . "${SETUP_SCRIPT}"
+2023-11-09T16:11:36.3168595Z [36;1mCONDA_ENV=${BASE_CONDA_ENV} . "${SETUP_SCRIPT}"[0m
+2023-11-09T16:11:36.3169265Z [36;1mpushd benchmark[0m
+2023-11-09T16:11:36.3169704Z [36;1mTODAY_STR=$(date +'%Y%m%d')[0m
+2023-11-09T16:11:36.3170573Z [36;1mpython utils/cuda_utils.py --check-torch-nightly-version --force-date ${TODAY_STR}[0m
+2023-11-09T16:11:36.3184475Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:11:36.3184911Z env:
+2023-11-09T16:11:36.3185240Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:11:36.3185713Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:11:36.3186204Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:11:36.3186690Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:11:36.3187691Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:11:36.3188384Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:11:36.3189081Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:11:36.3189500Z   IS_GHA: 1
+2023-11-09T16:11:36.3189929Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:11:36.3190413Z ##[endgroup]
+2023-11-09T16:11:36.5637810Z /runner/_work/benchmark/benchmark/benchmark /runner/_work/benchmark/benchmark
+2023-11-09T16:11:39.4388466Z Installed consistent torch nightly packages: {'torch': {'version': '2.2.0.dev20231109+cu118', 'date': '20231109'}, 'torchvision': {'version': '0.17.0.dev20231109+cu118', 'date': '20231109'}, 'torchaudio': {'version': '2.2.0.dev20231109+cu118', 'date': '20231109'}}. User force date 20231109
+2023-11-09T16:11:39.9122718Z ##[group]Run CONDA_ENV=${BASE_CONDA_ENV} . "${SETUP_SCRIPT}"
+2023-11-09T16:11:39.9123529Z [36;1mCONDA_ENV=${BASE_CONDA_ENV} . "${SETUP_SCRIPT}"[0m
+2023-11-09T16:11:39.9124340Z [36;1mconda create --name "${CONDA_ENV}" --clone "${BASE_CONDA_ENV}"[0m
+2023-11-09T16:11:39.9138503Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:11:39.9138944Z env:
+2023-11-09T16:11:39.9139271Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:11:39.9139740Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:11:39.9140236Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:11:39.9140719Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:11:39.9142085Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:11:39.9142780Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:11:39.9143412Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:11:39.9143836Z   IS_GHA: 1
+2023-11-09T16:11:39.9144200Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:11:39.9144689Z ##[endgroup]
+2023-11-09T16:12:13.8423215Z Source:      /home/runner/miniconda3/envs/torchbench
+2023-11-09T16:12:13.8426619Z Destination: /home/runner/miniconda3/envs/torchbench-v3-nightly
+2023-11-09T16:12:13.8427320Z Packages: 71
+2023-11-09T16:12:13.8486289Z Files: 67816
+2023-11-09T16:12:13.8486563Z 
+2023-11-09T16:12:13.8486763Z Downloading and Extracting Packages
+2023-11-09T16:12:13.8487126Z 
+2023-11-09T16:12:13.8487132Z 
+2023-11-09T16:12:13.8491650Z Downloading and Extracting Packages
+2023-11-09T16:12:13.8492075Z 
+2023-11-09T16:12:22.8162380Z Preparing transaction: ...working... done
+2023-11-09T16:12:25.7743035Z Verifying transaction: ...working... done
+2023-11-09T16:13:17.2785241Z Executing transaction: ...working... done
+2023-11-09T16:13:17.2956714Z #
+2023-11-09T16:13:17.2957155Z # To activate this environment, use
+2023-11-09T16:13:17.2957660Z #
+2023-11-09T16:13:17.2960191Z #     $ conda activate torchbench-v3-nightly
+2023-11-09T16:13:17.3021445Z #
+2023-11-09T16:13:17.3021928Z # To deactivate an active environment, use
+2023-11-09T16:13:17.3022466Z #
+2023-11-09T16:13:17.3022796Z #     $ conda deactivate
+2023-11-09T16:13:17.3023070Z 
+2023-11-09T16:13:17.3952431Z ##[group]Run set -x
+2023-11-09T16:13:17.3952853Z [36;1mset -x[0m
+2023-11-09T16:13:17.3953224Z [36;1m. "${SETUP_SCRIPT}"[0m
+2023-11-09T16:13:17.3953666Z [36;1mpushd benchmark[0m
+2023-11-09T16:13:17.3954078Z [36;1mpython install.py[0m
+2023-11-09T16:13:17.3967389Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:13:17.3967812Z env:
+2023-11-09T16:13:17.3968139Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:13:17.3968675Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:13:17.3969171Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:13:17.3969667Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:13:17.3971044Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:13:17.3971885Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:13:17.3972515Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:13:17.3973155Z   IS_GHA: 1
+2023-11-09T16:13:17.3973525Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:13:17.3974020Z ##[endgroup]
+2023-11-09T16:13:17.4019649Z + . /workspace/setup_instance.sh
+2023-11-09T16:13:17.4020282Z ++ . /home/runner/miniconda3/etc/profile.d/conda.sh
+2023-11-09T16:13:17.4020997Z +++ export CONDA_EXE=/home/runner/miniconda3/bin/conda
+2023-11-09T16:13:17.4021772Z +++ CONDA_EXE=/home/runner/miniconda3/bin/conda
+2023-11-09T16:13:17.4022330Z +++ export _CE_M=
+2023-11-09T16:13:17.4022679Z +++ _CE_M=
+2023-11-09T16:13:17.4023009Z +++ export _CE_CONDA=
+2023-11-09T16:13:17.4023390Z +++ _CE_CONDA=
+2023-11-09T16:13:17.4023910Z +++ export CONDA_PYTHON_EXE=/home/runner/miniconda3/bin/python
+2023-11-09T16:13:17.4024659Z +++ CONDA_PYTHON_EXE=/home/runner/miniconda3/bin/python
+2023-11-09T16:13:17.4025447Z +++ '[' -z '' ']'
+2023-11-09T16:13:17.4025818Z +++ export CONDA_SHLVL=0
+2023-11-09T16:13:17.4029615Z +++ CONDA_SHLVL=0
+2023-11-09T16:13:17.4030813Z +++ '[' -n '' ']'
+2023-11-09T16:13:17.4031468Z +++++ dirname /home/runner/miniconda3/bin/conda
+2023-11-09T16:13:17.4038929Z ++++ dirname /home/runner/miniconda3/bin
+2023-11-09T16:13:17.4051049Z +++ PATH=/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin
+2023-11-09T16:13:17.4052301Z +++ export PATH
+2023-11-09T16:13:17.4052809Z +++ '[' -z '' ']'
+2023-11-09T16:13:17.4053158Z +++ PS1=
+2023-11-09T16:13:17.4053471Z ++ conda activate base
+2023-11-09T16:13:17.4053874Z ++ local cmd=activate
+2023-11-09T16:13:17.4054254Z ++ case "$cmd" in
+2023-11-09T16:13:17.4054636Z ++ __conda_activate activate base
+2023-11-09T16:13:17.4055132Z ++ '[' -n '' ']'
+2023-11-09T16:13:17.4055480Z ++ local ask_conda
+2023-11-09T16:13:17.4064868Z +++ PS1=
+2023-11-09T16:13:17.4065301Z +++ __conda_exe shell.posix activate base
+2023-11-09T16:13:17.4068178Z +++ /home/runner/miniconda3/bin/conda shell.posix activate base
+2023-11-09T16:13:17.5114918Z ++ ask_conda='PS1='\''(base) '\''
+2023-11-09T16:13:17.5116558Z export PATH='\''/home/runner/miniconda3/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin'\''
+2023-11-09T16:13:17.5118130Z export CONDA_PREFIX='\''/home/runner/miniconda3'\''
+2023-11-09T16:13:17.5118854Z export CONDA_SHLVL='\''1'\''
+2023-11-09T16:13:17.5119384Z export CONDA_DEFAULT_ENV='\''base'\''
+2023-11-09T16:13:17.5120045Z export CONDA_PROMPT_MODIFIER='\''(base) '\''
+2023-11-09T16:13:17.5120805Z export CONDA_EXE='\''/home/runner/miniconda3/bin/conda'\''
+2023-11-09T16:13:17.5121568Z export _CE_M='\'''\''
+2023-11-09T16:13:17.5122018Z export _CE_CONDA='\'''\''
+2023-11-09T16:13:17.5122713Z export CONDA_PYTHON_EXE='\''/home/runner/miniconda3/bin/python'\'''
+2023-11-09T16:13:17.5123456Z ++ eval 'PS1='\''(base) '\''
+2023-11-09T16:13:17.5124963Z export PATH='\''/home/runner/miniconda3/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin'\''
+2023-11-09T16:13:17.5126515Z export CONDA_PREFIX='\''/home/runner/miniconda3'\''
+2023-11-09T16:13:17.5127168Z export CONDA_SHLVL='\''1'\''
+2023-11-09T16:13:17.5127689Z export CONDA_DEFAULT_ENV='\''base'\''
+2023-11-09T16:13:17.5128731Z export CONDA_PROMPT_MODIFIER='\''(base) '\''
+2023-11-09T16:13:17.5129512Z export CONDA_EXE='\''/home/runner/miniconda3/bin/conda'\''
+2023-11-09T16:13:17.5130176Z export _CE_M='\'''\''
+2023-11-09T16:13:17.5130621Z export _CE_CONDA='\'''\''
+2023-11-09T16:13:17.5131407Z export CONDA_PYTHON_EXE='\''/home/runner/miniconda3/bin/python'\'''
+2023-11-09T16:13:17.5132129Z +++ PS1='(base) '
+2023-11-09T16:13:17.5133382Z +++ export PATH=/home/runner/miniconda3/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin
+2023-11-09T16:13:17.5135555Z +++ PATH=/home/runner/miniconda3/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin
+2023-11-09T16:13:17.5136918Z +++ export CONDA_PREFIX=/home/runner/miniconda3
+2023-11-09T16:13:17.5137686Z +++ CONDA_PREFIX=/home/runner/miniconda3
+2023-11-09T16:13:17.5138200Z +++ export CONDA_SHLVL=1
+2023-11-09T16:13:17.5138656Z +++ CONDA_SHLVL=1
+2023-11-09T16:13:17.5139048Z +++ export CONDA_DEFAULT_ENV=base
+2023-11-09T16:13:17.5139522Z +++ CONDA_DEFAULT_ENV=base
+2023-11-09T16:13:17.5140063Z +++ export 'CONDA_PROMPT_MODIFIER=(base) '
+2023-11-09T16:13:17.5140649Z +++ CONDA_PROMPT_MODIFIER='(base) '
+2023-11-09T16:13:17.5141435Z +++ export CONDA_EXE=/home/runner/miniconda3/bin/conda
+2023-11-09T16:13:17.5142388Z +++ CONDA_EXE=/home/runner/miniconda3/bin/conda
+2023-11-09T16:13:17.5142940Z +++ export _CE_M=
+2023-11-09T16:13:17.5143296Z +++ _CE_M=
+2023-11-09T16:13:17.5143625Z +++ export _CE_CONDA=
+2023-11-09T16:13:17.5144002Z +++ _CE_CONDA=
+2023-11-09T16:13:17.5144514Z +++ export CONDA_PYTHON_EXE=/home/runner/miniconda3/bin/python
+2023-11-09T16:13:17.5145290Z +++ CONDA_PYTHON_EXE=/home/runner/miniconda3/bin/python
+2023-11-09T16:13:17.5145872Z ++ __conda_hashr
+2023-11-09T16:13:17.5146295Z ++ '[' -n '' ']'
+2023-11-09T16:13:17.5146689Z ++ '[' -n '' ']'
+2023-11-09T16:13:17.5147049Z ++ hash -r
+2023-11-09T16:13:17.5147440Z ++ export CONDA_HOME=/home/runner/miniconda3
+2023-11-09T16:13:17.5148347Z ++ CONDA_HOME=/home/runner/miniconda3
+2023-11-09T16:13:17.5148880Z ++ export CUDA_HOME=/usr/local/cuda
+2023-11-09T16:13:17.5149370Z ++ CUDA_HOME=/usr/local/cuda
+2023-11-09T16:13:17.5150834Z ++ export PATH=/usr/local/cuda/bin:/home/runner/miniconda3/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin
+2023-11-09T16:13:17.5153381Z ++ PATH=/usr/local/cuda/bin:/home/runner/miniconda3/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin
+2023-11-09T16:13:17.5154892Z ++ export LD_LIBRARY_PATH=/usr/local/cuda/lib64
+2023-11-09T16:13:17.5155462Z ++ LD_LIBRARY_PATH=/usr/local/cuda/lib64
+2023-11-09T16:13:17.5156035Z ++ export LIBRARY_PATH=/usr/local/cuda/lib64
+2023-11-09T16:13:17.5156600Z ++ LIBRARY_PATH=/usr/local/cuda/lib64
+2023-11-09T16:13:17.5157210Z ++ '[' -z torchbench-v3-nightly ']'
+2023-11-09T16:13:17.5157799Z ++ conda activate torchbench-v3-nightly
+2023-11-09T16:13:17.5158364Z ++ local cmd=activate
+2023-11-09T16:13:17.5158746Z ++ case "$cmd" in
+2023-11-09T16:13:17.5159267Z ++ __conda_activate activate torchbench-v3-nightly
+2023-11-09T16:13:17.5159864Z ++ '[' -n '' ']'
+2023-11-09T16:13:17.5160205Z ++ local ask_conda
+2023-11-09T16:13:17.5160608Z +++ PS1='(base) '
+2023-11-09T16:13:17.5161470Z +++ __conda_exe shell.posix activate torchbench-v3-nightly
+2023-11-09T16:13:17.5162507Z +++ /home/runner/miniconda3/bin/conda shell.posix activate torchbench-v3-nightly
+2023-11-09T16:13:17.6187345Z ++ ask_conda='PS1='\''(torchbench-v3-nightly) '\''
+2023-11-09T16:13:17.6189584Z export PATH='\''/usr/local/cuda/bin:/home/runner/miniconda3/envs/torchbench-v3-nightly/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin'\''
+2023-11-09T16:13:17.6191872Z export CONDA_PREFIX='\''/home/runner/miniconda3/envs/torchbench-v3-nightly'\''
+2023-11-09T16:13:17.6192747Z export CONDA_SHLVL='\''2'\''
+2023-11-09T16:13:17.6193765Z export CONDA_DEFAULT_ENV='\''torchbench-v3-nightly'\''
+2023-11-09T16:13:17.6194641Z export CONDA_PROMPT_MODIFIER='\''(torchbench-v3-nightly) '\''
+2023-11-09T16:13:17.6195477Z export CONDA_PREFIX_1='\''/home/runner/miniconda3'\''
+2023-11-09T16:13:17.6196269Z export CONDA_EXE='\''/home/runner/miniconda3/bin/conda'\''
+2023-11-09T16:13:17.6196925Z export _CE_M='\'''\''
+2023-11-09T16:13:17.6197365Z export _CE_CONDA='\'''\''
+2023-11-09T16:13:17.6198062Z export CONDA_PYTHON_EXE='\''/home/runner/miniconda3/bin/python'\''
+2023-11-09T16:13:17.6199346Z . "/home/runner/miniconda3/envs/torchbench-v3-nightly/etc/conda/activate.d/libglib_activate.sh"'
+2023-11-09T16:13:17.6200416Z ++ eval 'PS1='\''(torchbench-v3-nightly) '\''
+2023-11-09T16:13:17.6202581Z export PATH='\''/usr/local/cuda/bin:/home/runner/miniconda3/envs/torchbench-v3-nightly/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin'\''
+2023-11-09T16:13:17.6204918Z export CONDA_PREFIX='\''/home/runner/miniconda3/envs/torchbench-v3-nightly'\''
+2023-11-09T16:13:17.6205745Z export CONDA_SHLVL='\''2'\''
+2023-11-09T16:13:17.6206404Z export CONDA_DEFAULT_ENV='\''torchbench-v3-nightly'\''
+2023-11-09T16:13:17.6207265Z export CONDA_PROMPT_MODIFIER='\''(torchbench-v3-nightly) '\''
+2023-11-09T16:13:17.6208192Z export CONDA_PREFIX_1='\''/home/runner/miniconda3'\''
+2023-11-09T16:13:17.6209039Z export CONDA_EXE='\''/home/runner/miniconda3/bin/conda'\''
+2023-11-09T16:13:17.6209702Z export _CE_M='\'''\''
+2023-11-09T16:13:17.6210140Z export _CE_CONDA='\'''\''
+2023-11-09T16:13:17.6210860Z export CONDA_PYTHON_EXE='\''/home/runner/miniconda3/bin/python'\''
+2023-11-09T16:13:17.6212172Z . "/home/runner/miniconda3/envs/torchbench-v3-nightly/etc/conda/activate.d/libglib_activate.sh"'
+2023-11-09T16:13:17.6213186Z +++ PS1='(torchbench-v3-nightly) '
+2023-11-09T16:13:17.6215160Z +++ export PATH=/usr/local/cuda/bin:/home/runner/miniconda3/envs/torchbench-v3-nightly/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin
+2023-11-09T16:13:17.6218309Z +++ PATH=/usr/local/cuda/bin:/home/runner/miniconda3/envs/torchbench-v3-nightly/bin:/home/runner/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/runner/.local/bin
+2023-11-09T16:13:17.6220355Z +++ export CONDA_PREFIX=/home/runner/miniconda3/envs/torchbench-v3-nightly
+2023-11-09T16:13:17.6221444Z +++ CONDA_PREFIX=/home/runner/miniconda3/envs/torchbench-v3-nightly
+2023-11-09T16:13:17.6222135Z +++ export CONDA_SHLVL=2
+2023-11-09T16:13:17.6222533Z +++ CONDA_SHLVL=2
+2023-11-09T16:13:17.6223045Z +++ export CONDA_DEFAULT_ENV=torchbench-v3-nightly
+2023-11-09T16:13:17.6223734Z +++ CONDA_DEFAULT_ENV=torchbench-v3-nightly
+2023-11-09T16:13:17.6224488Z +++ export 'CONDA_PROMPT_MODIFIER=(torchbench-v3-nightly) '
+2023-11-09T16:13:17.6225303Z +++ CONDA_PROMPT_MODIFIER='(torchbench-v3-nightly) '
+2023-11-09T16:13:17.6225965Z +++ export CONDA_PREFIX_1=/home/runner/miniconda3
+2023-11-09T16:13:17.6226567Z +++ CONDA_PREFIX_1=/home/runner/miniconda3
+2023-11-09T16:13:17.6227193Z +++ export CONDA_EXE=/home/runner/miniconda3/bin/conda
+2023-11-09T16:13:17.6227843Z +++ CONDA_EXE=/home/runner/miniconda3/bin/conda
+2023-11-09T16:13:17.6228375Z +++ export _CE_M=
+2023-11-09T16:13:17.6229141Z +++ _CE_M=
+2023-11-09T16:13:17.6229814Z +++ export _CE_CONDA=
+2023-11-09T16:13:17.6230191Z +++ _CE_CONDA=
+2023-11-09T16:13:17.6230711Z +++ export CONDA_PYTHON_EXE=/home/runner/miniconda3/bin/python
+2023-11-09T16:13:17.6231641Z +++ CONDA_PYTHON_EXE=/home/runner/miniconda3/bin/python
+2023-11-09T16:13:17.6233299Z +++ . /home/runner/miniconda3/envs/torchbench-v3-nightly/etc/conda/activate.d/libglib_activate.sh
+2023-11-09T16:13:17.6234406Z ++++ export GSETTINGS_SCHEMA_DIR_CONDA_BACKUP=
+2023-11-09T16:13:17.6235090Z ++++ GSETTINGS_SCHEMA_DIR_CONDA_BACKUP=
+2023-11-09T16:13:17.6236378Z ++++ export GSETTINGS_SCHEMA_DIR=/home/runner/miniconda3/envs/torchbench-v3-nightly/share/glib-2.0/schemas
+2023-11-09T16:13:17.6238224Z ++++ GSETTINGS_SCHEMA_DIR=/home/runner/miniconda3/envs/torchbench-v3-nightly/share/glib-2.0/schemas
+2023-11-09T16:13:17.6239310Z ++ __conda_hashr
+2023-11-09T16:13:17.6239828Z ++ '[' -n '' ']'
+2023-11-09T16:13:17.6240259Z ++ '[' -n '' ']'
+2023-11-09T16:13:17.6240844Z ++ hash -r
+2023-11-09T16:13:17.6241358Z + pushd benchmark
+2023-11-09T16:13:17.6241820Z + python install.py
+2023-11-09T16:13:17.6242635Z /runner/_work/benchmark/benchmark/benchmark /runner/_work/benchmark/benchmark
+2023-11-09T16:13:20.5291062Z checking packages torch, torchvision, torchaudio are installed...OK
+2023-11-09T16:13:29.9133011Z checking out input files from Amazon S3 ...Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/Background_Matting_inputs.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/Background_Matting_inputs.tar.gz
+2023-11-09T16:13:29.9137013Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/coco128.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/coco128.tar.gz
+2023-11-09T16:13:29.9139688Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/multi30k.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/multi30k.tar.gz
+2023-11-09T16:13:29.9142625Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/tacotron2-minimal.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/tacotron2-minimal.tar.gz
+2023-11-09T16:13:29.9145519Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/coco2017-minimal.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/coco2017-minimal.tar.gz
+2023-11-09T16:13:29.9148471Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/pytorch_stargan_inputs.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/pytorch_stargan_inputs.tar.gz
+2023-11-09T16:13:29.9151570Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/LearningToPaint_inputs.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/LearningToPaint_inputs.tar.gz
+2023-11-09T16:13:29.9154835Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/pytorch_CycleGAN_and_pix2pix_inputs.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/pytorch_CycleGAN_and_pix2pix_inputs.tar.gz
+2023-11-09T16:13:29.9157942Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/Super_SloMo_inputs.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/Super_SloMo_inputs.tar.gz
+2023-11-09T16:13:29.9160984Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/speech_transformer_inputs.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/speech_transformer_inputs.tar.gz
+2023-11-09T16:13:29.9163961Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/data/Reddit_minimal.tar.gz to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/data/Reddit_minimal.tar.gz
+2023-11-09T16:13:29.9166600Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/models/drq/obs.pkl to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/drq/obs.pkl
+2023-11-09T16:13:29.9169328Z Checking out https://ossci-datasets.s3.amazonaws.com/torchbench/models/maml_omniglot/batch.pt to /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/maml_omniglot/batch.pt
+2023-11-09T16:13:29.9170865Z OK
+2023-11-09T16:13:30.4069784Z decompressing input tarball: tacotron2-minimal.tar.gz...OK
+2023-11-09T16:13:30.4384364Z decompressing input tarball: multi30k.tar.gz...OK
+2023-11-09T16:13:30.5472287Z decompressing input tarball: Background_Matting_inputs.tar.gz...OK
+2023-11-09T16:13:30.5589017Z decompressing input tarball: speech_transformer_inputs.tar.gz...OK
+2023-11-09T16:13:30.6414131Z decompressing input tarball: coco2017-minimal.tar.gz...OK
+2023-11-09T16:13:30.6448887Z decompressing input tarball: pytorch_stargan_inputs.tar.gz...OK
+2023-11-09T16:13:30.7875937Z decompressing input tarball: coco128.tar.gz...OK
+2023-11-09T16:13:31.0364084Z decompressing input tarball: Reddit_minimal.tar.gz...OK
+2023-11-09T16:13:31.3262685Z decompressing input tarball: Super_SloMo_inputs.tar.gz...OK
+2023-11-09T16:13:31.3892984Z decompressing input tarball: pytorch_CycleGAN_and_pix2pix_inputs.tar.gz...OK
+2023-11-09T16:14:10.2222835Z decompressing input tarball: LearningToPaint_inputs.tar.gz...OK
+2023-11-09T16:14:10.7556389Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/BERT_pytorch...OK
+2023-11-09T16:14:14.1960561Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/Background_Matting...OK
+2023-11-09T16:14:45.2082840Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/DALLE2_pytorch...OK
+2023-11-09T16:14:48.4254891Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/LearningToPaint...OK
+2023-11-09T16:14:51.5710223Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/Super_SloMo...OK
+2023-11-09T16:14:51.5867500Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/alexnet...OK
+2023-11-09T16:14:54.7310676Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/dcgan...OK
+2023-11-09T16:14:58.1553703Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/demucs...OK
+2023-11-09T16:14:58.1794509Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/densenet121...OK
+2023-11-09T16:15:08.4280446Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_fasterrcnn_r_101_c4...OK
+2023-11-09T16:15:21.1205071Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_fasterrcnn_r_101_dc5...OK
+2023-11-09T16:15:31.2996748Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_fasterrcnn_r_101_fpn...OK
+2023-11-09T16:15:41.1305501Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_fasterrcnn_r_50_c4...OK
+2023-11-09T16:15:53.1643243Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_fasterrcnn_r_50_dc5...OK
+2023-11-09T16:16:03.5928397Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_fasterrcnn_r_50_fpn...OK
+2023-11-09T16:16:12.6271967Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_fcos_r_50_fpn...OK
+2023-11-09T16:16:23.0246631Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_maskrcnn...OK
+2023-11-09T16:16:33.6189773Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_maskrcnn_r_101_c4...OK
+2023-11-09T16:16:43.6552916Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_maskrcnn_r_101_fpn...OK
+2023-11-09T16:16:53.5953321Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_maskrcnn_r_50_c4...OK
+2023-11-09T16:17:03.4228641Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/detectron2_maskrcnn_r_50_fpn...OK
+2023-11-09T16:17:08.4082508Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/dlrm...OK
+2023-11-09T16:17:42.6193449Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/doctr_det_predictor...OK
+2023-11-09T16:18:10.6490482Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/doctr_reco_predictor...OK
+2023-11-09T16:18:14.0738370Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/drq...OK
+2023-11-09T16:18:19.6142220Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/fastNLP_Bert...OK
+2023-11-09T16:18:22.7558105Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/functorch_dp_cifar10...OK
+2023-11-09T16:18:25.8986879Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/functorch_maml_omniglot...OK
+2023-11-09T16:18:31.7015343Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/gat...OK
+2023-11-09T16:18:35.0813125Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/gcn...OK
+2023-11-09T16:18:45.8894238Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_Albert...OK
+2023-11-09T16:19:00.3541613Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_Bart...OK
+2023-11-09T16:19:12.8223198Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_Bert...OK
+2023-11-09T16:19:28.0779832Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_Bert_large...OK
+2023-11-09T16:19:41.0379061Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_BigBird...OK
+2023-11-09T16:19:52.5309399Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_DistilBert...OK
+2023-11-09T16:20:05.9460749Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_GPT2...OK
+2023-11-09T16:20:31.9749010Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_GPT2_large...OK
+2023-11-09T16:20:45.4136325Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_Longformer...OK
+2023-11-09T16:20:55.8953005Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_Reformer...OK
+2023-11-09T16:21:07.4909217Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_T5...OK
+2023-11-09T16:21:21.6259745Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_T5_base...OK
+2023-11-09T16:21:43.8615288Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/hf_T5_large...OK
+2023-11-09T16:21:47.0428657Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/lennard_jones...OK
+2023-11-09T16:21:50.2194902Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/llama...OK
+2023-11-09T16:21:50.2349497Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/maml...OK
+2023-11-09T16:21:53.5264147Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/maml_omniglot...OK
+2023-11-09T16:21:53.5421838Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/mnasnet1_0...OK
+2023-11-09T16:21:53.5574610Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/mobilenet_v2...OK
+2023-11-09T16:21:53.5730513Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/mobilenet_v2_quantized_qat...OK
+2023-11-09T16:21:53.5878462Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/mobilenet_v3_large...OK
+2023-11-09T16:21:53.6024471Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/moco...OK
+2023-11-09T16:21:56.8044541Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/nvidia_deeprecommender...OK
+2023-11-09T16:22:01.5060135Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/opacus_cifar10...OK
+2023-11-09T16:22:01.5219203Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/phlippe_densenet...OK
+2023-11-09T16:22:01.5371040Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/phlippe_resnet...OK
+2023-11-09T16:22:01.5526459Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/pyhpc_equation_of_state...OK
+2023-11-09T16:22:01.5674920Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/pyhpc_isoneutral_mixing...OK
+2023-11-09T16:22:01.5824075Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/pyhpc_turbulent_kinetic_energy...OK
+2023-11-09T16:22:04.8847805Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/pytorch_CycleGAN_and_pix2pix...OK
+2023-11-09T16:22:08.0659496Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/pytorch_stargan...OK
+2023-11-09T16:22:11.6176753Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/pytorch_unet...OK
+2023-11-09T16:22:11.6330930Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/resnet152...OK
+2023-11-09T16:22:11.6479135Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/resnet18...OK
+2023-11-09T16:22:11.6634334Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/resnet50...OK
+2023-11-09T16:22:11.6785594Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/resnet50_quantized_qat...OK
+2023-11-09T16:22:11.6932096Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/resnext50_32x4d...OK
+2023-11-09T16:22:15.0831805Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/sage...OK
+2023-11-09T16:22:15.0989423Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/shufflenet_v2_x1_0...OK
+2023-11-09T16:22:18.3207851Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/soft_actor_critic...OK
+2023-11-09T16:22:21.5090074Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/speech_transformer...OK
+2023-11-09T16:22:21.5245917Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/squeezenet1_1...OK
+2023-11-09T16:22:25.0109334Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/tacotron2...OK
+2023-11-09T16:22:34.1680427Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_efficientdet...OK
+2023-11-09T16:22:34.1837648Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_efficientnet...OK
+2023-11-09T16:22:34.1989123Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_nfnet...OK
+2023-11-09T16:22:34.2136803Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_regnet...OK
+2023-11-09T16:22:34.2283278Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_resnest...OK
+2023-11-09T16:22:34.2430073Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_vision_transformer...OK
+2023-11-09T16:22:34.2576164Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_vision_transformer_large...OK
+2023-11-09T16:22:34.2722539Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/timm_vovnet...OK
+2023-11-09T16:23:03.2199738Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/tts_angular...OK
+2023-11-09T16:23:03.2357201Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/vgg16...OK
+2023-11-09T16:23:06.4367405Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/vision_maskrcnn...OK
+2023-11-09T16:23:09.9916103Z running setup for /runner/_work/benchmark/benchmark/benchmark/torchbenchmark/models/yolov3...OK
+2023-11-09T16:23:10.4467617Z ##[group]Run . "${SETUP_SCRIPT}"
+2023-11-09T16:23:10.4468145Z [36;1m. "${SETUP_SCRIPT}"[0m
+2023-11-09T16:23:10.4468665Z [36;1m# remove old results[0m
+2023-11-09T16:23:10.4469344Z [36;1mif [ -d benchmark-output ]; then rm -Rf benchmark-output; fi[0m
+2023-11-09T16:23:10.4470058Z [36;1mpushd benchmark[0m
+2023-11-09T16:23:10.4470670Z [36;1mif [ -d .userbenchmark ]; then rm -Rf .userbenchmark; fi[0m
+2023-11-09T16:23:10.4471715Z [36;1mpython run_benchmark.py torch-nightly -c v3-cuda-tests.yaml[0m
+2023-11-09T16:23:10.4472598Z [36;1mcp -r ./.userbenchmark/torch-nightly ../benchmark-output[0m
+2023-11-09T16:23:10.4486669Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:23:10.4487113Z env:
+2023-11-09T16:23:10.4487439Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:23:10.4487913Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:23:10.4488406Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:23:10.4488965Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:23:10.4490414Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:23:10.4491213Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:23:10.4491849Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:23:10.4492256Z   IS_GHA: 1
+2023-11-09T16:23:10.4492626Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:23:10.4493120Z ##[endgroup]
+2023-11-09T16:23:10.6784339Z /runner/_work/benchmark/benchmark/benchmark /runner/_work/benchmark/benchmark
+2023-11-09T16:23:23.4767284Z Running TorchBenchModelConfig(name='BERT_pytorch', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:23:30.3653871Z Running TorchBenchModelConfig(name='BERT_pytorch', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:24:17.9868864Z Running TorchBenchModelConfig(name='Background_Matting', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:24:47.5139180Z Running TorchBenchModelConfig(name='DALLE2_pytorch', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:25:06.8355374Z Running TorchBenchModelConfig(name='DALLE2_pytorch', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:27:24.0629096Z Running TorchBenchModelConfig(name='LearningToPaint', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:27:36.3294552Z Running TorchBenchModelConfig(name='Super_SloMo', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:27:43.5744248Z Running TorchBenchModelConfig(name='Super_SloMo', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:27:50.2924263Z Running TorchBenchModelConfig(name='alexnet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:27:57.1965888Z Running TorchBenchModelConfig(name='alexnet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:28:02.4222215Z Running TorchBenchModelConfig(name='dcgan', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:28:06.7539940Z Running TorchBenchModelConfig(name='dcgan', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:28:15.2202535Z Running TorchBenchModelConfig(name='demucs', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:28:35.8365265Z Running TorchBenchModelConfig(name='densenet121', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:28:47.5613894Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_101_c4', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:29:00.2518662Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_101_dc5', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:29:14.1780097Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_101_dc5', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:29:23.8333306Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_101_fpn', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:29:35.5201833Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_50_dc5', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:29:45.0066241Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_50_dc5', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:29:53.5707914Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_50_fpn', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:30:01.8010072Z Running TorchBenchModelConfig(name='detectron2_fasterrcnn_r_50_fpn', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:35:42.1826043Z Running TorchBenchModelConfig(name='detectron2_maskrcnn', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:36:53.9081251Z Running TorchBenchModelConfig(name='detectron2_maskrcnn', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:37:04.8353944Z Running TorchBenchModelConfig(name='detectron2_maskrcnn_r_101_c4', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:37:14.2654044Z Running TorchBenchModelConfig(name='detectron2_maskrcnn_r_101_c4', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:37:24.6407637Z Running TorchBenchModelConfig(name='detectron2_maskrcnn_r_101_fpn', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:37:33.8085355Z Running TorchBenchModelConfig(name='detectron2_maskrcnn_r_101_fpn', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:37:43.7874763Z Running TorchBenchModelConfig(name='detectron2_maskrcnn_r_50_c4', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:37:52.3553191Z Running TorchBenchModelConfig(name='detectron2_maskrcnn_r_50_fpn', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:38:08.4232050Z Running TorchBenchModelConfig(name='dlrm', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:38:22.0890529Z Running TorchBenchModelConfig(name='dlrm', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:38:33.8952308Z Running TorchBenchModelConfig(name='doctr_det_predictor', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:38:42.4302941Z Running TorchBenchModelConfig(name='doctr_reco_predictor', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:38:54.8641896Z Running TorchBenchModelConfig(name='drq', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:39:19.8013157Z Running TorchBenchModelConfig(name='fastNLP_Bert', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:39:37.0483868Z Running TorchBenchModelConfig(name='fastNLP_Bert', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:39:41.1152974Z Running TorchBenchModelConfig(name='functorch_dp_cifar10', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:39:51.5490429Z Running TorchBenchModelConfig(name='functorch_maml_omniglot', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:40:04.7244221Z Running TorchBenchModelConfig(name='hf_Albert', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:40:12.9012247Z Running TorchBenchModelConfig(name='hf_Albert', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:40:28.3675724Z Running TorchBenchModelConfig(name='hf_Bart', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:40:40.2730638Z Running TorchBenchModelConfig(name='hf_Bart', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:40:52.7374484Z Running TorchBenchModelConfig(name='hf_Bert', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:41:02.5445411Z Running TorchBenchModelConfig(name='hf_Bert', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:41:22.9862652Z Running TorchBenchModelConfig(name='hf_Bert_large', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:41:35.9320607Z Running TorchBenchModelConfig(name='hf_Bert_large', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:41:53.4078862Z Running TorchBenchModelConfig(name='hf_BigBird', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:42:06.5915318Z Running TorchBenchModelConfig(name='hf_BigBird', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:42:18.4657329Z Running TorchBenchModelConfig(name='hf_DistilBert', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:42:27.2444105Z Running TorchBenchModelConfig(name='hf_DistilBert', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:42:41.4027076Z Running TorchBenchModelConfig(name='hf_GPT2', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:42:54.1695256Z Running TorchBenchModelConfig(name='hf_GPT2', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:43:39.0735832Z Running TorchBenchModelConfig(name='hf_GPT2_large', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:44:03.7839134Z Running TorchBenchModelConfig(name='hf_GPT2_large', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:44:20.2078905Z Running TorchBenchModelConfig(name='hf_Longformer', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:44:34.4382321Z Running TorchBenchModelConfig(name='hf_Longformer', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:44:48.9543236Z Running TorchBenchModelConfig(name='hf_Reformer', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:44:56.9243160Z Running TorchBenchModelConfig(name='hf_Reformer', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:45:16.2639858Z Running TorchBenchModelConfig(name='hf_T5', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:45:27.2790430Z Running TorchBenchModelConfig(name='hf_T5', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:45:40.7582566Z Running TorchBenchModelConfig(name='hf_T5_base', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:46:13.0664649Z Running TorchBenchModelConfig(name='hf_T5_large', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:46:34.7565805Z Running TorchBenchModelConfig(name='hf_T5_large', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:46:38.4027981Z Running TorchBenchModelConfig(name='lennard_jones', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:46:40.7746860Z Running TorchBenchModelConfig(name='llama', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:47:02.0377383Z Running TorchBenchModelConfig(name='maml', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:47:43.9105211Z Running TorchBenchModelConfig(name='maml_omniglot', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:47:46.0144007Z Running TorchBenchModelConfig(name='maml_omniglot', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:47:51.4062392Z Running TorchBenchModelConfig(name='mnasnet1_0', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:47:56.7814748Z Running TorchBenchModelConfig(name='mnasnet1_0', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:03.6548210Z Running TorchBenchModelConfig(name='mobilenet_v2', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:09.0445026Z Running TorchBenchModelConfig(name='mobilenet_v2', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:18.4094983Z Running TorchBenchModelConfig(name='mobilenet_v2_quantized_qat', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:24.3143931Z Running TorchBenchModelConfig(name='mobilenet_v3_large', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:29.6382294Z Running TorchBenchModelConfig(name='mobilenet_v3_large', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:39.8238954Z Running TorchBenchModelConfig(name='moco', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:48.8955481Z Running TorchBenchModelConfig(name='moco', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:48:56.4321050Z Running TorchBenchModelConfig(name='nvidia_deeprecommender', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:02.8406423Z Running TorchBenchModelConfig(name='nvidia_deeprecommender', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:08.9204012Z Running TorchBenchModelConfig(name='opacus_cifar10', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:13.5197650Z Running TorchBenchModelConfig(name='opacus_cifar10', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:17.9403691Z Running TorchBenchModelConfig(name='phlippe_densenet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:21.7196607Z Running TorchBenchModelConfig(name='phlippe_densenet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:25.6567241Z Running TorchBenchModelConfig(name='phlippe_resnet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:29.1484955Z Running TorchBenchModelConfig(name='phlippe_resnet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:31.2889084Z Running TorchBenchModelConfig(name='pyhpc_equation_of_state', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:33.8937457Z Running TorchBenchModelConfig(name='pyhpc_isoneutral_mixing', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:36.7563873Z Running TorchBenchModelConfig(name='pyhpc_turbulent_kinetic_energy', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:45.8969762Z Running TorchBenchModelConfig(name='pytorch_CycleGAN_and_pix2pix', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:50.0917409Z Running TorchBenchModelConfig(name='pytorch_CycleGAN_and_pix2pix', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:49:56.8044279Z Running TorchBenchModelConfig(name='pytorch_stargan', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:01.4169925Z Running TorchBenchModelConfig(name='pytorch_stargan', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:06.4765615Z Running TorchBenchModelConfig(name='pytorch_unet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:10.1192007Z Running TorchBenchModelConfig(name='pytorch_unet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:20.6290772Z Running TorchBenchModelConfig(name='resnet152', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:26.8934433Z Running TorchBenchModelConfig(name='resnet152', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:32.0111381Z Running TorchBenchModelConfig(name='resnet18', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:36.9960079Z Running TorchBenchModelConfig(name='resnet18', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:44.5635454Z Running TorchBenchModelConfig(name='resnet50', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:49.8835325Z Running TorchBenchModelConfig(name='resnet50', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:50:57.9855788Z Running TorchBenchModelConfig(name='resnet50_quantized_qat', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:51:04.1236247Z Running TorchBenchModelConfig(name='resnext50_32x4d', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:51:09.6156050Z Running TorchBenchModelConfig(name='shufflenet_v2_x1_0', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:51:14.1304929Z Running TorchBenchModelConfig(name='shufflenet_v2_x1_0', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:51:18.0422280Z Running TorchBenchModelConfig(name='soft_actor_critic', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:51:25.4781990Z Running TorchBenchModelConfig(name='speech_transformer', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:54:02.4150003Z Running TorchBenchModelConfig(name='speech_transformer', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:54:10.8462428Z Running TorchBenchModelConfig(name='squeezenet1_1', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:54:15.7878820Z Running TorchBenchModelConfig(name='squeezenet1_1', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:55:28.2530737Z Running TorchBenchModelConfig(name='tacotron2', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:56:06.7993450Z Running TorchBenchModelConfig(name='tacotron2', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:56:21.7975653Z Running TorchBenchModelConfig(name='timm_efficientdet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:56:28.1537715Z Running TorchBenchModelConfig(name='timm_efficientnet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:56:34.2043000Z Running TorchBenchModelConfig(name='timm_efficientnet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:56:49.8651964Z Running TorchBenchModelConfig(name='timm_nfnet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:56:57.0762030Z Running TorchBenchModelConfig(name='timm_nfnet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:57:08.4140527Z Running TorchBenchModelConfig(name='timm_regnet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:57:14.6829326Z Running TorchBenchModelConfig(name='timm_regnet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:57:20.9637178Z Running TorchBenchModelConfig(name='timm_resnest', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:57:27.2671492Z Running TorchBenchModelConfig(name='timm_resnest', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:57:33.7652077Z Running TorchBenchModelConfig(name='timm_vision_transformer', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:57:38.8672482Z Running TorchBenchModelConfig(name='timm_vision_transformer', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:02.2345330Z Running TorchBenchModelConfig(name='timm_vision_transformer_large', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:09.3849579Z Running TorchBenchModelConfig(name='timm_vovnet', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:15.1573898Z Running TorchBenchModelConfig(name='timm_vovnet', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:19.1261000Z Running TorchBenchModelConfig(name='tts_angular', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:22.9112282Z Running TorchBenchModelConfig(name='tts_angular', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:33.3165250Z Running TorchBenchModelConfig(name='vgg16', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:38.8980702Z Running TorchBenchModelConfig(name='vgg16', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:52.6719539Z Running TorchBenchModelConfig(name='vision_maskrcnn', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:58:59.6940533Z Running TorchBenchModelConfig(name='vision_maskrcnn', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:59:13.8897950Z Running TorchBenchModelConfig(name='yolov3', device='cuda', test='train', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:59:19.8008869Z Running TorchBenchModelConfig(name='yolov3', device='cuda', test='eval', batch_size=None, jit=False, extra_args=[], extra_env=None) ... [Done]
+2023-11-09T16:59:20.4458539Z ##[group]Run . "${SETUP_SCRIPT}"
+2023-11-09T16:59:20.4459274Z [36;1m. "${SETUP_SCRIPT}"[0m
+2023-11-09T16:59:20.4459725Z [36;1mpushd benchmark[0m
+2023-11-09T16:59:20.4460527Z [36;1mRESULTS=($(find ${PWD}/../benchmark-output -name "metrics-*.json" -maxdepth 2 | sort -r))[0m
+2023-11-09T16:59:20.4462038Z [36;1m# TODO: the following assumes only one metrics-*.json is found. It will keep[0m
+2023-11-09T16:59:20.4462982Z [36;1m# overwriting gh-issue.md if multiple are found.[0m
+2023-11-09T16:59:20.4463623Z [36;1mfor r in ${RESULTS[@]}; do[0m
+2023-11-09T16:59:20.4464542Z [36;1m  python regression_detector.py --platform "${PLATFORM_NAME}" --treatment "${r}" --owner @xuzhao9 \[0m
+2023-11-09T16:59:20.4465641Z [36;1m  --gh-issue-path gh-issue.md --errors-path errors.txt[0m
+2023-11-09T16:59:20.4466254Z [36;1mdone[0m
+2023-11-09T16:59:20.4466638Z [36;1mrm -r ../benchmark-output || true[0m
+2023-11-09T16:59:20.4467382Z [36;1mcp -r ./.userbenchmark/torch-nightly ../benchmark-output[0m
+2023-11-09T16:59:20.4481499Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:59:20.4481915Z env:
+2023-11-09T16:59:20.4482221Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:59:20.4482672Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:59:20.4483155Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:59:20.4483634Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:59:20.4484837Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:59:20.4485511Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:59:20.4486116Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:59:20.4486537Z   IS_GHA: 1
+2023-11-09T16:59:20.4486905Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:59:20.4487392Z ##[endgroup]
+2023-11-09T16:59:20.7091385Z /runner/_work/benchmark/benchmark/benchmark /runner/_work/benchmark/benchmark
+2023-11-09T16:59:22.3016418Z Found metrics json files on S3: ['torchbench-userbenchmark/torch-nightly/gcp_a100/2023-11-06/metrics-20231106162217.json', 'torchbench-userbenchmark/torch-nightly/gcp_a100/2023-11-05/metrics-20231105162134.json', 'torchbench-userbenchmark/torch-nightly/gcp_a100/2023-11-04/metrics-20231104162329.json', 'torchbench-userbenchmark/torch-nightly/gcp_a100/2023-11-03/metrics-20231103162404.json', 'torchbench-userbenchmark/torch-nightly/gcp_a100/2023-11-02/metrics-20231102161927.json']
+2023-11-09T16:59:22.3021065Z [TorchBench Regression Detector] Detecting regression of torch-nightly on platform gcp_a100, start date: 2023-11-06 16:22:17, end date: 2023-11-09 00:00:00.
+2023-11-09T16:59:22.3022487Z name: torch-nightly
+2023-11-09T16:59:22.3022857Z control_env:
+2023-11-09T16:59:22.3023371Z   pytorch_git_version: a04dd794ad694baeb257c12329c3166c6a44ae50
+2023-11-09T16:59:22.3024153Z   git_commit_hash: a04dd794ad694baeb257c12329c3166c6a44ae50
+2023-11-09T16:59:22.3024754Z treatment_env:
+2023-11-09T16:59:22.3025277Z   pytorch_git_version: 2c3ba6926e38dba05bda34f0af9c092a40cff5b7
+2023-11-09T16:59:22.3026050Z   git_commit_hash: 2c3ba6926e38dba05bda34f0af9c092a40cff5b7
+2023-11-09T16:59:22.3026642Z details:
+2023-11-09T16:59:22.3027161Z   test_train[detectron2_maskrcnn-cuda-eager]_latency:
+2023-11-09T16:59:22.3027745Z     control: 13021.294942
+2023-11-09T16:59:22.3028152Z     treatment: 11589.945578
+2023-11-09T16:59:22.3028686Z     delta: -0.10992373418892486
+2023-11-09T16:59:22.3029131Z control_only_metrics: {}
+2023-11-09T16:59:22.3029557Z treatment_only_metrics: {}
+2023-11-09T16:59:22.3029976Z bisection: pytorch
+2023-11-09T16:59:22.3030336Z bisection_mode: bisect
+2023-11-09T16:59:22.3030751Z bisection_config_file_path: null
+2023-11-09T16:59:22.3031083Z 
+2023-11-09T16:59:22.3032053Z Wrote above yaml to /runner/_work/benchmark/benchmark/benchmark/.userbenchmark/torch-nightly/regression-20231109165922.yaml.
+2023-11-09T16:59:22.3033018Z 
+2023-11-09T16:59:22.3033395Z TorchBench CI has detected a performance signal or runtime regression.
+2023-11-09T16:59:22.3033981Z 
+2023-11-09T16:59:22.3034283Z Base PyTorch commit: a04dd794ad694baeb257c12329c3166c6a44ae50
+2023-11-09T16:59:22.3034796Z 
+2023-11-09T16:59:22.3035487Z Affected PyTorch commit: 2c3ba6926e38dba05bda34f0af9c092a40cff5b7
+2023-11-09T16:59:22.3036045Z 
+2023-11-09T16:59:22.3036178Z Affected Tests:
+2023-11-09T16:59:22.3036830Z - test_train[detectron2_maskrcnn-cuda-eager]_latency: -10.99237%
+2023-11-09T16:59:22.3037345Z 
+2023-11-09T16:59:22.3037351Z 
+2023-11-09T16:59:22.3037777Z Tests that were no longer run on affected commit:
+2023-11-09T16:59:22.3038204Z 
+2023-11-09T16:59:22.3038209Z 
+2023-11-09T16:59:22.3038446Z Tests that were newly added on affected commit:
+2023-11-09T16:59:22.3038905Z 
+2023-11-09T16:59:22.3038910Z 
+2023-11-09T16:59:22.3039074Z Runtime regressions found?
+2023-11-09T16:59:22.3040108Z No runtime errors were found in the new benchmarks run--you are all good there!
+2023-11-09T16:59:22.3040735Z 
+2023-11-09T16:59:22.3041438Z GitHub workflow that triggered this issue: https://github.com/pytorch/benchmark/actions/runs/6814355761
+2023-11-09T16:59:22.3042229Z 
+2023-11-09T16:59:22.3042366Z cc @xuzhao9
+2023-11-09T16:59:22.3042557Z 
+2023-11-09T16:59:22.3849170Z ##[group]Run peter-evans/create-issue-from-file@v4
+2023-11-09T16:59:22.3849789Z with:
+2023-11-09T16:59:22.3850793Z   title: V3 Performance Signal Detected by TorchBench Userbenchmark "torch-nightly" on '2c3ba6926e38dba05bda34f0af9c092a40cff5b7'
+2023-11-09T16:59:22.3852142Z   content-filepath: ./benchmark/gh-issue.md
+2023-11-09T16:59:22.3852762Z   labels: torchbench-perf-report
+
+2023-11-09T16:59:22.3853433Z   token: ***
+2023-11-09T16:59:22.3853836Z   repository: pytorch/benchmark
+2023-11-09T16:59:22.3854270Z env:
+2023-11-09T16:59:22.3854589Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:59:22.3855048Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:59:22.3855540Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:59:22.3856022Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:59:22.3856963Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:59:22.3857650Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:59:22.3858275Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:59:22.3858840Z   IS_GHA: 1
+2023-11-09T16:59:22.3859210Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:59:22.3859973Z   TORCHBENCH_REGRESSION_DETECTED: '2c3ba6926e38dba05bda34f0af9c092a40cff5b7'
+2023-11-09T16:59:22.3860693Z ##[endgroup]
+2023-11-09T16:59:23.2610114Z Created issue #2030
+2023-11-09T16:59:23.2611579Z Applying labels 'torchbench-perf-report'
+2023-11-09T16:59:23.9579984Z ##[group]Run . "${SETUP_SCRIPT}"
+2023-11-09T16:59:23.9580521Z [36;1m. "${SETUP_SCRIPT}"[0m
+2023-11-09T16:59:23.9580976Z [36;1mpushd benchmark[0m
+2023-11-09T16:59:23.9581893Z [36;1mLATEST_RESULT=$(find ../benchmark-output/ -name "metrics-*.json" | sort -r | head -1)[0m
+2023-11-09T16:59:23.9582870Z [36;1mecho "Benchmark result file: ${LATEST_RESULT}"[0m
+2023-11-09T16:59:23.9583519Z [36;1m# Upload the result json to Scribe[0m
+2023-11-09T16:59:23.9584755Z [36;1mpython ./scripts/userbenchmark/upload_scribe.py --userbenchmark_json "${LATEST_RESULT}" --userbenchmark_platform "${PLATFORM_NAME}"[0m
+2023-11-09T16:59:23.9585976Z [36;1m# Upload the result json to Amazon S3[0m
+2023-11-09T16:59:23.9587132Z [36;1mpython ./scripts/userbenchmark/upload_s3.py --upload-file "${LATEST_RESULT}" --userbenchmark_platform "${PLATFORM_NAME}"[0m
+2023-11-09T16:59:23.9601460Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:59:23.9601890Z env:
+2023-11-09T16:59:23.9602297Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:59:23.9602770Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:59:23.9603270Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:59:23.9603762Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:59:23.9604826Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:59:23.9605540Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:59:23.9606171Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:59:23.9606582Z   IS_GHA: 1
+2023-11-09T16:59:23.9606947Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:59:23.9607708Z   TORCHBENCH_REGRESSION_DETECTED: '2c3ba6926e38dba05bda34f0af9c092a40cff5b7'
+2023-11-09T16:59:23.9608558Z ##[endgroup]
+2023-11-09T16:59:24.1874385Z /runner/_work/benchmark/benchmark/benchmark /runner/_work/benchmark/benchmark
+2023-11-09T16:59:24.2320444Z Benchmark result file: ../benchmark-output/metrics-20231109162312.json
+2023-11-09T16:59:24.7426497Z {"count":403,"response_codes":{"0":"OK","1":"OK","2":"OK","3":"OK","4":"OK","5":"OK","6":"OK","7":"OK","8":"OK","9":"OK","10":"OK","11":"OK","12":"OK","13":"OK","14":"OK","15":"OK","16":"OK","17":"OK","18":"OK","19":"OK","20":"OK","21":"OK","22":"OK","23":"OK","24":"OK","25":"OK","26":"OK","27":"OK","28":"OK","29":"OK","30":"OK","31":"OK","32":"OK","33":"OK","34":"OK","35":"OK","36":"OK","37":"OK","38":"OK","39":"OK","40":"OK","41":"OK","42":"OK","43":"OK","44":"OK","45":"OK","46":"OK","47":"OK","48":"OK","49":"OK","50":"OK","51":"OK","52":"OK","53":"OK","54":"OK","55":"OK","56":"OK","57":"OK","58":"OK","59":"OK","60":"OK","61":"OK","62":"OK","63":"OK","64":"OK","65":"OK","66":"OK","67":"OK","68":"OK","69":"OK","70":"OK","71":"OK","72":"OK","73":"OK","74":"OK","75":"OK","76":"OK","77":"OK","78":"OK","79":"OK","80":"OK","81":"OK","82":"OK","83":"OK","84":"OK","85":"OK","86":"OK","87":"OK","88":"OK","89":"OK","90":"OK","91":"OK","92":"OK","93":"OK","94":"OK","95":"OK","96":"OK","97":"OK","98":"OK","99":"OK","100":"OK","101":"OK","102":"OK","103":"OK","104":"OK","105":"OK","106":"OK","107":"OK","108":"OK","109":"OK","110":"OK","111":"OK","112":"OK","113":"OK","114":"OK","115":"OK","116":"OK","117":"OK","118":"OK","119":"OK","120":"OK","121":"OK","122":"OK","123":"OK","124":"OK","125":"OK","126":"OK","127":"OK","128":"OK","129":"OK","130":"OK","131":"OK","132":"OK","133":"OK","134":"OK","135":"OK","136":"OK","137":"OK","138":"OK","139":"OK","140":"OK","141":"OK","142":"OK","143":"OK","144":"OK","145":"OK","146":"OK","147":"OK","148":"OK","149":"OK","150":"OK","151":"OK","152":"OK","153":"OK","154":"OK","155":"OK","156":"OK","157":"OK","158":"OK","159":"OK","160":"OK","161":"OK","162":"OK","163":"OK","164":"OK","165":"OK","166":"OK","167":"OK","168":"OK","169":"OK","170":"OK","171":"OK","172":"OK","173":"OK","174":"OK","175":"OK","176":"OK","177":"OK","178":"OK","179":"OK","180":"OK","181":"OK","182":"OK","183":"OK","184":"OK","185":"OK","186":"OK","187":"OK","188":"OK","189":"OK","190":"OK","191":"OK","192":"OK","193":"OK","194":"OK","195":"OK","196":"OK","197":"OK","198":"OK","199":"OK","200":"OK","201":"OK","202":"OK","203":"OK","204":"OK","205":"OK","206":"OK","207":"OK","208":"OK","209":"OK","210":"OK","211":"OK","212":"OK","213":"OK","214":"OK","215":"OK","216":"OK","217":"OK","218":"OK","219":"OK","220":"OK","221":"OK","222":"OK","223":"OK","224":"OK","225":"OK","226":"OK","227":"OK","228":"OK","229":"OK","230":"OK","231":"OK","232":"OK","233":"OK","234":"OK","235":"OK","236":"OK","237":"OK","238":"OK","239":"OK","240":"OK","241":"OK","242":"OK","243":"OK","244":"OK","245":"OK","246":"OK","247":"OK","248":"OK","249":"OK","250":"OK","251":"OK","252":"OK","253":"OK","254":"OK","255":"OK","256":"OK","257":"OK","258":"OK","259":"OK","260":"OK","261":"OK","262":"OK","263":"OK","264":"OK","265":"OK","266":"OK","267":"OK","268":"OK","269":"OK","270":"OK","271":"OK","272":"OK","273":"OK","274":"OK","275":"OK","276":"OK","277":"OK","278":"OK","279":"OK","280":"OK","281":"OK","282":"OK","283":"OK","284":"OK","285":"OK","286":"OK","287":"OK","288":"OK","289":"OK","290":"OK","291":"OK","292":"OK","293":"OK","294":"OK","295":"OK","296":"OK","297":"OK","298":"OK","299":"OK","300":"OK","301":"OK","302":"OK","303":"OK","304":"OK","305":"OK","306":"OK","307":"OK","308":"OK","309":"OK","310":"OK","311":"OK","312":"OK","313":"OK","314":"OK","315":"OK","316":"OK","317":"OK","318":"OK","319":"OK","320":"OK","321":"OK","322":"OK","323":"OK","324":"OK","325":"OK","326":"OK","327":"OK","328":"OK","329":"OK","330":"OK","331":"OK","332":"OK","333":"OK","334":"OK","335":"OK","336":"OK","337":"OK","338":"OK","339":"OK","340":"OK","341":"OK","342":"OK","343":"OK","344":"OK","345":"OK","346":"OK","347":"OK","348":"OK","349":"OK","350":"OK","351":"OK","352":"OK","353":"OK","354":"OK","355":"OK","356":"OK","357":"OK","358":"OK","359":"OK","360":"OK","361":"OK","362":"OK","363":"OK","364":"OK","365":"OK","366":"OK","367":"OK","368":"OK","369":"OK","370":"OK","371":"OK","372":"OK","373":"OK","374":"OK","375":"OK","376":"OK","377":"OK","378":"OK","379":"OK","380":"OK","381":"OK","382":"OK","383":"OK","384":"OK","385":"OK","386":"OK","387":"OK","388":"OK","389":"OK","390":"OK","391":"OK","392":"OK","393":"OK","394":"OK","395":"OK","396":"OK","397":"OK","398":"OK","399":"OK","400":"OK","401":"OK","402":"OK"}}
+2023-11-09T16:59:25.4275499Z S3 client response: None
+2023-11-09T16:59:25.5006999Z ##[group]Run . "${SETUP_SCRIPT}"
+2023-11-09T16:59:25.5007516Z [36;1m. "${SETUP_SCRIPT}"[0m
+2023-11-09T16:59:25.5007961Z [36;1mpushd benchmark[0m
+2023-11-09T16:59:25.5009022Z [36;1mLATEST_REGRESSION_RESULT=$(find ../benchmark-output/ -name "regression-*.yaml" | sort -r | head -1)[0m
+2023-11-09T16:59:25.5010064Z [36;1m# Upload the regression json to Amazon S3[0m
+2023-11-09T16:59:25.5011435Z [36;1mpython ./scripts/userbenchmark/upload_s3.py --upload-file "${LATEST_REGRESSION_RESULT}" --userbenchmark_platform "${PLATFORM_NAME}"[0m
+2023-11-09T16:59:25.5025463Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:59:25.5025893Z env:
+2023-11-09T16:59:25.5026224Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:59:25.5026691Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:59:25.5027195Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:59:25.5027685Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:59:25.5028839Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:59:25.5029717Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:59:25.5030352Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:59:25.5030770Z   IS_GHA: 1
+2023-11-09T16:59:25.5031242Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:59:25.5031998Z   TORCHBENCH_REGRESSION_DETECTED: '2c3ba6926e38dba05bda34f0af9c092a40cff5b7'
+2023-11-09T16:59:25.5032736Z ##[endgroup]
+2023-11-09T16:59:25.7362545Z /runner/_work/benchmark/benchmark/benchmark /runner/_work/benchmark/benchmark
+2023-11-09T16:59:26.3244452Z S3 client response: None
+2023-11-09T16:59:26.3948366Z ##[group]Run actions/upload-artifact@v3
+2023-11-09T16:59:26.3948934Z with:
+2023-11-09T16:59:26.3949270Z   name: TorchBench V3 result
+2023-11-09T16:59:26.3949722Z   path: benchmark-output/
+2023-11-09T16:59:26.3950176Z   if-no-files-found: warn
+2023-11-09T16:59:26.3950570Z env:
+2023-11-09T16:59:26.3950904Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:59:26.3951481Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:59:26.3951972Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:59:26.3952442Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:59:26.3953450Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:59:26.3954149Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:59:26.3954774Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:59:26.3955181Z   IS_GHA: 1
+2023-11-09T16:59:26.3955549Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:59:26.3956308Z   TORCHBENCH_REGRESSION_DETECTED: '2c3ba6926e38dba05bda34f0af9c092a40cff5b7'
+2023-11-09T16:59:26.3957038Z ##[endgroup]
+2023-11-09T16:59:26.4743520Z With the provided path, there will be 2 files uploaded
+2023-11-09T16:59:26.4746146Z Starting artifact upload
+2023-11-09T16:59:26.4748104Z For more detailed logs during the artifact upload process, enable step-debugging: https://docs.github.com/actions/monitoring-and-troubleshooting-workflows/enabling-debug-logging#enabling-step-debug-logging
+2023-11-09T16:59:26.4749893Z Artifact name is valid!
+2023-11-09T16:59:26.7298683Z Container for artifact "TorchBench V3 result" successfully created. Starting upload of file(s)
+2023-11-09T16:59:26.9569688Z Total size of all the files uploaded is 4553 bytes
+2023-11-09T16:59:26.9570543Z File upload process has finished. Finalizing the artifact upload
+2023-11-09T16:59:27.1254764Z Artifact has been finalized. All files have been successfully uploaded!
+2023-11-09T16:59:27.1255401Z 
+2023-11-09T16:59:27.1255801Z The raw size of all the files that were specified for upload is 28534 bytes
+2023-11-09T16:59:27.1257349Z The size of all the files that were uploaded is 4553 bytes. This takes into account any gzip compression used to reduce the upload size, time and storage
+2023-11-09T16:59:27.1258544Z 
+2023-11-09T16:59:27.1260048Z Note: The size of downloaded zips can differ significantly from the reported size. For more information see: https://github.com/actions/upload-artifact#zipped-artifact-downloads 
+2023-11-09T16:59:27.1261899Z 
+2023-11-09T16:59:27.1262244Z Artifact TorchBench V3 result has been successfully uploaded!
+2023-11-09T16:59:27.1324815Z ##[group]Run . "${SETUP_SCRIPT}"
+2023-11-09T16:59:27.1325325Z [36;1m. "${SETUP_SCRIPT}"[0m
+2023-11-09T16:59:27.1325844Z [36;1mconda deactivate && conda deactivate[0m
+2023-11-09T16:59:27.1326454Z [36;1mconda remove -n "${CONDA_ENV}" --all[0m
+2023-11-09T16:59:27.1339780Z shell: /usr/bin/bash -e {0}
+2023-11-09T16:59:27.1340213Z env:
+2023-11-09T16:59:27.1340542Z   BASE_CONDA_ENV: torchbench
+2023-11-09T16:59:27.1341036Z   CONDA_ENV: torchbench-v3-nightly
+2023-11-09T16:59:27.1341677Z   PLATFORM_NAME: gcp_a100
+2023-11-09T16:59:27.1342227Z   SETUP_SCRIPT: /workspace/setup_instance.sh
+2023-11-09T16:59:27.1343323Z   TORCHBENCH_USERBENCHMARK_SCRIBE_GRAPHQL_ACCESS_TOKEN: ***
+2023-11-09T16:59:27.1344040Z   AWS_ACCESS_KEY_ID: ***
+2023-11-09T16:59:27.1344670Z   AWS_SECRET_ACCESS_KEY: ***
+2023-11-09T16:59:27.1345128Z   IS_GHA: 1
+2023-11-09T16:59:27.1345528Z   BUILD_ENVIRONMENT: benchmark-nightly
+2023-11-09T16:59:27.1346355Z   TORCHBENCH_REGRESSION_DETECTED: '2c3ba6926e38dba05bda34f0af9c092a40cff5b7'
+2023-11-09T16:59:27.1347099Z ##[endgroup]
+2023-11-09T16:59:28.0677539Z 
+2023-11-09T16:59:28.0678791Z Remove all packages in environment /home/runner/miniconda3/envs/torchbench-v3-nightly:
+2023-11-09T16:59:28.0679549Z 
+2023-11-09T16:59:28.0679612Z 
+2023-11-09T16:59:28.0679772Z ## Package Plan ##
+2023-11-09T16:59:28.0680011Z 
+2023-11-09T16:59:28.0680542Z   environment location: /home/runner/miniconda3/envs/torchbench-v3-nightly
+2023-11-09T16:59:28.0681268Z 
+2023-11-09T16:59:28.0681274Z 
+2023-11-09T16:59:28.0681478Z The following packages will be REMOVED:
+2023-11-09T16:59:28.0681851Z 
+2023-11-09T16:59:28.0682081Z   _libgcc_mutex-0.1-conda_forge
+2023-11-09T16:59:28.0682606Z   _openmp_mutex-4.5-2_kmp_llvm
+2023-11-09T16:59:28.0683155Z   beautifulsoup4-4.12.2-py311h06a4308_0
+2023-11-09T16:59:28.0683780Z   brotli-python-1.0.9-py311h6a678d5_7
+2023-11-09T16:59:28.0684352Z   bzip2-1.0.8-h7b6447c_0
+2023-11-09T16:59:28.0684869Z   ca-certificates-2023.7.22-hbcca054_0
+2023-11-09T16:59:28.0685445Z   cairo-1.16.0-hb05425b_5
+2023-11-09T16:59:28.0685929Z   certifi-2023.7.22-pyhd8ed1ab_0
+2023-11-09T16:59:28.0715104Z   cffi-1.15.1-py311h5eee18b_3
+2023-11-09T16:59:28.0715707Z   charset-normalizer-2.0.4-pyhd3eb1b0_0
+2023-11-09T16:59:28.0716354Z   cryptography-41.0.3-py311hdda0065_0
+2023-11-09T16:59:28.0716919Z   expat-2.5.0-hcb278e6_1
+2023-11-09T16:59:28.0717425Z   expecttest-0.1.6-pyhd8ed1ab_0
+2023-11-09T16:59:28.0717969Z   fontconfig-2.14.1-h52c9d5c_1
+2023-11-09T16:59:28.0718549Z   freetype-2.12.1-h267a509_2
+2023-11-09T16:59:28.0719025Z   fribidi-1.0.10-h36c2ea0_0
+2023-11-09T16:59:28.0719517Z   gettext-0.21.1-h27087fc_0
+2023-11-09T16:59:28.0720001Z   gitdb-4.0.7-pyhd3eb1b0_0
+2023-11-09T16:59:28.0720515Z   gitpython-3.1.37-py311h06a4308_0
+2023-11-09T16:59:28.0721047Z   glib-2.78.1-hfc55251_0
+2023-11-09T16:59:28.0721644Z   glib-tools-2.78.1-hfc55251_0
+2023-11-09T16:59:28.0722181Z   graphite2-1.3.13-h58526e2_1001
+2023-11-09T16:59:28.0722706Z   harfbuzz-4.4.1-hf9f4e7c_0
+2023-11-09T16:59:28.0723182Z   icu-70.1-h27087fc_0
+2023-11-09T16:59:28.0723622Z   idna-3.4-py311h06a4308_0
+2023-11-09T16:59:28.0724118Z   ld_impl_linux-64-2.38-h1181459_1
+2023-11-09T16:59:28.0724647Z   libexpat-2.5.0-hcb278e6_1
+2023-11-09T16:59:28.0725131Z   libffi-3.4.4-h6a678d5_0
+2023-11-09T16:59:28.0725611Z   libgcc-ng-13.2.0-h807b86a_2
+2023-11-09T16:59:28.0726111Z   libglib-2.78.1-hebfc3b9_0
+2023-11-09T16:59:28.0726604Z   libiconv-1.17-h166bdaf_0
+2023-11-09T16:59:28.0727082Z   libpng-1.6.39-h753d276_0
+2023-11-09T16:59:28.0727569Z   libstdcxx-ng-13.2.0-h7e041cc_2
+2023-11-09T16:59:28.0728090Z   libuuid-1.41.5-h5eee18b_0
+2023-11-09T16:59:28.0728604Z   libxcb-1.16-hd590300_0
+2023-11-09T16:59:28.0729074Z   libxml2-2.9.14-h22db469_4
+2023-11-09T16:59:28.0729554Z   libzlib-1.2.13-hd590300_5
+2023-11-09T16:59:28.0730056Z   llvm-openmp-17.0.4-h4dfa4b3_0
+2023-11-09T16:59:28.0730567Z   magma-cuda118-2.6.1-1
+2023-11-09T16:59:28.0731541Z   ncurses-6.4-h6a678d5_0
+2023-11-09T16:59:28.0732003Z   ninja-1.10.2-h06a4308_5
+2023-11-09T16:59:28.0732475Z   ninja-base-1.10.2-hd09550d_5
+2023-11-09T16:59:28.0733202Z   openssl-3.1.4-hd590300_0
+2023-11-09T16:59:28.0733691Z   pango-1.50.7-h05da053_0
+2023-11-09T16:59:28.0734149Z   pcre-8.45-h295c915_0
+2023-11-09T16:59:28.0734593Z   pcre2-10.40-hc3806b6_0
+2023-11-09T16:59:28.0735056Z   pip-23.3-py311h06a4308_0
+2023-11-09T16:59:28.0735535Z   pixman-0.42.2-h59595ed_0
+2023-11-09T16:59:28.0736044Z   pthread-stubs-0.4-h36c2ea0_1001
+2023-11-09T16:59:28.0736587Z   pycparser-2.21-pyhd3eb1b0_0
+2023-11-09T16:59:28.0737127Z   pyopenssl-23.2.0-py311h06a4308_0
+2023-11-09T16:59:28.0737683Z   pysocks-1.7.1-py311h06a4308_0
+2023-11-09T16:59:28.0738200Z   python-3.11.5-h955ad1f_0
+2023-11-09T16:59:28.0738736Z   pyyaml-6.0.1-py311h5eee18b_0
+2023-11-09T16:59:28.0739245Z   readline-8.2-h5eee18b_0
+2023-11-09T16:59:28.0739740Z   regex-2023.10.3-py311h5eee18b_0
+2023-11-09T16:59:28.0740281Z   requests-2.31.0-py311h06a4308_0
+2023-11-09T16:59:28.0740847Z   setuptools-68.0.0-py311h06a4308_0
+2023-11-09T16:59:28.0741491Z   smmap-4.0.0-pyhd3eb1b0_0
+2023-11-09T16:59:28.0742001Z   soupsieve-2.5-py311h06a4308_0
+2023-11-09T16:59:28.0742551Z   sqlite-3.41.2-h5eee18b_0
+2023-11-09T16:59:28.0743015Z   tk-8.6.12-h1ccaba5_0
+2023-11-09T16:59:28.0743461Z   tzdata-2023c-h04d1e81_0
+2023-11-09T16:59:28.0743957Z   urllib3-1.26.18-py311h06a4308_0
+2023-11-09T16:59:28.0744483Z   wheel-0.41.2-py311h06a4308_0
+2023-11-09T16:59:28.0745009Z   xorg-libxau-1.0.11-hd590300_0
+2023-11-09T16:59:28.0745537Z   xorg-libxdmcp-1.1.3-h7f98852_0
+2023-11-09T16:59:28.0746047Z   xz-5.4.2-h5eee18b_0
+2023-11-09T16:59:28.0746479Z   yaml-0.2.5-h7b6447c_0
+2023-11-09T16:59:28.0746930Z   zlib-1.2.13-hd590300_5
+2023-11-09T16:59:28.0747381Z   zstd-1.5.5-hfc55251_0
+2023-11-09T16:59:28.0747639Z 
+2023-11-09T16:59:28.0747658Z 
+2023-11-09T16:59:28.0747793Z Proceed ([y]/n)? 
+2023-11-09T16:59:28.1081930Z Preparing transaction: ...working... done
+2023-11-09T16:59:28.1348579Z Verifying transaction: ...working... done
+2023-11-09T16:59:28.7195650Z Executing transaction: ...working... done
+2023-11-09T16:59:34.8658514Z Post job cleanup.
+2023-11-09T16:59:34.9826855Z [command]/usr/bin/git version
+2023-11-09T16:59:34.9878473Z git version 2.42.0
+2023-11-09T16:59:34.9927711Z Temporarily overriding HOME='/runner/_work/_temp/f68a0620-f9c1-4389-8543-b474a1a53404' before making global git config changes
+2023-11-09T16:59:34.9929210Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-09T16:59:34.9934458Z [command]/usr/bin/git config --global --add safe.directory /runner/_work/benchmark/benchmark/benchmark
+2023-11-09T16:59:34.9983423Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-09T16:59:35.0025310Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-09T16:59:35.0382686Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-09T16:59:35.0412763Z http.https://github.com/.extraheader
+2023-11-09T16:59:35.0425338Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-09T16:59:35.0466288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-09T16:59:35.0879197Z A job completed hook has been configured by the self-hosted runner administrator
+2023-11-09T16:59:35.0913853Z ##[group]Run '/etc/arc/hooks/job-completed.sh'
+2023-11-09T16:59:35.0933024Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-09T16:59:35.0933678Z ##[endgroup]
+2023-11-09T16:59:35.0999647Z [0;37m2023-11-09 16:59:35.99  DEBUG --- Running ARC Job Completed Hooks[0m
+2023-11-09T16:59:35.1019464Z [0;37m2023-11-09 16:59:35.101  DEBUG --- Running hook: /etc/arc/hooks/job-completed.d/update-status[0m
+2023-11-09T16:59:35.1276745Z Cleaning up orphan processes

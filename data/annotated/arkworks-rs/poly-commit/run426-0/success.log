@@ -1,0 +1,581 @@
+2023-10-31T07:41:36.7129728Z Requested labels: ubuntu-latest
+2023-10-31T07:41:36.7130012Z Job defined at: arkworks-rs/poly-commit/.github/workflows/ci.yml@refs/pull/130/merge
+2023-10-31T07:41:36.7130164Z Waiting for a runner to pick up this job...
+2023-10-31T07:41:38.9043867Z Job is waiting for a hosted runner to come online.
+2023-10-31T07:41:40.8359870Z Job is about to start running on the hosted runner: GitHub Actions 3 (hosted)
+2023-10-31T07:41:44.6724018Z Current runner version: '2.311.0'
+2023-10-31T07:41:44.6754587Z ##[group]Operating System
+2023-10-31T07:41:44.6755599Z Ubuntu
+2023-10-31T07:41:44.6756029Z 22.04.3
+2023-10-31T07:41:44.6756528Z LTS
+2023-10-31T07:41:44.6757061Z ##[endgroup]
+2023-10-31T07:41:44.6757538Z ##[group]Runner Image
+2023-10-31T07:41:44.6758147Z Image: ubuntu-22.04
+2023-10-31T07:41:44.6758777Z Version: 20231025.1.0
+2023-10-31T07:41:44.6760109Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231025.1/images/linux/Ubuntu2204-Readme.md
+2023-10-31T07:41:44.6762111Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231025.1
+2023-10-31T07:41:44.6763375Z ##[endgroup]
+2023-10-31T07:41:44.6763908Z ##[group]Runner Image Provisioner
+2023-10-31T07:41:44.6765097Z 2.0.312.1
+2023-10-31T07:41:44.6765618Z ##[endgroup]
+2023-10-31T07:41:44.6768718Z ##[group]GITHUB_TOKEN Permissions
+2023-10-31T07:41:44.6771140Z Actions: read
+2023-10-31T07:41:44.6771723Z Checks: read
+2023-10-31T07:41:44.6772423Z Contents: read
+2023-10-31T07:41:44.6773175Z Deployments: read
+2023-10-31T07:41:44.6773737Z Discussions: read
+2023-10-31T07:41:44.6774330Z Issues: read
+2023-10-31T07:41:44.6774842Z Metadata: read
+2023-10-31T07:41:44.6775332Z Packages: read
+2023-10-31T07:41:44.6775919Z Pages: read
+2023-10-31T07:41:44.6776387Z PullRequests: read
+2023-10-31T07:41:44.6777001Z RepositoryProjects: read
+2023-10-31T07:41:44.6777716Z SecurityEvents: read
+2023-10-31T07:41:44.6778243Z Statuses: read
+2023-10-31T07:41:44.6778776Z ##[endgroup]
+2023-10-31T07:41:44.6782802Z Secret source: None
+2023-10-31T07:41:44.6783521Z Prepare workflow directory
+2023-10-31T07:41:44.7668514Z Prepare all required actions
+2023-10-31T07:41:44.7861325Z Getting action download info
+2023-10-31T07:41:45.0435537Z Download action repository 'actions/checkout@v1' (SHA:50fbc622fc4ef5163becd7fab6573eac35f8462e)
+2023-10-31T07:41:45.4654450Z Download action repository 'actions-rs/toolchain@v1' (SHA:16499b5e05bf2e26879000db0c1d13f7e13fa3af)
+2023-10-31T07:41:45.9738767Z Download action repository 'actions-rs/cargo@v1' (SHA:844f36862e911db73fe0815f00a4a2602c279505)
+2023-10-31T07:41:46.4286346Z Complete job name: Check Style
+2023-10-31T07:41:46.5312053Z ##[group]Run actions/checkout@v1
+2023-10-31T07:41:46.5312598Z with:
+2023-10-31T07:41:46.5312888Z   clean: true
+2023-10-31T07:41:46.5313200Z env:
+2023-10-31T07:41:46.5313498Z   RUST_BACKTRACE: 1
+2023-10-31T07:41:46.5313833Z ##[endgroup]
+2023-10-31T07:41:46.8829849Z Syncing repository: arkworks-rs/poly-commit
+2023-10-31T07:41:46.8884709Z ##[command]git version
+2023-10-31T07:41:46.9315035Z git version 2.42.0
+2023-10-31T07:41:46.9387226Z ##[command]git lfs version
+2023-10-31T07:41:46.9958082Z git-lfs/3.4.0 (GitHub; linux amd64; go 1.20.6)
+2023-10-31T07:41:47.0119390Z ##[command]git init "/home/runner/work/poly-commit/poly-commit"
+2023-10-31T07:41:47.0195652Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-10-31T07:41:47.0196731Z hint: is subject to change. To configure the initial branch name to use in all
+2023-10-31T07:41:47.0197717Z hint: of your new repositories, which will suppress this warning, call:
+2023-10-31T07:41:47.0198378Z hint: 
+2023-10-31T07:41:47.0198936Z hint: 	git config --global init.defaultBranch <name>
+2023-10-31T07:41:47.0199466Z hint: 
+2023-10-31T07:41:47.0200077Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-10-31T07:41:47.0201093Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-10-31T07:41:47.0201783Z hint: 
+2023-10-31T07:41:47.0202137Z hint: 	git branch -m <name>
+2023-10-31T07:41:47.0210086Z Initialized empty Git repository in /home/runner/work/poly-commit/poly-commit/.git/
+2023-10-31T07:41:47.0226189Z ##[command]git remote add origin https://github.com/arkworks-rs/poly-commit
+2023-10-31T07:41:47.0263207Z ##[command]git config gc.auto 0
+2023-10-31T07:41:47.0289205Z ##[command]git config --get-all http.https://github.com/arkworks-rs/poly-commit.extraheader
+2023-10-31T07:41:47.0392566Z ##[command]git -c http.extraheader="AUTHORIZATION: basic ***" fetch --tags --prune --progress --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/pull/130/merge:refs/remotes/pull/130/merge
+2023-10-31T07:41:47.4529927Z remote: Enumerating objects: 2079, done.        
+2023-10-31T07:41:47.4535770Z remote: Counting objects:   0% (1/818)        
+2023-10-31T07:41:47.4585253Z remote: Counting objects:   1% (9/818)        
+2023-10-31T07:41:47.4587403Z remote: Counting objects:   2% (17/818)        
+2023-10-31T07:41:47.4589418Z remote: Counting objects:   3% (25/818)        
+2023-10-31T07:41:47.4591410Z remote: Counting objects:   4% (33/818)        
+2023-10-31T07:41:47.4593409Z remote: Counting objects:   5% (41/818)        
+2023-10-31T07:41:47.4595352Z remote: Counting objects:   6% (50/818)        
+2023-10-31T07:41:47.4597342Z remote: Counting objects:   7% (58/818)        
+2023-10-31T07:41:47.4599310Z remote: Counting objects:   8% (66/818)        
+2023-10-31T07:41:47.4601247Z remote: Counting objects:   9% (74/818)        
+2023-10-31T07:41:47.4603228Z remote: Counting objects:  10% (82/818)        
+2023-10-31T07:41:47.4605199Z remote: Counting objects:  11% (90/818)        
+2023-10-31T07:41:47.4607449Z remote: Counting objects:  12% (99/818)        
+2023-10-31T07:41:47.4610192Z remote: Counting objects:  13% (107/818)        
+2023-10-31T07:41:47.4612407Z remote: Counting objects:  14% (115/818)        
+2023-10-31T07:41:47.4616126Z remote: Counting objects:  15% (123/818)        
+2023-10-31T07:41:47.4617138Z remote: Counting objects:  16% (131/818)        
+2023-10-31T07:41:47.4618131Z remote: Counting objects:  17% (140/818)        
+2023-10-31T07:41:47.4618880Z remote: Counting objects:  18% (148/818)        
+2023-10-31T07:41:47.4619890Z remote: Counting objects:  19% (156/818)        
+2023-10-31T07:41:47.4620656Z remote: Counting objects:  20% (164/818)        
+2023-10-31T07:41:47.4621608Z remote: Counting objects:  21% (172/818)        
+2023-10-31T07:41:47.4622370Z remote: Counting objects:  22% (180/818)        
+2023-10-31T07:41:47.4623358Z remote: Counting objects:  23% (189/818)        
+2023-10-31T07:41:47.4624634Z remote: Counting objects:  24% (197/818)        
+2023-10-31T07:41:47.4625655Z remote: Counting objects:  25% (205/818)        
+2023-10-31T07:41:47.4626248Z remote: Counting objects:  26% (213/818)        
+2023-10-31T07:41:47.4626825Z remote: Counting objects:  27% (221/818)        
+2023-10-31T07:41:47.4628932Z remote: Counting objects:  28% (230/818)        
+2023-10-31T07:41:47.4629581Z remote: Counting objects:  29% (238/818)        
+2023-10-31T07:41:47.4630172Z remote: Counting objects:  30% (246/818)        
+2023-10-31T07:41:47.4630750Z remote: Counting objects:  31% (254/818)        
+2023-10-31T07:41:47.4631314Z remote: Counting objects:  32% (262/818)        
+2023-10-31T07:41:47.4631892Z remote: Counting objects:  33% (270/818)        
+2023-10-31T07:41:47.4632465Z remote: Counting objects:  34% (279/818)        
+2023-10-31T07:41:47.4633023Z remote: Counting objects:  35% (287/818)        
+2023-10-31T07:41:47.4633618Z remote: Counting objects:  36% (295/818)        
+2023-10-31T07:41:47.4634191Z remote: Counting objects:  37% (303/818)        
+2023-10-31T07:41:47.4634756Z remote: Counting objects:  38% (311/818)        
+2023-10-31T07:41:47.4635331Z remote: Counting objects:  39% (320/818)        
+2023-10-31T07:41:47.4635900Z remote: Counting objects:  40% (328/818)        
+2023-10-31T07:41:47.4636463Z remote: Counting objects:  41% (336/818)        
+2023-10-31T07:41:47.4637030Z remote: Counting objects:  42% (344/818)        
+2023-10-31T07:41:47.4637598Z remote: Counting objects:  43% (352/818)        
+2023-10-31T07:41:47.4638173Z remote: Counting objects:  44% (360/818)        
+2023-10-31T07:41:47.4638730Z remote: Counting objects:  45% (369/818)        
+2023-10-31T07:41:47.4639301Z remote: Counting objects:  46% (377/818)        
+2023-10-31T07:41:47.4639866Z remote: Counting objects:  47% (385/818)        
+2023-10-31T07:41:47.4640420Z remote: Counting objects:  48% (393/818)        
+2023-10-31T07:41:47.4640991Z remote: Counting objects:  49% (401/818)        
+2023-10-31T07:41:47.4641857Z remote: Counting objects:  50% (409/818)        
+2023-10-31T07:41:47.4642426Z remote: Counting objects:  51% (418/818)        
+2023-10-31T07:41:47.4643054Z remote: Counting objects:  52% (426/818)        
+2023-10-31T07:41:47.4643629Z remote: Counting objects:  53% (434/818)        
+2023-10-31T07:41:47.4644192Z remote: Counting objects:  54% (442/818)        
+2023-10-31T07:41:47.4644767Z remote: Counting objects:  55% (450/818)        
+2023-10-31T07:41:47.4645340Z remote: Counting objects:  56% (459/818)        
+2023-10-31T07:41:47.4645948Z remote: Counting objects:  57% (467/818)        
+2023-10-31T07:41:47.4646525Z remote: Counting objects:  58% (475/818)        
+2023-10-31T07:41:47.4647245Z remote: Counting objects:  59% (483/818)        
+2023-10-31T07:41:47.4647855Z remote: Counting objects:  60% (491/818)        
+2023-10-31T07:41:47.4648434Z remote: Counting objects:  61% (499/818)        
+2023-10-31T07:41:47.4649008Z remote: Counting objects:  62% (508/818)        
+2023-10-31T07:41:47.4649579Z remote: Counting objects:  63% (516/818)        
+2023-10-31T07:41:47.4650179Z remote: Counting objects:  64% (524/818)        
+2023-10-31T07:41:47.4650761Z remote: Counting objects:  65% (532/818)        
+2023-10-31T07:41:47.4651335Z remote: Counting objects:  66% (540/818)        
+2023-10-31T07:41:47.4651894Z remote: Counting objects:  67% (549/818)        
+2023-10-31T07:41:47.4652467Z remote: Counting objects:  68% (557/818)        
+2023-10-31T07:41:47.4653038Z remote: Counting objects:  69% (565/818)        
+2023-10-31T07:41:47.4653608Z remote: Counting objects:  70% (573/818)        
+2023-10-31T07:41:47.4654166Z remote: Counting objects:  71% (581/818)        
+2023-10-31T07:41:47.4654742Z remote: Counting objects:  72% (589/818)        
+2023-10-31T07:41:47.4655309Z remote: Counting objects:  73% (598/818)        
+2023-10-31T07:41:47.4658782Z remote: Counting objects:  74% (606/818)        
+2023-10-31T07:41:47.4659391Z remote: Counting objects:  75% (614/818)        
+2023-10-31T07:41:47.4659984Z remote: Counting objects:  76% (622/818)        
+2023-10-31T07:41:47.4660779Z remote: Counting objects:  77% (630/818)        
+2023-10-31T07:41:47.4661367Z remote: Counting objects:  78% (639/818)        
+2023-10-31T07:41:47.4661940Z remote: Counting objects:  79% (647/818)        
+2023-10-31T07:41:47.4662497Z remote: Counting objects:  80% (655/818)        
+2023-10-31T07:41:47.4663076Z remote: Counting objects:  81% (663/818)        
+2023-10-31T07:41:47.4663653Z remote: Counting objects:  82% (671/818)        
+2023-10-31T07:41:47.4664214Z remote: Counting objects:  83% (679/818)        
+2023-10-31T07:41:47.4664783Z remote: Counting objects:  84% (688/818)        
+2023-10-31T07:41:47.4665349Z remote: Counting objects:  85% (696/818)        
+2023-10-31T07:41:47.4665904Z remote: Counting objects:  86% (704/818)        
+2023-10-31T07:41:47.4666475Z remote: Counting objects:  87% (712/818)        
+2023-10-31T07:41:47.4667042Z remote: Counting objects:  88% (720/818)        
+2023-10-31T07:41:47.4667605Z remote: Counting objects:  89% (729/818)        
+2023-10-31T07:41:47.4668178Z remote: Counting objects:  90% (737/818)        
+2023-10-31T07:41:47.4668746Z remote: Counting objects:  91% (745/818)        
+2023-10-31T07:41:47.4669297Z remote: Counting objects:  92% (753/818)        
+2023-10-31T07:41:47.4669864Z remote: Counting objects:  93% (761/818)        
+2023-10-31T07:41:47.4672986Z remote: Counting objects:  94% (769/818)        
+2023-10-31T07:41:47.4673589Z remote: Counting objects:  95% (778/818)        
+2023-10-31T07:41:47.4674152Z remote: Counting objects:  96% (786/818)        
+2023-10-31T07:41:47.4674726Z remote: Counting objects:  97% (794/818)        
+2023-10-31T07:41:47.4675294Z remote: Counting objects:  98% (802/818)        
+2023-10-31T07:41:47.4675848Z remote: Counting objects:  99% (810/818)        
+2023-10-31T07:41:47.4676417Z remote: Counting objects: 100% (818/818)        
+2023-10-31T07:41:47.4677029Z remote: Counting objects: 100% (818/818), done.        
+2023-10-31T07:41:47.4677897Z remote: Compressing objects:   0% (1/238)        
+2023-10-31T07:41:47.4678510Z remote: Compressing objects:   1% (3/238)        
+2023-10-31T07:41:47.4679108Z remote: Compressing objects:   2% (5/238)        
+2023-10-31T07:41:47.4679681Z remote: Compressing objects:   3% (8/238)        
+2023-10-31T07:41:47.4681169Z remote: Compressing objects:   4% (10/238)        
+2023-10-31T07:41:47.4681790Z remote: Compressing objects:   5% (12/238)        
+2023-10-31T07:41:47.4682729Z remote: Compressing objects:   6% (15/238)        
+2023-10-31T07:41:47.4683492Z remote: Compressing objects:   7% (17/238)        
+2023-10-31T07:41:47.4684162Z remote: Compressing objects:   8% (20/238)        
+2023-10-31T07:41:47.4684966Z remote: Compressing objects:   9% (22/238)        
+2023-10-31T07:41:47.4685691Z remote: Compressing objects:  10% (24/238)        
+2023-10-31T07:41:47.4697995Z remote: Compressing objects:  11% (27/238)        
+2023-10-31T07:41:47.4719012Z remote: Compressing objects:  12% (29/238)        
+2023-10-31T07:41:47.4781983Z remote: Compressing objects:  13% (31/238)        
+2023-10-31T07:41:47.4782918Z remote: Compressing objects:  14% (34/238)        
+2023-10-31T07:41:47.4786126Z remote: Compressing objects:  15% (36/238)        
+2023-10-31T07:41:47.4787312Z remote: Compressing objects:  16% (39/238)        
+2023-10-31T07:41:47.4803146Z remote: Compressing objects:  17% (41/238)        
+2023-10-31T07:41:47.4859386Z remote: Compressing objects:  18% (43/238)        
+2023-10-31T07:41:47.4866753Z remote: Compressing objects:  19% (46/238)        
+2023-10-31T07:41:47.4883939Z remote: Compressing objects:  20% (48/238)        
+2023-10-31T07:41:47.4946808Z remote: Compressing objects:  21% (50/238)        
+2023-10-31T07:41:47.4955492Z remote: Compressing objects:  22% (53/238)        
+2023-10-31T07:41:47.5024127Z remote: Compressing objects:  23% (55/238)        
+2023-10-31T07:41:47.5038473Z remote: Compressing objects:  24% (58/238)        
+2023-10-31T07:41:47.5039367Z remote: Compressing objects:  25% (60/238)        
+2023-10-31T07:41:47.5090393Z remote: Compressing objects:  26% (62/238)        
+2023-10-31T07:41:47.5099685Z remote: Compressing objects:  27% (65/238)        
+2023-10-31T07:41:47.5147822Z remote: Compressing objects:  28% (67/238)        
+2023-10-31T07:41:47.5163973Z remote: Compressing objects:  29% (70/238)        
+2023-10-31T07:41:47.5203453Z remote: Compressing objects:  30% (72/238)        
+2023-10-31T07:41:47.5250288Z remote: Compressing objects:  31% (74/238)        
+2023-10-31T07:41:47.5251903Z remote: Compressing objects:  32% (77/238)        
+2023-10-31T07:41:47.5261389Z remote: Compressing objects:  33% (79/238)        
+2023-10-31T07:41:47.5316579Z remote: Compressing objects:  34% (81/238)        
+2023-10-31T07:41:47.5321984Z remote: Compressing objects:  35% (84/238)        
+2023-10-31T07:41:47.5363342Z remote: Compressing objects:  36% (86/238)        
+2023-10-31T07:41:47.5405250Z remote: Compressing objects:  37% (89/238)        
+2023-10-31T07:41:47.5421107Z remote: Compressing objects:  38% (91/238)        
+2023-10-31T07:41:47.5449769Z remote: Compressing objects:  39% (93/238)        
+2023-10-31T07:41:47.5450689Z remote: Compressing objects:  40% (96/238)        
+2023-10-31T07:41:47.5467030Z remote: Compressing objects:  41% (98/238)        
+2023-10-31T07:41:47.5471921Z remote: Compressing objects:  42% (100/238)        
+2023-10-31T07:41:47.5489598Z remote: Compressing objects:  43% (103/238)        
+2023-10-31T07:41:47.5504223Z remote: Compressing objects:  44% (105/238)        
+2023-10-31T07:41:47.5505331Z remote: Compressing objects:  45% (108/238)        
+2023-10-31T07:41:47.5508082Z remote: Compressing objects:  46% (110/238)        
+2023-10-31T07:41:47.5536372Z remote: Compressing objects:  47% (112/238)        
+2023-10-31T07:41:47.5558352Z remote: Compressing objects:  48% (115/238)        
+2023-10-31T07:41:47.5565708Z remote: Compressing objects:  49% (117/238)        
+2023-10-31T07:41:47.5581917Z remote: Compressing objects:  50% (119/238)        
+2023-10-31T07:41:47.5590413Z remote: Compressing objects:  51% (122/238)        
+2023-10-31T07:41:47.5597035Z remote: Compressing objects:  52% (124/238)        
+2023-10-31T07:41:47.5614861Z remote: Compressing objects:  53% (127/238)        
+2023-10-31T07:41:47.5621248Z remote: Compressing objects:  54% (129/238)        
+2023-10-31T07:41:47.5631095Z remote: Compressing objects:  55% (131/238)        
+2023-10-31T07:41:47.5652693Z remote: Compressing objects:  56% (134/238)        
+2023-10-31T07:41:47.5655132Z remote: Compressing objects:  57% (136/238)        
+2023-10-31T07:41:47.5661346Z remote: Compressing objects:  58% (139/238)        
+2023-10-31T07:41:47.5663773Z remote: Compressing objects:  59% (141/238)        
+2023-10-31T07:41:47.5665070Z remote: Compressing objects:  60% (143/238)        
+2023-10-31T07:41:47.5665844Z remote: Compressing objects:  61% (146/238)        
+2023-10-31T07:41:47.5667491Z remote: Compressing objects:  62% (148/238)        
+2023-10-31T07:41:47.5669851Z remote: Compressing objects:  63% (150/238)        
+2023-10-31T07:41:47.5670633Z remote: Compressing objects:  64% (153/238)        
+2023-10-31T07:41:47.5671425Z remote: Compressing objects:  65% (155/238)        
+2023-10-31T07:41:47.5672592Z remote: Compressing objects:  66% (158/238)        
+2023-10-31T07:41:47.5673344Z remote: Compressing objects:  67% (160/238)        
+2023-10-31T07:41:47.5674157Z remote: Compressing objects:  68% (162/238)        
+2023-10-31T07:41:47.5674890Z remote: Compressing objects:  69% (165/238)        
+2023-10-31T07:41:47.5675635Z remote: Compressing objects:  70% (167/238)        
+2023-10-31T07:41:47.5676407Z remote: Compressing objects:  71% (169/238)        
+2023-10-31T07:41:47.5677139Z remote: Compressing objects:  72% (172/238)        
+2023-10-31T07:41:47.5677905Z remote: Compressing objects:  73% (174/238)        
+2023-10-31T07:41:47.5678631Z remote: Compressing objects:  74% (177/238)        
+2023-10-31T07:41:47.5679381Z remote: Compressing objects:  75% (179/238)        
+2023-10-31T07:41:47.5680154Z remote: Compressing objects:  76% (181/238)        
+2023-10-31T07:41:47.5680960Z remote: Compressing objects:  77% (184/238)        
+2023-10-31T07:41:47.5682010Z remote: Compressing objects:  78% (186/238)        
+2023-10-31T07:41:47.5682841Z remote: Compressing objects:  79% (189/238)        
+2023-10-31T07:41:47.5683683Z remote: Compressing objects:  80% (191/238)        
+2023-10-31T07:41:47.5685489Z remote: Compressing objects:  81% (193/238)        
+2023-10-31T07:41:47.5686305Z remote: Compressing objects:  82% (196/238)        
+2023-10-31T07:41:47.5687373Z remote: Compressing objects:  83% (198/238)        
+2023-10-31T07:41:47.5688200Z remote: Compressing objects:  84% (200/238)        
+2023-10-31T07:41:47.5688975Z remote: Compressing objects:  85% (203/238)        
+2023-10-31T07:41:47.5689880Z remote: Compressing objects:  86% (205/238)        
+2023-10-31T07:41:47.5690690Z remote: Compressing objects:  87% (208/238)        
+2023-10-31T07:41:47.5691536Z remote: Compressing objects:  88% (210/238)        
+2023-10-31T07:41:47.5692375Z remote: Compressing objects:  89% (212/238)        
+2023-10-31T07:41:47.5693265Z remote: Compressing objects:  90% (215/238)        
+2023-10-31T07:41:47.5694041Z remote: Compressing objects:  91% (217/238)        
+2023-10-31T07:41:47.5694933Z remote: Compressing objects:  92% (219/238)        
+2023-10-31T07:41:47.5695749Z remote: Compressing objects:  93% (222/238)        
+2023-10-31T07:41:47.5696526Z remote: Compressing objects:  94% (224/238)        
+2023-10-31T07:41:47.5697396Z remote: Compressing objects:  95% (227/238)        
+2023-10-31T07:41:47.5698370Z remote: Compressing objects:  96% (229/238)        
+2023-10-31T07:41:47.5699255Z remote: Compressing objects:  97% (231/238)        
+2023-10-31T07:41:47.5700024Z remote: Compressing objects:  98% (234/238)        
+2023-10-31T07:41:47.5700875Z remote: Compressing objects:  99% (236/238)        
+2023-10-31T07:41:47.5701777Z remote: Compressing objects: 100% (238/238)        
+2023-10-31T07:41:47.5702631Z remote: Compressing objects: 100% (238/238), done.        
+2023-10-31T07:41:47.5820145Z Receiving objects:   0% (1/2079)
+2023-10-31T07:41:47.5851607Z Receiving objects:   1% (21/2079)
+2023-10-31T07:41:47.5890188Z Receiving objects:   2% (42/2079)
+2023-10-31T07:41:47.5915057Z Receiving objects:   3% (63/2079)
+2023-10-31T07:41:47.5916007Z Receiving objects:   4% (84/2079)
+2023-10-31T07:41:47.5969651Z Receiving objects:   5% (104/2079)
+2023-10-31T07:41:47.5988950Z Receiving objects:   6% (125/2079)
+2023-10-31T07:41:47.6022460Z Receiving objects:   7% (146/2079)
+2023-10-31T07:41:47.6025323Z Receiving objects:   8% (167/2079)
+2023-10-31T07:41:47.6054030Z Receiving objects:   9% (188/2079)
+2023-10-31T07:41:47.6123469Z Receiving objects:  10% (208/2079)
+2023-10-31T07:41:47.6124119Z Receiving objects:  11% (229/2079)
+2023-10-31T07:41:47.6124693Z Receiving objects:  12% (250/2079)
+2023-10-31T07:41:47.6125391Z Receiving objects:  13% (271/2079)
+2023-10-31T07:41:47.6138558Z Receiving objects:  14% (292/2079)
+2023-10-31T07:41:47.6143617Z Receiving objects:  15% (312/2079)
+2023-10-31T07:41:47.6148163Z Receiving objects:  16% (333/2079)
+2023-10-31T07:41:47.6152727Z Receiving objects:  17% (354/2079)
+2023-10-31T07:41:47.6156326Z Receiving objects:  18% (375/2079)
+2023-10-31T07:41:47.6160317Z Receiving objects:  19% (396/2079)
+2023-10-31T07:41:47.6163350Z Receiving objects:  20% (416/2079)
+2023-10-31T07:41:47.6167477Z Receiving objects:  21% (437/2079)
+2023-10-31T07:41:47.6173096Z Receiving objects:  22% (458/2079)
+2023-10-31T07:41:47.6176461Z Receiving objects:  23% (479/2079)
+2023-10-31T07:41:47.6179474Z Receiving objects:  24% (499/2079)
+2023-10-31T07:41:47.6183434Z Receiving objects:  25% (520/2079)
+2023-10-31T07:41:47.6186724Z Receiving objects:  26% (541/2079)
+2023-10-31T07:41:47.6190892Z Receiving objects:  27% (562/2079)
+2023-10-31T07:41:47.6231216Z Receiving objects:  28% (583/2079)
+2023-10-31T07:41:47.6236741Z Receiving objects:  29% (603/2079)
+2023-10-31T07:41:47.6242066Z Receiving objects:  30% (624/2079)
+2023-10-31T07:41:47.6248912Z Receiving objects:  31% (645/2079)
+2023-10-31T07:41:47.6253705Z Receiving objects:  32% (666/2079)
+2023-10-31T07:41:47.6258521Z Receiving objects:  33% (687/2079)
+2023-10-31T07:41:47.6263566Z Receiving objects:  34% (707/2079)
+2023-10-31T07:41:47.6268270Z Receiving objects:  35% (728/2079)
+2023-10-31T07:41:47.6273033Z Receiving objects:  36% (749/2079)
+2023-10-31T07:41:47.6287546Z Receiving objects:  37% (770/2079)
+2023-10-31T07:41:47.6291498Z Receiving objects:  38% (791/2079)
+2023-10-31T07:41:47.6295690Z Receiving objects:  39% (811/2079)
+2023-10-31T07:41:47.6299780Z Receiving objects:  40% (832/2079)
+2023-10-31T07:41:47.6304403Z Receiving objects:  41% (853/2079)
+2023-10-31T07:41:47.6314340Z Receiving objects:  42% (874/2079)
+2023-10-31T07:41:47.6341719Z Receiving objects:  43% (894/2079)
+2023-10-31T07:41:47.6345561Z Receiving objects:  44% (915/2079)
+2023-10-31T07:41:47.6349205Z Receiving objects:  45% (936/2079)
+2023-10-31T07:41:47.6352927Z Receiving objects:  46% (957/2079)
+2023-10-31T07:41:47.6356092Z Receiving objects:  47% (978/2079)
+2023-10-31T07:41:47.6359939Z Receiving objects:  48% (998/2079)
+2023-10-31T07:41:47.6365473Z Receiving objects:  49% (1019/2079)
+2023-10-31T07:41:47.6623139Z Receiving objects:  50% (1040/2079)
+2023-10-31T07:41:47.6674981Z Receiving objects:  51% (1061/2079)
+2023-10-31T07:41:47.6675511Z Receiving objects:  52% (1082/2079)
+2023-10-31T07:41:47.6675961Z Receiving objects:  53% (1102/2079)
+2023-10-31T07:41:47.6676419Z Receiving objects:  54% (1123/2079)
+2023-10-31T07:41:47.6676868Z Receiving objects:  55% (1144/2079)
+2023-10-31T07:41:47.6677300Z Receiving objects:  56% (1165/2079)
+2023-10-31T07:41:47.6677746Z Receiving objects:  57% (1186/2079)
+2023-10-31T07:41:47.6678184Z Receiving objects:  58% (1206/2079)
+2023-10-31T07:41:47.6678615Z Receiving objects:  59% (1227/2079)
+2023-10-31T07:41:47.6679063Z Receiving objects:  60% (1248/2079)
+2023-10-31T07:41:47.6679510Z Receiving objects:  61% (1269/2079)
+2023-10-31T07:41:47.6679960Z Receiving objects:  62% (1289/2079)
+2023-10-31T07:41:47.6680615Z Receiving objects:  63% (1310/2079)
+2023-10-31T07:41:47.6681069Z Receiving objects:  64% (1331/2079)
+2023-10-31T07:41:47.6681529Z Receiving objects:  65% (1352/2079)
+2023-10-31T07:41:47.6681956Z Receiving objects:  66% (1373/2079)
+2023-10-31T07:41:47.6682406Z Receiving objects:  67% (1393/2079)
+2023-10-31T07:41:47.6682855Z Receiving objects:  68% (1414/2079)
+2023-10-31T07:41:47.6683296Z Receiving objects:  69% (1435/2079)
+2023-10-31T07:41:47.6683739Z Receiving objects:  70% (1456/2079)
+2023-10-31T07:41:47.6684189Z Receiving objects:  71% (1477/2079)
+2023-10-31T07:41:47.6684626Z Receiving objects:  72% (1497/2079)
+2023-10-31T07:41:47.6685067Z Receiving objects:  73% (1518/2079)
+2023-10-31T07:41:47.6685517Z Receiving objects:  74% (1539/2079)
+2023-10-31T07:41:47.6685958Z Receiving objects:  75% (1560/2079)
+2023-10-31T07:41:47.6686408Z Receiving objects:  76% (1581/2079)
+2023-10-31T07:41:47.6686992Z Receiving objects:  77% (1601/2079)
+2023-10-31T07:41:47.6687438Z Receiving objects:  78% (1622/2079)
+2023-10-31T07:41:47.6687906Z Receiving objects:  79% (1643/2079)
+2023-10-31T07:41:47.6688361Z Receiving objects:  80% (1664/2079)
+2023-10-31T07:41:47.6688809Z Receiving objects:  81% (1684/2079)
+2023-10-31T07:41:47.6689259Z Receiving objects:  82% (1705/2079)
+2023-10-31T07:41:47.6689707Z Receiving objects:  83% (1726/2079)
+2023-10-31T07:41:47.6690145Z Receiving objects:  84% (1747/2079)
+2023-10-31T07:41:47.6690597Z Receiving objects:  85% (1768/2079)
+2023-10-31T07:41:47.6695569Z Receiving objects:  86% (1788/2079)
+2023-10-31T07:41:47.6700043Z Receiving objects:  87% (1809/2079)
+2023-10-31T07:41:47.6704012Z Receiving objects:  88% (1830/2079)
+2023-10-31T07:41:47.6704515Z Receiving objects:  89% (1851/2079)
+2023-10-31T07:41:47.6709581Z Receiving objects:  90% (1872/2079)
+2023-10-31T07:41:47.6713347Z Receiving objects:  91% (1892/2079)
+2023-10-31T07:41:47.6714401Z remote: Total 2079 (delta 706), reused 629 (delta 578), pack-reused 1261        
+2023-10-31T07:41:47.6721167Z Receiving objects:  92% (1913/2079)
+2023-10-31T07:41:47.6724845Z Receiving objects:  93% (1934/2079)
+2023-10-31T07:41:47.6727397Z Receiving objects:  94% (1955/2079)
+2023-10-31T07:41:47.6728088Z Receiving objects:  95% (1976/2079)
+2023-10-31T07:41:47.6737270Z Receiving objects:  96% (1996/2079)
+2023-10-31T07:41:47.6740380Z Receiving objects:  97% (2017/2079)
+2023-10-31T07:41:47.6745275Z Receiving objects:  98% (2038/2079)
+2023-10-31T07:41:47.6745772Z Receiving objects:  99% (2059/2079)
+2023-10-31T07:41:47.6746244Z Receiving objects: 100% (2079/2079)
+2023-10-31T07:41:47.6746885Z Receiving objects: 100% (2079/2079), 723.67 KiB | 7.03 MiB/s, done.
+2023-10-31T07:41:47.6759024Z Resolving deltas:   0% (0/1240)
+2023-10-31T07:41:47.6762844Z Resolving deltas:   1% (13/1240)
+2023-10-31T07:41:47.6767228Z Resolving deltas:   2% (25/1240)
+2023-10-31T07:41:47.6770872Z Resolving deltas:   3% (38/1240)
+2023-10-31T07:41:47.6774668Z Resolving deltas:   4% (50/1240)
+2023-10-31T07:41:47.6791942Z Resolving deltas:   5% (62/1240)
+2023-10-31T07:41:47.6801436Z Resolving deltas:   6% (75/1240)
+2023-10-31T07:41:47.6827664Z Resolving deltas:   7% (87/1240)
+2023-10-31T07:41:47.6857866Z Resolving deltas:   8% (100/1240)
+2023-10-31T07:41:47.6871538Z Resolving deltas:   9% (112/1240)
+2023-10-31T07:41:47.6872301Z Resolving deltas:  10% (124/1240)
+2023-10-31T07:41:47.6875836Z Resolving deltas:  11% (137/1240)
+2023-10-31T07:41:47.6877738Z Resolving deltas:  12% (150/1240)
+2023-10-31T07:41:47.6879610Z Resolving deltas:  13% (162/1240)
+2023-10-31T07:41:47.6881259Z Resolving deltas:  14% (174/1240)
+2023-10-31T07:41:47.6882962Z Resolving deltas:  15% (186/1240)
+2023-10-31T07:41:47.6884822Z Resolving deltas:  16% (199/1240)
+2023-10-31T07:41:47.6887014Z Resolving deltas:  17% (211/1240)
+2023-10-31T07:41:47.6891219Z Resolving deltas:  18% (224/1240)
+2023-10-31T07:41:47.6892963Z Resolving deltas:  19% (236/1240)
+2023-10-31T07:41:47.6894692Z Resolving deltas:  20% (248/1240)
+2023-10-31T07:41:47.6896352Z Resolving deltas:  21% (261/1240)
+2023-10-31T07:41:47.6898472Z Resolving deltas:  22% (273/1240)
+2023-10-31T07:41:47.6900511Z Resolving deltas:  23% (286/1240)
+2023-10-31T07:41:47.6902243Z Resolving deltas:  24% (298/1240)
+2023-10-31T07:41:47.6905118Z Resolving deltas:  25% (310/1240)
+2023-10-31T07:41:47.6908199Z Resolving deltas:  26% (323/1240)
+2023-10-31T07:41:47.6912743Z Resolving deltas:  27% (335/1240)
+2023-10-31T07:41:47.6913439Z Resolving deltas:  28% (348/1240)
+2023-10-31T07:41:47.6915616Z Resolving deltas:  29% (360/1240)
+2023-10-31T07:41:47.6918171Z Resolving deltas:  30% (372/1240)
+2023-10-31T07:41:47.6920984Z Resolving deltas:  31% (385/1240)
+2023-10-31T07:41:47.6923656Z Resolving deltas:  32% (397/1240)
+2023-10-31T07:41:47.6931567Z Resolving deltas:  33% (410/1240)
+2023-10-31T07:41:47.6940369Z Resolving deltas:  34% (422/1240)
+2023-10-31T07:41:47.6947395Z Resolving deltas:  35% (434/1240)
+2023-10-31T07:41:47.6950291Z Resolving deltas:  36% (447/1240)
+2023-10-31T07:41:47.6956166Z Resolving deltas:  37% (459/1240)
+2023-10-31T07:41:47.6959885Z Resolving deltas:  38% (472/1240)
+2023-10-31T07:41:47.6963927Z Resolving deltas:  39% (484/1240)
+2023-10-31T07:41:47.6969473Z Resolving deltas:  40% (496/1240)
+2023-10-31T07:41:47.6973031Z Resolving deltas:  41% (509/1240)
+2023-10-31T07:41:47.6975727Z Resolving deltas:  42% (521/1240)
+2023-10-31T07:41:47.6977687Z Resolving deltas:  43% (534/1240)
+2023-10-31T07:41:47.6979458Z Resolving deltas:  44% (546/1240)
+2023-10-31T07:41:47.6981135Z Resolving deltas:  45% (558/1240)
+2023-10-31T07:41:47.6982884Z Resolving deltas:  46% (571/1240)
+2023-10-31T07:41:47.6984607Z Resolving deltas:  47% (583/1240)
+2023-10-31T07:41:47.6986556Z Resolving deltas:  48% (596/1240)
+2023-10-31T07:41:47.6988211Z Resolving deltas:  49% (608/1240)
+2023-10-31T07:41:47.6990296Z Resolving deltas:  50% (620/1240)
+2023-10-31T07:41:47.6992327Z Resolving deltas:  51% (633/1240)
+2023-10-31T07:41:47.6994169Z Resolving deltas:  52% (645/1240)
+2023-10-31T07:41:47.6995972Z Resolving deltas:  53% (658/1240)
+2023-10-31T07:41:47.6999255Z Resolving deltas:  54% (670/1240)
+2023-10-31T07:41:47.7014030Z Resolving deltas:  55% (682/1240)
+2023-10-31T07:41:47.7026964Z Resolving deltas:  56% (695/1240)
+2023-10-31T07:41:47.7040520Z Resolving deltas:  57% (707/1240)
+2023-10-31T07:41:47.7055716Z Resolving deltas:  58% (720/1240)
+2023-10-31T07:41:47.7074780Z Resolving deltas:  59% (732/1240)
+2023-10-31T07:41:47.7084753Z Resolving deltas:  60% (744/1240)
+2023-10-31T07:41:47.7100309Z Resolving deltas:  61% (757/1240)
+2023-10-31T07:41:47.7114796Z Resolving deltas:  62% (769/1240)
+2023-10-31T07:41:47.7128125Z Resolving deltas:  63% (782/1240)
+2023-10-31T07:41:47.7142101Z Resolving deltas:  64% (794/1240)
+2023-10-31T07:41:47.7156145Z Resolving deltas:  65% (806/1240)
+2023-10-31T07:41:47.7169018Z Resolving deltas:  66% (819/1240)
+2023-10-31T07:41:47.7180243Z Resolving deltas:  67% (831/1240)
+2023-10-31T07:41:47.7189058Z Resolving deltas:  68% (844/1240)
+2023-10-31T07:41:47.7195767Z Resolving deltas:  69% (856/1240)
+2023-10-31T07:41:47.7204232Z Resolving deltas:  70% (868/1240)
+2023-10-31T07:41:47.7210550Z Resolving deltas:  71% (881/1240)
+2023-10-31T07:41:47.7218207Z Resolving deltas:  72% (893/1240)
+2023-10-31T07:41:47.7222513Z Resolving deltas:  73% (906/1240)
+2023-10-31T07:41:47.7228386Z Resolving deltas:  74% (918/1240)
+2023-10-31T07:41:47.7233484Z Resolving deltas:  75% (930/1240)
+2023-10-31T07:41:47.7237060Z Resolving deltas:  76% (943/1240)
+2023-10-31T07:41:47.7242958Z Resolving deltas:  77% (955/1240)
+2023-10-31T07:41:47.7252625Z Resolving deltas:  78% (968/1240)
+2023-10-31T07:41:47.7260533Z Resolving deltas:  79% (980/1240)
+2023-10-31T07:41:47.7270525Z Resolving deltas:  80% (992/1240)
+2023-10-31T07:41:47.7281640Z Resolving deltas:  81% (1005/1240)
+2023-10-31T07:41:47.7294876Z Resolving deltas:  82% (1017/1240)
+2023-10-31T07:41:47.7306385Z Resolving deltas:  83% (1030/1240)
+2023-10-31T07:41:47.7317239Z Resolving deltas:  84% (1042/1240)
+2023-10-31T07:41:47.7327381Z Resolving deltas:  85% (1054/1240)
+2023-10-31T07:41:47.7335069Z Resolving deltas:  86% (1067/1240)
+2023-10-31T07:41:47.7340068Z Resolving deltas:  87% (1079/1240)
+2023-10-31T07:41:47.7344462Z Resolving deltas:  88% (1092/1240)
+2023-10-31T07:41:47.7351488Z Resolving deltas:  89% (1104/1240)
+2023-10-31T07:41:47.7356679Z Resolving deltas:  90% (1116/1240)
+2023-10-31T07:41:47.7361940Z Resolving deltas:  91% (1129/1240)
+2023-10-31T07:41:47.7367544Z Resolving deltas:  92% (1141/1240)
+2023-10-31T07:41:47.7373339Z Resolving deltas:  93% (1154/1240)
+2023-10-31T07:41:47.7378254Z Resolving deltas:  94% (1166/1240)
+2023-10-31T07:41:47.7382528Z Resolving deltas:  95% (1178/1240)
+2023-10-31T07:41:47.7386875Z Resolving deltas:  96% (1191/1240)
+2023-10-31T07:41:47.7393457Z Resolving deltas:  97% (1203/1240)
+2023-10-31T07:41:47.7399068Z Resolving deltas:  98% (1216/1240)
+2023-10-31T07:41:47.7403192Z Resolving deltas:  99% (1228/1240)
+2023-10-31T07:41:47.7414198Z Resolving deltas: 100% (1240/1240)
+2023-10-31T07:41:47.7414834Z Resolving deltas: 100% (1240/1240), done.
+2023-10-31T07:41:47.7580683Z From https://github.com/arkworks-rs/poly-commit
+2023-10-31T07:41:47.7581980Z  * [new branch]      accumulation-experimental -> origin/accumulation-experimental
+2023-10-31T07:41:47.7583543Z  * [new branch]      constraints         -> origin/constraints
+2023-10-31T07:41:47.7586743Z  * [new branch]      master              -> origin/master
+2023-10-31T07:41:47.7588491Z  * [new branch]      update-to-ark       -> origin/update-to-ark
+2023-10-31T07:41:47.7590401Z  * [new branch]      update-to-ark2      -> origin/update-to-ark2
+2023-10-31T07:41:47.7592202Z  * [new branch]      update-zexe         -> origin/update-zexe
+2023-10-31T07:41:47.7593894Z  * [new branch]      vlopes11/constraints-rng -> origin/vlopes11/constraints-rng
+2023-10-31T07:41:47.7595531Z  * [new ref]         refs/pull/130/merge -> pull/130/merge
+2023-10-31T07:41:47.7596976Z  * [new tag]         0.2.0               -> 0.2.0
+2023-10-31T07:41:47.7598351Z  * [new tag]         v0.2.0              -> v0.2.0
+2023-10-31T07:41:47.7599265Z  * [new tag]         v0.3.0              -> v0.3.0
+2023-10-31T07:41:47.7600296Z  * [new tag]         v0.4.0              -> v0.4.0
+2023-10-31T07:41:47.7626575Z ##[command]git checkout --progress --force refs/remotes/pull/130/merge
+2023-10-31T07:41:47.7702432Z Note: switching to 'refs/remotes/pull/130/merge'.
+2023-10-31T07:41:47.7710171Z 
+2023-10-31T07:41:47.7710930Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-10-31T07:41:47.7711991Z changes and commit them, and you can discard any commits you make in this
+2023-10-31T07:41:47.7713002Z state without impacting any branches by switching back to a branch.
+2023-10-31T07:41:47.7717441Z 
+2023-10-31T07:41:47.7718001Z If you want to create a new branch to retain commits you create, you may
+2023-10-31T07:41:47.7719117Z do so (now or later) by using -c with the switch command. Example:
+2023-10-31T07:41:47.7719716Z 
+2023-10-31T07:41:47.7720027Z   git switch -c <new-branch-name>
+2023-10-31T07:41:47.7720939Z 
+2023-10-31T07:41:47.7721101Z Or undo this operation with:
+2023-10-31T07:41:47.7721405Z 
+2023-10-31T07:41:47.7721530Z   git switch -
+2023-10-31T07:41:47.7721744Z 
+2023-10-31T07:41:47.7722155Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-10-31T07:41:47.7722757Z 
+2023-10-31T07:41:47.7723405Z HEAD is now at 33adf2f Merge d415053587a8bfe6475023f34a2666ac9d2f4479 into c724fa666e935bbba8db5a1421603bab542e15ab
+2023-10-31T07:41:47.7974676Z ##[group]Run actions-rs/toolchain@v1
+2023-10-31T07:41:47.7975195Z with:
+2023-10-31T07:41:47.7975501Z   profile: minimal
+2023-10-31T07:41:47.7975836Z   toolchain: stable
+2023-10-31T07:41:47.7976190Z   override: true
+2023-10-31T07:41:47.7976531Z   components: rustfmt
+2023-10-31T07:41:47.7976881Z   default: false
+2023-10-31T07:41:47.7977196Z env:
+2023-10-31T07:41:47.7977482Z   RUST_BACKTRACE: 1
+2023-10-31T07:41:47.7977808Z ##[endgroup]
+2023-10-31T07:41:48.0805221Z [command]/home/runner/.cargo/bin/rustup show
+2023-10-31T07:41:48.1205400Z Default host: x86_64-unknown-linux-gnu
+2023-10-31T07:41:48.1206007Z rustup home:  /home/runner/.rustup
+2023-10-31T07:41:48.1206345Z 
+2023-10-31T07:41:48.1888024Z stable-x86_64-unknown-linux-gnu (default)
+2023-10-31T07:41:48.3195100Z rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-31T07:41:48.3195822Z [command]/home/runner/.cargo/bin/rustup -V
+2023-10-31T07:41:48.3242683Z rustup 1.26.0 (5af9b9484 2023-04-05)
+2023-10-31T07:41:48.3245189Z info: This is the version for the rustup toolchain manager, not the rustc compiler.
+2023-10-31T07:41:48.3788227Z info: The currently active `rustc` version is `rustc 1.73.0 (cc66ad468 2023-10-03)`
+2023-10-31T07:41:48.3789049Z Installed rustup 1.26.0 support profiles
+2023-10-31T07:41:48.3789624Z [command]/home/runner/.cargo/bin/rustup -V
+2023-10-31T07:41:48.3830633Z rustup 1.26.0 (5af9b9484 2023-04-05)
+2023-10-31T07:41:48.3831516Z info: This is the version for the rustup toolchain manager, not the rustc compiler.
+2023-10-31T07:41:48.4291561Z info: The currently active `rustc` version is `rustc 1.73.0 (cc66ad468 2023-10-03)`
+2023-10-31T07:41:48.4304517Z Installed rustup 1.26.0 support components
+2023-10-31T07:41:48.4306882Z [command]/home/runner/.cargo/bin/rustup set profile minimal
+2023-10-31T07:41:48.4379623Z info: profile set to 'minimal'
+2023-10-31T07:41:48.4392460Z [command]/home/runner/.cargo/bin/rustup toolchain install stable --component rustfmt
+2023-10-31T07:41:48.5167182Z info: syncing channel updates for 'stable-x86_64-unknown-linux-gnu'
+2023-10-31T07:41:48.7230953Z info: latest update on 2023-10-05, rust version 1.73.0 (cc66ad468 2023-10-03)
+2023-10-31T07:41:48.7795186Z info: component 'rustfmt' for target 'x86_64-unknown-linux-gnu' is up to date
+2023-10-31T07:41:48.7804179Z 
+2023-10-31T07:41:48.7947763Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-31T07:41:48.7948712Z 
+2023-10-31T07:41:48.7949177Z info: checking for self-update
+2023-10-31T07:41:48.8103319Z warning: tool `rust-analyzer` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-10-31T07:41:48.8105450Z warning: tool `rustfmt` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-10-31T07:41:48.8108079Z warning: tool `cargo-fmt` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-10-31T07:41:48.8130920Z [command]/home/runner/.cargo/bin/rustup override set stable
+2023-10-31T07:41:48.8186360Z info: using existing install for 'stable-x86_64-unknown-linux-gnu'
+2023-10-31T07:41:48.8188752Z info: override toolchain for '/home/runner/work/poly-commit/poly-commit' set to 'stable-x86_64-unknown-linux-gnu'
+2023-10-31T07:41:48.8206196Z 
+2023-10-31T07:41:48.8351694Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-31T07:41:48.8352642Z 
+2023-10-31T07:41:48.8355355Z ##[group]Gathering installed versions
+2023-10-31T07:41:48.8356522Z [command]/home/runner/.cargo/bin/rustc -V
+2023-10-31T07:41:48.8941020Z rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-31T07:41:48.9028570Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-31T07:41:48.9135449Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-31T07:41:48.9138447Z [command]/home/runner/.cargo/bin/cargo -V
+2023-10-31T07:41:48.9922320Z cargo 1.73.0 (9c4383fb5 2023-08-26)
+2023-10-31T07:41:48.9960754Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-31T07:41:48.9964093Z [command]/home/runner/.cargo/bin/rustup -V
+2023-10-31T07:41:49.0008351Z rustup 1.26.0 (5af9b9484 2023-04-05)
+2023-10-31T07:41:49.0013310Z info: This is the version for the rustup toolchain manager, not the rustc compiler.
+2023-10-31T07:41:49.0581234Z info: The currently active `rustc` version is `rustc 1.73.0 (cc66ad468 2023-10-03)`
+2023-10-31T07:41:49.0589651Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-31T07:41:49.0593333Z ##[endgroup]
+2023-10-31T07:41:49.0714524Z ##[group]Run actions-rs/cargo@v1
+2023-10-31T07:41:49.0714990Z with:
+2023-10-31T07:41:49.0715283Z   command: fmt
+2023-10-31T07:41:49.0715617Z   args: --all -- --check
+2023-10-31T07:41:49.0715980Z   use-cross: false
+2023-10-31T07:41:49.0716301Z env:
+2023-10-31T07:41:49.0716583Z   RUST_BACKTRACE: 1
+2023-10-31T07:41:49.0716909Z ##[endgroup]
+2023-10-31T07:41:49.1714437Z [command]/home/runner/.cargo/bin/cargo fmt --all -- --check
+2023-10-31T07:41:51.6098114Z Cleaning up orphan processes

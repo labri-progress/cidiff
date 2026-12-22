@@ -1,0 +1,541 @@
+2023-10-20T16:31:34.9574667Z Requested labels: ubuntu-latest
+2023-10-20T16:31:34.9574871Z Job defined at: sycamore-rs/sycamore/.github/workflows/continuous_bench.yml@refs/heads/master
+2023-10-20T16:31:34.9575028Z Waiting for a runner to pick up this job...
+2023-10-20T16:31:35.4145929Z Job is waiting for a hosted runner to come online.
+2023-10-20T16:31:37.7896460Z Job is about to start running on the hosted runner: GitHub Actions 13 (hosted)
+2023-10-20T16:31:40.0716215Z Current runner version: '2.310.2'
+2023-10-20T16:31:40.0750149Z ##[group]Operating System
+2023-10-20T16:31:40.0751164Z Ubuntu
+2023-10-20T16:31:40.0751560Z 22.04.3
+2023-10-20T16:31:40.0752012Z LTS
+2023-10-20T16:31:40.0752529Z ##[endgroup]
+2023-10-20T16:31:40.0752977Z ##[group]Runner Image
+2023-10-20T16:31:40.0753558Z Image: ubuntu-22.04
+2023-10-20T16:31:40.0754144Z Version: 20231016.1.0
+2023-10-20T16:31:40.0755389Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231016.1/images/linux/Ubuntu2204-Readme.md
+2023-10-20T16:31:40.0757255Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231016.1
+2023-10-20T16:31:40.0758434Z ##[endgroup]
+2023-10-20T16:31:40.0758928Z ##[group]Runner Image Provisioner
+2023-10-20T16:31:40.0759560Z 2.0.312.1
+2023-10-20T16:31:40.0760082Z ##[endgroup]
+2023-10-20T16:31:40.0762849Z ##[group]GITHUB_TOKEN Permissions
+2023-10-20T16:31:40.0765064Z Actions: write
+2023-10-20T16:31:40.0765620Z Checks: write
+2023-10-20T16:31:40.0766306Z Contents: write
+2023-10-20T16:31:40.0767009Z Deployments: write
+2023-10-20T16:31:40.0767556Z Discussions: write
+2023-10-20T16:31:40.0768125Z Issues: write
+2023-10-20T16:31:40.0768567Z Metadata: read
+2023-10-20T16:31:40.0769073Z Packages: write
+2023-10-20T16:31:40.0769677Z Pages: write
+2023-10-20T16:31:40.0770134Z PullRequests: write
+2023-10-20T16:31:40.0770704Z RepositoryProjects: write
+2023-10-20T16:31:40.0771375Z SecurityEvents: write
+2023-10-20T16:31:40.0771878Z Statuses: write
+2023-10-20T16:31:40.0772389Z ##[endgroup]
+2023-10-20T16:31:40.0776512Z Secret source: Actions
+2023-10-20T16:31:40.0777232Z Prepare workflow directory
+2023-10-20T16:31:40.1541948Z Prepare all required actions
+2023-10-20T16:31:40.1736287Z Getting action download info
+2023-10-20T16:31:40.3779291Z Download action repository 'actions/checkout@v4' (SHA:b4ffde65f46336ab88eb53be808477a3936bae11)
+2023-10-20T16:31:40.7303012Z Download action repository 'actions-rs/toolchain@v1' (SHA:16499b5e05bf2e26879000db0c1d13f7e13fa3af)
+2023-10-20T16:31:40.9192266Z Download action repository 'rhysd/github-action-benchmark@v1' (SHA:70405016b032d44f409e4b1b451c40215cbe2393)
+2023-10-20T16:31:41.4322661Z Complete job name: Bench
+2023-10-20T16:31:41.5351234Z ##[group]Run actions/checkout@v4
+2023-10-20T16:31:41.5351776Z with:
+2023-10-20T16:31:41.5352114Z   repository: sycamore-rs/sycamore
+2023-10-20T16:31:41.5352890Z   token: ***
+2023-10-20T16:31:41.5353211Z   ssh-strict: true
+2023-10-20T16:31:41.5353578Z   persist-credentials: true
+2023-10-20T16:31:41.5353975Z   clean: true
+2023-10-20T16:31:41.5354313Z   sparse-checkout-cone-mode: true
+2023-10-20T16:31:41.5354764Z   fetch-depth: 1
+2023-10-20T16:31:41.5355096Z   fetch-tags: false
+2023-10-20T16:31:41.5355456Z   show-progress: true
+2023-10-20T16:31:41.5355808Z   lfs: false
+2023-10-20T16:31:41.5356119Z   submodules: false
+2023-10-20T16:31:41.5356466Z   set-safe-directory: true
+2023-10-20T16:31:41.5356858Z ##[endgroup]
+2023-10-20T16:31:41.8411859Z Syncing repository: sycamore-rs/sycamore
+2023-10-20T16:31:41.8413959Z ##[group]Getting Git version info
+2023-10-20T16:31:41.8414807Z Working directory is '/home/runner/work/sycamore/sycamore'
+2023-10-20T16:31:41.8415806Z [command]/usr/bin/git version
+2023-10-20T16:31:41.8555305Z git version 2.42.0
+2023-10-20T16:31:41.8585178Z ##[endgroup]
+2023-10-20T16:31:41.8626352Z Temporarily overriding HOME='/home/runner/work/_temp/6433d1e5-6c51-41dd-b1f2-8bb74ccf38c8' before making global git config changes
+2023-10-20T16:31:41.8630416Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-20T16:31:41.8638470Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sycamore/sycamore
+2023-10-20T16:31:41.8694112Z Deleting the contents of '/home/runner/work/sycamore/sycamore'
+2023-10-20T16:31:41.8711377Z ##[group]Initializing the repository
+2023-10-20T16:31:41.8712402Z [command]/usr/bin/git init /home/runner/work/sycamore/sycamore
+2023-10-20T16:31:41.8788409Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-10-20T16:31:41.8792748Z hint: is subject to change. To configure the initial branch name to use in all
+2023-10-20T16:31:41.8797237Z hint: of your new repositories, which will suppress this warning, call:
+2023-10-20T16:31:41.8800626Z hint: 
+2023-10-20T16:31:41.8803797Z hint: 	git config --global init.defaultBranch <name>
+2023-10-20T16:31:41.8806799Z hint: 
+2023-10-20T16:31:41.8809836Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-10-20T16:31:41.8813275Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-10-20T16:31:41.8816477Z hint: 
+2023-10-20T16:31:41.8820155Z hint: 	git branch -m <name>
+2023-10-20T16:31:41.8836680Z Initialized empty Git repository in /home/runner/work/sycamore/sycamore/.git/
+2023-10-20T16:31:41.8857220Z [command]/usr/bin/git remote add origin https://github.com/sycamore-rs/sycamore
+2023-10-20T16:31:41.8891323Z ##[endgroup]
+2023-10-20T16:31:41.8892438Z ##[group]Disabling automatic garbage collection
+2023-10-20T16:31:41.8898551Z [command]/usr/bin/git config --local gc.auto 0
+2023-10-20T16:31:41.8933056Z ##[endgroup]
+2023-10-20T16:31:41.8935128Z ##[group]Setting up auth
+2023-10-20T16:31:41.8945284Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-20T16:31:41.8984380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-20T16:31:41.9387498Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-20T16:31:41.9411640Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-20T16:31:41.9664851Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-10-20T16:31:41.9705385Z ##[endgroup]
+2023-10-20T16:31:41.9706182Z ##[group]Fetching the repository
+2023-10-20T16:31:41.9708371Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9beed5200b0f36b5cff391cbe66d4199aa6e5edf:refs/remotes/origin/master
+2023-10-20T16:31:42.3087812Z From https://github.com/sycamore-rs/sycamore
+2023-10-20T16:31:42.3088788Z  * [new ref]         9beed5200b0f36b5cff391cbe66d4199aa6e5edf -> origin/master
+2023-10-20T16:31:42.3090371Z ##[endgroup]
+2023-10-20T16:31:42.3091388Z ##[group]Determining the checkout info
+2023-10-20T16:31:42.3092239Z ##[endgroup]
+2023-10-20T16:31:42.3093124Z ##[group]Checking out the ref
+2023-10-20T16:31:42.3094108Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2023-10-20T16:31:42.3397330Z Reset branch 'master'
+2023-10-20T16:31:42.3398010Z branch 'master' set up to track 'origin/master'.
+2023-10-20T16:31:42.3399939Z ##[endgroup]
+2023-10-20T16:31:42.3401221Z [command]/usr/bin/git log -1 --format='%H'
+2023-10-20T16:31:42.3402062Z '9beed5200b0f36b5cff391cbe66d4199aa6e5edf'
+2023-10-20T16:31:42.3952372Z ##[group]Run actions-rs/toolchain@v1
+2023-10-20T16:31:42.3953143Z with:
+2023-10-20T16:31:42.3953544Z   toolchain: stable
+2023-10-20T16:31:42.3954014Z   override: true
+2023-10-20T16:31:42.3954531Z   default: false
+2023-10-20T16:31:42.3954919Z ##[endgroup]
+2023-10-20T16:31:42.6947511Z [command]/home/runner/.cargo/bin/rustup show
+2023-10-20T16:31:42.7349367Z Default host: x86_64-unknown-linux-gnu
+2023-10-20T16:31:42.7350434Z rustup home:  /home/runner/.rustup
+2023-10-20T16:31:42.7350911Z 
+2023-10-20T16:31:42.8017535Z stable-x86_64-unknown-linux-gnu (default)
+2023-10-20T16:31:42.9346501Z rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-20T16:31:42.9390665Z [command]/home/runner/.cargo/bin/rustup toolchain install stable
+2023-10-20T16:31:43.0247179Z info: syncing channel updates for 'stable-x86_64-unknown-linux-gnu'
+2023-10-20T16:31:43.2023208Z 
+2023-10-20T16:31:43.2167651Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-20T16:31:43.2168856Z 
+2023-10-20T16:31:43.2169559Z info: checking for self-update
+2023-10-20T16:31:43.2205319Z warning: tool `rust-analyzer` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-10-20T16:31:43.2208113Z warning: tool `rustfmt` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-10-20T16:31:43.2210850Z warning: tool `cargo-fmt` is already installed, remove it from `/home/runner/.cargo/bin`, then run `rustup update` to have rustup manage this tool.
+2023-10-20T16:31:43.2222149Z [command]/home/runner/.cargo/bin/rustup override set stable
+2023-10-20T16:31:43.2285080Z info: using existing install for 'stable-x86_64-unknown-linux-gnu'
+2023-10-20T16:31:43.2289321Z info: override toolchain for '/home/runner/work/sycamore/sycamore' set to 'stable-x86_64-unknown-linux-gnu'
+2023-10-20T16:31:43.2300817Z 
+2023-10-20T16:31:43.2444932Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-20T16:31:43.2445943Z 
+2023-10-20T16:31:43.2456422Z ##[group]Gathering installed versions
+2023-10-20T16:31:43.2480227Z [command]/home/runner/.cargo/bin/rustc -V
+2023-10-20T16:31:43.3190579Z rustc 1.73.0 (cc66ad468 2023-10-03)
+2023-10-20T16:31:43.3230925Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-20T16:31:43.3246756Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-20T16:31:43.3249807Z [command]/home/runner/.cargo/bin/cargo -V
+2023-10-20T16:31:43.4048076Z cargo 1.73.0 (9c4383fb5 2023-08-26)
+2023-10-20T16:31:43.4064559Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-20T16:31:43.4068086Z [command]/home/runner/.cargo/bin/rustup -V
+2023-10-20T16:31:43.4116943Z rustup 1.26.0 (5af9b9484 2023-04-05)
+2023-10-20T16:31:43.4118371Z info: This is the version for the rustup toolchain manager, not the rustc compiler.
+2023-10-20T16:31:43.4636557Z info: The currently active `rustc` version is `rustc 1.73.0 (cc66ad468 2023-10-03)`
+2023-10-20T16:31:43.4656219Z ##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+2023-10-20T16:31:43.4659633Z ##[endgroup]
+2023-10-20T16:31:43.4802689Z ##[group]Run cargo bench --bench reactivity --bench ssr -- --output-format bencher | tee -a output.txt
+2023-10-20T16:31:43.4804084Z [36;1mcargo bench --bench reactivity --bench ssr -- --output-format bencher | tee -a output.txt[0m
+2023-10-20T16:31:43.4866770Z shell: /usr/bin/bash -e {0}
+2023-10-20T16:31:43.4867239Z ##[endgroup]
+2023-10-20T16:31:44.1249319Z     Updating crates.io index
+2023-10-20T16:31:44.6686343Z  Downloading crates ...
+2023-10-20T16:31:44.7926977Z   Downloaded utf8-width v0.1.6
+2023-10-20T16:31:44.8013686Z   Downloaded reqwasm v0.5.0
+2023-10-20T16:31:44.8024730Z   Downloaded ryu v1.0.15
+2023-10-20T16:31:44.8095775Z   Downloaded safemem v0.3.3
+2023-10-20T16:31:44.8157960Z   Downloaded textwrap v0.16.0
+2023-10-20T16:31:44.8271735Z   Downloaded web-sys v0.3.64
+2023-10-20T16:31:44.9677680Z   Downloaded indexmap v2.0.2
+2023-10-20T16:31:44.9732836Z   Downloaded indexmap v1.9.3
+2023-10-20T16:31:44.9771538Z   Downloaded html-escape v0.2.13
+2023-10-20T16:31:44.9796178Z   Downloaded equivalent v1.0.1
+2023-10-20T16:31:44.9813826Z   Downloaded either v1.9.0
+2023-10-20T16:31:44.9821403Z   Downloaded flate2 v1.0.28
+2023-10-20T16:31:44.9889294Z   Downloaded half v1.8.2
+2023-10-20T16:31:44.9919490Z   Downloaded log v0.4.20
+2023-10-20T16:31:44.9948825Z   Downloaded linked-hash-map v0.5.6
+2023-10-20T16:31:44.9968926Z   Downloaded js-sys v0.3.64
+2023-10-20T16:31:45.0043007Z   Downloaded memoffset v0.9.0
+2023-10-20T16:31:45.0064735Z   Downloaded pin-project v1.1.3
+2023-10-20T16:31:45.0249311Z   Downloaded rayon-core v1.12.0
+2023-10-20T16:31:45.0329805Z   Downloaded regex-syntax v0.8.2
+2023-10-20T16:31:45.0446724Z   Downloaded regex-syntax v0.7.5
+2023-10-20T16:31:45.0553573Z   Downloaded regex-automata v0.4.3
+2023-10-20T16:31:45.0782366Z   Downloaded regex v1.10.2
+2023-10-20T16:31:45.0935994Z   Downloaded rayon v1.8.0
+2023-10-20T16:31:45.1040083Z   Downloaded quick-xml v0.29.0
+2023-10-20T16:31:45.1108758Z   Downloaded plotters v0.3.5
+2023-10-20T16:31:45.1210894Z   Downloaded plist v1.5.0
+2023-10-20T16:31:45.1245763Z   Downloaded rand_core v0.6.4
+2023-10-20T16:31:45.1263998Z   Downloaded rand_chacha v0.3.1
+2023-10-20T16:31:45.1268542Z   Downloaded rand v0.8.5
+2023-10-20T16:31:45.1311233Z   Downloaded quote v1.0.33
+2023-10-20T16:31:45.1338286Z   Downloaded pulldown-cmark v0.9.3
+2023-10-20T16:31:45.1393364Z   Downloaded proc-macro2 v1.0.69
+2023-10-20T16:31:45.1421355Z   Downloaded ppv-lite86 v0.2.17
+2023-10-20T16:31:45.1435055Z   Downloaded powerfmt v0.2.0
+2023-10-20T16:31:45.1446605Z   Downloaded plotters-svg v0.3.5
+2023-10-20T16:31:45.1454341Z   Downloaded plotters-backend v0.3.5
+2023-10-20T16:31:45.1466755Z   Downloaded pkg-config v0.3.27
+2023-10-20T16:31:45.1482742Z   Downloaded pin-utils v0.1.0
+2023-10-20T16:31:45.1491746Z   Downloaded pin-project-lite v0.2.13
+2023-10-20T16:31:45.1541585Z   Downloaded pin-project-internal v1.1.3
+2023-10-20T16:31:45.1557328Z   Downloaded paste v1.0.14
+2023-10-20T16:31:45.1585515Z   Downloaded os_str_bytes v6.6.1
+2023-10-20T16:31:45.1607222Z   Downloaded oorandom v11.1.3
+2023-10-20T16:31:45.1613764Z   Downloaded onig_sys v69.8.1
+2023-10-20T16:31:45.1870981Z   Downloaded onig v6.4.0
+2023-10-20T16:31:45.1895246Z   Downloaded once_cell v1.18.0
+2023-10-20T16:31:45.1922834Z   Downloaded num-traits v0.2.17
+2023-10-20T16:31:45.1951689Z   Downloaded miniz_oxide v0.7.1
+2023-10-20T16:31:45.1978521Z   Downloaded minimal-lexical v0.2.1
+2023-10-20T16:31:45.2029146Z   Downloaded memchr v2.6.4
+2023-10-20T16:31:45.2091029Z   Downloaded line-wrap v0.1.1
+2023-10-20T16:31:45.2099112Z   Downloaded lazy_static v1.4.0
+2023-10-20T16:31:45.2110827Z   Downloaded nom v7.1.3
+2023-10-20T16:31:45.2175125Z   Downloaded itoa v1.0.9
+2023-10-20T16:31:45.2187024Z   Downloaded gloo-timers v0.2.6
+2023-10-20T16:31:45.2195593Z   Downloaded libc v0.2.149
+2023-10-20T16:31:45.2544722Z   Downloaded itertools v0.10.5
+2023-10-20T16:31:45.2616684Z   Downloaded gloo-utils v0.1.7
+2023-10-20T16:31:45.2625561Z   Downloaded futures-task v0.3.28
+2023-10-20T16:31:45.2637214Z   Downloaded fnv v1.0.7
+2023-10-20T16:31:45.2646427Z   Downloaded dissimilar v1.0.7
+2023-10-20T16:31:45.2666175Z   Downloaded bitflags v1.3.2
+2023-10-20T16:31:45.2695771Z   Downloaded getopts v0.2.21
+2023-10-20T16:31:45.2709053Z   Downloaded gloo-net v0.1.0
+2023-10-20T16:31:45.2721916Z   Downloaded glob v0.3.1
+2023-10-20T16:31:45.2735214Z   Downloaded getrandom v0.2.10
+2023-10-20T16:31:45.2767459Z   Downloaded futures-util v0.3.28
+2023-10-20T16:31:45.2898561Z   Downloaded futures-channel v0.3.28
+2023-10-20T16:31:45.2919105Z   Downloaded futures v0.3.28
+2023-10-20T16:31:45.2967597Z   Downloaded expect-test v1.4.1
+2023-10-20T16:31:45.2978223Z   Downloaded hashbrown v0.14.2
+2023-10-20T16:31:45.3045251Z   Downloaded hashbrown v0.12.3
+2023-10-20T16:31:45.3095130Z   Downloaded futures-sink v0.3.28
+2023-10-20T16:31:45.3101321Z   Downloaded futures-macro v0.3.28
+2023-10-20T16:31:45.3111094Z   Downloaded futures-io v0.3.28
+2023-10-20T16:31:45.3119125Z   Downloaded futures-executor v0.3.28
+2023-10-20T16:31:45.3132935Z   Downloaded futures-core v0.3.28
+2023-10-20T16:31:45.3148372Z   Downloaded deranged v0.3.9
+2023-10-20T16:31:45.3160749Z   Downloaded crossbeam-utils v0.8.16
+2023-10-20T16:31:45.3188433Z   Downloaded crossbeam-epoch v0.9.15
+2023-10-20T16:31:45.3218195Z   Downloaded crossbeam-deque v0.8.3
+2023-10-20T16:31:45.3232323Z   Downloaded criterion-plot v0.5.0
+2023-10-20T16:31:45.3250934Z   Downloaded criterion v0.4.0
+2023-10-20T16:31:45.3328278Z   Downloaded crc32fast v1.3.2
+2023-10-20T16:31:45.3347050Z   Downloaded console_log v0.2.2
+2023-10-20T16:31:45.3359511Z   Downloaded console_error_panic_hook v0.1.7
+2023-10-20T16:31:45.3435457Z   Downloaded clap v3.2.25
+2023-10-20T16:31:45.3581209Z   Downloaded ciborium-ll v0.2.1
+2023-10-20T16:31:45.3590979Z   Downloaded ciborium-io v0.2.1
+2023-10-20T16:31:45.3598080Z   Downloaded ciborium v0.2.1
+2023-10-20T16:31:45.3625113Z   Downloaded cfg-if v1.0.0
+2023-10-20T16:31:45.3634053Z   Downloaded cc v1.0.83
+2023-10-20T16:31:45.3666992Z   Downloaded cast v0.3.0
+2023-10-20T16:31:45.3677306Z   Downloaded bumpalo v3.14.0
+2023-10-20T16:31:45.3711898Z   Downloaded bincode v1.3.3
+2023-10-20T16:31:45.3735000Z   Downloaded basic-toml v0.1.4
+2023-10-20T16:31:45.3828592Z   Downloaded base64 v0.21.4
+2023-10-20T16:31:45.3872354Z   Downloaded autocfg v1.1.0
+2023-10-20T16:31:45.3885378Z   Downloaded atty v0.2.14
+2023-10-20T16:31:45.3894956Z   Downloaded anes v0.1.6
+2023-10-20T16:31:45.3922761Z   Downloaded allocator-api2 v0.2.16
+2023-10-20T16:31:45.3957564Z   Downloaded aho-corasick v1.1.2
+2023-10-20T16:31:45.4030304Z   Downloaded ahash v0.8.3
+2023-10-20T16:31:45.4057912Z   Downloaded tokio v1.33.0
+2023-10-20T16:31:45.4500314Z   Downloaded syntect v5.1.0
+2023-10-20T16:31:45.4645359Z   Downloaded syn v2.0.38
+2023-10-20T16:31:45.4768089Z   Downloaded syn v1.0.109
+2023-10-20T16:31:45.4889878Z   Downloaded serde_json v1.0.107
+2023-10-20T16:31:45.4974418Z   Downloaded clap_lex v0.2.4
+2023-10-20T16:31:45.4982173Z   Downloaded adler v1.0.2
+2023-10-20T16:31:45.4996574Z   Downloaded yaml-rust v0.4.5
+2023-10-20T16:31:45.5025976Z   Downloaded wasm-bindgen-test v0.3.37
+2023-10-20T16:31:45.5037068Z   Downloaded wasm-bindgen-macro-support v0.2.87
+2023-10-20T16:31:45.5048017Z   Downloaded wasm-bindgen-futures v0.4.37
+2023-10-20T16:31:45.5061464Z   Downloaded wasm-bindgen v0.2.87
+2023-10-20T16:31:45.5233541Z   Downloaded walkdir v2.4.0
+2023-10-20T16:31:45.5252460Z   Downloaded version_check v0.9.4
+2023-10-20T16:31:45.5263695Z   Downloaded uuid v1.5.0
+2023-10-20T16:31:45.5308478Z   Downloaded unicode-width v0.1.11
+2023-10-20T16:31:45.5324279Z   Downloaded unicode-ident v1.0.12
+2023-10-20T16:31:45.5353630Z   Downloaded unicase v2.7.0
+2023-10-20T16:31:45.5368797Z   Downloaded trybuild v1.0.85
+2023-10-20T16:31:45.5411056Z   Downloaded tinytemplate v1.2.1
+2023-10-20T16:31:45.5430001Z   Downloaded time-macros v0.2.15
+2023-10-20T16:31:45.5449631Z   Downloaded termcolor v1.3.0
+2023-10-20T16:31:45.5461642Z   Downloaded serde_derive v1.0.189
+2023-10-20T16:31:45.5499740Z   Downloaded scopeguard v1.2.0
+2023-10-20T16:31:45.5502838Z   Downloaded scoped-tls v1.0.1
+2023-10-20T16:31:45.5511900Z   Downloaded slab v0.4.9
+2023-10-20T16:31:45.5526272Z   Downloaded serde v1.0.189
+2023-10-20T16:31:45.5565515Z   Downloaded thiserror-impl v1.0.50
+2023-10-20T16:31:45.5577220Z   Downloaded thiserror v1.0.50
+2023-10-20T16:31:45.5623227Z   Downloaded wasm-bindgen-test-macro v0.3.37
+2023-10-20T16:31:45.5630829Z   Downloaded wasm-bindgen-shared v0.2.87
+2023-10-20T16:31:45.5643406Z   Downloaded wasm-bindgen-macro v0.2.87
+2023-10-20T16:31:45.5672189Z   Downloaded wasm-bindgen-backend v0.2.87
+2023-10-20T16:31:45.5687102Z   Downloaded unicode-xid v0.2.4
+2023-10-20T16:31:45.5699211Z   Downloaded tokio-macros v2.1.0
+2023-10-20T16:31:45.5709799Z   Downloaded time-core v0.1.2
+2023-10-20T16:31:45.5717651Z   Downloaded time v0.3.30
+2023-10-20T16:31:45.5794602Z   Downloaded smallvec v1.11.1
+2023-10-20T16:31:45.5816718Z   Downloaded slotmap v1.0.6
+2023-10-20T16:31:45.5843809Z   Downloaded serde-lite-derive v0.3.2
+2023-10-20T16:31:45.5852097Z   Downloaded serde-lite v0.3.2
+2023-10-20T16:31:45.5866303Z   Downloaded same-file v1.0.6
+2023-10-20T16:31:45.6402193Z    Compiling proc-macro2 v1.0.69
+2023-10-20T16:31:45.6403855Z    Compiling unicode-ident v1.0.12
+2023-10-20T16:31:47.9551908Z    Compiling autocfg v1.1.0
+2023-10-20T16:31:48.7846766Z    Compiling cfg-if v1.0.0
+2023-10-20T16:31:48.8303387Z    Compiling serde v1.0.189
+2023-10-20T16:31:49.1211217Z    Compiling version_check v0.9.4
+2023-10-20T16:31:49.4007660Z    Compiling libc v0.2.149
+2023-10-20T16:31:49.7548375Z    Compiling quote v1.0.33
+2023-10-20T16:31:49.8362559Z    Compiling wasm-bindgen-shared v0.2.87
+2023-10-20T16:31:49.9828077Z    Compiling syn v2.0.38
+2023-10-20T16:31:50.1127036Z    Compiling serde_json v1.0.107
+2023-10-20T16:31:50.3123146Z    Compiling futures-core v0.3.28
+2023-10-20T16:31:50.5121723Z    Compiling once_cell v1.18.0
+2023-10-20T16:31:50.7948818Z    Compiling slab v0.4.9
+2023-10-20T16:31:51.0033178Z    Compiling bumpalo v3.14.0
+2023-10-20T16:31:51.2174609Z    Compiling futures-channel v0.3.28
+2023-10-20T16:31:51.4167166Z    Compiling futures-task v0.3.28
+2023-10-20T16:31:51.6163513Z    Compiling itoa v1.0.9
+2023-10-20T16:31:51.7057358Z    Compiling log v0.4.20
+2023-10-20T16:31:51.8502913Z    Compiling ryu v1.0.15
+2023-10-20T16:31:52.4283722Z    Compiling pin-project-lite v0.2.13
+2023-10-20T16:31:52.4685615Z    Compiling futures-util v0.3.28
+2023-10-20T16:31:52.6635884Z    Compiling futures-sink v0.3.28
+2023-10-20T16:31:52.8947101Z    Compiling wasm-bindgen-backend v0.2.87
+2023-10-20T16:31:54.4153107Z    Compiling wasm-bindgen-macro-support v0.2.87
+2023-10-20T16:31:55.1053779Z    Compiling serde_derive v1.0.189
+2023-10-20T16:31:55.3799859Z    Compiling futures-macro v0.3.28
+2023-10-20T16:31:56.8906049Z    Compiling slotmap v1.0.6
+2023-10-20T16:31:57.0926660Z    Compiling ahash v0.8.3
+2023-10-20T16:31:57.3053552Z    Compiling wasm-bindgen v0.2.87
+2023-10-20T16:31:57.4908031Z    Compiling memchr v2.6.4
+2023-10-20T16:31:59.9167863Z    Compiling paste v1.0.14
+2023-10-20T16:32:00.1576997Z    Compiling pin-utils v0.1.0
+2023-10-20T16:32:00.1897146Z    Compiling futures-io v0.3.28
+2023-10-20T16:32:03.9885793Z    Compiling wasm-bindgen-macro v0.2.87
+2023-10-20T16:32:04.6053376Z    Compiling memoffset v0.9.0
+2023-10-20T16:32:04.8423821Z    Compiling crossbeam-utils v0.8.16
+2023-10-20T16:32:05.4117172Z    Compiling getrandom v0.2.10
+2023-10-20T16:32:06.5447949Z    Compiling futures-executor v0.3.28
+2023-10-20T16:32:06.9954885Z    Compiling tokio-macros v2.1.0
+2023-10-20T16:32:07.4500817Z    Compiling pin-project-internal v1.1.3
+2023-10-20T16:32:07.9364884Z    Compiling crossbeam-epoch v0.9.15
+2023-10-20T16:32:08.1846841Z    Compiling allocator-api2 v0.2.16
+2023-10-20T16:32:08.5717292Z    Compiling smallvec v1.11.1
+2023-10-20T16:32:08.7529652Z    Compiling sycamore-reactive v0.9.0-beta.2 (/home/runner/work/sycamore/sycamore/packages/sycamore-reactive)
+2023-10-20T16:32:08.8611512Z    Compiling pin-project v1.1.3
+2023-10-20T16:32:08.9116642Z    Compiling hashbrown v0.14.2
+2023-10-20T16:32:09.5658605Z    Compiling tokio v1.33.0
+2023-10-20T16:32:09.9687876Z    Compiling futures v0.3.28
+2023-10-20T16:32:10.0064042Z    Compiling js-sys v0.3.64
+2023-10-20T16:32:13.0379058Z    Compiling rand_core v0.6.4
+2023-10-20T16:32:14.1628923Z    Compiling scopeguard v1.2.0
+2023-10-20T16:32:14.2091434Z    Compiling ppv-lite86 v0.2.17
+2023-10-20T16:32:14.5746026Z    Compiling rand_chacha v0.3.1
+2023-10-20T16:32:15.0179485Z    Compiling sycamore-futures v0.9.0-beta.2 (/home/runner/work/sycamore/sycamore/packages/sycamore-futures)
+2023-10-20T16:32:15.0778812Z    Compiling num-traits v0.2.17
+2023-10-20T16:32:15.2822422Z    Compiling indexmap v1.9.3
+2023-10-20T16:32:15.4858582Z    Compiling utf8-width v0.1.6
+2023-10-20T16:32:15.5229492Z    Compiling rayon-core v1.12.0
+2023-10-20T16:32:15.7107410Z    Compiling equivalent v1.0.1
+2023-10-20T16:32:15.7475008Z    Compiling either v1.9.0
+2023-10-20T16:32:15.7504623Z    Compiling indexmap v2.0.2
+2023-10-20T16:32:15.8678759Z    Compiling html-escape v0.2.13
+2023-10-20T16:32:16.5429684Z    Compiling crossbeam-deque v0.8.3
+2023-10-20T16:32:16.6042625Z    Compiling sycamore-core v0.9.0-beta.2 (/home/runner/work/sycamore/sycamore/packages/sycamore-core)
+2023-10-20T16:32:16.7374960Z    Compiling rand v0.8.5
+2023-10-20T16:32:16.9564986Z    Compiling web-sys v0.3.64
+2023-10-20T16:32:17.3818560Z    Compiling plotters-backend v0.3.5
+2023-10-20T16:32:17.7991575Z    Compiling regex-syntax v0.8.2
+2023-10-20T16:32:23.6209625Z    Compiling half v1.8.2
+2023-10-20T16:32:24.2867578Z    Compiling ciborium-io v0.2.1
+2023-10-20T16:32:24.3246804Z    Compiling hashbrown v0.12.3
+2023-10-20T16:32:24.8383617Z    Compiling os_str_bytes v6.6.1
+2023-10-20T16:32:25.1064027Z    Compiling clap_lex v0.2.4
+2023-10-20T16:32:26.2292529Z    Compiling ciborium-ll v0.2.1
+2023-10-20T16:32:26.4750323Z    Compiling sycamore-web v0.9.0-beta.2 (/home/runner/work/sycamore/sycamore/packages/sycamore-web)
+2023-10-20T16:32:28.9429495Z    Compiling regex-automata v0.4.3
+2023-10-20T16:32:31.7038502Z    Compiling plotters-svg v0.3.5
+2023-10-20T16:32:32.7022788Z    Compiling sycamore-macro v0.9.0-beta.2 (/home/runner/work/sycamore/sycamore/packages/sycamore-macro)
+2023-10-20T16:32:38.1478813Z    Compiling itertools v0.10.5
+2023-10-20T16:32:39.5378914Z    Compiling wasm-bindgen-futures v0.4.37
+2023-10-20T16:32:40.1680691Z    Compiling same-file v1.0.6
+2023-10-20T16:32:40.2873060Z    Compiling textwrap v0.16.0
+2023-10-20T16:32:41.0109037Z    Compiling bitflags v1.3.2
+2023-10-20T16:32:41.0467278Z    Compiling cast v0.3.0
+2023-10-20T16:32:41.1681710Z    Compiling criterion-plot v0.5.0
+2023-10-20T16:32:42.0749890Z    Compiling clap v3.2.25
+2023-10-20T16:32:42.5454520Z    Compiling walkdir v2.4.0
+2023-10-20T16:32:43.7432249Z    Compiling sycamore v0.9.0-beta.2 (/home/runner/work/sycamore/sycamore/packages/sycamore)
+2023-10-20T16:32:45.0476628Z    Compiling plotters v0.3.5
+2023-10-20T16:32:46.8045034Z    Compiling rayon v1.8.0
+2023-10-20T16:32:49.1412090Z    Compiling atty v0.2.14
+2023-10-20T16:32:49.1891348Z    Compiling regex v1.10.2
+2023-10-20T16:32:51.5119719Z    Compiling ciborium v0.2.1
+2023-10-20T16:32:52.6679933Z    Compiling tinytemplate v1.2.1
+2023-10-20T16:32:55.1170849Z    Compiling lazy_static v1.4.0
+2023-10-20T16:32:55.1599573Z    Compiling anes v0.1.6
+2023-10-20T16:32:55.4065512Z    Compiling oorandom v11.1.3
+2023-10-20T16:32:55.5037153Z    Compiling criterion v0.4.0
+2023-10-20T16:33:02.1910195Z    Compiling bench v0.1.0 (/home/runner/work/sycamore/sycamore/packages/tools/bench)
+2023-10-20T16:33:29.2958138Z     Finished bench [optimized + debuginfo] target(s) in 1m 45s
+2023-10-20T16:33:29.3316923Z      Running benches/reactivity.rs (target/release/deps/reactivity-3e460efc10a9fdca)
+2023-10-20T16:33:39.0054063Z test reactivity_signals ... bench:       50809 ns/iter (+/- 902)
+2023-10-20T16:33:39.0055207Z 
+2023-10-20T16:33:49.3683416Z test reactivity_effects ... bench:      136363 ns/iter (+/- 3115)
+2023-10-20T16:33:49.3685388Z 
+2023-10-20T16:34:06.7955943Z test reactivity_map_indexed ... bench:       22234 ns/iter (+/- 172275)
+2023-10-20T16:34:06.7957082Z 
+2023-10-20T16:34:19.9960898Z test reactivity_map_keyed ... bench:       30529 ns/iter (+/- 64500)
+2023-10-20T16:34:19.9962028Z 
+2023-10-20T16:34:30.7956738Z test reactivity_context_deeply_nested ... bench:        3341 ns/iter (+/- 1034)
+2023-10-20T16:34:30.7989073Z 
+2023-10-20T16:34:43.2520156Z test deep_creation ... bench:      334525 ns/iter (+/- 5137)
+2023-10-20T16:34:43.2528918Z 
+2023-10-20T16:34:43.5938407Z      Running benches/ssr.rs (target/release/deps/ssr-44156cd55db3ddba)
+2023-10-20T16:34:53.7533218Z test ssr_small ... bench:         968 ns/iter (+/- 17)
+2023-10-20T16:34:53.7542671Z 
+2023-10-20T16:35:03.7584779Z test ssr_medium ... bench:       35363 ns/iter (+/- 41)
+2023-10-20T16:35:03.7588900Z 
+2023-10-20T16:35:04.1318353Z ##[group]Run rhysd/github-action-benchmark@v1
+2023-10-20T16:35:04.1323975Z with:
+2023-10-20T16:35:04.1330063Z   name: Benchmark
+2023-10-20T16:35:04.1330551Z   tool: cargo
+2023-10-20T16:35:04.1332559Z   output-file-path: output.txt
+2023-10-20T16:35:04.1336787Z   gh-pages-branch: gh-pages
+2023-10-20T16:35:04.1379253Z   github-token: ***
+2023-10-20T16:35:04.1384337Z   auto-push: true
+2023-10-20T16:35:04.1612927Z   alert-threshold: 130%
+2023-10-20T16:35:04.1621267Z   comment-on-alert: true
+2023-10-20T16:35:04.1628461Z   fail-on-alert: true
+2023-10-20T16:35:04.1632093Z   alert-comment-cc-users: @lukechu10
+2023-10-20T16:35:04.1634456Z   benchmark-data-dir-path: dev/bench
+2023-10-20T16:35:04.1638063Z   skip-fetch-gh-pages: false
+2023-10-20T16:35:04.1644347Z   comment-always: false
+2023-10-20T16:35:04.1647321Z   summary-always: false
+2023-10-20T16:35:04.1651271Z   save-data-file: true
+2023-10-20T16:35:04.1655207Z ##[endgroup]
+2023-10-20T16:35:04.4258939Z [command]/usr/bin/git -c user.name=github-action-benchmark -c user.email=github@users.noreply.github.com -c http.https://github.com/.extraheader= fetch ***github.com/sycamore-rs/sycamore.git gh-pages:gh-pages
+2023-10-20T16:35:05.3468297Z From https://github.com/sycamore-rs/sycamore
+2023-10-20T16:35:05.3473277Z  * [new branch]      gh-pages   -> gh-pages
+2023-10-20T16:35:05.3522018Z [command]/usr/bin/git -c user.name=github-action-benchmark -c user.email=github@users.noreply.github.com -c http.https://github.com/.extraheader= switch gh-pages
+2023-10-20T16:35:05.4474509Z Switched to branch 'gh-pages'
+2023-10-20T16:35:05.4503195Z [command]/usr/bin/git -c user.name=github-action-benchmark -c user.email=github@users.noreply.github.com -c http.https://github.com/.extraheader= pull ***github.com/sycamore-rs/sycamore.git gh-pages
+2023-10-20T16:35:05.5970630Z From https://github.com/sycamore-rs/sycamore
+2023-10-20T16:35:05.5977070Z  * branch            gh-pages   -> FETCH_HEAD
+2023-10-20T16:35:05.6058075Z Already up to date.
+2023-10-20T16:35:05.6323589Z [command]/usr/bin/git -c user.name=github-action-benchmark -c user.email=github@users.noreply.github.com -c http.https://github.com/.extraheader= add dev/bench/data.js
+2023-10-20T16:35:05.6530582Z [command]/usr/bin/git -c user.name=github-action-benchmark -c user.email=github@users.noreply.github.com -c http.https://github.com/.extraheader= commit -m add Benchmark (cargo) benchmark result for 9beed5200b0f36b5cff391cbe66d4199aa6e5edf
+2023-10-20T16:35:05.6766435Z [gh-pages 3914830] add Benchmark (cargo) benchmark result for 9beed5200b0f36b5cff391cbe66d4199aa6e5edf
+2023-10-20T16:35:05.6820391Z  1 file changed, 73 insertions(+), 1 deletion(-)
+2023-10-20T16:35:05.6827601Z [command]/usr/bin/git -c user.name=github-action-benchmark -c user.email=github@users.noreply.github.com -c http.https://github.com/.extraheader= push ***github.com/sycamore-rs/sycamore.git gh-pages:gh-pages --no-verify
+2023-10-20T16:35:06.3951858Z To https://github.com/sycamore-rs/sycamore.git
+2023-10-20T16:35:06.3954874Z    3d2458b..3914830  gh-pages -> gh-pages
+2023-10-20T16:35:06.3998677Z Automatically pushed the generated commit to gh-pages branch since 'auto-push' is set to true
+2023-10-20T16:35:06.4021081Z [command]/usr/bin/git -c user.name=github-action-benchmark -c user.email=github@users.noreply.github.com -c http.https://github.com/.extraheader= checkout -
+2023-10-20T16:35:06.4279365Z Switched to branch 'master'
+2023-10-20T16:35:06.4282250Z Your branch is up to date with 'origin/master'.
+2023-10-20T16:35:06.4354990Z ##[warning]Performance alert! Previous value was 1855 and current value is 3341. It is 1.801078167115903x worse than previous exceeding a ratio threshold 1.3
+2023-10-20T16:35:06.9683792Z Comment was sent to https://github.com/sycamore-rs/sycamore/commit/9beed5200b0f36b5cff391cbe66d4199aa6e5edf. Response: 201 {
+2023-10-20T16:35:06.9687708Z   url: 'https://api.github.com/repos/sycamore-rs/sycamore/comments/130528797',
+2023-10-20T16:35:06.9690059Z   html_url: 'https://github.com/sycamore-rs/sycamore/commit/9beed5200b0f36b5cff391cbe66d4199aa6e5edf#commitcomment-130528797',
+2023-10-20T16:35:06.9694346Z   id: 130528797,
+2023-10-20T16:35:06.9697467Z   node_id: 'CC_kwDOFI8GuM4Hx7Yd',
+2023-10-20T16:35:06.9700760Z   user: {
+2023-10-20T16:35:06.9701325Z     login: 'github-actions[bot]',
+2023-10-20T16:35:06.9706352Z     id: 41898282,
+2023-10-20T16:35:06.9709648Z     node_id: 'MDM6Qm90NDE4OTgyODI=',
+2023-10-20T16:35:06.9710652Z     avatar_url: 'https://avatars.githubusercontent.com/in/15368?v=4',
+2023-10-20T16:35:06.9714690Z     gravatar_id: '',
+2023-10-20T16:35:06.9715516Z     url: 'https://api.github.com/users/github-actions%5Bbot%5D',
+2023-10-20T16:35:06.9720488Z     html_url: 'https://github.com/apps/github-actions',
+2023-10-20T16:35:06.9724307Z     followers_url: 'https://api.github.com/users/github-actions%5Bbot%5D/followers',
+2023-10-20T16:35:06.9725840Z     following_url: 'https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}',
+2023-10-20T16:35:06.9730644Z     gists_url: 'https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}',
+2023-10-20T16:35:06.9736448Z     starred_url: 'https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}',
+2023-10-20T16:35:06.9740697Z     subscriptions_url: 'https://api.github.com/users/github-actions%5Bbot%5D/subscriptions',
+2023-10-20T16:35:06.9743884Z     organizations_url: 'https://api.github.com/users/github-actions%5Bbot%5D/orgs',
+2023-10-20T16:35:06.9748134Z     repos_url: 'https://api.github.com/users/github-actions%5Bbot%5D/repos',
+2023-10-20T16:35:06.9752238Z     events_url: 'https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}',
+2023-10-20T16:35:06.9753541Z     received_events_url: 'https://api.github.com/users/github-actions%5Bbot%5D/received_events',
+2023-10-20T16:35:06.9764897Z     type: 'Bot',
+2023-10-20T16:35:06.9772077Z     site_admin: false
+2023-10-20T16:35:06.9772576Z   },
+2023-10-20T16:35:06.9773054Z   position: null,
+2023-10-20T16:35:06.9778563Z   line: null,
+2023-10-20T16:35:06.9783143Z   path: null,
+2023-10-20T16:35:06.9788030Z   commit_id: '9beed5200b0f36b5cff391cbe66d4199aa6e5edf',
+2023-10-20T16:35:06.9791788Z   created_at: '2023-10-20T16:35:06Z',
+2023-10-20T16:35:06.9796666Z   updated_at: '2023-10-20T16:35:06Z',
+2023-10-20T16:35:06.9797297Z   author_association: 'NONE',
+2023-10-20T16:35:06.9800306Z   body: '# :warning: **Performance Alert** :warning:\n' +
+2023-10-20T16:35:06.9803271Z     '\n' +
+2023-10-20T16:35:06.9804017Z     'Possible performance regression was detected for benchmark.\n' +
+2023-10-20T16:35:06.9810299Z     'Benchmark result of this commit is worse than the previous benchmark result exceeding threshold `1.30`.\n' +
+2023-10-20T16:35:06.9813950Z     '\n' +
+2023-10-20T16:35:06.9815110Z     '| Benchmark suite | Current: 9beed5200b0f36b5cff391cbe66d4199aa6e5edf | Previous: 28b91068926640a0e45934971219996ef26f2808 | Ratio |\n' +
+2023-10-20T16:35:06.9818749Z     '|-|-|-|-|\n' +
+2023-10-20T16:35:06.9834821Z     '| `reactivity_context_deeply_nested` | `3341` ns/iter (`± 1034`) | `1855` ns/iter (`± 449`) | `1.80` |\n' +
+2023-10-20T16:35:06.9838773Z     '\n' +
+2023-10-20T16:35:06.9842687Z     'This comment was automatically generated by [workflow](https://github.com/sycamore-rs/sycamore/actions?query=workflow%3AContinuous%20benchmark) using [github-action-benchmark](https://github.com/marketplace/actions/continuous-benchmark).\n' +
+2023-10-20T16:35:06.9844669Z     '\n' +
+2023-10-20T16:35:06.9845137Z     'CC: @lukechu10',
+2023-10-20T16:35:06.9845666Z   reactions: {
+2023-10-20T16:35:06.9846539Z     url: 'https://api.github.com/repos/sycamore-rs/sycamore/comments/130528797/reactions',
+2023-10-20T16:35:06.9847455Z     total_count: 0,
+2023-10-20T16:35:06.9847951Z     '+1': 0,
+2023-10-20T16:35:06.9848394Z     '-1': 0,
+2023-10-20T16:35:06.9848814Z     laugh: 0,
+2023-10-20T16:35:06.9849256Z     hooray: 0,
+2023-10-20T16:35:06.9849692Z     confused: 0,
+2023-10-20T16:35:06.9850139Z     heart: 0,
+2023-10-20T16:35:06.9850572Z     rocket: 0,
+2023-10-20T16:35:06.9850990Z     eyes: 0
+2023-10-20T16:35:06.9851388Z   }
+2023-10-20T16:35:06.9852053Z }
+2023-10-20T16:35:06.9866631Z ##[error]# :warning: **Performance Alert** :warning:
+
+Possible performance regression was detected for benchmark.
+Benchmark result of this commit is worse than the previous benchmark result exceeding threshold `1.30`.
+
+| Benchmark suite | Current: 9beed5200b0f36b5cff391cbe66d4199aa6e5edf | Previous: 28b91068926640a0e45934971219996ef26f2808 | Ratio |
+|-|-|-|-|
+| `reactivity_context_deeply_nested` | `3341` ns/iter (`± 1034`) | `1855` ns/iter (`± 449`) | `1.80` |
+
+This comment was automatically generated by [workflow](https://github.com/sycamore-rs/sycamore/actions?query=workflow%3AContinuous%20benchmark) using [github-action-benchmark](https://github.com/marketplace/actions/continuous-benchmark).
+
+CC: @lukechu10
+Comment was generated at https://github.com/sycamore-rs/sycamore/commit/9beed5200b0f36b5cff391cbe66d4199aa6e5edf#commitcomment-130528797
+2023-10-20T16:35:07.0790987Z Post job cleanup.
+2023-10-20T16:35:07.2705010Z [command]/usr/bin/git version
+2023-10-20T16:35:07.2737702Z git version 2.42.0
+2023-10-20T16:35:07.2792856Z Temporarily overriding HOME='/home/runner/work/_temp/287a8f3d-b348-4834-aae8-b19b15063b4b' before making global git config changes
+2023-10-20T16:35:07.2801869Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-20T16:35:07.2814816Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sycamore/sycamore
+2023-10-20T16:35:07.2858583Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-20T16:35:07.2890030Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-20T16:35:07.3202466Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-20T16:35:07.3211094Z http.https://github.com/.extraheader
+2023-10-20T16:35:07.3224065Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-10-20T16:35:07.3250426Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-20T16:35:07.3959978Z Cleaning up orphan processes

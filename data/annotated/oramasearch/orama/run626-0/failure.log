@@ -1,0 +1,874 @@
+2023-11-10T21:18:13.7050472Z Requested labels: ubuntu-latest
+2023-11-10T21:18:13.7051118Z Job defined at: oramasearch/orama/.github/workflows/turbo.yml@refs/pull/546/merge
+2023-11-10T21:18:13.7051248Z Waiting for a runner to pick up this job...
+2023-11-10T21:18:13.9878007Z Job is waiting for a hosted runner to come online.
+2023-11-10T21:18:17.4066287Z Job is about to start running on the hosted runner: GitHub Actions 2 (hosted)
+2023-11-10T21:18:20.3493932Z Current runner version: '2.311.0'
+2023-11-10T21:18:20.3521419Z ##[group]Operating System
+2023-11-10T21:18:20.3522376Z Ubuntu
+2023-11-10T21:18:20.3522851Z 22.04.3
+2023-11-10T21:18:20.3523251Z LTS
+2023-11-10T21:18:20.3523772Z ##[endgroup]
+2023-11-10T21:18:20.3524315Z ##[group]Runner Image
+2023-11-10T21:18:20.3524912Z Image: ubuntu-22.04
+2023-11-10T21:18:20.3525538Z Version: 20231030.2.0
+2023-11-10T21:18:20.3526863Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231030.2/images/linux/Ubuntu2204-Readme.md
+2023-11-10T21:18:20.3528847Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231030.2
+2023-11-10T21:18:20.3530109Z ##[endgroup]
+2023-11-10T21:18:20.3530659Z ##[group]Runner Image Provisioner
+2023-11-10T21:18:20.3531375Z 2.0.312.1
+2023-11-10T21:18:20.3531821Z ##[endgroup]
+2023-11-10T21:18:20.3533317Z ##[group]GITHUB_TOKEN Permissions
+2023-11-10T21:18:20.3535471Z Contents: read
+2023-11-10T21:18:20.3536031Z Metadata: read
+2023-11-10T21:18:20.3536906Z Packages: read
+2023-11-10T21:18:20.3537503Z ##[endgroup]
+2023-11-10T21:18:20.3541518Z Secret source: Actions
+2023-11-10T21:18:20.3542303Z Prepare workflow directory
+2023-11-10T21:18:20.4636397Z Prepare all required actions
+2023-11-10T21:18:20.4828311Z Getting action download info
+2023-11-10T21:18:20.7473644Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-10T21:18:20.8934945Z Download action repository 'pnpm/action-setup@v2' (SHA:d882d12c64e032187b2edb46d3a0d003b7a43598)
+2023-11-10T21:18:21.5524710Z Download action repository 'actions/setup-node@v3' (SHA:1a4442cacd436585916779262731d5b162bc6ec7)
+2023-11-10T21:18:21.7838971Z Complete job name: Build and Test
+2023-11-10T21:18:21.8771356Z ##[group]Run actions/checkout@v3
+2023-11-10T21:18:21.8771965Z with:
+2023-11-10T21:18:21.8772328Z   fetch-depth: 2
+2023-11-10T21:18:21.8772884Z   repository: ***/orama
+2023-11-10T21:18:21.8773561Z   token: ***
+2023-11-10T21:18:21.8773943Z   ssh-strict: true
+2023-11-10T21:18:21.8774416Z   persist-credentials: true
+2023-11-10T21:18:21.8774892Z   clean: true
+2023-11-10T21:18:21.8775324Z   sparse-checkout-cone-mode: true
+2023-11-10T21:18:21.8775867Z   fetch-tags: false
+2023-11-10T21:18:21.8776266Z   lfs: false
+2023-11-10T21:18:21.8776630Z   submodules: false
+2023-11-10T21:18:21.8777077Z   set-safe-directory: true
+2023-11-10T21:18:21.8777529Z env:
+2023-11-10T21:18:21.8777945Z   TURBO_TOKEN: ***
+2023-11-10T21:18:21.8778386Z   TURBO_TEAM: ***
+2023-11-10T21:18:21.8778952Z ##[endgroup]
+2023-11-10T21:18:22.1405641Z Syncing repository: ***/orama
+2023-11-10T21:18:22.1408208Z ##[group]Getting Git version info
+2023-11-10T21:18:22.1409160Z Working directory is '/home/runner/work/orama/orama'
+2023-11-10T21:18:22.1411397Z [command]/usr/bin/git version
+2023-11-10T21:18:22.1464198Z git version 2.42.0
+2023-11-10T21:18:22.1493181Z ##[endgroup]
+2023-11-10T21:18:22.1512185Z Temporarily overriding HOME='/home/runner/work/_temp/eeea8d6f-78ca-4676-8d75-b32f84e9ebbd' before making global git config changes
+2023-11-10T21:18:22.1514516Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-10T21:18:22.1518000Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/orama/orama
+2023-11-10T21:18:22.1564873Z Deleting the contents of '/home/runner/work/orama/orama'
+2023-11-10T21:18:22.1570419Z ##[group]Initializing the repository
+2023-11-10T21:18:22.1574789Z [command]/usr/bin/git init /home/runner/work/orama/orama
+2023-11-10T21:18:22.1651950Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-10T21:18:22.1653583Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-10T21:18:22.1655531Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-10T21:18:22.1656570Z hint: 
+2023-11-10T21:18:22.1657799Z hint: 	git config --global init.defaultBranch <name>
+2023-11-10T21:18:22.1658655Z hint: 
+2023-11-10T21:18:22.1659982Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-10T21:18:22.1661890Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-10T21:18:22.1663382Z hint: 
+2023-11-10T21:18:22.1664040Z hint: 	git branch -m <name>
+2023-11-10T21:18:22.1666141Z Initialized empty Git repository in /home/runner/work/orama/orama/.git/
+2023-11-10T21:18:22.1676581Z [command]/usr/bin/git remote add origin https://github.com/***/orama
+2023-11-10T21:18:22.1734396Z ##[endgroup]
+2023-11-10T21:18:22.1735446Z ##[group]Disabling automatic garbage collection
+2023-11-10T21:18:22.1738080Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-10T21:18:22.1774990Z ##[endgroup]
+2023-11-10T21:18:22.1775936Z ##[group]Setting up auth
+2023-11-10T21:18:22.1782424Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-10T21:18:22.1821270Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-10T21:18:22.2234214Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-10T21:18:22.2257593Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-10T21:18:22.2497320Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-10T21:18:22.2538309Z ##[endgroup]
+2023-11-10T21:18:22.2539404Z ##[group]Fetching the repository
+2023-11-10T21:18:22.2549695Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=2 origin +29c28d1ba9374332371d6041e9debac236321cf2:refs/remotes/pull/546/merge
+2023-11-10T21:18:22.6653846Z remote: Enumerating objects: 573, done.        
+2023-11-10T21:18:22.6676739Z remote: Counting objects:   0% (1/573)        
+2023-11-10T21:18:22.6677931Z remote: Counting objects:   1% (6/573)        
+2023-11-10T21:18:22.6678964Z remote: Counting objects:   2% (12/573)        
+2023-11-10T21:18:22.6679845Z remote: Counting objects:   3% (18/573)        
+2023-11-10T21:18:22.6680879Z remote: Counting objects:   4% (23/573)        
+2023-11-10T21:18:22.6681812Z remote: Counting objects:   5% (29/573)        
+2023-11-10T21:18:22.6682740Z remote: Counting objects:   6% (35/573)        
+2023-11-10T21:18:22.6683741Z remote: Counting objects:   7% (41/573)        
+2023-11-10T21:18:22.6684614Z remote: Counting objects:   8% (46/573)        
+2023-11-10T21:18:22.6685544Z remote: Counting objects:   9% (52/573)        
+2023-11-10T21:18:22.6686556Z remote: Counting objects:  10% (58/573)        
+2023-11-10T21:18:22.6687475Z remote: Counting objects:  11% (64/573)        
+2023-11-10T21:18:22.6688400Z remote: Counting objects:  12% (69/573)        
+2023-11-10T21:18:22.6689400Z remote: Counting objects:  13% (75/573)        
+2023-11-10T21:18:22.6690258Z remote: Counting objects:  14% (81/573)        
+2023-11-10T21:18:22.6691201Z remote: Counting objects:  15% (86/573)        
+2023-11-10T21:18:22.6692194Z remote: Counting objects:  16% (92/573)        
+2023-11-10T21:18:22.6692989Z remote: Counting objects:  17% (98/573)        
+2023-11-10T21:18:22.6694062Z remote: Counting objects:  18% (104/573)        
+2023-11-10T21:18:22.6694873Z remote: Counting objects:  19% (109/573)        
+2023-11-10T21:18:22.6695700Z remote: Counting objects:  20% (115/573)        
+2023-11-10T21:18:22.6696642Z remote: Counting objects:  21% (121/573)        
+2023-11-10T21:18:22.6710533Z remote: Counting objects:  22% (127/573)        
+2023-11-10T21:18:22.6711453Z remote: Counting objects:  23% (132/573)        
+2023-11-10T21:18:22.6712405Z remote: Counting objects:  24% (138/573)        
+2023-11-10T21:18:22.6713179Z remote: Counting objects:  25% (144/573)        
+2023-11-10T21:18:22.6714072Z remote: Counting objects:  26% (149/573)        
+2023-11-10T21:18:22.6714881Z remote: Counting objects:  27% (155/573)        
+2023-11-10T21:18:22.6716115Z remote: Counting objects:  28% (161/573)        
+2023-11-10T21:18:22.6716926Z remote: Counting objects:  29% (167/573)        
+2023-11-10T21:18:22.6717687Z remote: Counting objects:  30% (172/573)        
+2023-11-10T21:18:22.6718565Z remote: Counting objects:  31% (178/573)        
+2023-11-10T21:18:22.6719401Z remote: Counting objects:  32% (184/573)        
+2023-11-10T21:18:22.6720271Z remote: Counting objects:  33% (190/573)        
+2023-11-10T21:18:22.6721091Z remote: Counting objects:  34% (195/573)        
+2023-11-10T21:18:22.6721935Z remote: Counting objects:  35% (201/573)        
+2023-11-10T21:18:22.6722757Z remote: Counting objects:  36% (207/573)        
+2023-11-10T21:18:22.6723568Z remote: Counting objects:  37% (213/573)        
+2023-11-10T21:18:22.6753385Z remote: Counting objects:  38% (218/573)        
+2023-11-10T21:18:22.6757695Z remote: Counting objects:  39% (224/573)        
+2023-11-10T21:18:22.6758576Z remote: Counting objects:  40% (230/573)        
+2023-11-10T21:18:22.6759438Z remote: Counting objects:  41% (235/573)        
+2023-11-10T21:18:22.6760271Z remote: Counting objects:  42% (241/573)        
+2023-11-10T21:18:22.6761107Z remote: Counting objects:  43% (247/573)        
+2023-11-10T21:18:22.6761925Z remote: Counting objects:  44% (253/573)        
+2023-11-10T21:18:22.6762786Z remote: Counting objects:  45% (258/573)        
+2023-11-10T21:18:22.6763605Z remote: Counting objects:  46% (264/573)        
+2023-11-10T21:18:22.6764361Z remote: Counting objects:  47% (270/573)        
+2023-11-10T21:18:22.6765230Z remote: Counting objects:  48% (276/573)        
+2023-11-10T21:18:22.6766053Z remote: Counting objects:  49% (281/573)        
+2023-11-10T21:18:22.6767156Z remote: Counting objects:  50% (287/573)        
+2023-11-10T21:18:22.6768058Z remote: Counting objects:  51% (293/573)        
+2023-11-10T21:18:22.6768822Z remote: Counting objects:  52% (298/573)        
+2023-11-10T21:18:22.6769636Z remote: Counting objects:  53% (304/573)        
+2023-11-10T21:18:22.6770522Z remote: Counting objects:  54% (310/573)        
+2023-11-10T21:18:22.6771338Z remote: Counting objects:  55% (316/573)        
+2023-11-10T21:18:22.6772200Z remote: Counting objects:  56% (321/573)        
+2023-11-10T21:18:22.6772979Z remote: Counting objects:  57% (327/573)        
+2023-11-10T21:18:22.6773788Z remote: Counting objects:  58% (333/573)        
+2023-11-10T21:18:22.6774654Z remote: Counting objects:  59% (339/573)        
+2023-11-10T21:18:22.6775478Z remote: Counting objects:  60% (344/573)        
+2023-11-10T21:18:22.6776310Z remote: Counting objects:  61% (350/573)        
+2023-11-10T21:18:22.6777133Z remote: Counting objects:  62% (356/573)        
+2023-11-10T21:18:22.6777997Z remote: Counting objects:  63% (361/573)        
+2023-11-10T21:18:22.6778842Z remote: Counting objects:  64% (367/573)        
+2023-11-10T21:18:22.6779717Z remote: Counting objects:  65% (373/573)        
+2023-11-10T21:18:22.6780534Z remote: Counting objects:  66% (379/573)        
+2023-11-10T21:18:22.6781360Z remote: Counting objects:  67% (384/573)        
+2023-11-10T21:18:22.6782221Z remote: Counting objects:  68% (390/573)        
+2023-11-10T21:18:22.6782980Z remote: Counting objects:  69% (396/573)        
+2023-11-10T21:18:22.6783801Z remote: Counting objects:  70% (402/573)        
+2023-11-10T21:18:22.6785459Z remote: Counting objects:  71% (407/573)        
+2023-11-10T21:18:22.6786341Z remote: Counting objects:  72% (413/573)        
+2023-11-10T21:18:22.6787237Z remote: Counting objects:  73% (419/573)        
+2023-11-10T21:18:22.6788001Z remote: Counting objects:  74% (425/573)        
+2023-11-10T21:18:22.6789626Z remote: Counting objects:  75% (430/573)        
+2023-11-10T21:18:22.6790582Z remote: Counting objects:  76% (436/573)        
+2023-11-10T21:18:22.6791401Z remote: Counting objects:  77% (442/573)        
+2023-11-10T21:18:22.6792220Z remote: Counting objects:  78% (447/573)        
+2023-11-10T21:18:22.6793044Z remote: Counting objects:  79% (453/573)        
+2023-11-10T21:18:22.6794107Z remote: Counting objects:  80% (459/573)        
+2023-11-10T21:18:22.6795280Z remote: Counting objects:  81% (465/573)        
+2023-11-10T21:18:22.6796202Z remote: Counting objects:  82% (470/573)        
+2023-11-10T21:18:22.6797029Z remote: Counting objects:  83% (476/573)        
+2023-11-10T21:18:22.6799526Z remote: Counting objects:  84% (482/573)        
+2023-11-10T21:18:22.6800653Z remote: Counting objects:  85% (488/573)        
+2023-11-10T21:18:22.6802457Z remote: Counting objects:  86% (493/573)        
+2023-11-10T21:18:22.6803355Z remote: Counting objects:  87% (499/573)        
+2023-11-10T21:18:22.6804185Z remote: Counting objects:  88% (505/573)        
+2023-11-10T21:18:22.6804959Z remote: Counting objects:  89% (510/573)        
+2023-11-10T21:18:22.6805805Z remote: Counting objects:  90% (516/573)        
+2023-11-10T21:18:22.6806623Z remote: Counting objects:  91% (522/573)        
+2023-11-10T21:18:22.6807435Z remote: Counting objects:  92% (528/573)        
+2023-11-10T21:18:22.6809551Z remote: Counting objects:  93% (533/573)        
+2023-11-10T21:18:22.6810382Z remote: Counting objects:  94% (539/573)        
+2023-11-10T21:18:22.6811227Z remote: Counting objects:  95% (545/573)        
+2023-11-10T21:18:22.6812049Z remote: Counting objects:  96% (551/573)        
+2023-11-10T21:18:22.6812866Z remote: Counting objects:  97% (556/573)        
+2023-11-10T21:18:22.6813745Z remote: Counting objects:  98% (562/573)        
+2023-11-10T21:18:22.6814565Z remote: Counting objects:  99% (568/573)        
+2023-11-10T21:18:22.6815323Z remote: Counting objects: 100% (573/573)        
+2023-11-10T21:18:22.6816265Z remote: Counting objects: 100% (573/573), done.        
+2023-11-10T21:18:22.6817356Z remote: Compressing objects:   0% (1/459)        
+2023-11-10T21:18:22.6818216Z remote: Compressing objects:   1% (5/459)        
+2023-11-10T21:18:22.6819384Z remote: Compressing objects:   2% (10/459)        
+2023-11-10T21:18:22.6820546Z remote: Compressing objects:   3% (14/459)        
+2023-11-10T21:18:22.6821379Z remote: Compressing objects:   4% (19/459)        
+2023-11-10T21:18:22.6822335Z remote: Compressing objects:   5% (23/459)        
+2023-11-10T21:18:22.6823196Z remote: Compressing objects:   6% (28/459)        
+2023-11-10T21:18:22.6824132Z remote: Compressing objects:   7% (33/459)        
+2023-11-10T21:18:22.6825173Z remote: Compressing objects:   8% (37/459)        
+2023-11-10T21:18:22.6825981Z remote: Compressing objects:   9% (42/459)        
+2023-11-10T21:18:22.6826919Z remote: Compressing objects:  10% (46/459)        
+2023-11-10T21:18:22.6827780Z remote: Compressing objects:  11% (51/459)        
+2023-11-10T21:18:22.6828648Z remote: Compressing objects:  12% (56/459)        
+2023-11-10T21:18:22.6829606Z remote: Compressing objects:  13% (60/459)        
+2023-11-10T21:18:22.6830419Z remote: Compressing objects:  14% (65/459)        
+2023-11-10T21:18:22.6831285Z remote: Compressing objects:  15% (69/459)        
+2023-11-10T21:18:22.6832206Z remote: Compressing objects:  16% (74/459)        
+2023-11-10T21:18:22.6833070Z remote: Compressing objects:  17% (79/459)        
+2023-11-10T21:18:22.6833941Z remote: Compressing objects:  18% (83/459)        
+2023-11-10T21:18:22.6834814Z remote: Compressing objects:  19% (88/459)        
+2023-11-10T21:18:22.6835683Z remote: Compressing objects:  20% (92/459)        
+2023-11-10T21:18:22.6836542Z remote: Compressing objects:  21% (97/459)        
+2023-11-10T21:18:22.6837466Z remote: Compressing objects:  22% (101/459)        
+2023-11-10T21:18:22.6838351Z remote: Compressing objects:  23% (106/459)        
+2023-11-10T21:18:22.6839174Z remote: Compressing objects:  24% (111/459)        
+2023-11-10T21:18:22.6840127Z remote: Compressing objects:  25% (115/459)        
+2023-11-10T21:18:22.6955939Z remote: Compressing objects:  26% (120/459)        
+2023-11-10T21:18:22.6957284Z remote: Compressing objects:  27% (124/459)        
+2023-11-10T21:18:22.6958178Z remote: Compressing objects:  28% (129/459)        
+2023-11-10T21:18:22.6959215Z remote: Compressing objects:  29% (134/459)        
+2023-11-10T21:18:22.7110827Z remote: Compressing objects:  30% (138/459)        
+2023-11-10T21:18:22.7112687Z remote: Compressing objects:  31% (143/459)        
+2023-11-10T21:18:22.7113498Z remote: Compressing objects:  32% (147/459)        
+2023-11-10T21:18:22.7114283Z remote: Compressing objects:  33% (152/459)        
+2023-11-10T21:18:22.7115059Z remote: Compressing objects:  34% (157/459)        
+2023-11-10T21:18:22.7115838Z remote: Compressing objects:  35% (161/459)        
+2023-11-10T21:18:22.7116578Z remote: Compressing objects:  36% (166/459)        
+2023-11-10T21:18:22.7117323Z remote: Compressing objects:  37% (170/459)        
+2023-11-10T21:18:22.7118095Z remote: Compressing objects:  38% (175/459)        
+2023-11-10T21:18:22.7118845Z remote: Compressing objects:  39% (180/459)        
+2023-11-10T21:18:22.7119602Z remote: Compressing objects:  40% (184/459)        
+2023-11-10T21:18:22.7120329Z remote: Compressing objects:  41% (189/459)        
+2023-11-10T21:18:22.7121079Z remote: Compressing objects:  42% (193/459)        
+2023-11-10T21:18:22.7121841Z remote: Compressing objects:  43% (198/459)        
+2023-11-10T21:18:22.7122577Z remote: Compressing objects:  44% (202/459)        
+2023-11-10T21:18:22.7123343Z remote: Compressing objects:  45% (207/459)        
+2023-11-10T21:18:22.7124084Z remote: Compressing objects:  46% (212/459)        
+2023-11-10T21:18:22.7124819Z remote: Compressing objects:  47% (216/459)        
+2023-11-10T21:18:22.7125559Z remote: Compressing objects:  48% (221/459)        
+2023-11-10T21:18:22.7126312Z remote: Compressing objects:  49% (225/459)        
+2023-11-10T21:18:22.7127064Z remote: Compressing objects:  50% (230/459)        
+2023-11-10T21:18:22.7128091Z remote: Compressing objects:  51% (235/459)        
+2023-11-10T21:18:22.7128841Z remote: Compressing objects:  52% (239/459)        
+2023-11-10T21:18:22.7129590Z remote: Compressing objects:  53% (244/459)        
+2023-11-10T21:18:22.7130337Z remote: Compressing objects:  54% (248/459)        
+2023-11-10T21:18:22.7131091Z remote: Compressing objects:  55% (253/459)        
+2023-11-10T21:18:22.7131853Z remote: Compressing objects:  56% (258/459)        
+2023-11-10T21:18:22.7132589Z remote: Compressing objects:  57% (262/459)        
+2023-11-10T21:18:22.7133347Z remote: Compressing objects:  58% (267/459)        
+2023-11-10T21:18:22.7134101Z remote: Compressing objects:  59% (271/459)        
+2023-11-10T21:18:22.7134838Z remote: Compressing objects:  60% (276/459)        
+2023-11-10T21:18:22.7139060Z remote: Compressing objects:  61% (280/459)        
+2023-11-10T21:18:22.7140419Z remote: Compressing objects:  62% (285/459)        
+2023-11-10T21:18:22.7141217Z remote: Compressing objects:  63% (290/459)        
+2023-11-10T21:18:22.7141974Z remote: Compressing objects:  64% (294/459)        
+2023-11-10T21:18:22.7142722Z remote: Compressing objects:  65% (299/459)        
+2023-11-10T21:18:22.7143456Z remote: Compressing objects:  66% (303/459)        
+2023-11-10T21:18:22.7144189Z remote: Compressing objects:  67% (308/459)        
+2023-11-10T21:18:22.7308627Z remote: Compressing objects:  68% (313/459)        
+2023-11-10T21:18:22.7649918Z remote: Compressing objects:  69% (317/459)        
+2023-11-10T21:18:22.8131812Z remote: Compressing objects:  70% (322/459)        
+2023-11-10T21:18:22.8573125Z remote: Compressing objects:  71% (326/459)        
+2023-11-10T21:18:22.8686500Z remote: Compressing objects:  72% (331/459)        
+2023-11-10T21:18:22.8743448Z remote: Compressing objects:  73% (336/459)        
+2023-11-10T21:18:22.8774527Z remote: Compressing objects:  74% (340/459)        
+2023-11-10T21:18:22.8776431Z remote: Compressing objects:  75% (345/459)        
+2023-11-10T21:18:22.8780889Z remote: Compressing objects:  76% (349/459)        
+2023-11-10T21:18:22.8781779Z remote: Compressing objects:  77% (354/459)        
+2023-11-10T21:18:22.8782670Z remote: Compressing objects:  78% (359/459)        
+2023-11-10T21:18:22.8783532Z remote: Compressing objects:  79% (363/459)        
+2023-11-10T21:18:22.8784379Z remote: Compressing objects:  80% (368/459)        
+2023-11-10T21:18:22.8785724Z remote: Compressing objects:  81% (372/459)        
+2023-11-10T21:18:22.8786595Z remote: Compressing objects:  82% (377/459)        
+2023-11-10T21:18:22.8787644Z remote: Compressing objects:  83% (381/459)        
+2023-11-10T21:18:22.8788519Z remote: Compressing objects:  84% (386/459)        
+2023-11-10T21:18:22.8793518Z remote: Compressing objects:  85% (391/459)        
+2023-11-10T21:18:22.8794414Z remote: Compressing objects:  86% (395/459)        
+2023-11-10T21:18:22.8800402Z remote: Compressing objects:  87% (400/459)        
+2023-11-10T21:18:22.8801311Z remote: Compressing objects:  88% (404/459)        
+2023-11-10T21:18:22.8802206Z remote: Compressing objects:  89% (409/459)        
+2023-11-10T21:18:22.8803090Z remote: Compressing objects:  90% (414/459)        
+2023-11-10T21:18:22.8803953Z remote: Compressing objects:  91% (418/459)        
+2023-11-10T21:18:22.8804811Z remote: Compressing objects:  92% (423/459)        
+2023-11-10T21:18:22.8805674Z remote: Compressing objects:  93% (427/459)        
+2023-11-10T21:18:22.8806535Z remote: Compressing objects:  94% (432/459)        
+2023-11-10T21:18:22.8807385Z remote: Compressing objects:  95% (437/459)        
+2023-11-10T21:18:22.8808239Z remote: Compressing objects:  96% (441/459)        
+2023-11-10T21:18:22.8809095Z remote: Compressing objects:  97% (446/459)        
+2023-11-10T21:18:22.8809956Z remote: Compressing objects:  98% (450/459)        
+2023-11-10T21:18:22.8810797Z remote: Compressing objects:  99% (455/459)        
+2023-11-10T21:18:22.8811645Z remote: Compressing objects: 100% (459/459)        
+2023-11-10T21:18:22.8812850Z remote: Compressing objects: 100% (459/459), done.        
+2023-11-10T21:18:22.8831871Z Receiving objects:   0% (1/573)
+2023-11-10T21:18:22.8832474Z Receiving objects:   1% (6/573)
+2023-11-10T21:18:22.8832996Z Receiving objects:   2% (12/573)
+2023-11-10T21:18:22.8833538Z Receiving objects:   3% (18/573)
+2023-11-10T21:18:22.8834072Z Receiving objects:   4% (23/573)
+2023-11-10T21:18:22.8834614Z Receiving objects:   5% (29/573)
+2023-11-10T21:18:23.0660336Z Receiving objects:   6% (35/573)
+2023-11-10T21:18:23.0661363Z Receiving objects:   7% (41/573)
+2023-11-10T21:18:23.1767101Z Receiving objects:   8% (46/573)
+2023-11-10T21:18:23.1768055Z Receiving objects:   9% (52/573)
+2023-11-10T21:18:23.1768882Z Receiving objects:  10% (58/573)
+2023-11-10T21:18:23.1769540Z Receiving objects:  11% (64/573)
+2023-11-10T21:18:23.1770241Z Receiving objects:  12% (69/573)
+2023-11-10T21:18:23.1774898Z Receiving objects:  13% (75/573)
+2023-11-10T21:18:23.1775650Z Receiving objects:  14% (81/573)
+2023-11-10T21:18:23.1776300Z Receiving objects:  15% (86/573)
+2023-11-10T21:18:23.1776960Z Receiving objects:  16% (92/573)
+2023-11-10T21:18:23.1777564Z Receiving objects:  17% (98/573)
+2023-11-10T21:18:23.1778152Z Receiving objects:  18% (104/573)
+2023-11-10T21:18:23.1783514Z Receiving objects:  19% (109/573)
+2023-11-10T21:18:23.1784357Z Receiving objects:  20% (115/573)
+2023-11-10T21:18:23.1786146Z Receiving objects:  21% (121/573)
+2023-11-10T21:18:23.1789739Z Receiving objects:  22% (127/573)
+2023-11-10T21:18:23.1790509Z Receiving objects:  23% (132/573)
+2023-11-10T21:18:23.1794820Z Receiving objects:  24% (138/573)
+2023-11-10T21:18:23.1795549Z Receiving objects:  25% (144/573)
+2023-11-10T21:18:23.1896819Z Receiving objects:  26% (149/573)
+2023-11-10T21:18:23.2188082Z Receiving objects:  27% (155/573)
+2023-11-10T21:18:23.2676029Z Receiving objects:  28% (161/573)
+2023-11-10T21:18:23.2758807Z Receiving objects:  29% (167/573)
+2023-11-10T21:18:23.2771636Z Receiving objects:  30% (172/573)
+2023-11-10T21:18:23.2777627Z Receiving objects:  31% (178/573)
+2023-11-10T21:18:23.2780614Z Receiving objects:  32% (184/573)
+2023-11-10T21:18:23.2781463Z Receiving objects:  33% (190/573)
+2023-11-10T21:18:23.2783891Z Receiving objects:  34% (195/573)
+2023-11-10T21:18:23.2785687Z Receiving objects:  35% (201/573)
+2023-11-10T21:18:23.2787654Z Receiving objects:  36% (207/573)
+2023-11-10T21:18:23.2788451Z Receiving objects:  37% (213/573)
+2023-11-10T21:18:23.2791888Z Receiving objects:  38% (218/573)
+2023-11-10T21:18:23.2794917Z Receiving objects:  39% (224/573)
+2023-11-10T21:18:23.2796475Z Receiving objects:  40% (230/573)
+2023-11-10T21:18:23.2799377Z Receiving objects:  41% (235/573)
+2023-11-10T21:18:23.2802040Z Receiving objects:  42% (241/573)
+2023-11-10T21:18:23.2809701Z Receiving objects:  43% (247/573)
+2023-11-10T21:18:23.2813426Z Receiving objects:  44% (253/573)
+2023-11-10T21:18:23.2813988Z Receiving objects:  45% (258/573)
+2023-11-10T21:18:23.2814514Z Receiving objects:  46% (264/573)
+2023-11-10T21:18:23.2817271Z Receiving objects:  47% (270/573)
+2023-11-10T21:18:23.2820189Z Receiving objects:  48% (276/573)
+2023-11-10T21:18:23.2824223Z Receiving objects:  49% (281/573)
+2023-11-10T21:18:23.2828252Z Receiving objects:  50% (287/573)
+2023-11-10T21:18:23.2830849Z Receiving objects:  51% (293/573)
+2023-11-10T21:18:23.2835255Z Receiving objects:  52% (298/573)
+2023-11-10T21:18:23.2835799Z Receiving objects:  53% (304/573)
+2023-11-10T21:18:23.2836346Z Receiving objects:  54% (310/573)
+2023-11-10T21:18:23.2840347Z Receiving objects:  55% (316/573)
+2023-11-10T21:18:23.2840905Z Receiving objects:  56% (321/573)
+2023-11-10T21:18:23.2841432Z Receiving objects:  57% (327/573)
+2023-11-10T21:18:23.2841936Z Receiving objects:  58% (333/573)
+2023-11-10T21:18:23.2842461Z Receiving objects:  59% (339/573)
+2023-11-10T21:18:23.2842979Z Receiving objects:  60% (344/573)
+2023-11-10T21:18:23.2845328Z Receiving objects:  61% (350/573)
+2023-11-10T21:18:23.2847436Z Receiving objects:  62% (356/573)
+2023-11-10T21:18:23.2847961Z Receiving objects:  63% (361/573)
+2023-11-10T21:18:23.2848483Z Receiving objects:  64% (367/573)
+2023-11-10T21:18:23.2849244Z Receiving objects:  65% (373/573)
+2023-11-10T21:18:23.2850446Z Receiving objects:  66% (379/573)
+2023-11-10T21:18:23.2851551Z Receiving objects:  67% (384/573)
+2023-11-10T21:18:23.2853495Z Receiving objects:  68% (390/573)
+2023-11-10T21:18:23.2854032Z Receiving objects:  69% (396/573)
+2023-11-10T21:18:23.2857472Z Receiving objects:  70% (402/573)
+2023-11-10T21:18:23.2859384Z Receiving objects:  71% (407/573)
+2023-11-10T21:18:23.2860827Z Receiving objects:  72% (413/573)
+2023-11-10T21:18:23.2862143Z Receiving objects:  73% (419/573)
+2023-11-10T21:18:23.2863168Z Receiving objects:  74% (425/573)
+2023-11-10T21:18:23.2863707Z Receiving objects:  75% (430/573)
+2023-11-10T21:18:23.2864223Z Receiving objects:  76% (436/573)
+2023-11-10T21:18:23.2864968Z Receiving objects:  77% (442/573)
+2023-11-10T21:18:23.2865467Z Receiving objects:  78% (447/573)
+2023-11-10T21:18:23.2866592Z Receiving objects:  79% (453/573)
+2023-11-10T21:18:23.2868296Z Receiving objects:  80% (459/573)
+2023-11-10T21:18:23.2868897Z Receiving objects:  81% (465/573)
+2023-11-10T21:18:23.2869415Z Receiving objects:  82% (470/573)
+2023-11-10T21:18:23.2869934Z Receiving objects:  83% (476/573)
+2023-11-10T21:18:23.2870434Z Receiving objects:  84% (482/573)
+2023-11-10T21:18:23.2870956Z Receiving objects:  85% (488/573)
+2023-11-10T21:18:23.2872806Z Receiving objects:  86% (493/573)
+2023-11-10T21:18:23.2873350Z Receiving objects:  87% (499/573)
+2023-11-10T21:18:23.2876992Z Receiving objects:  88% (505/573)
+2023-11-10T21:18:23.2880360Z Receiving objects:  89% (510/573)
+2023-11-10T21:18:23.2890408Z Receiving objects:  90% (516/573)
+2023-11-10T21:18:23.2897646Z Receiving objects:  91% (522/573)
+2023-11-10T21:18:23.2898213Z Receiving objects:  92% (528/573)
+2023-11-10T21:18:23.2901287Z Receiving objects:  93% (533/573)
+2023-11-10T21:18:23.2903544Z Receiving objects:  94% (539/573)
+2023-11-10T21:18:23.2908252Z Receiving objects:  95% (545/573)
+2023-11-10T21:18:23.2909375Z Receiving objects:  96% (551/573)
+2023-11-10T21:18:23.2910096Z Receiving objects:  97% (556/573)
+2023-11-10T21:18:23.2960976Z Receiving objects:  98% (562/573)
+2023-11-10T21:18:23.2962146Z remote: Total 573 (delta 80), reused 380 (delta 60), pack-reused 0        
+2023-11-10T21:18:23.2979900Z Receiving objects:  99% (568/573)
+2023-11-10T21:18:23.2980472Z Receiving objects: 100% (573/573)
+2023-11-10T21:18:23.2981464Z Receiving objects: 100% (573/573), 9.03 MiB | 21.76 MiB/s, done.
+2023-11-10T21:18:23.2986747Z Resolving deltas:   0% (0/80)
+2023-11-10T21:18:23.2988951Z Resolving deltas:   1% (1/80)
+2023-11-10T21:18:23.2989471Z Resolving deltas:   2% (2/80)
+2023-11-10T21:18:23.2989956Z Resolving deltas:   3% (3/80)
+2023-11-10T21:18:23.2991525Z Resolving deltas:   5% (4/80)
+2023-11-10T21:18:23.2993305Z Resolving deltas:   6% (5/80)
+2023-11-10T21:18:23.2994310Z Resolving deltas:   7% (6/80)
+2023-11-10T21:18:23.2994823Z Resolving deltas:   8% (7/80)
+2023-11-10T21:18:23.2997692Z Resolving deltas:  10% (8/80)
+2023-11-10T21:18:23.2999058Z Resolving deltas:  11% (9/80)
+2023-11-10T21:18:23.3005370Z Resolving deltas:  12% (10/80)
+2023-11-10T21:18:23.3005916Z Resolving deltas:  13% (11/80)
+2023-11-10T21:18:23.3006420Z Resolving deltas:  15% (12/80)
+2023-11-10T21:18:23.3006921Z Resolving deltas:  16% (13/80)
+2023-11-10T21:18:23.3007398Z Resolving deltas:  17% (14/80)
+2023-11-10T21:18:23.3007897Z Resolving deltas:  18% (15/80)
+2023-11-10T21:18:23.3008402Z Resolving deltas:  20% (16/80)
+2023-11-10T21:18:23.3008893Z Resolving deltas:  21% (17/80)
+2023-11-10T21:18:23.3009370Z Resolving deltas:  22% (18/80)
+2023-11-10T21:18:23.3009859Z Resolving deltas:  23% (19/80)
+2023-11-10T21:18:23.3010349Z Resolving deltas:  25% (20/80)
+2023-11-10T21:18:23.3010848Z Resolving deltas:  26% (21/80)
+2023-11-10T21:18:23.3011340Z Resolving deltas:  27% (22/80)
+2023-11-10T21:18:23.3011815Z Resolving deltas:  28% (23/80)
+2023-11-10T21:18:23.3012308Z Resolving deltas:  30% (24/80)
+2023-11-10T21:18:23.3012799Z Resolving deltas:  31% (25/80)
+2023-11-10T21:18:23.3013291Z Resolving deltas:  32% (26/80)
+2023-11-10T21:18:23.3014017Z Resolving deltas:  33% (27/80)
+2023-11-10T21:18:23.3014508Z Resolving deltas:  35% (28/80)
+2023-11-10T21:18:23.3015006Z Resolving deltas:  36% (29/80)
+2023-11-10T21:18:23.3015497Z Resolving deltas:  37% (30/80)
+2023-11-10T21:18:23.3015989Z Resolving deltas:  38% (31/80)
+2023-11-10T21:18:23.3016476Z Resolving deltas:  40% (32/80)
+2023-11-10T21:18:23.3016957Z Resolving deltas:  41% (33/80)
+2023-11-10T21:18:23.3017454Z Resolving deltas:  42% (34/80)
+2023-11-10T21:18:23.3017944Z Resolving deltas:  43% (35/80)
+2023-11-10T21:18:23.3018437Z Resolving deltas:  45% (36/80)
+2023-11-10T21:18:23.3018927Z Resolving deltas:  46% (37/80)
+2023-11-10T21:18:23.3019400Z Resolving deltas:  47% (38/80)
+2023-11-10T21:18:23.3019890Z Resolving deltas:  48% (39/80)
+2023-11-10T21:18:23.3020378Z Resolving deltas:  50% (40/80)
+2023-11-10T21:18:23.3020869Z Resolving deltas:  51% (41/80)
+2023-11-10T21:18:23.3021356Z Resolving deltas:  52% (42/80)
+2023-11-10T21:18:23.3021827Z Resolving deltas:  53% (43/80)
+2023-11-10T21:18:23.3022324Z Resolving deltas:  55% (44/80)
+2023-11-10T21:18:23.3022811Z Resolving deltas:  56% (45/80)
+2023-11-10T21:18:23.3023298Z Resolving deltas:  57% (46/80)
+2023-11-10T21:18:23.3023781Z Resolving deltas:  58% (47/80)
+2023-11-10T21:18:23.3024255Z Resolving deltas:  60% (48/80)
+2023-11-10T21:18:23.3026825Z Resolving deltas:  61% (49/80)
+2023-11-10T21:18:23.3027358Z Resolving deltas:  62% (50/80)
+2023-11-10T21:18:23.3027852Z Resolving deltas:  63% (51/80)
+2023-11-10T21:18:23.3028332Z Resolving deltas:  65% (52/80)
+2023-11-10T21:18:23.3030513Z Resolving deltas:  66% (53/80)
+2023-11-10T21:18:23.3031015Z Resolving deltas:  67% (54/80)
+2023-11-10T21:18:23.3031507Z Resolving deltas:  68% (55/80)
+2023-11-10T21:18:23.3031999Z Resolving deltas:  70% (56/80)
+2023-11-10T21:18:23.3032480Z Resolving deltas:  71% (57/80)
+2023-11-10T21:18:23.3032972Z Resolving deltas:  72% (58/80)
+2023-11-10T21:18:23.3034221Z Resolving deltas:  73% (59/80)
+2023-11-10T21:18:23.3035912Z Resolving deltas:  75% (60/80)
+2023-11-10T21:18:23.3036432Z Resolving deltas:  76% (61/80)
+2023-11-10T21:18:23.3036930Z Resolving deltas:  77% (62/80)
+2023-11-10T21:18:23.3037409Z Resolving deltas:  78% (63/80)
+2023-11-10T21:18:23.3037909Z Resolving deltas:  80% (64/80)
+2023-11-10T21:18:23.3038404Z Resolving deltas:  81% (65/80)
+2023-11-10T21:18:23.3038901Z Resolving deltas:  82% (66/80)
+2023-11-10T21:18:23.3039618Z Resolving deltas:  83% (67/80)
+2023-11-10T21:18:23.3040091Z Resolving deltas:  85% (68/80)
+2023-11-10T21:18:23.3040587Z Resolving deltas:  86% (69/80)
+2023-11-10T21:18:23.3041084Z Resolving deltas:  87% (70/80)
+2023-11-10T21:18:23.3041573Z Resolving deltas:  88% (71/80)
+2023-11-10T21:18:23.3042049Z Resolving deltas:  90% (72/80)
+2023-11-10T21:18:23.3042543Z Resolving deltas:  91% (73/80)
+2023-11-10T21:18:23.3043033Z Resolving deltas:  92% (74/80)
+2023-11-10T21:18:23.3043524Z Resolving deltas:  93% (75/80)
+2023-11-10T21:18:23.3044019Z Resolving deltas:  95% (76/80)
+2023-11-10T21:18:23.3044492Z Resolving deltas:  96% (77/80)
+2023-11-10T21:18:23.3049948Z Resolving deltas:  97% (78/80)
+2023-11-10T21:18:23.3123090Z Resolving deltas:  98% (79/80)
+2023-11-10T21:18:23.3123660Z Resolving deltas: 100% (80/80)
+2023-11-10T21:18:23.3124180Z Resolving deltas: 100% (80/80), done.
+2023-11-10T21:18:23.3346302Z From https://github.com/***/orama
+2023-11-10T21:18:23.3347923Z  * [new ref]         29c28d1ba9374332371d6041e9debac236321cf2 -> pull/546/merge
+2023-11-10T21:18:23.3390353Z ##[endgroup]
+2023-11-10T21:18:23.3391417Z ##[group]Determining the checkout info
+2023-11-10T21:18:23.3392852Z ##[endgroup]
+2023-11-10T21:18:23.3393849Z ##[group]Checking out the ref
+2023-11-10T21:18:23.3395486Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/546/merge
+2023-11-10T21:18:23.4939292Z Note: switching to 'refs/remotes/pull/546/merge'.
+2023-11-10T21:18:23.4941345Z 
+2023-11-10T21:18:23.4948325Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-11-10T21:18:23.4949362Z changes and commit them, and you can discard any commits you make in this
+2023-11-10T21:18:23.4950722Z state without impacting any branches by switching back to a branch.
+2023-11-10T21:18:23.4951283Z 
+2023-11-10T21:18:23.4951667Z If you want to create a new branch to retain commits you create, you may
+2023-11-10T21:18:23.4952700Z do so (now or later) by using -c with the switch command. Example:
+2023-11-10T21:18:23.4953264Z 
+2023-11-10T21:18:23.4953487Z   git switch -c <new-branch-name>
+2023-11-10T21:18:23.4953833Z 
+2023-11-10T21:18:23.4953995Z Or undo this operation with:
+2023-11-10T21:18:23.4954290Z 
+2023-11-10T21:18:23.4954437Z   git switch -
+2023-11-10T21:18:23.4954652Z 
+2023-11-10T21:18:23.4955082Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-11-10T21:18:23.4955695Z 
+2023-11-10T21:18:23.4956374Z HEAD is now at 29c28d1 Merge c83ae63293fe94cf803a309f227b012dda773fac into a56f54795bb10dbb5ce8cb23632383270501b724
+2023-11-10T21:18:23.4970198Z ##[endgroup]
+2023-11-10T21:18:23.5020771Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-10T21:18:23.5043699Z '29c28d1ba9374332371d6041e9debac236321cf2'
+2023-11-10T21:18:23.5342877Z ##[group]Run pnpm/action-setup@v2
+2023-11-10T21:18:23.5343337Z with:
+2023-11-10T21:18:23.5343644Z   version: latest
+2023-11-10T21:18:23.5344005Z   dest: ~/setup-pnpm
+2023-11-10T21:18:23.5344372Z   run_install: null
+2023-11-10T21:18:23.5344950Z   package_json_file: package.json
+2023-11-10T21:18:23.5345395Z   standalone: false
+2023-11-10T21:18:23.5345737Z env:
+2023-11-10T21:18:23.5346151Z   TURBO_TOKEN: ***
+2023-11-10T21:18:23.5346524Z   TURBO_TEAM: ***
+2023-11-10T21:18:23.5346874Z ##[endgroup]
+2023-11-10T21:18:23.6546327Z ##[group]Running self-installer...
+2023-11-10T21:18:24.2209720Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2023-11-10T21:18:24.2306191Z Packages: +1
+2023-11-10T21:18:24.2306882Z +
+2023-11-10T21:18:25.0172785Z Packages are hard linked from the content-addressable store to the virtual store.
+2023-11-10T21:18:25.0174433Z   Content-addressable store is at: /home/runner/.pnpm-store/v3
+2023-11-10T21:18:25.0175845Z   Virtual store is at:             node_modules/.pnpm
+2023-11-10T21:18:25.0443317Z 
+2023-11-10T21:18:25.0444113Z dependencies:
+2023-11-10T21:18:25.0444570Z + pnpm 8.10.2
+2023-11-10T21:18:25.0444828Z 
+2023-11-10T21:18:25.2222367Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2023-11-10T21:18:25.2402676Z ##[endgroup]
+2023-11-10T21:18:25.2405857Z Installation Completed!
+2023-11-10T21:18:25.2594104Z ##[group]Run actions/setup-node@v3
+2023-11-10T21:18:25.2594569Z with:
+2023-11-10T21:18:25.2594869Z   node-version: 18
+2023-11-10T21:18:25.2595218Z   cache: pnpm
+2023-11-10T21:18:25.2595538Z   always-auth: false
+2023-11-10T21:18:25.2595914Z   check-latest: false
+2023-11-10T21:18:25.2596473Z   token: ***
+2023-11-10T21:18:25.2596776Z env:
+2023-11-10T21:18:25.2597125Z   TURBO_TOKEN: ***
+2023-11-10T21:18:25.2597493Z   TURBO_TEAM: ***
+2023-11-10T21:18:25.2597958Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2023-11-10T21:18:25.2598511Z ##[endgroup]
+2023-11-10T21:18:25.5061672Z Found in cache @ /opt/hostedtoolcache/node/18.18.2/x64
+2023-11-10T21:18:25.5065718Z ##[group]Environment details
+2023-11-10T21:18:26.0872399Z node: v18.18.2
+2023-11-10T21:18:26.0874835Z npm: 9.8.1
+2023-11-10T21:18:26.0875313Z yarn: 1.22.19
+2023-11-10T21:18:26.0876527Z ##[endgroup]
+2023-11-10T21:18:26.0889293Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+2023-11-10T21:18:26.7007827Z /home/runner/setup-pnpm/node_modules/.bin/store/v3
+2023-11-10T21:18:26.9532041Z pnpm cache is not found
+2023-11-10T21:18:26.9698367Z ##[group]Run pnpm install --no-frozen-lockfile
+2023-11-10T21:18:26.9699062Z [36;1mpnpm install --no-frozen-lockfile[0m
+2023-11-10T21:18:26.9755143Z shell: /usr/bin/bash -e {0}
+2023-11-10T21:18:26.9755592Z env:
+2023-11-10T21:18:26.9756005Z   TURBO_TOKEN: ***
+2023-11-10T21:18:26.9756405Z   TURBO_TEAM: ***
+2023-11-10T21:18:26.9756876Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2023-11-10T21:18:26.9757453Z ##[endgroup]
+2023-11-10T21:18:27.6463472Z Scope: all 12 workspace projects
+2023-11-10T21:18:27.8160644Z Lockfile is up to date, resolution step is skipped
+2023-11-10T21:18:28.0110860Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2023-11-10T21:18:28.3440243Z Packages: +2064
+2023-11-10T21:18:28.3441082Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2023-11-10T21:18:29.0220668Z Progress: resolved 2064, reused 0, downloaded 10, added 0
+2023-11-10T21:18:30.0221776Z Progress: resolved 2064, reused 0, downloaded 155, added 147
+2023-11-10T21:18:31.0229418Z Progress: resolved 2064, reused 0, downloaded 181, added 173
+2023-11-10T21:18:32.0249869Z Progress: resolved 2064, reused 0, downloaded 222, added 221
+2023-11-10T21:18:33.0255049Z Progress: resolved 2064, reused 0, downloaded 235, added 223
+2023-11-10T21:18:34.0250084Z Progress: resolved 2064, reused 0, downloaded 386, added 373
+2023-11-10T21:18:35.0304081Z Progress: resolved 2064, reused 0, downloaded 401, added 387
+2023-11-10T21:18:36.0258492Z Progress: resolved 2064, reused 0, downloaded 508, added 504
+2023-11-10T21:18:37.0288808Z Progress: resolved 2064, reused 0, downloaded 647, added 643
+2023-11-10T21:18:38.0298477Z Progress: resolved 2064, reused 0, downloaded 694, added 682
+2023-11-10T21:18:39.0295437Z Progress: resolved 2064, reused 0, downloaded 882, added 878
+2023-11-10T21:18:40.0300263Z Progress: resolved 2064, reused 0, downloaded 967, added 968
+2023-11-10T21:18:41.0341466Z Progress: resolved 2064, reused 0, downloaded 1099, added 1094
+2023-11-10T21:18:42.0338409Z Progress: resolved 2064, reused 0, downloaded 1363, added 1365
+2023-11-10T21:18:43.0341485Z Progress: resolved 2064, reused 0, downloaded 1418, added 1419
+2023-11-10T21:18:44.0348559Z Progress: resolved 2064, reused 0, downloaded 1516, added 1513
+2023-11-10T21:18:45.0349775Z Progress: resolved 2064, reused 0, downloaded 1768, added 1769
+2023-11-10T21:18:46.0356410Z Progress: resolved 2064, reused 0, downloaded 1938, added 1944
+2023-11-10T21:18:47.0370110Z Progress: resolved 2064, reused 0, downloaded 1981, added 1973
+2023-11-10T21:18:47.7391522Z Progress: resolved 2064, reused 0, downloaded 2058, added 2064, done
+2023-11-10T21:18:48.7161008Z .../@napi-rs/simple-git-linux-x64-gnu postinstall$ node install.js
+2023-11-10T21:18:48.7176660Z .../@napi-rs/simple-git-linux-x64-musl postinstall$ node install.js
+2023-11-10T21:18:48.7689919Z .../node_modules/core-js-pure postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+2023-11-10T21:18:48.8003855Z .../core-js@3.30.2/node_modules/core-js postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+2023-11-10T21:18:48.8276277Z .../@napi-rs/simple-git-linux-x64-gnu postinstall: Done
+2023-11-10T21:18:48.8307136Z .../@napi-rs/simple-git-linux-x64-musl postinstall: Failed
+2023-11-10T21:18:48.8804313Z .../node_modules/core-js-pure postinstall: Done
+2023-11-10T21:18:48.8821998Z .../core-js@3.30.2/node_modules/core-js postinstall: Done
+2023-11-10T21:18:49.4821315Z .../node_modules/@swc/core postinstall$ node postinstall.js
+2023-11-10T21:18:49.5062428Z .../esbuild@0.17.19/node_modules/esbuild postinstall$ node install.js
+2023-11-10T21:18:49.5069206Z .../.pnpm/turbo@1.8.5/node_modules/turbo postinstall$ node install.js
+2023-11-10T21:18:49.5074114Z .../esbuild@0.16.17/node_modules/esbuild postinstall$ node install.js
+2023-11-10T21:18:49.5926822Z .../node_modules/@swc/core postinstall: Done
+2023-11-10T21:18:49.6063046Z .../esbuild@0.17.19/node_modules/esbuild postinstall: Done
+2023-11-10T21:18:49.6677387Z .../.pnpm/turbo@1.8.5/node_modules/turbo postinstall: Done
+2023-11-10T21:18:49.7090818Z .../esbuild@0.16.17/node_modules/esbuild postinstall: Done
+2023-11-10T21:18:51.2212604Z 
+2023-11-10T21:18:51.2213214Z dependencies:
+2023-11-10T21:18:51.2213759Z + @changesets/cli 2.26.0
+2023-11-10T21:18:51.2214101Z 
+2023-11-10T21:18:51.2214283Z devDependencies:
+2023-11-10T21:18:51.2214718Z + @swc/cli 0.1.59
+2023-11-10T21:18:51.2215135Z + @swc/core 1.3.27
+2023-11-10T21:18:51.2215553Z + @types/node 18.11.18
+2023-11-10T21:18:51.2216006Z + @types/tap 15.0.7
+2023-11-10T21:18:51.2216890Z + @typescript-eslint/eslint-plugin 6.4.1
+2023-11-10T21:18:51.2217636Z + @typescript-eslint/parser 6.4.1
+2023-11-10T21:18:51.2218161Z + c8 7.12.0
+2023-11-10T21:18:51.2218552Z + commitizen 4.2.6
+2023-11-10T21:18:51.2218958Z + eslint 8.48.0
+2023-11-10T21:18:51.2219447Z + eslint-plugin-import 2.28.1
+2023-11-10T21:18:51.2220031Z + eslint-plugin-n 16.0.2
+2023-11-10T21:18:51.2220621Z + eslint-plugin-promise 6.1.1
+2023-11-10T21:18:51.2221119Z + execa 6.1.0
+2023-11-10T21:18:51.2221491Z + husky 8.0.3
+2023-11-10T21:18:51.2221952Z + lint-staged 13.1.0
+2023-11-10T21:18:51.2222364Z + prettier 2.8.1
+2023-11-10T21:18:51.2222763Z + semver 7.3.8
+2023-11-10T21:18:51.2223206Z + simple-git 3.17.0
+2023-11-10T21:18:51.2223614Z + tap 16.3.4
+2023-11-10T21:18:51.2224084Z + tap-mocha-reporter 5.0.3
+2023-11-10T21:18:51.2224810Z + tape 5.6.1
+2023-11-10T21:18:51.2225203Z + tcompare 6.0.0
+2023-11-10T21:18:51.2225583Z + tsx 3.12.2
+2023-11-10T21:18:51.2225948Z + turbo 1.8.5
+2023-11-10T21:18:51.2226348Z + typescript 5.0.3
+2023-11-10T21:18:51.2226630Z 
+2023-11-10T21:18:52.0590694Z . prepare$ husky install .husky
+2023-11-10T21:18:52.1805858Z . prepare: husky - Git hooks installed
+2023-11-10T21:18:52.1834305Z . prepare: Done
+2023-11-10T21:18:52.2911891Z Done in 25.2s
+2023-11-10T21:18:52.3560188Z ##[group]Run pnpm build
+2023-11-10T21:18:52.3560666Z [36;1mpnpm build[0m
+2023-11-10T21:18:52.3603863Z shell: /usr/bin/bash -e {0}
+2023-11-10T21:18:52.3604390Z env:
+2023-11-10T21:18:52.3604874Z   TURBO_TOKEN: ***
+2023-11-10T21:18:52.3605308Z   TURBO_TEAM: ***
+2023-11-10T21:18:52.3605851Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2023-11-10T21:18:52.3606491Z ##[endgroup]
+2023-11-10T21:18:52.9801815Z 
+2023-11-10T21:18:52.9803461Z > orama-monorepo@2.0.0-beta.5 build /home/runner/work/orama/orama
+2023-11-10T21:18:52.9804401Z > turbo build
+2023-11-10T21:18:52.9804834Z 
+2023-11-10T21:18:53.3275705Z • Packages in scope: @orama/docs, @orama/orama, @orama/plugin-astro, @orama/plugin-data-persistence, @orama/plugin-docusaurus, @orama/plugin-match-highlight, @orama/plugin-nextra, @orama/plugin-parsedoc, @orama/stemmers, @orama/stopwords, benchmarks
+2023-11-10T21:18:53.3277852Z • Running build in 11 packages
+2023-11-10T21:18:53.3278379Z • Remote caching enabled
+2023-11-10T21:18:54.0019674Z @orama/stopwords:build: cache hit, replaying output 77ca8408551c6fc7
+2023-11-10T21:18:54.0020979Z @orama/stopwords:build: 
+2023-11-10T21:18:54.0023447Z @orama/stopwords:build: > @orama/stopwords@2.0.0-beta.5 build /vercel/path0/packages/stopwords
+2023-11-10T21:18:54.0024840Z @orama/stopwords:build: > node scripts/build.js
+2023-11-10T21:18:54.0025682Z @orama/stopwords:build: 
+2023-11-10T21:18:54.0156176Z @orama/stemmers:build: cache hit, replaying output f74a169e10e2b90e
+2023-11-10T21:18:54.0157227Z @orama/stemmers:build: 
+2023-11-10T21:18:54.0158605Z @orama/stemmers:build: > @orama/stemmers@2.0.0-beta.5 build /vercel/path0/packages/stemmers
+2023-11-10T21:18:54.0159790Z @orama/stemmers:build: > node scripts/build.js
+2023-11-10T21:18:54.0185580Z @orama/stemmers:build: 
+2023-11-10T21:18:54.3597382Z @orama/orama:build: cache hit, replaying output 97ca7ef0353ed260
+2023-11-10T21:18:54.3598544Z @orama/orama:build: 
+2023-11-10T21:18:54.3600317Z @orama/orama:build: > @orama/orama@2.0.0-beta.5 prebuild /vercel/path0/packages/orama
+2023-11-10T21:18:54.3601315Z @orama/orama:build: > npm run lint
+2023-11-10T21:18:54.3602050Z @orama/orama:build: 
+2023-11-10T21:18:54.3603454Z @orama/orama:build: 
+2023-11-10T21:18:54.3604234Z @orama/orama:build: > @orama/orama@2.0.0-beta.5 lint
+2023-11-10T21:18:54.3605246Z @orama/orama:build: > eslint src tests --ext .js,.ts,.cts
+2023-11-10T21:18:54.3606398Z @orama/orama:build: 
+2023-11-10T21:18:54.3606880Z @orama/orama:build: 
+2023-11-10T21:18:54.3607925Z @orama/orama:build: > @orama/orama@2.0.0-beta.5 build /vercel/path0/packages/orama
+2023-11-10T21:18:54.3608832Z @orama/orama:build: > node scripts/build.js
+2023-11-10T21:18:54.3609379Z @orama/orama:build: 
+2023-11-10T21:18:54.3610244Z @orama/orama:build: [ESM] Executing: swc -q --extensions .ts,.cts -d dist src ...
+2023-11-10T21:18:54.3611439Z @orama/orama:build: [ESM] Executing: tsc -p . --emitDeclarationOnly ...
+2023-11-10T21:18:54.3612702Z @orama/orama:build: [CJS] Executing: tsc -p tsconfig.cjs.json --emitDeclarationOnly ...
+2023-11-10T21:18:54.3613737Z @orama/orama:build: [CJS] Fixing file extensions ...
+2023-11-10T21:18:54.3614499Z @orama/orama:build: [CJS] Fixing file inclusions ...
+2023-11-10T21:18:54.5417771Z @orama/plugin-astro:build: cache hit, replaying output a8417110249468d0
+2023-11-10T21:18:54.5419214Z @orama/plugin-astro:build: 
+2023-11-10T21:18:54.5421451Z @orama/plugin-astro:build: > @orama/plugin-astro@2.0.0-beta.5 build /home/runner/work/orama/orama/packages/plugin-astro
+2023-11-10T21:18:54.5423278Z @orama/plugin-astro:build: > swc --delete-dir-on-start --extensions .ts -d dist src
+2023-11-10T21:18:54.5424285Z @orama/plugin-astro:build: 
+2023-11-10T21:18:54.5425573Z @orama/plugin-astro:build: Successfully compiled: 2 files with swc (27.75ms)
+2023-11-10T21:18:54.5426531Z @orama/plugin-astro:build: 
+2023-11-10T21:18:54.5428008Z @orama/plugin-astro:build: > @orama/plugin-astro@2.0.0-beta.5 postbuild /home/runner/work/orama/orama/packages/plugin-astro
+2023-11-10T21:18:54.5429920Z @orama/plugin-astro:build: > tsc -p . --emitDeclarationOnly
+2023-11-10T21:18:54.5430761Z @orama/plugin-astro:build: 
+2023-11-10T21:18:54.6530905Z @orama/plugin-data-persistence:build: cache hit, replaying output 6a06a6ffacbf7eb1
+2023-11-10T21:18:54.6534434Z @orama/plugin-data-persistence:build: 
+2023-11-10T21:18:54.6536850Z @orama/plugin-data-persistence:build: > @orama/plugin-data-persistence@2.0.0-beta.5 build /home/runner/work/orama/orama/packages/plugin-data-persistence
+2023-11-10T21:18:54.6539493Z @orama/plugin-data-persistence:build: > swc --delete-dir-on-start --extensions .ts,.cts -d dist src
+2023-11-10T21:18:54.6540959Z @orama/plugin-data-persistence:build: 
+2023-11-10T21:18:54.6542656Z @orama/plugin-data-persistence:build: Successfully compiled: 7 files with swc (69.31ms)
+2023-11-10T21:18:54.6543859Z @orama/plugin-data-persistence:build: 
+2023-11-10T21:18:54.6545966Z @orama/plugin-data-persistence:build: > @orama/plugin-data-persistence@2.0.0-beta.5 postbuild /home/runner/work/orama/orama/packages/plugin-data-persistence
+2023-11-10T21:18:54.6548201Z @orama/plugin-data-persistence:build: > sh scripts/postbuild.sh
+2023-11-10T21:18:54.6549158Z @orama/plugin-data-persistence:build: 
+2023-11-10T21:18:54.6550564Z @orama/plugin-data-persistence:build: + tsc -p . --emitDeclarationOnly
+2023-11-10T21:18:54.6552051Z @orama/plugin-data-persistence:build: + tsc -p tsconfig.cjs.json --emitDeclarationOnly
+2023-11-10T21:18:54.6553572Z @orama/plugin-data-persistence:build: + mv dist/commonjs.js dist/commonjs.cjs
+2023-11-10T21:18:54.6555081Z @orama/plugin-data-persistence:build: + mv dist/commonjs.js.map dist/commonjs.cjs.map
+2023-11-10T21:18:54.6556713Z @orama/plugin-data-persistence:build: + mv dist/server-commonjs.js dist/server-commonjs.cjs
+2023-11-10T21:18:54.6558502Z @orama/plugin-data-persistence:build: + mv dist/server-commonjs.js.map dist/server-commonjs.cjs.map
+2023-11-10T21:18:54.8082724Z @orama/plugin-match-highlight:build: cache hit, replaying output 76569221563ddaaf
+2023-11-10T21:18:54.8084161Z @orama/plugin-match-highlight:build: 
+2023-11-10T21:18:54.8086304Z @orama/plugin-match-highlight:build: > @orama/plugin-match-highlight@2.0.0-beta.5 build /home/runner/work/orama/orama/packages/plugin-match-highlight
+2023-11-10T21:18:54.8088593Z @orama/plugin-match-highlight:build: > swc --delete-dir-on-start --extensions .ts,.cts -d dist src
+2023-11-10T21:18:54.8089811Z @orama/plugin-match-highlight:build: 
+2023-11-10T21:18:54.8091044Z @orama/plugin-match-highlight:build: Successfully compiled: 2 files with swc (51.89ms)
+2023-11-10T21:18:54.8092157Z @orama/plugin-match-highlight:build: 
+2023-11-10T21:18:54.8094158Z @orama/plugin-match-highlight:build: > @orama/plugin-match-highlight@2.0.0-beta.5 postbuild /home/runner/work/orama/orama/packages/plugin-match-highlight
+2023-11-10T21:18:54.8097070Z @orama/plugin-match-highlight:build: > tsc -p . --emitDeclarationOnly && tsc -p tsconfig.cjs.json --emitDeclarationOnly && mv dist/commonjs.js dist/commonjs.cjs && mv dist/commonjs.js.map dist/commonjs.cjs.map
+2023-11-10T21:18:54.8098830Z @orama/plugin-match-highlight:build: 
+2023-11-10T21:18:54.8213390Z @orama/plugin-parsedoc:build: cache miss, executing 0c7e42d228ef7c11
+2023-11-10T21:18:55.0737467Z @orama/plugin-nextra:build: cache hit, replaying output b01839e2ba451b59
+2023-11-10T21:18:55.0742190Z @orama/plugin-nextra:build: 
+2023-11-10T21:18:55.0746506Z @orama/plugin-nextra:build: > @orama/plugin-nextra@2.0.0-beta.5 build /home/runner/work/orama/orama/packages/plugin-nextra
+2023-11-10T21:18:55.0751040Z @orama/plugin-nextra:build: > swc --delete-dir-on-start --extensions .ts,.tsx,.cts -d dist src
+2023-11-10T21:18:55.0754721Z @orama/plugin-nextra:build: 
+2023-11-10T21:18:55.0759279Z @orama/plugin-nextra:build: Successfully compiled: 3 files with swc (36.76ms)
+2023-11-10T21:18:55.0763373Z @orama/plugin-nextra:build: 
+2023-11-10T21:18:55.0768057Z @orama/plugin-nextra:build: > @orama/plugin-nextra@2.0.0-beta.5 postbuild /home/runner/work/orama/orama/packages/plugin-nextra
+2023-11-10T21:18:55.0772963Z @orama/plugin-nextra:build: > tsc -p . --emitDeclarationOnly
+2023-11-10T21:18:55.0777220Z @orama/plugin-nextra:build: 
+2023-11-10T21:18:55.2871976Z @orama/docs:build: cache hit, replaying output e78d9792faf01dc0
+2023-11-10T21:18:55.2872888Z @orama/docs:build: 
+2023-11-10T21:18:55.2874325Z @orama/docs:build: > @orama/docs@2.0.0-beta.5 build /home/runner/work/orama/orama/packages/docs
+2023-11-10T21:18:55.2875483Z @orama/docs:build: > next build
+2023-11-10T21:18:55.2875970Z @orama/docs:build: 
+2023-11-10T21:18:55.2878692Z @orama/docs:build: warn  - No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+2023-11-10T21:18:55.2884508Z @orama/docs:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2023-11-10T21:18:55.2886057Z @orama/docs:build: This information is used to shape Next.js' roadmap and prioritize features.
+2023-11-10T21:18:55.2888085Z @orama/docs:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2023-11-10T21:18:55.2889501Z @orama/docs:build: https://nextjs.org/telemetry
+2023-11-10T21:18:55.2890336Z @orama/docs:build: 
+2023-11-10T21:18:55.2891081Z @orama/docs:build: info  - Linting and checking validity of types...
+2023-11-10T21:18:55.2893052Z @orama/docs:build: warn  - The Next.js plugin was not detected in your ESLint configuration. See https://nextjs.org/docs/basic-features/eslint#migrating-existing-config
+2023-11-10T21:18:55.2894804Z @orama/docs:build: info  - Creating an optimized production build...
+2023-11-10T21:18:55.2896044Z @orama/docs:build: [nextra] Found "_app.jsx" file, refactor it to "_app.mdx" for better performance.
+2023-11-10T21:18:55.2898740Z @orama/docs:build: [nextra] The repository is shallow cloned, so the latest modified time will not be presented. See https://github.com/actions/checkout#fetch-all-history-for-all-tags-and-branches to fetch all the history.
+2023-11-10T21:18:55.2902155Z @orama/docs:build: Warning: For production Image Optimization with Next.js, the optional 'sharp' package is strongly recommended. Run 'yarn add sharp', and Next.js will use it automatically for Image Optimization.
+2023-11-10T21:18:55.2904385Z @orama/docs:build: Read more: https://nextjs.org/docs/messages/sharp-missing-in-production
+2023-11-10T21:18:55.2905564Z @orama/docs:build: info  - Compiled successfully
+2023-11-10T21:18:55.2906349Z @orama/docs:build: info  - Collecting page data...
+2023-11-10T21:18:55.2907215Z @orama/docs:build: info  - Generating static pages (0/49)
+2023-11-10T21:18:55.2908110Z @orama/docs:build: info  - Generating static pages (12/49)
+2023-11-10T21:18:55.2909008Z @orama/docs:build: info  - Generating static pages (24/49)
+2023-11-10T21:18:55.2909891Z @orama/docs:build: info  - Generating static pages (36/49)
+2023-11-10T21:18:55.2910787Z @orama/docs:build: info  - Generating static pages (49/49)
+2023-11-10T21:18:55.2911682Z @orama/docs:build: info  - Finalizing page optimization...
+2023-11-10T21:18:55.2912305Z @orama/docs:build: 
+2023-11-10T21:18:55.2913099Z @orama/docs:build: Route (pages)                                             Size     First Load JS
+2023-11-10T21:18:55.2914416Z @orama/docs:build: ┌ ○ /                                                     3.56 kB         198 kB
+2023-11-10T21:18:55.2915590Z @orama/docs:build: ├   /_app                                                 0 B            78.6 kB
+2023-11-10T21:18:55.2916782Z @orama/docs:build: ├ ○ /404                                                  182 B          78.8 kB
+2023-11-10T21:18:55.2926163Z @orama/docs:build: ├ ○ /cloud                                                4.67 kB         199 kB
+2023-11-10T21:18:55.2927559Z @orama/docs:build: ├ ○ /cloud/data-sources/custom/csv-file                   2.31 kB         195 kB
+2023-11-10T21:18:55.2929070Z @orama/docs:build: ├ ○ /cloud/data-sources/custom/introduction               2.78 kB         196 kB
+2023-11-10T21:18:55.2941903Z @orama/docs:build: ├ ○ /cloud/data-sources/custom/json-file (330 ms)         3.52 kB         202 kB
+2023-11-10T21:18:55.2943860Z @orama/docs:build: ├ ○ /cloud/data-sources/custom/rest-api                   2.31 kB         195 kB
+2023-11-10T21:18:55.2945638Z @orama/docs:build: ├ ○ /cloud/data-sources/custom/webhooks                   2.3 kB          195 kB
+2023-11-10T21:18:55.2947155Z @orama/docs:build: ├ ○ /cloud/data-sources/native-integrations/docusaurus    2.41 kB         195 kB
+2023-11-10T21:18:55.2948690Z @orama/docs:build: ├ ○ /cloud/data-sources/native-integrations/introduction  2.72 kB         196 kB
+2023-11-10T21:18:55.2950215Z @orama/docs:build: ├ ○ /cloud/data-sources/native-integrations/nextra        2.41 kB         195 kB
+2023-11-10T21:18:55.2951718Z @orama/docs:build: ├ ○ /cloud/data-sources/native-integrations/shopify       4.03 kB         202 kB
+2023-11-10T21:18:55.2953209Z @orama/docs:build: ├ ○ /cloud/indexes/create-a-new-index                     2.28 kB         195 kB
+2023-11-10T21:18:55.2954652Z @orama/docs:build: ├ ○ /cloud/indexes/delete-an-index                        2.29 kB         195 kB
+2023-11-10T21:18:55.2956140Z @orama/docs:build: ├ ○ /cloud/indexes/edit-an-existing-index                 2.29 kB         195 kB
+2023-11-10T21:18:55.2957813Z @orama/docs:build: ├ ○ /cloud/integrating-orama-cloud/javascript-sdk         3.65 kB         201 kB
+2023-11-10T21:18:55.2959304Z @orama/docs:build: ├ ○ /cloud/understanding-orama                            2.42 kB         195 kB
+2023-11-10T21:18:55.2960753Z @orama/docs:build: ├ ○ /cloud/understanding-orama/indexes                    3.51 kB         196 kB
+2023-11-10T21:18:55.2962131Z @orama/docs:build: ├ ○ /open-source                                          4.83 kB         200 kB
+2023-11-10T21:18:55.2963521Z @orama/docs:build: ├ ○ /open-source/internals/components (339 ms)            10.7 kB         204 kB
+2023-11-10T21:18:55.2965001Z @orama/docs:build: ├ ○ /open-source/internals/utilities                      3.44 kB         196 kB
+2023-11-10T21:18:55.2966417Z @orama/docs:build: ├ ○ /open-source/plugins                                  2.79 kB         196 kB
+2023-11-10T21:18:55.2968955Z @orama/docs:build: ├ ○ /open-source/plugins/plugin-astro                     4.29 kB         197 kB
+2023-11-10T21:18:55.2970640Z @orama/docs:build: ├ ○ /open-source/plugins/plugin-data-persistence          4.22 kB         197 kB
+2023-11-10T21:18:55.2972164Z @orama/docs:build: ├ ○ /open-source/plugins/plugin-docusaurus                2.81 kB         196 kB
+2023-11-10T21:18:55.2973684Z @orama/docs:build: ├ ○ /open-source/plugins/plugin-match-highlight           4.28 kB         197 kB
+2023-11-10T21:18:55.2975192Z @orama/docs:build: ├ ○ /open-source/plugins/plugin-nextra                    3.15 kB         196 kB
+2023-11-10T21:18:55.2976675Z @orama/docs:build: ├ ○ /open-source/plugins/plugin-parsedoc                  4.19 kB         197 kB
+2023-11-10T21:18:55.2978186Z @orama/docs:build: ├ ○ /open-source/plugins/writing-your-own-plugins         5.84 kB         199 kB
+2023-11-10T21:18:55.2979682Z @orama/docs:build: ├ ○ /open-source/text-analysis/stemming                   3.62 kB         196 kB
+2023-11-10T21:18:55.2981179Z @orama/docs:build: ├ ○ /open-source/text-analysis/stop-words                 3.89 kB         197 kB
+2023-11-10T21:18:55.2982626Z @orama/docs:build: ├ ○ /open-source/usage/create                             5.07 kB         198 kB
+2023-11-10T21:18:55.2984035Z @orama/docs:build: ├ ○ /open-source/usage/insert                             5.91 kB         199 kB
+2023-11-10T21:18:55.2985827Z @orama/docs:build: ├ ○ /open-source/usage/remove                             4 kB            197 kB
+2023-11-10T21:18:55.2987278Z @orama/docs:build: ├ ○ /open-source/usage/search/BM25-algorithm              3.41 kB         196 kB
+2023-11-10T21:18:55.2988749Z @orama/docs:build: ├ ○ /open-source/usage/search/facets                      5.15 kB         198 kB
+2023-11-10T21:18:55.2990235Z @orama/docs:build: ├ ○ /open-source/usage/search/fields-boosting             2.83 kB         196 kB
+2023-11-10T21:18:55.2991944Z @orama/docs:build: ├ ○ /open-source/usage/search/filters                     4.21 kB         197 kB
+2023-11-10T21:18:55.2993441Z @orama/docs:build: ├ ○ /open-source/usage/search/geosearch                   5.66 kB         199 kB
+2023-11-10T21:18:55.2994945Z @orama/docs:build: ├ ○ /open-source/usage/search/grouping                    5.01 kB         198 kB
+2023-11-10T21:18:55.2996432Z @orama/docs:build: ├ ○ /open-source/usage/search/introduction                6.27 kB         199 kB
+2023-11-10T21:18:55.2997934Z @orama/docs:build: ├ ○ /open-source/usage/search/preflight                   3.85 kB         197 kB
+2023-11-10T21:18:55.2999411Z @orama/docs:build: ├ ○ /open-source/usage/search/sorting                     3.8 kB          197 kB
+2023-11-10T21:18:55.3000880Z @orama/docs:build: ├ ○ /open-source/usage/search/threshold                   4.09 kB         197 kB
+2023-11-10T21:18:55.3002373Z @orama/docs:build: ├ ○ /open-source/usage/search/vector-search               4.08 kB         197 kB
+2023-11-10T21:18:55.3003857Z @orama/docs:build: ├ ○ /open-source/usage/typescript                         3.65 kB         197 kB
+2023-11-10T21:18:55.3005263Z @orama/docs:build: ├ ○ /open-source/usage/update                             2.49 kB         195 kB
+2023-11-10T21:18:55.3006826Z @orama/docs:build: └ ○ /open-source/usage/utilities                          2.9 kB          196 kB
+2023-11-10T21:18:55.3008064Z @orama/docs:build: + First Load JS shared by all                             80.8 kB
+2023-11-10T21:18:55.3009338Z @orama/docs:build:   ├ chunks/framework-0aa386d2f3b292f6.js                  45.2 kB
+2023-11-10T21:18:55.3010598Z @orama/docs:build:   ├ chunks/main-747d1ef4f43c85f2.js                       31.3 kB
+2023-11-10T21:18:55.3011839Z @orama/docs:build:   ├ chunks/pages/_app-4234d27c0c2ce08f.js                 1.2 kB
+2023-11-10T21:18:55.3013070Z @orama/docs:build:   ├ chunks/webpack-a707e99c69361791.js                    864 B
+2023-11-10T21:18:55.3014289Z @orama/docs:build:   └ css/5e603ce6418357e5.css                              2.22 kB
+2023-11-10T21:18:55.3015049Z @orama/docs:build: 
+2023-11-10T21:18:55.3016017Z @orama/docs:build: ○  (Static)  automatically rendered as static HTML (uses no initial props)
+2023-11-10T21:18:55.3016859Z @orama/docs:build: 
+2023-11-10T21:18:55.3017239Z @orama/docs:build: 
+2023-11-10T21:18:55.3018258Z @orama/docs:build: > @orama/docs@2.0.0-beta.5 postbuild /home/runner/work/orama/orama/packages/docs
+2023-11-10T21:18:55.3019266Z @orama/docs:build: > next-sitemap
+2023-11-10T21:18:55.3019743Z @orama/docs:build: 
+2023-11-10T21:18:55.3021145Z @orama/docs:build: ✨ [next-sitemap] Loading next-sitemap config: file:///home/runner/work/orama/orama/packages/docs/next-sitemap.config.js
+2023-11-10T21:18:55.3022641Z @orama/docs:build: ✅ [next-sitemap] Generation completed
+2023-11-10T21:18:55.3023467Z @orama/docs:build: ┌───────────────┬────────┐
+2023-11-10T21:18:55.3024168Z @orama/docs:build: │    (index)    │ Values │
+2023-11-10T21:18:55.3025088Z @orama/docs:build: ├───────────────┼────────┤
+2023-11-10T21:18:55.3025805Z @orama/docs:build: │ indexSitemaps │   1    │
+2023-11-10T21:18:55.3026532Z @orama/docs:build: │   sitemaps    │   1    │
+2023-11-10T21:18:55.3027252Z @orama/docs:build: └───────────────┴────────┘
+2023-11-10T21:18:55.3028136Z @orama/docs:build: -----------------------------------------------------
+2023-11-10T21:18:55.3028874Z @orama/docs:build:  SITEMAP INDICES 
+2023-11-10T21:18:55.3029689Z @orama/docs:build: -----------------------------------------------------
+2023-11-10T21:18:55.3030351Z @orama/docs:build: 
+2023-11-10T21:18:55.3031205Z @orama/docs:build:    ○ https://docs.***.com/sitemap.xml
+2023-11-10T21:18:55.3031833Z @orama/docs:build: 
+2023-11-10T21:18:55.3032214Z @orama/docs:build: 
+2023-11-10T21:18:55.3032929Z @orama/docs:build: -----------------------------------------------------
+2023-11-10T21:18:55.3033620Z @orama/docs:build:  SITEMAPS 
+2023-11-10T21:18:55.3034399Z @orama/docs:build: -----------------------------------------------------
+2023-11-10T21:18:55.3035056Z @orama/docs:build: 
+2023-11-10T21:18:55.3040119Z @orama/docs:build:    ○ https://docs.***.com/sitemap-0.xml
+2023-11-10T21:18:55.3040939Z @orama/docs:build: 
+2023-11-10T21:18:55.3041336Z @orama/docs:build: 
+2023-11-10T21:18:55.4372824Z @orama/plugin-parsedoc:build: 
+2023-11-10T21:18:55.4374587Z @orama/plugin-parsedoc:build: > @orama/plugin-parsedoc@2.0.0-beta.5 build /home/runner/work/orama/orama/packages/plugin-parsedoc
+2023-11-10T21:18:55.4376394Z @orama/plugin-parsedoc:build: > swc --delete-dir-on-start --extensions .ts,.cts -d dist src
+2023-11-10T21:18:55.4377463Z @orama/plugin-parsedoc:build: 
+2023-11-10T21:18:55.5746356Z @orama/plugin-parsedoc:build: Successfully compiled: 2 files with swc (18.43ms)
+2023-11-10T21:18:55.5828577Z @orama/plugin-parsedoc:build: 
+2023-11-10T21:18:55.5830270Z @orama/plugin-parsedoc:build: > @orama/plugin-parsedoc@2.0.0-beta.5 postbuild /home/runner/work/orama/orama/packages/plugin-parsedoc
+2023-11-10T21:18:55.5833092Z @orama/plugin-parsedoc:build: > tsc -p . --emitDeclarationOnly && tsc -p tsconfig.cjs.json --emitDeclarationOnly && mv dist/commonjs.js dist/commonjs.cjs && mv dist/commonjs.js.map dist/commonjs.cjs.map
+2023-11-10T21:18:55.5834850Z @orama/plugin-parsedoc:build: 
+2023-11-10T21:18:59.2744189Z ##[error]@orama/plugin-parsedoc:build: src/index.ts(275,12): error TS1378: Top-level 'await' expressions are only allowed when the 'module' option is set to 'es2022', 'esnext', 'system', 'node16', or 'nodenext', and the 'target' option is set to 'es2017' or higher.
+2023-11-10T21:18:59.2761610Z ##[error]@orama/plugin-parsedoc:build: src/index.ts(279,55): error TS1343: The 'import.meta' meta-property is only allowed when the '--module' option is 'es2020', 'es2022', 'esnext', 'system', 'node16', or 'nodenext'.
+2023-11-10T21:18:59.2880217Z @orama/plugin-parsedoc:build:  ELIFECYCLE  Command failed with exit code 2.
+2023-11-10T21:18:59.3085258Z @orama/plugin-parsedoc:build: ERROR: command finished with error: command (/home/runner/work/orama/orama/packages/plugin-parsedoc) pnpm run build exited (1)
+2023-11-10T21:18:59.3086498Z 
+2023-11-10T21:18:59.3086725Z  Tasks:    8 successful, 9 total
+2023-11-10T21:18:59.3087283Z Cached:    8 cached, 9 total
+2023-11-10T21:18:59.3087702Z   Time:    6.306s 
+2023-11-10T21:18:59.3087970Z 
+2023-11-10T21:18:59.3089079Z command (/home/runner/work/orama/orama/packages/plugin-parsedoc) pnpm run build exited (1)
+2023-11-10T21:18:59.3090129Z  ERROR  run failed: command  exited (1)
+2023-11-10T21:18:59.3128866Z  ELIFECYCLE  Command failed with exit code 1.
+2023-11-10T21:18:59.3329365Z ##[error]Process completed with exit code 1.
+2023-11-10T21:18:59.3411353Z Post job cleanup.
+2023-11-10T21:18:59.4639408Z Pruning is unnecessary.
+2023-11-10T21:18:59.4755687Z Post job cleanup.
+2023-11-10T21:18:59.5906532Z [command]/usr/bin/git version
+2023-11-10T21:18:59.5961839Z git version 2.42.0
+2023-11-10T21:18:59.6008381Z Temporarily overriding HOME='/home/runner/work/_temp/8346abc4-1c85-417a-bd65-9121474faed4' before making global git config changes
+2023-11-10T21:18:59.6010273Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-10T21:18:59.6014327Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/orama/orama
+2023-11-10T21:18:59.6063137Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-10T21:18:59.6109802Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-10T21:18:59.6382381Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-10T21:18:59.6412562Z http.https://github.com/.extraheader
+2023-11-10T21:18:59.6427740Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-10T21:18:59.6468268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-10T21:18:59.7002494Z Cleaning up orphan processes

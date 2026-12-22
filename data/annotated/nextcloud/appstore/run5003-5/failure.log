@@ -1,0 +1,939 @@
+2023-10-04T03:27:20.7944670Z Requested labels: ubuntu-22.04
+2023-10-04T03:27:20.7944833Z Job defined at: nextcloud/appstore/.github/workflows/yarn.yml@refs/pull/1039/merge
+2023-10-04T03:27:20.7944919Z Waiting for a runner to pick up this job...
+2023-10-04T03:27:21.6002025Z Job is waiting for a hosted runner to come online.
+2023-10-04T03:27:24.2956584Z Job is about to start running on the hosted runner: GitHub Actions 5 (hosted)
+2023-10-04T03:27:26.6104769Z Current runner version: '2.309.0'
+2023-10-04T03:27:26.6129973Z ##[group]Operating System
+2023-10-04T03:27:26.6130454Z Ubuntu
+2023-10-04T03:27:26.6130687Z 22.04.3
+2023-10-04T03:27:26.6130903Z LTS
+2023-10-04T03:27:26.6131131Z ##[endgroup]
+2023-10-04T03:27:26.6131396Z ##[group]Runner Image
+2023-10-04T03:27:26.6131693Z Image: ubuntu-22.04
+2023-10-04T03:27:26.6131965Z Version: 20230924.1.0
+2023-10-04T03:27:26.6132431Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20230924.1/images/linux/Ubuntu2204-Readme.md
+2023-10-04T03:27:26.6133018Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20230924.1
+2023-10-04T03:27:26.6133406Z ##[endgroup]
+2023-10-04T03:27:26.6133688Z ##[group]Runner Image Provisioner
+2023-10-04T03:27:26.6133968Z 2.0.310.1
+2023-10-04T03:27:26.6134199Z ##[endgroup]
+2023-10-04T03:27:26.6135073Z ##[group]GITHUB_TOKEN Permissions
+2023-10-04T03:27:26.6136651Z Actions: write
+2023-10-04T03:27:26.6136926Z Checks: write
+2023-10-04T03:27:26.6137302Z Contents: write
+2023-10-04T03:27:26.6137601Z Deployments: write
+2023-10-04T03:27:26.6137874Z Discussions: write
+2023-10-04T03:27:26.6138137Z Issues: write
+2023-10-04T03:27:26.6138375Z Metadata: read
+2023-10-04T03:27:26.6138630Z Packages: write
+2023-10-04T03:27:26.6138880Z Pages: write
+2023-10-04T03:27:26.6139142Z PullRequests: write
+2023-10-04T03:27:26.6139434Z RepositoryProjects: write
+2023-10-04T03:27:26.6139747Z SecurityEvents: write
+2023-10-04T03:27:26.6140019Z Statuses: write
+2023-10-04T03:27:26.6140259Z ##[endgroup]
+2023-10-04T03:27:26.6143648Z Secret source: Actions
+2023-10-04T03:27:26.6144082Z Prepare workflow directory
+2023-10-04T03:27:26.7205210Z Prepare all required actions
+2023-10-04T03:27:26.7395674Z Getting action download info
+2023-10-04T03:27:27.0041746Z Download action repository 'actions/checkout@v4' (SHA:8ade135a41bc03ea155e62e844d188df1ea18608)
+2023-10-04T03:27:27.3507812Z Download action repository 'actions/setup-python@v4' (SHA:65d7f2d534ac1bc67fcd62888c5f4f3d2cb2b236)
+2023-10-04T03:27:27.6024678Z Download action repository 'browser-actions/setup-firefox@latest' (SHA:0f622aed2a492183149a5a5c347205a593802e10)
+2023-10-04T03:27:27.8061198Z Download action repository 'browser-actions/setup-geckodriver@latest' (SHA:43a66ae697b28edeb8c6fa3995fad360713e6ef6)
+2023-10-04T03:27:27.9587820Z Download action repository 'actions/setup-node@v3' (SHA:5e21ff4d9bc1a8cf6de233a3057d20ec6b3fb69d)
+2023-10-04T03:27:28.2191300Z Download action repository 'actions/upload-artifact@v3' (SHA:a8a3f3ad30e3422c9c7b888a15615d19a852ae32)
+2023-10-04T03:27:28.3816842Z Download action repository 'codecov/codecov-action@v3' (SHA:eaaf4bedf32dbdc6b720b63067d99c4d77d6047d)
+2023-10-04T03:27:28.7137902Z Complete job name: test (3.11, sqlite)
+2023-10-04T03:27:28.7740101Z ##[group]Checking docker version
+2023-10-04T03:27:28.7756703Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2023-10-04T03:27:28.8494422Z '1.43'
+2023-10-04T03:27:28.8511850Z Docker daemon API version: '1.43'
+2023-10-04T03:27:28.8512353Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2023-10-04T03:27:28.8704678Z '1.43'
+2023-10-04T03:27:28.8722487Z Docker client API version: '1.43'
+2023-10-04T03:27:28.8728260Z ##[endgroup]
+2023-10-04T03:27:28.8731355Z ##[group]Clean up resources from previous jobs
+2023-10-04T03:27:28.8737453Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=94351b"
+2023-10-04T03:27:28.8901803Z ##[command]/usr/bin/docker network prune --force --filter "label=94351b"
+2023-10-04T03:27:28.9041929Z ##[endgroup]
+2023-10-04T03:27:28.9042337Z ##[group]Create local container network
+2023-10-04T03:27:28.9053263Z ##[command]/usr/bin/docker network create --label 94351b github_network_bea274a6440c4086a3182dbcfc2d3dd6
+2023-10-04T03:27:28.9728865Z 378457eff9b268e2a546146b94d3365a0b4c30d9f988a498b6429ef102e72745
+2023-10-04T03:27:28.9747009Z ##[endgroup]
+2023-10-04T03:27:28.9837631Z ##[group]Starting postgres service container
+2023-10-04T03:27:28.9858588Z ##[command]/usr/bin/docker pull postgres:14
+2023-10-04T03:27:29.2742063Z 14: Pulling from library/postgres
+2023-10-04T03:27:29.3361302Z a803e7c4b030: Pulling fs layer
+2023-10-04T03:27:29.3361706Z cca1547cc0fb: Pulling fs layer
+2023-10-04T03:27:29.3362225Z 442860bb93ab: Pulling fs layer
+2023-10-04T03:27:29.3362599Z 016d746c24ed: Pulling fs layer
+2023-10-04T03:27:29.3362907Z 1d15f1bc13db: Pulling fs layer
+2023-10-04T03:27:29.3363213Z 197bddad74e8: Pulling fs layer
+2023-10-04T03:27:29.3363475Z e40dfea1eaa4: Pulling fs layer
+2023-10-04T03:27:29.3363846Z 2bcd45420045: Pulling fs layer
+2023-10-04T03:27:29.3364141Z d506e68d6428: Pulling fs layer
+2023-10-04T03:27:29.3364447Z 632e9a45c2bf: Pulling fs layer
+2023-10-04T03:27:29.3364700Z 8cb6e1e6c6d0: Pulling fs layer
+2023-10-04T03:27:29.3365065Z d6af847bfe40: Pulling fs layer
+2023-10-04T03:27:29.3365380Z 319af1ef5d9b: Pulling fs layer
+2023-10-04T03:27:29.3365667Z 2bcd45420045: Waiting
+2023-10-04T03:27:29.3365903Z d506e68d6428: Waiting
+2023-10-04T03:27:29.3366195Z 632e9a45c2bf: Waiting
+2023-10-04T03:27:29.3366529Z 8cb6e1e6c6d0: Waiting
+2023-10-04T03:27:29.3366768Z d6af847bfe40: Waiting
+2023-10-04T03:27:29.3367039Z 319af1ef5d9b: Waiting
+2023-10-04T03:27:29.3367313Z 1d15f1bc13db: Waiting
+2023-10-04T03:27:29.3367640Z 197bddad74e8: Waiting
+2023-10-04T03:27:29.3367880Z e40dfea1eaa4: Waiting
+2023-10-04T03:27:29.3368156Z 016d746c24ed: Waiting
+2023-10-04T03:27:29.3946114Z cca1547cc0fb: Verifying Checksum
+2023-10-04T03:27:29.3947231Z cca1547cc0fb: Download complete
+2023-10-04T03:27:29.4586693Z 016d746c24ed: Verifying Checksum
+2023-10-04T03:27:29.4591737Z 016d746c24ed: Download complete
+2023-10-04T03:27:29.5561841Z 1d15f1bc13db: Verifying Checksum
+2023-10-04T03:27:29.5562267Z 1d15f1bc13db: Download complete
+2023-10-04T03:27:29.6096307Z 442860bb93ab: Verifying Checksum
+2023-10-04T03:27:29.6096681Z 442860bb93ab: Download complete
+2023-10-04T03:27:29.6416329Z 197bddad74e8: Verifying Checksum
+2023-10-04T03:27:29.6417184Z 197bddad74e8: Download complete
+2023-10-04T03:27:29.6685189Z e40dfea1eaa4: Verifying Checksum
+2023-10-04T03:27:29.6688505Z e40dfea1eaa4: Download complete
+2023-10-04T03:27:29.6691764Z a803e7c4b030: Verifying Checksum
+2023-10-04T03:27:29.6694972Z a803e7c4b030: Download complete
+2023-10-04T03:27:29.7126276Z 2bcd45420045: Verifying Checksum
+2023-10-04T03:27:29.7126670Z 2bcd45420045: Download complete
+2023-10-04T03:27:29.7191780Z 632e9a45c2bf: Verifying Checksum
+2023-10-04T03:27:29.7195104Z 632e9a45c2bf: Download complete
+2023-10-04T03:27:29.7777317Z d6af847bfe40: Verifying Checksum
+2023-10-04T03:27:29.7782235Z d6af847bfe40: Download complete
+2023-10-04T03:27:29.7806796Z 8cb6e1e6c6d0: Verifying Checksum
+2023-10-04T03:27:29.7810758Z 8cb6e1e6c6d0: Download complete
+2023-10-04T03:27:29.8520224Z 319af1ef5d9b: Verifying Checksum
+2023-10-04T03:27:29.8526108Z 319af1ef5d9b: Download complete
+2023-10-04T03:27:30.7358444Z d506e68d6428: Verifying Checksum
+2023-10-04T03:27:30.7515277Z d506e68d6428: Download complete
+2023-10-04T03:27:31.5280743Z a803e7c4b030: Pull complete
+2023-10-04T03:27:32.2956433Z cca1547cc0fb: Pull complete
+2023-10-04T03:27:32.4390317Z 442860bb93ab: Pull complete
+2023-10-04T03:27:32.4961910Z 016d746c24ed: Pull complete
+2023-10-04T03:27:32.8858296Z 1d15f1bc13db: Pull complete
+2023-10-04T03:27:32.9541908Z 197bddad74e8: Pull complete
+2023-10-04T03:27:32.9649943Z e40dfea1eaa4: Pull complete
+2023-10-04T03:27:32.9749021Z 2bcd45420045: Pull complete
+2023-10-04T03:27:37.2906478Z d506e68d6428: Pull complete
+2023-10-04T03:27:37.3299775Z 632e9a45c2bf: Pull complete
+2023-10-04T03:27:37.3500494Z 8cb6e1e6c6d0: Pull complete
+2023-10-04T03:27:37.3666280Z d6af847bfe40: Pull complete
+2023-10-04T03:27:37.3760424Z 319af1ef5d9b: Pull complete
+2023-10-04T03:27:37.3813041Z Digest: sha256:3a0d5a45e2292c966d5f70d425bc4d4bb148191fc54b50bb5ec7059b35ca71de
+2023-10-04T03:27:37.3837154Z Status: Downloaded newer image for postgres:14
+2023-10-04T03:27:37.3855973Z docker.io/library/postgres:14
+2023-10-04T03:27:37.3960051Z ##[command]/usr/bin/docker create --name 124de1ba31024ecda26b9bf71c185aa5_postgres14_4e0a06 --label 94351b --network github_network_bea274a6440c4086a3182dbcfc2d3dd6 --network-alias postgres -p 5432:5432 --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5 -e "POSTGRES_USER=postgres" -e "POSTGRES_DB=nextcloudappstore" -e "POSTGRES_PASSWORD=postgres" -e GITHUB_ACTIONS=true -e CI=true postgres:14
+2023-10-04T03:27:37.4211882Z 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:37.4236622Z ##[command]/usr/bin/docker start 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:37.7590430Z 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:37.7608867Z ##[command]/usr/bin/docker ps --all --filter id=97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2023-10-04T03:27:37.7860800Z 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff Up Less than a second (health: starting)
+2023-10-04T03:27:37.7896894Z ##[command]/usr/bin/docker port 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:37.8131745Z 5432/tcp -> 0.0.0.0:5432
+2023-10-04T03:27:37.8132315Z 5432/tcp -> [::]:5432
+2023-10-04T03:27:37.8225380Z ##[endgroup]
+2023-10-04T03:27:37.8258348Z ##[group]Waiting for all services to be ready
+2023-10-04T03:27:37.8308419Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:37.8730955Z starting
+2023-10-04T03:27:37.8799016Z postgres service is starting, waiting 2 seconds before checking again.
+2023-10-04T03:27:39.8758372Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:39.8915017Z starting
+2023-10-04T03:27:39.8924293Z postgres service is starting, waiting 3 seconds before checking again.
+2023-10-04T03:27:43.6873929Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:43.7022879Z starting
+2023-10-04T03:27:43.7035521Z postgres service is starting, waiting 8 seconds before checking again.
+2023-10-04T03:27:52.6360372Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:27:52.6501239Z healthy
+2023-10-04T03:27:52.6518339Z postgres service is healthy.
+2023-10-04T03:27:52.6518722Z ##[endgroup]
+2023-10-04T03:27:52.6871798Z ##[group]Run actions/checkout@v4
+2023-10-04T03:27:52.6872073Z with:
+2023-10-04T03:27:52.6872296Z   repository: nextcloud/appstore
+2023-10-04T03:27:52.6872701Z   token: ***
+2023-10-04T03:27:52.6872919Z   ssh-strict: true
+2023-10-04T03:27:52.6873156Z   persist-credentials: true
+2023-10-04T03:27:52.6873374Z   clean: true
+2023-10-04T03:27:52.6873611Z   sparse-checkout-cone-mode: true
+2023-10-04T03:27:52.6873870Z   fetch-depth: 1
+2023-10-04T03:27:52.6874076Z   fetch-tags: false
+2023-10-04T03:27:52.6874282Z   show-progress: true
+2023-10-04T03:27:52.6874489Z   lfs: false
+2023-10-04T03:27:52.6874683Z   submodules: false
+2023-10-04T03:27:52.6874891Z   set-safe-directory: true
+2023-10-04T03:27:52.6875110Z ##[endgroup]
+2023-10-04T03:27:52.9470347Z Syncing repository: nextcloud/appstore
+2023-10-04T03:27:52.9471978Z ##[group]Getting Git version info
+2023-10-04T03:27:52.9472471Z Working directory is '/home/runner/work/appstore/appstore'
+2023-10-04T03:27:52.9473062Z [command]/usr/bin/git version
+2023-10-04T03:27:52.9640189Z git version 2.42.0
+2023-10-04T03:27:52.9680364Z ##[endgroup]
+2023-10-04T03:27:52.9728383Z Temporarily overriding HOME='/home/runner/work/_temp/c8e29f2a-63db-49a3-bd22-7baa5df141a4' before making global git config changes
+2023-10-04T03:27:52.9733394Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-04T03:27:52.9740944Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/appstore/appstore
+2023-10-04T03:27:52.9814739Z Deleting the contents of '/home/runner/work/appstore/appstore'
+2023-10-04T03:27:52.9822573Z ##[group]Initializing the repository
+2023-10-04T03:27:52.9829403Z [command]/usr/bin/git init /home/runner/work/appstore/appstore
+2023-10-04T03:27:52.9912754Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-10-04T03:27:52.9913476Z hint: is subject to change. To configure the initial branch name to use in all
+2023-10-04T03:27:52.9914130Z hint: of your new repositories, which will suppress this warning, call:
+2023-10-04T03:27:52.9914685Z hint: 
+2023-10-04T03:27:52.9915223Z hint: 	git config --global init.defaultBranch <name>
+2023-10-04T03:27:52.9915481Z hint: 
+2023-10-04T03:27:52.9915858Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-10-04T03:27:52.9916314Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-10-04T03:27:52.9916613Z hint: 
+2023-10-04T03:27:52.9916852Z hint: 	git branch -m <name>
+2023-10-04T03:27:52.9927059Z Initialized empty Git repository in /home/runner/work/appstore/appstore/.git/
+2023-10-04T03:27:52.9945080Z [command]/usr/bin/git remote add origin https://github.com/nextcloud/appstore
+2023-10-04T03:27:52.9984778Z ##[endgroup]
+2023-10-04T03:27:52.9987666Z ##[group]Disabling automatic garbage collection
+2023-10-04T03:27:52.9994916Z [command]/usr/bin/git config --local gc.auto 0
+2023-10-04T03:27:53.0029851Z ##[endgroup]
+2023-10-04T03:27:53.0032760Z ##[group]Setting up auth
+2023-10-04T03:27:53.0043115Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-04T03:27:53.0080163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-04T03:27:53.0463155Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-04T03:27:53.0483136Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-04T03:27:53.0802908Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-10-04T03:27:53.0894103Z ##[endgroup]
+2023-10-04T03:27:53.0894927Z ##[group]Fetching the repository
+2023-10-04T03:27:53.0906295Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +275e13b5b61fe090ed49bcdb7fc2abcdc663dc95:refs/remotes/pull/1039/merge
+2023-10-04T03:27:53.4664444Z From https://github.com/nextcloud/appstore
+2023-10-04T03:27:53.4665276Z  * [new ref]         275e13b5b61fe090ed49bcdb7fc2abcdc663dc95 -> pull/1039/merge
+2023-10-04T03:27:53.4687082Z ##[endgroup]
+2023-10-04T03:27:53.4687559Z ##[group]Determining the checkout info
+2023-10-04T03:27:53.4689347Z ##[endgroup]
+2023-10-04T03:27:53.4689811Z ##[group]Checking out the ref
+2023-10-04T03:27:53.4693940Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1039/merge
+2023-10-04T03:27:53.5215512Z Note: switching to 'refs/remotes/pull/1039/merge'.
+2023-10-04T03:27:53.5215917Z 
+2023-10-04T03:27:53.5216294Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-10-04T03:27:53.5216893Z changes and commit them, and you can discard any commits you make in this
+2023-10-04T03:27:53.5232545Z state without impacting any branches by switching back to a branch.
+2023-10-04T03:27:53.5232958Z 
+2023-10-04T03:27:53.5233317Z If you want to create a new branch to retain commits you create, you may
+2023-10-04T03:27:53.5233918Z do so (now or later) by using -c with the switch command. Example:
+2023-10-04T03:27:53.5234205Z 
+2023-10-04T03:27:53.5234448Z   git switch -c <new-branch-name>
+2023-10-04T03:27:53.5234687Z 
+2023-10-04T03:27:53.5234869Z Or undo this operation with:
+2023-10-04T03:27:53.5235352Z 
+2023-10-04T03:27:53.5235515Z   git switch -
+2023-10-04T03:27:53.5235705Z 
+2023-10-04T03:27:53.5235975Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-10-04T03:27:53.5236280Z 
+2023-10-04T03:27:53.5236585Z HEAD is now at 275e13b Merge 407e9029eafda0d36626ca451145f388616b6faa into 07cce63c586f42589fa6b4ed7425265368e0978c
+2023-10-04T03:27:53.5237807Z ##[endgroup]
+2023-10-04T03:27:53.5261454Z [command]/usr/bin/git log -1 --format='%H'
+2023-10-04T03:27:53.5285432Z '275e13b5b61fe090ed49bcdb7fc2abcdc663dc95'
+2023-10-04T03:27:53.5752666Z ##[group]Run sudo apt install gettext netcat-openbsd xvfb redis-server
+2023-10-04T03:27:53.5753125Z [36;1msudo apt install gettext netcat-openbsd xvfb redis-server[0m
+2023-10-04T03:27:53.5810664Z shell: /usr/bin/bash -e {0}
+2023-10-04T03:27:53.5810918Z ##[endgroup]
+2023-10-04T03:27:53.6100944Z 
+2023-10-04T03:27:53.6108460Z WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+2023-10-04T03:27:53.6108858Z 
+2023-10-04T03:27:54.5260761Z Reading package lists...
+2023-10-04T03:27:54.8125139Z Building dependency tree...
+2023-10-04T03:27:54.8144143Z Reading state information...
+2023-10-04T03:27:54.9398468Z netcat-openbsd is already the newest version (1.218-4ubuntu1).
+2023-10-04T03:27:54.9399246Z netcat-openbsd set to manually installed.
+2023-10-04T03:27:54.9399985Z xvfb is already the newest version (2:21.1.4-2ubuntu1.7~22.04.1).
+2023-10-04T03:27:54.9400885Z The following additional packages will be installed:
+2023-10-04T03:27:54.9402824Z   libjemalloc2 liblua5.1-0 liblzf1 lua-bitop lua-cjson redis-tools
+2023-10-04T03:27:54.9407631Z Suggested packages:
+2023-10-04T03:27:54.9408194Z   gettext-doc autopoint libasprintf-dev libgettextpo-dev ruby-redis
+2023-10-04T03:27:54.9808344Z The following NEW packages will be installed:
+2023-10-04T03:27:54.9812850Z   gettext libjemalloc2 liblua5.1-0 liblzf1 lua-bitop lua-cjson redis-server
+2023-10-04T03:27:54.9813320Z   redis-tools
+2023-10-04T03:27:55.0113538Z 0 upgraded, 8 newly installed, 0 to remove and 28 not upgraded.
+2023-10-04T03:27:55.0443225Z Need to get 2141 kB of archives.
+2023-10-04T03:27:55.0444091Z After this operation, 8424 kB of additional disk space will be used.
+2023-10-04T03:27:55.0444737Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [142 B]
+2023-10-04T03:27:55.0966254Z Get:2 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libjemalloc2 amd64 5.2.1-4ubuntu1 [240 kB]
+2023-10-04T03:27:55.1147323Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 liblua5.1-0 amd64 5.1.5-8.1build4 [99.9 kB]
+2023-10-04T03:27:55.1292815Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 liblzf1 amd64 3.6-3 [7444 B]
+2023-10-04T03:27:55.1427246Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 lua-bitop amd64 1.0.2-5 [6680 B]
+2023-10-04T03:27:55.1562662Z Get:6 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 lua-cjson amd64 2.1.0+dfsg-2.1 [17.4 kB]
+2023-10-04T03:27:55.1702041Z Get:7 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 redis-tools amd64 5:6.0.16-1ubuntu1 [856 kB]
+2023-10-04T03:27:55.1941720Z Get:8 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 redis-server amd64 5:6.0.16-1ubuntu1 [45.9 kB]
+2023-10-04T03:27:55.2079840Z Get:9 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 gettext amd64 0.21-4ubuntu4 [868 kB]
+2023-10-04T03:27:55.5767511Z Fetched 2141 kB in 0s (11.4 MB/s)
+2023-10-04T03:27:55.6100498Z Selecting previously unselected package libjemalloc2:amd64.
+2023-10-04T03:27:55.6327401Z (Reading database ... 
+2023-10-04T03:27:55.6328163Z (Reading database ... 5%
+2023-10-04T03:27:55.6328457Z (Reading database ... 10%
+2023-10-04T03:27:55.6328678Z (Reading database ... 15%
+2023-10-04T03:27:55.6328904Z (Reading database ... 20%
+2023-10-04T03:27:55.6329579Z (Reading database ... 25%
+2023-10-04T03:27:55.6329794Z (Reading database ... 30%
+2023-10-04T03:27:55.6330008Z (Reading database ... 35%
+2023-10-04T03:27:55.6330219Z (Reading database ... 40%
+2023-10-04T03:27:55.6330438Z (Reading database ... 45%
+2023-10-04T03:27:55.6330910Z (Reading database ... 50%
+2023-10-04T03:27:55.6691509Z (Reading database ... 55%
+2023-10-04T03:27:55.7011561Z (Reading database ... 60%
+2023-10-04T03:27:55.7256215Z (Reading database ... 65%
+2023-10-04T03:27:55.7744226Z (Reading database ... 70%
+2023-10-04T03:27:55.8236574Z (Reading database ... 75%
+2023-10-04T03:27:55.8948311Z (Reading database ... 80%
+2023-10-04T03:27:55.9727084Z (Reading database ... 85%
+2023-10-04T03:27:56.0101532Z (Reading database ... 90%
+2023-10-04T03:27:56.0646346Z (Reading database ... 95%
+2023-10-04T03:27:56.0646876Z (Reading database ... 100%
+2023-10-04T03:27:56.0647541Z (Reading database ... 225309 files and directories currently installed.)
+2023-10-04T03:27:56.0711949Z Preparing to unpack .../0-libjemalloc2_5.2.1-4ubuntu1_amd64.deb ...
+2023-10-04T03:27:56.0767441Z Unpacking libjemalloc2:amd64 (5.2.1-4ubuntu1) ...
+2023-10-04T03:27:56.1037094Z Selecting previously unselected package liblua5.1-0:amd64.
+2023-10-04T03:27:56.1233108Z Preparing to unpack .../1-liblua5.1-0_5.1.5-8.1build4_amd64.deb ...
+2023-10-04T03:27:56.1245661Z Unpacking liblua5.1-0:amd64 (5.1.5-8.1build4) ...
+2023-10-04T03:27:56.1602344Z Selecting previously unselected package liblzf1:amd64.
+2023-10-04T03:27:56.1767880Z Preparing to unpack .../2-liblzf1_3.6-3_amd64.deb ...
+2023-10-04T03:27:56.1781902Z Unpacking liblzf1:amd64 (3.6-3) ...
+2023-10-04T03:27:56.2164043Z Selecting previously unselected package lua-bitop:amd64.
+2023-10-04T03:27:56.2331643Z Preparing to unpack .../3-lua-bitop_1.0.2-5_amd64.deb ...
+2023-10-04T03:27:56.2347206Z Unpacking lua-bitop:amd64 (1.0.2-5) ...
+2023-10-04T03:27:56.2642614Z Selecting previously unselected package lua-cjson:amd64.
+2023-10-04T03:27:56.2843397Z Preparing to unpack .../4-lua-cjson_2.1.0+dfsg-2.1_amd64.deb ...
+2023-10-04T03:27:56.2864896Z Unpacking lua-cjson:amd64 (2.1.0+dfsg-2.1) ...
+2023-10-04T03:27:56.3297158Z Selecting previously unselected package redis-tools.
+2023-10-04T03:27:56.3521921Z Preparing to unpack .../5-redis-tools_5%3a6.0.16-1ubuntu1_amd64.deb ...
+2023-10-04T03:27:56.3532862Z Unpacking redis-tools (5:6.0.16-1ubuntu1) ...
+2023-10-04T03:27:56.4007377Z Selecting previously unselected package redis-server.
+2023-10-04T03:27:56.4204975Z Preparing to unpack .../6-redis-server_5%3a6.0.16-1ubuntu1_amd64.deb ...
+2023-10-04T03:27:56.4388800Z Unpacking redis-server (5:6.0.16-1ubuntu1) ...
+2023-10-04T03:27:56.4617304Z Selecting previously unselected package gettext.
+2023-10-04T03:27:56.4816092Z Preparing to unpack .../7-gettext_0.21-4ubuntu4_amd64.deb ...
+2023-10-04T03:27:56.4826899Z Unpacking gettext (0.21-4ubuntu4) ...
+2023-10-04T03:27:56.5673701Z Setting up gettext (0.21-4ubuntu4) ...
+2023-10-04T03:27:56.5722470Z Setting up libjemalloc2:amd64 (5.2.1-4ubuntu1) ...
+2023-10-04T03:27:56.5761432Z Setting up lua-cjson:amd64 (2.1.0+dfsg-2.1) ...
+2023-10-04T03:27:56.5792044Z Setting up liblzf1:amd64 (3.6-3) ...
+2023-10-04T03:27:56.5849288Z Setting up lua-bitop:amd64 (1.0.2-5) ...
+2023-10-04T03:27:56.5894693Z Setting up liblua5.1-0:amd64 (5.1.5-8.1build4) ...
+2023-10-04T03:27:56.5929800Z Setting up redis-tools (5:6.0.16-1ubuntu1) ...
+2023-10-04T03:27:56.6970710Z Setting up redis-server (5:6.0.16-1ubuntu1) ...
+2023-10-04T03:27:57.1598866Z Created symlink /etc/systemd/system/redis.service → /lib/systemd/system/redis-server.service.
+2023-10-04T03:27:57.1599923Z Created symlink /etc/systemd/system/multi-user.target.wants/redis-server.service → /lib/systemd/system/redis-server.service.
+2023-10-04T03:27:57.8081401Z Processing triggers for libc-bin (2.35-0ubuntu3.3) ...
+2023-10-04T03:27:57.8380737Z Processing triggers for man-db (2.10.2-1) ...
+2023-10-04T03:27:58.2248567Z Processing triggers for install-info (6.8-4build1) ...
+2023-10-04T03:27:58.7190884Z NEEDRESTART-VER: 3.5
+2023-10-04T03:27:59.0403682Z NEEDRESTART-KCUR: 6.2.0-1012-azure
+2023-10-04T03:27:59.0404391Z NEEDRESTART-KEXP: 6.2.0-1012-azure
+2023-10-04T03:27:59.0405290Z NEEDRESTART-KSTA: 1
+2023-10-04T03:28:00.5818477Z ##[group]Run actions/setup-python@v4
+2023-10-04T03:28:00.5818736Z with:
+2023-10-04T03:28:00.5819084Z   python-version: 3.11
+2023-10-04T03:28:00.5819310Z   check-latest: false
+2023-10-04T03:28:00.5819651Z   token: ***
+2023-10-04T03:28:00.5819874Z   update-environment: true
+2023-10-04T03:28:00.5820183Z   allow-prereleases: false
+2023-10-04T03:28:00.5820455Z ##[endgroup]
+2023-10-04T03:28:00.8572571Z ##[group]Installed versions
+2023-10-04T03:28:00.8645325Z Successfully set up CPython (3.11.5)
+2023-10-04T03:28:00.8646091Z ##[endgroup]
+2023-10-04T03:28:00.8738442Z ##[group]Run pip install poetry==1.6.1
+2023-10-04T03:28:00.8738823Z [36;1mpip install poetry==1.6.1[0m
+2023-10-04T03:28:00.8795666Z shell: /usr/bin/bash -e {0}
+2023-10-04T03:28:00.8796009Z env:
+2023-10-04T03:28:00.8796400Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:00.8796965Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib/pkgconfig
+2023-10-04T03:28:00.8797349Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:00.8797743Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:00.8798166Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:00.8798580Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib
+2023-10-04T03:28:00.8798933Z ##[endgroup]
+2023-10-04T03:28:01.8317094Z Collecting poetry==1.6.1
+2023-10-04T03:28:01.8320540Z   Obtaining dependency information for poetry==1.6.1 from https://files.pythonhosted.org/packages/7d/25/f3bfda3c458d114005af99441d009936b85a34a730aeb9cf57fb2630d9f7/poetry-1.6.1-py3-none-any.whl.metadata
+2023-10-04T03:28:01.9319190Z   Downloading poetry-1.6.1-py3-none-any.whl.metadata (6.8 kB)
+2023-10-04T03:28:01.9769524Z Collecting build<0.11.0,>=0.10.0 (from poetry==1.6.1)
+2023-10-04T03:28:01.9803359Z   Downloading build-0.10.0-py3-none-any.whl (17 kB)
+2023-10-04T03:28:02.0151290Z Collecting cachecontrol[filecache]<0.14.0,>=0.13.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.0154110Z   Obtaining dependency information for cachecontrol[filecache]<0.14.0,>=0.13.0 from https://files.pythonhosted.org/packages/1d/e3/a22348e6226dcd585d5a4b5f0175b3a16dabfd3912cbeb02f321d00e56c7/cachecontrol-0.13.1-py3-none-any.whl.metadata
+2023-10-04T03:28:02.0185156Z   Downloading cachecontrol-0.13.1-py3-none-any.whl.metadata (3.0 kB)
+2023-10-04T03:28:02.0478466Z Collecting cleo<3.0.0,>=2.0.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.0557142Z   Downloading cleo-2.0.1-py3-none-any.whl (77 kB)
+2023-10-04T03:28:02.0765272Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.3/77.3 kB 3.8 MB/s eta 0:00:00
+2023-10-04T03:28:02.0928798Z Collecting crashtest<0.5.0,>=0.4.1 (from poetry==1.6.1)
+2023-10-04T03:28:02.0964139Z   Downloading crashtest-0.4.1-py3-none-any.whl (7.6 kB)
+2023-10-04T03:28:02.2989899Z Collecting dulwich<0.22.0,>=0.21.2 (from poetry==1.6.1)
+2023-10-04T03:28:02.2992698Z   Obtaining dependency information for dulwich<0.22.0,>=0.21.2 from https://files.pythonhosted.org/packages/d5/6d/b2a3ddaf1dce030237e135de9de9116569659862b664696dd48fa5a2d26d/dulwich-0.21.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+2023-10-04T03:28:02.3027699Z   Downloading dulwich-0.21.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.3 kB)
+2023-10-04T03:28:02.3245770Z Collecting installer<0.8.0,>=0.7.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.3278520Z   Downloading installer-0.7.0-py3-none-any.whl (453 kB)
+2023-10-04T03:28:02.3404248Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 453.8/453.8 kB 44.0 MB/s eta 0:00:00
+2023-10-04T03:28:02.3847594Z Collecting jsonschema<4.18.0,>=4.10.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.3886243Z   Downloading jsonschema-4.17.3-py3-none-any.whl (90 kB)
+2023-10-04T03:28:02.3938165Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.4/90.4 kB 29.5 MB/s eta 0:00:00
+2023-10-04T03:28:02.4596889Z Collecting keyring<25.0.0,>=24.0.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.4603696Z   Obtaining dependency information for keyring<25.0.0,>=24.0.0 from https://files.pythonhosted.org/packages/0e/8f/5772801169cf62e8232721034f91f81e33b0cfa6e51d3bf6ff65c503af2a/keyring-24.2.0-py3-none-any.whl.metadata
+2023-10-04T03:28:02.4655101Z   Downloading keyring-24.2.0-py3-none-any.whl.metadata (20 kB)
+2023-10-04T03:28:02.4985267Z Collecting packaging>=20.4 (from poetry==1.6.1)
+2023-10-04T03:28:02.4991767Z   Obtaining dependency information for packaging>=20.4 from https://files.pythonhosted.org/packages/ec/1a/610693ac4ee14fcdf2d9bf3c493370e4f2ef7ae2e19217d7a237ff42367d/packaging-23.2-py3-none-any.whl.metadata
+2023-10-04T03:28:02.5033089Z   Downloading packaging-23.2-py3-none-any.whl.metadata (3.2 kB)
+2023-10-04T03:28:02.5210658Z Collecting pexpect<5.0.0,>=4.7.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.5247252Z   Downloading pexpect-4.8.0-py2.py3-none-any.whl (59 kB)
+2023-10-04T03:28:02.5289710Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.0/59.0 kB 25.7 MB/s eta 0:00:00
+2023-10-04T03:28:02.5506004Z Collecting pkginfo<2.0.0,>=1.9.4 (from poetry==1.6.1)
+2023-10-04T03:28:02.5540922Z   Downloading pkginfo-1.9.6-py3-none-any.whl (30 kB)
+2023-10-04T03:28:02.5842040Z Collecting platformdirs<4.0.0,>=3.0.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.5846853Z   Obtaining dependency information for platformdirs<4.0.0,>=3.0.0 from https://files.pythonhosted.org/packages/56/29/3ec311dc18804409ecf0d2b09caa976f3ae6215559306b5b530004e11156/platformdirs-3.11.0-py3-none-any.whl.metadata
+2023-10-04T03:28:02.5882626Z   Downloading platformdirs-3.11.0-py3-none-any.whl.metadata (11 kB)
+2023-10-04T03:28:02.6294696Z Collecting poetry-core==1.7.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.6299535Z   Obtaining dependency information for poetry-core==1.7.0 from https://files.pythonhosted.org/packages/bf/d4/ce72ac247f414d15ff046f0926b76eb42bd743e83c1df28e856f328e3db1/poetry_core-1.7.0-py3-none-any.whl.metadata
+2023-10-04T03:28:02.6333636Z   Downloading poetry_core-1.7.0-py3-none-any.whl.metadata (3.4 kB)
+2023-10-04T03:28:02.6573148Z Collecting poetry-plugin-export<2.0.0,>=1.5.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.6578140Z   Obtaining dependency information for poetry-plugin-export<2.0.0,>=1.5.0 from https://files.pythonhosted.org/packages/e9/12/43553a79e1d3bf8de119125dfc3e1fcc8f4258d658b603908d02efaed256/poetry_plugin_export-1.5.0-py3-none-any.whl.metadata
+2023-10-04T03:28:02.6611831Z   Downloading poetry_plugin_export-1.5.0-py3-none-any.whl.metadata (2.7 kB)
+2023-10-04T03:28:02.6747653Z Collecting pyproject-hooks<2.0.0,>=1.0.0 (from poetry==1.6.1)
+2023-10-04T03:28:02.6787771Z   Downloading pyproject_hooks-1.0.0-py3-none-any.whl (9.3 kB)
+2023-10-04T03:28:02.7266836Z Collecting requests<3.0,>=2.26 (from poetry==1.6.1)
+2023-10-04T03:28:02.7271951Z   Obtaining dependency information for requests<3.0,>=2.26 from https://files.pythonhosted.org/packages/70/8e/0e2d847013cb52cd35b38c009bb167a1a26b2ce6cd6965bf26b47bc0bf44/requests-2.31.0-py3-none-any.whl.metadata
+2023-10-04T03:28:02.7368233Z   Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+2023-10-04T03:28:02.7580293Z Collecting requests-toolbelt<2,>=0.9.1 (from poetry==1.6.1)
+2023-10-04T03:28:02.7644650Z   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+2023-10-04T03:28:02.7685057Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.5/54.5 kB 24.9 MB/s eta 0:00:00
+2023-10-04T03:28:02.7941659Z Collecting shellingham<2.0,>=1.5 (from poetry==1.6.1)
+2023-10-04T03:28:02.7946611Z   Obtaining dependency information for shellingham<2.0,>=1.5 from https://files.pythonhosted.org/packages/57/70/0265437683625b2e6491736706d3d679d90e2a26f6bff59f4e46e09872b9/shellingham-1.5.3-py2.py3-none-any.whl.metadata
+2023-10-04T03:28:02.7980517Z   Downloading shellingham-1.5.3-py2.py3-none-any.whl.metadata (3.4 kB)
+2023-10-04T03:28:02.8356766Z Collecting tomlkit<1.0.0,>=0.11.4 (from poetry==1.6.1)
+2023-10-04T03:28:02.8360188Z   Obtaining dependency information for tomlkit<1.0.0,>=0.11.4 from https://files.pythonhosted.org/packages/a0/6d/808775ed618e51edaa7bbe6759e22e1c7eafe359af6e084700c6d39d3455/tomlkit-0.12.1-py3-none-any.whl.metadata
+2023-10-04T03:28:02.8396713Z   Downloading tomlkit-0.12.1-py3-none-any.whl.metadata (2.7 kB)
+2023-10-04T03:28:02.8732980Z Collecting trove-classifiers>=2022.5.19 (from poetry==1.6.1)
+2023-10-04T03:28:02.8736273Z   Obtaining dependency information for trove-classifiers>=2022.5.19 from https://files.pythonhosted.org/packages/8b/65/af06975db29ea9407121b55964fb39c4e8365e65d01f8dbff29bcab02cc9/trove_classifiers-2023.9.19-py3-none-any.whl.metadata
+2023-10-04T03:28:02.9033558Z   Downloading trove_classifiers-2023.9.19-py3-none-any.whl.metadata (2.2 kB)
+2023-10-04T03:28:03.0018383Z Collecting virtualenv<21.0.0,>=20.22.0 (from poetry==1.6.1)
+2023-10-04T03:28:03.0021447Z   Obtaining dependency information for virtualenv<21.0.0,>=20.22.0 from https://files.pythonhosted.org/packages/4e/8b/f0d3a468c0186c603217a6656ea4f49259630e8ed99558501d92f6ff7dc3/virtualenv-20.24.5-py3-none-any.whl.metadata
+2023-10-04T03:28:03.0083902Z   Downloading virtualenv-20.24.5-py3-none-any.whl.metadata (4.5 kB)
+2023-10-04T03:28:03.1618812Z Collecting msgpack>=0.5.2 (from cachecontrol[filecache]<0.14.0,>=0.13.0->poetry==1.6.1)
+2023-10-04T03:28:03.1620825Z   Obtaining dependency information for msgpack>=0.5.2 from https://files.pythonhosted.org/packages/df/09/dee50913ba5cc047f7fd7162f09453a676e7935c84b3bf3a398e12108677/msgpack-1.0.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+2023-10-04T03:28:03.1657862Z   Downloading msgpack-1.0.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.1 kB)
+2023-10-04T03:28:03.2160083Z Collecting filelock>=3.8.0 (from cachecontrol[filecache]<0.14.0,>=0.13.0->poetry==1.6.1)
+2023-10-04T03:28:03.2166072Z   Obtaining dependency information for filelock>=3.8.0 from https://files.pythonhosted.org/packages/5e/5d/97afbafd9d584ff1b45fcb354a479a3609bd97f912f8f1f6c563cb1fae21/filelock-3.12.4-py3-none-any.whl.metadata
+2023-10-04T03:28:03.2202660Z   Downloading filelock-3.12.4-py3-none-any.whl.metadata (2.8 kB)
+2023-10-04T03:28:04.1822919Z Collecting rapidfuzz<3.0.0,>=2.2.0 (from cleo<3.0.0,>=2.0.0->poetry==1.6.1)
+2023-10-04T03:28:04.1882870Z   Downloading rapidfuzz-2.15.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+2023-10-04T03:28:04.2161574Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 118.8 MB/s eta 0:00:00
+2023-10-04T03:28:04.2847238Z Collecting urllib3>=1.25 (from dulwich<0.22.0,>=0.21.2->poetry==1.6.1)
+2023-10-04T03:28:04.2848518Z   Obtaining dependency information for urllib3>=1.25 from https://files.pythonhosted.org/packages/26/40/9957270221b6d3e9a3b92fdfba80dd5c9661ff45a664b47edd5d00f707f5/urllib3-2.0.6-py3-none-any.whl.metadata
+2023-10-04T03:28:04.2882423Z   Downloading urllib3-2.0.6-py3-none-any.whl.metadata (6.6 kB)
+2023-10-04T03:28:04.3356697Z Collecting attrs>=17.4.0 (from jsonschema<4.18.0,>=4.10.0->poetry==1.6.1)
+2023-10-04T03:28:04.3389535Z   Downloading attrs-23.1.0-py3-none-any.whl (61 kB)
+2023-10-04T03:28:04.3432947Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.2/61.2 kB 22.7 MB/s eta 0:00:00
+2023-10-04T03:28:04.3830030Z Collecting pyrsistent!=0.17.0,!=0.17.1,!=0.17.2,>=0.14.0 (from jsonschema<4.18.0,>=4.10.0->poetry==1.6.1)
+2023-10-04T03:28:04.3867950Z   Downloading pyrsistent-0.19.3-py3-none-any.whl (57 kB)
+2023-10-04T03:28:04.3911256Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 24.4 MB/s eta 0:00:00
+2023-10-04T03:28:04.4316917Z Collecting jaraco.classes (from keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:04.4321769Z   Obtaining dependency information for jaraco.classes from https://files.pythonhosted.org/packages/c7/6b/1bc8fa93ea85146e08f0e0883bc579b7c7328364ed7df90b1628dcb36e10/jaraco.classes-3.3.0-py3-none-any.whl.metadata
+2023-10-04T03:28:04.4357670Z   Downloading jaraco.classes-3.3.0-py3-none-any.whl.metadata (2.9 kB)
+2023-10-04T03:28:04.5275316Z Collecting importlib-metadata>=4.11.4 (from keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:04.5280144Z   Obtaining dependency information for importlib-metadata>=4.11.4 from https://files.pythonhosted.org/packages/cc/37/db7ba97e676af155f5fcb1a35466f446eadc9104e25b83366e8088c9c926/importlib_metadata-6.8.0-py3-none-any.whl.metadata
+2023-10-04T03:28:04.5357230Z   Downloading importlib_metadata-6.8.0-py3-none-any.whl.metadata (5.1 kB)
+2023-10-04T03:28:04.5554350Z Collecting SecretStorage>=3.2 (from keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:04.5593333Z   Downloading SecretStorage-3.3.3-py3-none-any.whl (15 kB)
+2023-10-04T03:28:04.5786955Z Collecting jeepney>=0.4.2 (from keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:04.5820675Z   Downloading jeepney-0.8.0-py3-none-any.whl (48 kB)
+2023-10-04T03:28:04.5867108Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.4/48.4 kB 15.7 MB/s eta 0:00:00
+2023-10-04T03:28:04.6070626Z Collecting ptyprocess>=0.5 (from pexpect<5.0.0,>=4.7.0->poetry==1.6.1)
+2023-10-04T03:28:04.6108475Z   Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+2023-10-04T03:28:04.7655509Z Collecting charset-normalizer<4,>=2 (from requests<3.0,>=2.26->poetry==1.6.1)
+2023-10-04T03:28:04.7656762Z   Obtaining dependency information for charset-normalizer<4,>=2 from https://files.pythonhosted.org/packages/ff/b6/9222090f396f33cd58aa5b08b9bbf8871416b746a0c7b412a41a973674a5/charset_normalizer-3.3.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+2023-10-04T03:28:04.7691602Z   Downloading charset_normalizer-3.3.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (32 kB)
+2023-10-04T03:28:04.7919056Z Collecting idna<4,>=2.5 (from requests<3.0,>=2.26->poetry==1.6.1)
+2023-10-04T03:28:04.7951198Z   Downloading idna-3.4-py3-none-any.whl (61 kB)
+2023-10-04T03:28:04.7993881Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.5/61.5 kB 24.5 MB/s eta 0:00:00
+2023-10-04T03:28:04.8369869Z Collecting certifi>=2017.4.17 (from requests<3.0,>=2.26->poetry==1.6.1)
+2023-10-04T03:28:04.8374575Z   Obtaining dependency information for certifi>=2017.4.17 from https://files.pythonhosted.org/packages/4c/dd/2234eab22353ffc7d94e8d13177aaa050113286e93e7b40eae01fbf7c3d9/certifi-2023.7.22-py3-none-any.whl.metadata
+2023-10-04T03:28:04.8410454Z   Downloading certifi-2023.7.22-py3-none-any.whl.metadata (2.2 kB)
+2023-10-04T03:28:04.9155783Z Collecting distlib<1,>=0.3.7 (from virtualenv<21.0.0,>=20.22.0->poetry==1.6.1)
+2023-10-04T03:28:04.9158707Z   Obtaining dependency information for distlib<1,>=0.3.7 from https://files.pythonhosted.org/packages/43/a0/9ba967fdbd55293bacfc1507f58e316f740a3b231fc00e3d86dc39bc185a/distlib-0.3.7-py2.py3-none-any.whl.metadata
+2023-10-04T03:28:04.9192238Z   Downloading distlib-0.3.7-py2.py3-none-any.whl.metadata (5.1 kB)
+2023-10-04T03:28:05.0373854Z Collecting zipp>=0.5 (from importlib-metadata>=4.11.4->keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:05.0376871Z   Obtaining dependency information for zipp>=0.5 from https://files.pythonhosted.org/packages/d9/66/48866fc6b158c81cc2bfecc04c480f105c6040e8b077bc54c634b4a67926/zipp-3.17.0-py3-none-any.whl.metadata
+2023-10-04T03:28:05.0410927Z   Downloading zipp-3.17.0-py3-none-any.whl.metadata (3.7 kB)
+2023-10-04T03:28:05.3728836Z Collecting cryptography>=2.0 (from SecretStorage>=3.2->keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:05.3730356Z   Obtaining dependency information for cryptography>=2.0 from https://files.pythonhosted.org/packages/eb/4b/f86cc66c632cf0948ca1712aadd255f624deef1cd371ea3bfd30851e188d/cryptography-41.0.4-cp37-abi3-manylinux_2_28_x86_64.whl.metadata
+2023-10-04T03:28:05.3767170Z   Downloading cryptography-41.0.4-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (5.2 kB)
+2023-10-04T03:28:05.4566478Z Collecting more-itertools (from jaraco.classes->keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:05.4571663Z   Obtaining dependency information for more-itertools from https://files.pythonhosted.org/packages/5a/cb/6dce742ea14e47d6f565589e859ad225f2a5de576d7696e0623b784e226b/more_itertools-10.1.0-py3-none-any.whl.metadata
+2023-10-04T03:28:05.4607732Z   Downloading more_itertools-10.1.0-py3-none-any.whl.metadata (33 kB)
+2023-10-04T03:28:05.6862261Z Collecting cffi>=1.12 (from cryptography>=2.0->SecretStorage>=3.2->keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:05.6864001Z   Obtaining dependency information for cffi>=1.12 from https://files.pythonhosted.org/packages/9b/89/a31c81e36bbb793581d8bba4406a8aac4ba84b2559301c44eef81f4cf5df/cffi-1.16.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+2023-10-04T03:28:05.6900834Z   Downloading cffi-1.16.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.5 kB)
+2023-10-04T03:28:05.7768107Z Collecting pycparser (from cffi>=1.12->cryptography>=2.0->SecretStorage>=3.2->keyring<25.0.0,>=24.0.0->poetry==1.6.1)
+2023-10-04T03:28:05.7804167Z   Downloading pycparser-2.21-py2.py3-none-any.whl (118 kB)
+2023-10-04T03:28:05.7853434Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.7/118.7 kB 44.8 MB/s eta 0:00:00
+2023-10-04T03:28:05.8044227Z Downloading poetry-1.6.1-py3-none-any.whl (232 kB)
+2023-10-04T03:28:05.8097489Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 232.8/232.8 kB 66.2 MB/s eta 0:00:00
+2023-10-04T03:28:05.8149140Z Downloading poetry_core-1.7.0-py3-none-any.whl (426 kB)
+2023-10-04T03:28:05.8214209Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 426.4/426.4 kB 101.2 MB/s eta 0:00:00
+2023-10-04T03:28:05.8268322Z Downloading dulwich-0.21.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (513 kB)
+2023-10-04T03:28:05.8339450Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 513.8/513.8 kB 98.9 MB/s eta 0:00:00
+2023-10-04T03:28:05.8380004Z Downloading keyring-24.2.0-py3-none-any.whl (37 kB)
+2023-10-04T03:28:05.8443970Z Downloading packaging-23.2-py3-none-any.whl (53 kB)
+2023-10-04T03:28:05.8497547Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.0/53.0 kB 13.9 MB/s eta 0:00:00
+2023-10-04T03:28:05.8535261Z Downloading platformdirs-3.11.0-py3-none-any.whl (17 kB)
+2023-10-04T03:28:05.8585740Z Downloading poetry_plugin_export-1.5.0-py3-none-any.whl (10 kB)
+2023-10-04T03:28:05.8631944Z Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+2023-10-04T03:28:05.8674822Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 24.3 MB/s eta 0:00:00
+2023-10-04T03:28:05.8709828Z Downloading shellingham-1.5.3-py2.py3-none-any.whl (9.7 kB)
+2023-10-04T03:28:05.8763188Z Downloading tomlkit-0.12.1-py3-none-any.whl (37 kB)
+2023-10-04T03:28:05.8812488Z Downloading trove_classifiers-2023.9.19-py3-none-any.whl (13 kB)
+2023-10-04T03:28:05.8928240Z Downloading virtualenv-20.24.5-py3-none-any.whl (3.7 MB)
+2023-10-04T03:28:05.9206584Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 146.7 MB/s eta 0:00:00
+2023-10-04T03:28:05.9249339Z Downloading certifi-2023.7.22-py3-none-any.whl (158 kB)
+2023-10-04T03:28:05.9299152Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 158.3/158.3 kB 54.3 MB/s eta 0:00:00
+2023-10-04T03:28:05.9333275Z Downloading charset_normalizer-3.3.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (137 kB)
+2023-10-04T03:28:05.9378088Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.1/137.1 kB 54.1 MB/s eta 0:00:00
+2023-10-04T03:28:05.9477729Z Downloading distlib-0.3.7-py2.py3-none-any.whl (468 kB)
+2023-10-04T03:28:05.9543916Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 468.9/468.9 kB 105.7 MB/s eta 0:00:00
+2023-10-04T03:28:05.9615705Z Downloading filelock-3.12.4-py3-none-any.whl (11 kB)
+2023-10-04T03:28:05.9719581Z Downloading importlib_metadata-6.8.0-py3-none-any.whl (22 kB)
+2023-10-04T03:28:05.9770122Z Downloading msgpack-1.0.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (557 kB)
+2023-10-04T03:28:05.9843165Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 558.0/558.0 kB 113.4 MB/s eta 0:00:00
+2023-10-04T03:28:05.9896098Z Downloading urllib3-2.0.6-py3-none-any.whl (123 kB)
+2023-10-04T03:28:05.9940567Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 123.8/123.8 kB 55.5 MB/s eta 0:00:00
+2023-10-04T03:28:06.0076104Z Downloading cachecontrol-0.13.1-py3-none-any.whl (22 kB)
+2023-10-04T03:28:06.0129371Z Downloading jaraco.classes-3.3.0-py3-none-any.whl (5.9 kB)
+2023-10-04T03:28:06.0180963Z Downloading cryptography-41.0.4-cp37-abi3-manylinux_2_28_x86_64.whl (4.4 MB)
+2023-10-04T03:28:06.0526657Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 137.2 MB/s eta 0:00:00
+2023-10-04T03:28:06.0564524Z Downloading zipp-3.17.0-py3-none-any.whl (7.4 kB)
+2023-10-04T03:28:06.0615098Z Downloading more_itertools-10.1.0-py3-none-any.whl (55 kB)
+2023-10-04T03:28:06.0653714Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 28.7 MB/s eta 0:00:00
+2023-10-04T03:28:06.0688759Z Downloading cffi-1.16.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (464 kB)
+2023-10-04T03:28:06.0764930Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 464.8/464.8 kB 84.7 MB/s eta 0:00:00
+2023-10-04T03:28:06.4488789Z Installing collected packages: trove-classifiers, ptyprocess, distlib, zipp, urllib3, tomlkit, shellingham, rapidfuzz, pyrsistent, pyproject-hooks, pycparser, poetry-core, platformdirs, pkginfo, pexpect, packaging, msgpack, more-itertools, jeepney, installer, idna, filelock, crashtest, charset-normalizer, certifi, attrs, virtualenv, requests, jsonschema, jaraco.classes, importlib-metadata, dulwich, cleo, cffi, build, requests-toolbelt, cryptography, cachecontrol, SecretStorage, keyring, poetry-plugin-export, poetry
+2023-10-04T03:28:09.2388294Z Successfully installed SecretStorage-3.3.3 attrs-23.1.0 build-0.10.0 cachecontrol-0.13.1 certifi-2023.7.22 cffi-1.16.0 charset-normalizer-3.3.0 cleo-2.0.1 crashtest-0.4.1 cryptography-41.0.4 distlib-0.3.7 dulwich-0.21.6 filelock-3.12.4 idna-3.4 importlib-metadata-6.8.0 installer-0.7.0 jaraco.classes-3.3.0 jeepney-0.8.0 jsonschema-4.17.3 keyring-24.2.0 more-itertools-10.1.0 msgpack-1.0.7 packaging-23.2 pexpect-4.8.0 pkginfo-1.9.6 platformdirs-3.11.0 poetry-1.6.1 poetry-core-1.7.0 poetry-plugin-export-1.5.0 ptyprocess-0.7.0 pycparser-2.21 pyproject-hooks-1.0.0 pyrsistent-0.19.3 rapidfuzz-2.15.1 requests-2.31.0 requests-toolbelt-1.0.0 shellingham-1.5.3 tomlkit-0.12.1 trove-classifiers-2023.9.19 urllib3-2.0.6 virtualenv-20.24.5 zipp-3.17.0
+2023-10-04T03:28:09.6458215Z ##[group]Run browser-actions/setup-firefox@latest
+2023-10-04T03:28:09.6458558Z with:
+2023-10-04T03:28:09.6458853Z   firefox-version: latest
+2023-10-04T03:28:09.6459228Z env:
+2023-10-04T03:28:09.6459523Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:09.6460167Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib/pkgconfig
+2023-10-04T03:28:09.6460622Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:09.6461135Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:09.6461532Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:09.6461888Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib
+2023-10-04T03:28:09.6462220Z ##[endgroup]
+2023-10-04T03:28:09.7125106Z Setup firefox latest (en-US)
+2023-10-04T03:28:09.7145480Z Attempting to download firefox latest...
+2023-10-04T03:28:09.7146971Z Acquiring latest from https://download.mozilla.org/?product=firefox-latest&os=linux64&lang=en-US
+2023-10-04T03:28:10.4385956Z Extracting Firefox...
+2023-10-04T03:28:10.4587661Z [command]/usr/bin/tar xj --strip-components=1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/569b6bc3-0810-4760-9433-7dabc1203555 -f /home/runner/work/_temp/ae35fc54-b175-4669-893b-7b4f7ed14f69
+2023-10-04T03:28:20.8171096Z Successfully extracted firefox latest to /home/runner/work/_temp/569b6bc3-0810-4760-9433-7dabc1203555
+2023-10-04T03:28:20.8172165Z Adding to the cache ...
+2023-10-04T03:28:21.4339284Z Successfully cached firefox latest to /opt/hostedtoolcache/firefox/latest/x64
+2023-10-04T03:28:21.4352073Z [command]/opt/hostedtoolcache/firefox/latest/x64/firefox --version
+2023-10-04T03:28:21.9204827Z Mozilla Firefox 118.0.1
+2023-10-04T03:28:21.9270449Z Successfully setup firefox version 118.0.1
+2023-10-04T03:28:21.9358904Z ##[group]Run browser-actions/setup-geckodriver@latest
+2023-10-04T03:28:21.9359264Z with:
+2023-10-04T03:28:21.9359652Z   token: ***
+2023-10-04T03:28:21.9359914Z env:
+2023-10-04T03:28:21.9360317Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:21.9360764Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib/pkgconfig
+2023-10-04T03:28:21.9361368Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:21.9361724Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:21.9362126Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:21.9362595Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib
+2023-10-04T03:28:21.9362932Z ##[endgroup]
+2023-10-04T03:28:22.1584049Z Setup geckodriver 0.33.0
+2023-10-04T03:28:22.1598189Z Downloading geckodriver 0.33.0 from https://github.com/mozilla/geckodriver/releases/download/v0.33.0/geckodriver-v0.33.0-linux64.tar.gz
+2023-10-04T03:28:22.2248564Z Extracting /home/runner/work/_temp/b6bd1756-c64e-4ca0-84f6-897a82b093bd
+2023-10-04T03:28:22.2357009Z [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/bf4f1779-7c3b-4bc4-981e-091bd9452a2c -f /home/runner/work/_temp/b6bd1756-c64e-4ca0-84f6-897a82b093bd
+2023-10-04T03:28:22.3410034Z Successfully cached geckodriver 0.33.0 to /opt/hostedtoolcache/geckodriver/0.33.0/x64
+2023-10-04T03:28:22.3415544Z Successfully setup geckodriver version 0.33.0
+2023-10-04T03:28:22.3419278Z [command]/opt/hostedtoolcache/geckodriver/0.33.0/x64/geckodriver --version
+2023-10-04T03:28:22.3445885Z geckodriver 0.33.0 (a80e5fd61076 2023-04-02 18:31 +0000)
+2023-10-04T03:28:22.3446426Z 
+2023-10-04T03:28:22.3446835Z The source code of this program is available from
+2023-10-04T03:28:22.3447520Z testing/geckodriver in https://hg.mozilla.org/mozilla-central.
+2023-10-04T03:28:22.3447787Z 
+2023-10-04T03:28:22.3448015Z This program is subject to the terms of the Mozilla Public License 2.0.
+2023-10-04T03:28:22.3448616Z You can obtain a copy of the license at https://mozilla.org/MPL/2.0/.
+2023-10-04T03:28:22.3559902Z ##[group]Run actions/setup-node@v3
+2023-10-04T03:28:22.3560222Z with:
+2023-10-04T03:28:22.3560489Z   node-version: 20
+2023-10-04T03:28:22.3560778Z   always-auth: false
+2023-10-04T03:28:22.3561024Z   check-latest: false
+2023-10-04T03:28:22.3561673Z   token: ***
+2023-10-04T03:28:22.3561934Z env:
+2023-10-04T03:28:22.3562270Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:22.3562668Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib/pkgconfig
+2023-10-04T03:28:22.3563173Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:22.3563573Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:22.3563964Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:22.3564361Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib
+2023-10-04T03:28:22.3564656Z ##[endgroup]
+2023-10-04T03:28:22.5758966Z Attempting to download 20...
+2023-10-04T03:28:22.8374584Z Acquiring 20.8.0 - x64 from https://github.com/actions/node-versions/releases/download/20.8.0-6353460105/node-20.8.0-linux-x64.tar.gz
+2023-10-04T03:28:23.2392085Z Extracting ...
+2023-10-04T03:28:23.2515860Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword -C /home/runner/work/_temp/6f779afc-6f2c-48ea-a1e0-5afce5190d8b -f /home/runner/work/_temp/5d18c0c1-786b-4f34-b215-450946a3e657
+2023-10-04T03:28:24.5388852Z Adding to the cache ...
+2023-10-04T03:28:27.3930942Z ##[group]Environment details
+2023-10-04T03:28:27.7366003Z node: v20.8.0
+2023-10-04T03:28:27.7366617Z npm: 10.1.0
+2023-10-04T03:28:27.7367183Z yarn: 1.22.19
+2023-10-04T03:28:27.7367846Z ##[endgroup]
+2023-10-04T03:28:27.7491584Z ##[group]Run make dev-setup db="sqlite" venv_bin=""
+2023-10-04T03:28:27.7491958Z [36;1mmake dev-setup db="sqlite" venv_bin=""[0m
+2023-10-04T03:28:27.7492222Z [36;1mmake l10n venv_bin=""[0m
+2023-10-04T03:28:27.7492448Z [36;1mnpm install tslint[0m
+2023-10-04T03:28:27.7547994Z shell: /usr/bin/bash -e {0}
+2023-10-04T03:28:27.7548217Z env:
+2023-10-04T03:28:27.7548484Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:27.7548841Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib/pkgconfig
+2023-10-04T03:28:27.7549180Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:27.7549500Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:27.7549815Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.5/x64
+2023-10-04T03:28:27.7550134Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.5/x64/lib
+2023-10-04T03:28:27.7550401Z ##[endgroup]
+2023-10-04T03:28:27.7665236Z rm -f db.sqlite3
+2023-10-04T03:28:27.7677706Z npm install
+2023-10-04T03:28:32.0879514Z 
+2023-10-04T03:28:32.0880129Z added 305 packages, and audited 306 packages in 4s
+2023-10-04T03:28:32.0881458Z 
+2023-10-04T03:28:32.0882077Z 45 packages are looking for funding
+2023-10-04T03:28:32.0886525Z   run `npm fund` for details
+2023-10-04T03:28:32.0935009Z 
+2023-10-04T03:28:32.0935201Z 1 moderate severity vulnerability
+2023-10-04T03:28:32.0935512Z 
+2023-10-04T03:28:32.0935785Z To address all issues, run:
+2023-10-04T03:28:32.0936037Z   npm audit fix
+2023-10-04T03:28:32.0937245Z 
+2023-10-04T03:28:32.0937422Z Run `npm audit` for details.
+2023-10-04T03:28:32.1116777Z npm run build
+2023-10-04T03:28:32.3887700Z 
+2023-10-04T03:28:32.3888471Z > nextcloudappstore@1.0.0 build
+2023-10-04T03:28:32.3889459Z > NODE_ENV=production ./node_modules/.bin/webpack --progress --mode production
+2023-10-04T03:28:32.3890014Z 
+2023-10-04T03:28:32.9818998Z <s> [webpack.Progress] 0% 
+2023-10-04T03:28:32.9821123Z 
+2023-10-04T03:28:32.9821884Z <s> [webpack.Progress] 1% setup before run
+2023-10-04T03:28:32.9822649Z <s> [webpack.Progress] 1% setup before run NodeEnvironmentPlugin
+2023-10-04T03:28:32.9830618Z <s> [webpack.Progress] 1% setup before run
+2023-10-04T03:28:32.9831138Z <s> [webpack.Progress] 2% setup run
+2023-10-04T03:28:32.9831856Z <s> [webpack.Progress] 2% setup run webpack-cli
+2023-10-04T03:28:32.9832511Z <s> [webpack.Progress] 2% setup run
+2023-10-04T03:28:32.9853128Z <s> [webpack.Progress] 4% setup normal module factory
+2023-10-04T03:28:32.9853947Z <s> [webpack.Progress] 4% setup normal module factory NormalModuleReplacementPlugin
+2023-10-04T03:28:32.9854667Z <s> [webpack.Progress] 4% setup normal module factory
+2023-10-04T03:28:32.9859413Z <s> [webpack.Progress] 5% setup context module factory
+2023-10-04T03:28:32.9859976Z <s> [webpack.Progress] 5% setup context module factory
+2023-10-04T03:28:32.9860892Z <s> [webpack.Progress] 6% setup before compile
+2023-10-04T03:28:32.9861757Z <s> [webpack.Progress] 6% setup before compile ProgressPlugin
+2023-10-04T03:28:32.9864722Z <s> [webpack.Progress] 6% setup before compile
+2023-10-04T03:28:32.9866120Z <s> [webpack.Progress] 7% setup compile
+2023-10-04T03:28:32.9866659Z <s> [webpack.Progress] 7% setup compile ExternalsPlugin
+2023-10-04T03:28:32.9868221Z <s> [webpack.Progress] 7% setup compile
+2023-10-04T03:28:32.9915550Z <s> [webpack.Progress] 8% setup compilation
+2023-10-04T03:28:32.9916136Z <s> [webpack.Progress] 8% setup compilation CopyPlugin
+2023-10-04T03:28:32.9919588Z <s> [webpack.Progress] 8% setup compilation ArrayPushCallbackChunkFormatPlugin
+2023-10-04T03:28:32.9922292Z <s> [webpack.Progress] 8% setup compilation JsonpChunkLoadingPlugin
+2023-10-04T03:28:32.9923571Z <s> [webpack.Progress] 8% setup compilation StartupChunkDependenciesPlugin
+2023-10-04T03:28:32.9924289Z <s> [webpack.Progress] 8% setup compilation ImportScriptsChunkLoadingPlugin
+2023-10-04T03:28:32.9925151Z <s> [webpack.Progress] 8% setup compilation FetchCompileWasmPlugin
+2023-10-04T03:28:32.9926323Z <s> [webpack.Progress] 8% setup compilation FetchCompileAsyncWasmPlugin
+2023-10-04T03:28:32.9926927Z <s> [webpack.Progress] 8% setup compilation WorkerPlugin
+2023-10-04T03:28:32.9930602Z <s> [webpack.Progress] 8% setup compilation SplitChunksPlugin
+2023-10-04T03:28:32.9937332Z <s> [webpack.Progress] 8% setup compilation ResolverCachePlugin
+2023-10-04T03:28:32.9938593Z <s> [webpack.Progress] 8% setup compilation
+2023-10-04T03:28:32.9942889Z <s> [webpack.Progress] 9% setup compilation
+2023-10-04T03:28:32.9943473Z <s> [webpack.Progress] 9% setup compilation ProgressPlugin
+2023-10-04T03:28:32.9947523Z <s> [webpack.Progress] 9% setup compilation ChunkPrefetchPreloadPlugin
+2023-10-04T03:28:32.9948367Z <s> [webpack.Progress] 9% setup compilation JavascriptModulesPlugin
+2023-10-04T03:28:32.9950832Z <s> [webpack.Progress] 9% setup compilation JsonModulesPlugin
+2023-10-04T03:28:32.9951415Z <s> [webpack.Progress] 9% setup compilation AssetModulesPlugin
+2023-10-04T03:28:32.9953007Z <s> [webpack.Progress] 9% setup compilation EntryPlugin
+2023-10-04T03:28:32.9953508Z <s> [webpack.Progress] 9% setup compilation EntryPlugin
+2023-10-04T03:28:32.9954001Z <s> [webpack.Progress] 9% setup compilation EntryPlugin
+2023-10-04T03:28:32.9954520Z <s> [webpack.Progress] 9% setup compilation EntryPlugin
+2023-10-04T03:28:33.0011926Z <s> [webpack.Progress] 9% setup compilation EntryPlugin
+2023-10-04T03:28:33.0012339Z <s> [webpack.Progress] 9% setup compilation EntryPlugin
+2023-10-04T03:28:33.0016856Z <s> [webpack.Progress] 9% setup compilation RuntimePlugin
+2023-10-04T03:28:33.0017303Z <s> [webpack.Progress] 9% setup compilation InferAsyncModulesPlugin
+2023-10-04T03:28:33.0017739Z <s> [webpack.Progress] 9% setup compilation DataUriPlugin
+2023-10-04T03:28:33.0018153Z <s> [webpack.Progress] 9% setup compilation FileUriPlugin
+2023-10-04T03:28:33.0018578Z <s> [webpack.Progress] 9% setup compilation CompatibilityPlugin
+2023-10-04T03:28:33.0019032Z <s> [webpack.Progress] 9% setup compilation HarmonyModulesPlugin
+2023-10-04T03:28:33.0019461Z <s> [webpack.Progress] 9% setup compilation AMDPlugin
+2023-10-04T03:28:33.0019892Z <s> [webpack.Progress] 9% setup compilation RequireJsStuffPlugin
+2023-10-04T03:28:33.0020324Z <s> [webpack.Progress] 9% setup compilation CommonJsPlugin
+2023-10-04T03:28:33.0020737Z <s> [webpack.Progress] 9% setup compilation LoaderPlugin
+2023-10-04T03:28:33.0021145Z <s> [webpack.Progress] 9% setup compilation LoaderPlugin
+2023-10-04T03:28:33.0021557Z <s> [webpack.Progress] 9% setup compilation NodeStuffPlugin
+2023-10-04T03:28:33.0021957Z <s> [webpack.Progress] 9% setup compilation APIPlugin
+2023-10-04T03:28:33.0022368Z <s> [webpack.Progress] 9% setup compilation ExportsInfoApiPlugin
+2023-10-04T03:28:33.0022824Z <s> [webpack.Progress] 9% setup compilation WebpackIsIncludedPlugin
+2023-10-04T03:28:33.0023248Z <s> [webpack.Progress] 9% setup compilation ConstPlugin
+2023-10-04T03:28:33.0023666Z <s> [webpack.Progress] 9% setup compilation UseStrictPlugin
+2023-10-04T03:28:33.0024111Z <s> [webpack.Progress] 9% setup compilation RequireIncludePlugin
+2023-10-04T03:28:33.0024560Z <s> [webpack.Progress] 9% setup compilation RequireEnsurePlugin
+2023-10-04T03:28:33.0024989Z <s> [webpack.Progress] 9% setup compilation RequireContextPlugin
+2023-10-04T03:28:33.0025757Z <s> [webpack.Progress] 9% setup compilation ImportPlugin
+2023-10-04T03:28:33.0026345Z <s> [webpack.Progress] 9% setup compilation ImportMetaContextPlugin
+2023-10-04T03:28:33.0026777Z <s> [webpack.Progress] 9% setup compilation SystemPlugin
+2023-10-04T03:28:33.0027235Z <s> [webpack.Progress] 9% setup compilation ImportMetaPlugin
+2023-10-04T03:28:33.0027641Z <s> [webpack.Progress] 9% setup compilation URLPlugin
+2023-10-04T03:28:33.0028084Z <s> [webpack.Progress] 9% setup compilation DefaultStatsFactoryPlugin
+2023-10-04T03:28:33.0028551Z <s> [webpack.Progress] 9% setup compilation DefaultStatsPresetPlugin
+2023-10-04T03:28:33.0029024Z <s> [webpack.Progress] 9% setup compilation DefaultStatsPrinterPlugin
+2023-10-04T03:28:33.0029730Z <s> [webpack.Progress] 9% setup compilation JavascriptMetaInfoPlugin
+2023-10-04T03:28:33.0030346Z <s> [webpack.Progress] 9% setup compilation EnsureChunkConditionsPlugin
+2023-10-04T03:28:33.0030829Z <s> [webpack.Progress] 9% setup compilation RemoveEmptyChunksPlugin
+2023-10-04T03:28:33.0031300Z <s> [webpack.Progress] 9% setup compilation MergeDuplicateChunksPlugin
+2023-10-04T03:28:33.0031773Z <s> [webpack.Progress] 9% setup compilation FlagIncludedChunksPlugin
+2023-10-04T03:28:33.0032219Z <s> [webpack.Progress] 9% setup compilation SideEffectsFlagPlugin
+2023-10-04T03:28:33.0032692Z <s> [webpack.Progress] 9% setup compilation FlagDependencyExportsPlugin
+2023-10-04T03:28:33.0033169Z <s> [webpack.Progress] 9% setup compilation FlagDependencyUsagePlugin
+2023-10-04T03:28:33.0033614Z <s> [webpack.Progress] 9% setup compilation InnerGraphPlugin
+2023-10-04T03:28:33.0034048Z <s> [webpack.Progress] 9% setup compilation MangleExportsPlugin
+2023-10-04T03:28:33.0034501Z <s> [webpack.Progress] 9% setup compilation ModuleConcatenationPlugin
+2023-10-04T03:28:33.0034956Z <s> [webpack.Progress] 9% setup compilation NoEmitOnErrorsPlugin
+2023-10-04T03:28:33.0035410Z <s> [webpack.Progress] 9% setup compilation RealContentHashPlugin
+2023-10-04T03:28:33.0035877Z <s> [webpack.Progress] 9% setup compilation WasmFinalizeExportsPlugin
+2023-10-04T03:28:33.0036351Z <s> [webpack.Progress] 9% setup compilation DeterministicModuleIdsPlugin
+2023-10-04T03:28:33.0036836Z <s> [webpack.Progress] 9% setup compilation DeterministicChunkIdsPlugin
+2023-10-04T03:28:33.0037268Z <s> [webpack.Progress] 9% setup compilation DefinePlugin
+2023-10-04T03:28:33.0038730Z <s> [webpack.Progress] 9% setup compilation TerserPlugin
+2023-10-04T03:28:33.0054960Z <s> [webpack.Progress] 9% setup compilation TemplatedPathPlugin
+2023-10-04T03:28:33.0055454Z <s> [webpack.Progress] 9% setup compilation RecordIdsPlugin
+2023-10-04T03:28:33.0057277Z <s> [webpack.Progress] 9% setup compilation WarnCaseSensitiveModulesPlugin
+2023-10-04T03:28:33.0057695Z <s> [webpack.Progress] 9% setup compilation
+2023-10-04T03:28:33.0058039Z <s> [webpack.Progress] 10% building
+2023-10-04T03:28:33.0060051Z <s> [webpack.Progress] 10% building 0/1 entries 0/0 dependencies 0/0 modules
+2023-10-04T03:28:33.0381464Z <s> [webpack.Progress] 10% building import loader ./node_modules/ts-loader/index.js
+2023-10-04T03:28:33.0571772Z <s> [webpack.Progress] 10% building 0/6 entries 6/6 dependencies 0/6 modules
+2023-10-04T03:28:34.8834861Z <s> [webpack.Progress] 10% building 0/6 entries 6/7 dependencies 0/6 modules
+2023-10-04T03:28:35.4202549Z <s> [webpack.Progress] 10% building 0/6 entries 29/31 dependencies 2/18 modules
+2023-10-04T03:28:35.5282375Z <s> [webpack.Progress] 19% building 1/6 entries 50/52 dependencies 6/26 modules
+2023-10-04T03:28:35.6023030Z <s> [webpack.Progress] 28% building 2/6 entries 61/64 dependencies 19/31 modules
+2023-10-04T03:28:35.6023612Z <s> [webpack.Progress] 37% building 3/6 entries 61/64 dependencies 21/31 modules
+2023-10-04T03:28:35.6024104Z <s> [webpack.Progress] 46% building 4/6 entries 61/64 dependencies 23/31 modules
+2023-10-04T03:28:35.6024607Z <s> [webpack.Progress] 55% building 5/6 entries 63/65 dependencies 28/31 modules
+2023-10-04T03:28:36.0705859Z <s> [webpack.Progress] 64% building 6/6 entries 367/367 dependencies 174/174 modules
+2023-10-04T03:28:36.0710427Z <s> [webpack.Progress] 65% building
+2023-10-04T03:28:36.0718061Z <s> [webpack.Progress] 69% building finish
+2023-10-04T03:28:36.0721371Z <s> [webpack.Progress] 69% building finish
+2023-10-04T03:28:36.0734268Z <s> [webpack.Progress] 70% sealing finish module graph
+2023-10-04T03:28:36.0738087Z <s> [webpack.Progress] 70% sealing finish module graph ResolverCachePlugin
+2023-10-04T03:28:36.0741701Z <s> [webpack.Progress] 70% sealing finish module graph InferAsyncModulesPlugin
+2023-10-04T03:28:36.0747116Z <s> [webpack.Progress] 70% sealing finish module graph FlagDependencyExportsPlugin
+2023-10-04T03:28:36.1053164Z <s> [webpack.Progress] 70% sealing finish module graph InnerGraphPlugin
+2023-10-04T03:28:36.1053993Z <s> [webpack.Progress] 70% sealing finish module graph WasmFinalizeExportsPlugin
+2023-10-04T03:28:36.1056723Z <s> [webpack.Progress] 70% sealing finish module graph
+2023-10-04T03:28:36.1080916Z <s> [webpack.Progress] 70% sealing plugins
+2023-10-04T03:28:36.1081694Z <s> [webpack.Progress] 70% sealing plugins WarnCaseSensitiveModulesPlugin
+2023-10-04T03:28:36.1085799Z <s> [webpack.Progress] 70% sealing plugins
+2023-10-04T03:28:36.1087900Z <s> [webpack.Progress] 71% sealing dependencies optimization
+2023-10-04T03:28:36.1088494Z <s> [webpack.Progress] 71% sealing dependencies optimization SideEffectsFlagPlugin
+2023-10-04T03:28:36.1097208Z <s> [webpack.Progress] 71% sealing dependencies optimization FlagDependencyUsagePlugin
+2023-10-04T03:28:36.1242027Z <s> [webpack.Progress] 71% sealing dependencies optimization
+2023-10-04T03:28:36.1242637Z <s> [webpack.Progress] 71% sealing after dependencies optimization
+2023-10-04T03:28:36.1243170Z <s> [webpack.Progress] 71% sealing after dependencies optimization
+2023-10-04T03:28:36.1243646Z <s> [webpack.Progress] 72% sealing chunk graph
+2023-10-04T03:28:36.1244080Z <s> [webpack.Progress] 72% sealing chunk graph
+2023-10-04T03:28:36.1259257Z <s> [webpack.Progress] 73% sealing after chunk graph
+2023-10-04T03:28:36.1259797Z <s> [webpack.Progress] 73% sealing after chunk graph
+2023-10-04T03:28:36.1260250Z <s> [webpack.Progress] 73% sealing optimizing
+2023-10-04T03:28:36.1260688Z <s> [webpack.Progress] 73% sealing optimizing
+2023-10-04T03:28:36.1261137Z <s> [webpack.Progress] 74% sealing module optimization
+2023-10-04T03:28:36.1261603Z <s> [webpack.Progress] 74% sealing module optimization
+2023-10-04T03:28:36.1262083Z <s> [webpack.Progress] 75% sealing after module optimization
+2023-10-04T03:28:36.1262580Z <s> [webpack.Progress] 75% sealing after module optimization
+2023-10-04T03:28:36.1264719Z <s> [webpack.Progress] 75% sealing chunk optimization
+2023-10-04T03:28:36.1265223Z <s> [webpack.Progress] 75% sealing chunk optimization EnsureChunkConditionsPlugin
+2023-10-04T03:28:36.1267344Z <s> [webpack.Progress] 75% sealing chunk optimization RemoveEmptyChunksPlugin
+2023-10-04T03:28:36.1268103Z <s> [webpack.Progress] 75% sealing chunk optimization MergeDuplicateChunksPlugin
+2023-10-04T03:28:36.1269840Z <s> [webpack.Progress] 75% sealing chunk optimization SplitChunksPlugin
+2023-10-04T03:28:36.1323550Z <s> [webpack.Progress] 75% sealing chunk optimization RemoveEmptyChunksPlugin
+2023-10-04T03:28:36.1324369Z <s> [webpack.Progress] 75% sealing chunk optimization
+2023-10-04T03:28:36.1324974Z <s> [webpack.Progress] 76% sealing after chunk optimization
+2023-10-04T03:28:36.1325642Z <s> [webpack.Progress] 76% sealing after chunk optimization
+2023-10-04T03:28:36.1328181Z <s> [webpack.Progress] 77% sealing module and chunk tree optimization
+2023-10-04T03:28:36.1328821Z <s> [webpack.Progress] 77% sealing module and chunk tree optimization
+2023-10-04T03:28:36.1329402Z <s> [webpack.Progress] 77% sealing after module and chunk tree optimization
+2023-10-04T03:28:36.1403073Z <s> [webpack.Progress] 77% sealing after module and chunk tree optimization
+2023-10-04T03:28:36.1403593Z <s> [webpack.Progress] 78% sealing chunk modules optimization
+2023-10-04T03:28:36.1404109Z <s> [webpack.Progress] 78% sealing chunk modules optimization ModuleConcatenationPlugin
+2023-10-04T03:28:36.1472742Z <s> [webpack.Progress] 78% sealing chunk modules optimization
+2023-10-04T03:28:36.1473224Z <s> [webpack.Progress] 78% sealing after chunk modules optimization
+2023-10-04T03:28:36.1473682Z <s> [webpack.Progress] 78% sealing after chunk modules optimization
+2023-10-04T03:28:36.1474079Z <s> [webpack.Progress] 79% sealing module reviving
+2023-10-04T03:28:36.1474514Z <s> [webpack.Progress] 79% sealing module reviving RecordIdsPlugin
+2023-10-04T03:28:36.1474924Z <s> [webpack.Progress] 79% sealing module reviving
+2023-10-04T03:28:36.1475309Z <s> [webpack.Progress] 80% sealing before module ids
+2023-10-04T03:28:36.1475690Z <s> [webpack.Progress] 80% sealing before module ids
+2023-10-04T03:28:36.1476045Z <s> [webpack.Progress] 80% sealing module ids
+2023-10-04T03:28:36.1476829Z <s> [webpack.Progress] 80% sealing module ids DeterministicModuleIdsPlugin
+2023-10-04T03:28:36.1549432Z <s> [webpack.Progress] 80% sealing module ids
+2023-10-04T03:28:36.1549889Z <s> [webpack.Progress] 81% sealing module id optimization
+2023-10-04T03:28:36.1550308Z <s> [webpack.Progress] 81% sealing module id optimization
+2023-10-04T03:28:36.1550699Z <s> [webpack.Progress] 82% sealing module id optimization
+2023-10-04T03:28:36.1551073Z <s> [webpack.Progress] 82% sealing module id optimization
+2023-10-04T03:28:36.1551458Z <s> [webpack.Progress] 82% sealing chunk reviving
+2023-10-04T03:28:36.1551888Z <s> [webpack.Progress] 82% sealing chunk reviving RecordIdsPlugin
+2023-10-04T03:28:36.1552286Z <s> [webpack.Progress] 82% sealing chunk reviving
+2023-10-04T03:28:36.1552653Z <s> [webpack.Progress] 83% sealing before chunk ids
+2023-10-04T03:28:36.1553026Z <s> [webpack.Progress] 83% sealing before chunk ids
+2023-10-04T03:28:36.1553386Z <s> [webpack.Progress] 84% sealing chunk ids
+2023-10-04T03:28:36.1553843Z <s> [webpack.Progress] 84% sealing chunk ids DeterministicChunkIdsPlugin
+2023-10-04T03:28:36.1554253Z <s> [webpack.Progress] 84% sealing chunk ids
+2023-10-04T03:28:36.1554639Z <s> [webpack.Progress] 84% sealing chunk id optimization
+2023-10-04T03:28:36.1555119Z <s> [webpack.Progress] 84% sealing chunk id optimization FlagIncludedChunksPlugin
+2023-10-04T03:28:36.1576165Z <s> [webpack.Progress] 84% sealing chunk id optimization
+2023-10-04T03:28:36.1576748Z <s> [webpack.Progress] 85% sealing after chunk id optimization
+2023-10-04T03:28:36.1577181Z <s> [webpack.Progress] 85% sealing after chunk id optimization
+2023-10-04T03:28:36.1577571Z <s> [webpack.Progress] 86% sealing record modules
+2023-10-04T03:28:36.1577996Z <s> [webpack.Progress] 86% sealing record modules RecordIdsPlugin
+2023-10-04T03:28:36.1578391Z <s> [webpack.Progress] 86% sealing record modules
+2023-10-04T03:28:36.1578741Z <s> [webpack.Progress] 86% sealing record chunks
+2023-10-04T03:28:36.1579157Z <s> [webpack.Progress] 86% sealing record chunks RecordIdsPlugin
+2023-10-04T03:28:36.1579563Z <s> [webpack.Progress] 86% sealing record chunks
+2023-10-04T03:28:36.1579937Z <s> [webpack.Progress] 87% sealing module hashing
+2023-10-04T03:28:36.1580298Z <s> [webpack.Progress] 87% sealing module hashing
+2023-10-04T03:28:36.1651991Z <s> [webpack.Progress] 87% sealing code generation
+2023-10-04T03:28:36.1652673Z <s> [webpack.Progress] 87% sealing code generation
+2023-10-04T03:28:36.2240446Z <s> [webpack.Progress] 88% sealing runtime requirements
+2023-10-04T03:28:36.2244619Z <s> [webpack.Progress] 88% sealing runtime requirements
+2023-10-04T03:28:36.2320181Z <s> [webpack.Progress] 89% sealing hashing
+2023-10-04T03:28:36.2322539Z <s> [webpack.Progress] 89% sealing hashing
+2023-10-04T03:28:36.2400614Z <s> [webpack.Progress] 89% sealing after hashing
+2023-10-04T03:28:36.2419973Z <s> [webpack.Progress] 89% sealing after hashing
+2023-10-04T03:28:36.2425459Z <s> [webpack.Progress] 90% sealing record hash
+2023-10-04T03:28:36.2427325Z <s> [webpack.Progress] 90% sealing record hash
+2023-10-04T03:28:36.2430058Z <s> [webpack.Progress] 91% sealing module assets processing
+2023-10-04T03:28:36.2436100Z <s> [webpack.Progress] 91% sealing module assets processing
+2023-10-04T03:28:36.2440949Z <s> [webpack.Progress] 91% sealing chunk assets processing
+2023-10-04T03:28:36.2442672Z <s> [webpack.Progress] 91% sealing chunk assets processing
+2023-10-04T03:28:36.2501885Z <s> [webpack.Progress] 92% sealing asset processing
+2023-10-04T03:28:36.2502948Z <s> [webpack.Progress] 92% sealing asset processing copy-webpack-plugin
+2023-10-04T03:28:36.2876801Z <s> [webpack.Progress] 92% sealing asset processing ts-loader
+2023-10-04T03:28:36.4319608Z <s> [webpack.Progress] 92% sealing asset processing TerserPlugin
+2023-10-04T03:28:39.8198821Z <s> [webpack.Progress] 92% sealing asset processing RealContentHashPlugin
+2023-10-04T03:28:39.8207370Z <s> [webpack.Progress] 92% sealing asset processing
+2023-10-04T03:28:39.8208098Z <s> [webpack.Progress] 93% sealing after asset optimization
+2023-10-04T03:28:39.8209181Z <s> [webpack.Progress] 93% sealing after asset optimization
+2023-10-04T03:28:39.8217380Z <s> [webpack.Progress] 93% sealing recording
+2023-10-04T03:28:39.8217937Z <s> [webpack.Progress] 93% sealing recording
+2023-10-04T03:28:39.8218512Z <s> [webpack.Progress] 94% sealing after seal
+2023-10-04T03:28:39.8219228Z <s> [webpack.Progress] 94% sealing after seal
+2023-10-04T03:28:39.8225213Z <s> [webpack.Progress] 99% done plugins
+2023-10-04T03:28:39.8225690Z <s> [webpack.Progress] 99% done plugins
+2023-10-04T03:28:39.8226083Z <s> [webpack.Progress] 99% 
+2023-10-04T03:28:39.8226378Z 
+2023-10-04T03:28:39.8226848Z <s> [webpack.Progress] 99% cache begin idle
+2023-10-04T03:28:39.8229468Z <s> [webpack.Progress] 99% cache begin idle
+2023-10-04T03:28:39.8229896Z <s> [webpack.Progress] 100% 
+2023-10-04T03:28:39.8231415Z 
+2023-10-04T03:28:39.8231843Z <s> [webpack.Progress] 99% cache shutdown
+2023-10-04T03:28:39.8232419Z <s> [webpack.Progress] 99% cache shutdown
+2023-10-04T03:28:39.8232930Z <s> [webpack.Progress] 100% 
+2023-10-04T03:28:39.8233433Z 
+2023-10-04T03:28:39.8579284Z assets by status 624 KiB [1m[32m[cached][39m[22m 9 assets
+2023-10-04T03:28:39.8580235Z orphan modules 27.1 KiB [1m[33m[orphan][39m[22m 25 modules
+2023-10-04T03:28:39.8581134Z runtime modules 670 bytes 3 modules
+2023-10-04T03:28:39.8581766Z modules by path [1m./node_modules/[39m[22m 787 KiB 143 modules
+2023-10-04T03:28:39.8582586Z modules by path [1m./nextcloudappstore/core/static/assets/app/[39m[22m 76.5 KiB
+2023-10-04T03:28:39.8583933Z   [1m./nextcloudappstore/core/static/assets/app/app/views/List.ts + 4 modules[39m[22m 6.34 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+2023-10-04T03:28:39.8584779Z   [1m./nextcloudappstore/core/static/assets/app/app/views/Detail.ts + 12 modules[39m[22m 16.8 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+2023-10-04T03:28:39.8585552Z   [1m./nextcloudappstore/core/static/assets/app/app/views/Register.ts + 14 modules[39m[22m 16.6 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+2023-10-04T03:28:39.8586338Z   [1m./nextcloudappstore/core/static/assets/app/app/views/Upload.ts + 12 modules[39m[22m 16.3 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+2023-10-04T03:28:39.8587103Z   [1m./nextcloudappstore/core/static/assets/app/app/views/Releases.ts + 4 modules[39m[22m 4.08 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+2023-10-04T03:28:39.8587856Z   [1m./nextcloudappstore/core/static/assets/app/user/views/Token.ts + 12 modules[39m[22m 16.3 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+2023-10-04T03:28:39.8588144Z 
+2023-10-04T03:28:39.8588684Z [1m[31mERROR[39m[22m in [1munable to locate '/home/runner/work/appstore/appstore/node_modules/bootstrap/dist/fonts' glob[39m[22m
+2023-10-04T03:28:39.8588970Z 
+2023-10-04T03:28:39.8589293Z webpack 5.88.2 compiled with [1m[31m1 error[39m[22m in 6842 ms
+2023-10-04T03:28:39.9037281Z make: *** [Makefile:33: dev-setup] Error 1
+2023-10-04T03:28:39.9052512Z ##[error]Process completed with exit code 2.
+2023-10-04T03:28:39.9140211Z Post job cleanup.
+2023-10-04T03:28:40.0094490Z [command]/usr/bin/git version
+2023-10-04T03:28:40.0155907Z git version 2.42.0
+2023-10-04T03:28:40.0207807Z Temporarily overriding HOME='/home/runner/work/_temp/b4515c32-708d-47b2-b4c5-24d12ec715da' before making global git config changes
+2023-10-04T03:28:40.0208904Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-04T03:28:40.0215229Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/appstore/appstore
+2023-10-04T03:28:40.0280240Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-04T03:28:40.0321690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-04T03:28:40.0585426Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-04T03:28:40.0603467Z http.https://github.com/.extraheader
+2023-10-04T03:28:40.0613037Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-10-04T03:28:40.0644037Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-04T03:28:40.1063363Z Print service container logs: 124de1ba31024ecda26b9bf71c185aa5_postgres14_4e0a06
+2023-10-04T03:28:40.1068889Z ##[command]/usr/bin/docker logs --details 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:28:40.1224482Z  initdb: warning: enabling "trust" authentication for local connections
+2023-10-04T03:28:40.1224945Z  The files belonging to this database system will be owned by user "postgres".
+2023-10-04T03:28:40.1242459Z  You can change this by editing pg_hba.conf or using the option -A, or
+2023-10-04T03:28:40.1242850Z  This user must also own the server process.
+2023-10-04T03:28:40.1243469Z  --auth-local and --auth-host, the next time you run initdb.
+2023-10-04T03:28:40.1244062Z  2023-10-04 03:27:38.943 UTC [1] LOG:  starting PostgreSQL 14.9 (Debian 14.9-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2023-10-04T03:28:40.1244620Z  2023-10-04 03:27:38.943 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2023-10-04T03:28:40.1244987Z  2023-10-04 03:27:38.943 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2023-10-04T03:28:40.1245369Z  2023-10-04 03:27:38.944 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2023-10-04T03:28:40.1245767Z  2023-10-04 03:27:38.946 UTC [62] LOG:  database system was shut down at 2023-10-04 03:27:38 UTC
+2023-10-04T03:28:40.1246156Z  2023-10-04 03:27:38.951 UTC [1] LOG:  database system is ready to accept connections
+2023-10-04T03:28:40.1246502Z  2023-10-04 03:27:47.867 UTC [76] FATAL:  role "root" does not exist
+2023-10-04T03:28:40.1246832Z  2023-10-04 03:27:57.971 UTC [85] FATAL:  role "root" does not exist
+2023-10-04T03:28:40.1247139Z  2023-10-04 03:28:08.082 UTC [93] FATAL:  role "root" does not exist
+2023-10-04T03:28:40.1247437Z  2023-10-04 03:28:18.205 UTC [101] FATAL:  role "root" does not exist
+2023-10-04T03:28:40.1247744Z  2023-10-04 03:28:28.370 UTC [109] FATAL:  role "root" does not exist
+2023-10-04T03:28:40.1248060Z  2023-10-04 03:28:38.501 UTC [117] FATAL:  role "root" does not exist
+2023-10-04T03:28:40.1248328Z  
+2023-10-04T03:28:40.1248605Z  The database cluster will be initialized with locale "en_US.utf8".
+2023-10-04T03:28:40.1248977Z  The default database encoding has accordingly been set to "UTF8".
+2023-10-04T03:28:40.1249447Z  The default text search configuration will be set to "english".
+2023-10-04T03:28:40.1249707Z  
+2023-10-04T03:28:40.1249919Z  Data page checksums are disabled.
+2023-10-04T03:28:40.1250163Z  
+2023-10-04T03:28:40.1250438Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2023-10-04T03:28:40.1250758Z  creating subdirectories ... ok
+2023-10-04T03:28:40.1251055Z  selecting dynamic shared memory implementation ... posix
+2023-10-04T03:28:40.1251379Z  selecting default max_connections ... 100
+2023-10-04T03:28:40.1251672Z  selecting default shared_buffers ... 128MB
+2023-10-04T03:28:40.1251952Z  selecting default time zone ... Etc/UTC
+2023-10-04T03:28:40.1252233Z  creating configuration files ... ok
+2023-10-04T03:28:40.1252492Z  running bootstrap script ... ok
+2023-10-04T03:28:40.1252782Z  performing post-bootstrap initialization ... ok
+2023-10-04T03:28:40.1253055Z  syncing data to disk ... ok
+2023-10-04T03:28:40.1253262Z  
+2023-10-04T03:28:40.1253422Z  
+2023-10-04T03:28:40.1253655Z  Success. You can now start the database server using:
+2023-10-04T03:28:40.1253905Z  
+2023-10-04T03:28:40.1254139Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2023-10-04T03:28:40.1254381Z  
+2023-10-04T03:28:40.1255003Z  waiting for server to start....2023-10-04 03:27:38.636 UTC [47] LOG:  starting PostgreSQL 14.9 (Debian 14.9-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2023-10-04T03:28:40.1255504Z  2023-10-04 03:27:38.637 UTC [47] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2023-10-04T03:28:40.1255886Z  2023-10-04 03:27:38.639 UTC [48] LOG:  database system was shut down at 2023-10-04 03:27:38 UTC
+2023-10-04T03:28:40.1256423Z  2023-10-04 03:27:38.643 UTC [47] LOG:  database system is ready to accept connections
+2023-10-04T03:28:40.1256696Z   done
+2023-10-04T03:28:40.1256885Z  server started
+2023-10-04T03:28:40.1257090Z  CREATE DATABASE
+2023-10-04T03:28:40.1257271Z  
+2023-10-04T03:28:40.1257431Z  
+2023-10-04T03:28:40.1257724Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2023-10-04T03:28:40.1258027Z  
+2023-10-04T03:28:40.1258270Z  2023-10-04 03:27:38.820 UTC [47] LOG:  received fast shutdown request
+2023-10-04T03:28:40.1258646Z  waiting for server to shut down....2023-10-04 03:27:38.821 UTC [47] LOG:  aborting any active transactions
+2023-10-04T03:28:40.1259092Z  2023-10-04 03:27:38.824 UTC [47] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2023-10-04T03:28:40.1259459Z  2023-10-04 03:27:38.824 UTC [49] LOG:  shutting down
+2023-10-04T03:28:40.1259758Z  2023-10-04 03:27:38.831 UTC [47] LOG:  database system is shut down
+2023-10-04T03:28:40.1260003Z   done
+2023-10-04T03:28:40.1260194Z  server stopped
+2023-10-04T03:28:40.1260376Z  
+2023-10-04T03:28:40.1260623Z  PostgreSQL init process complete; ready for start up.
+2023-10-04T03:28:40.1260879Z  
+2023-10-04T03:28:40.1268127Z Stop and remove container: 124de1ba31024ecda26b9bf71c185aa5_postgres14_4e0a06
+2023-10-04T03:28:40.1274011Z ##[command]/usr/bin/docker rm --force 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:28:41.9007207Z 97cf6e08fde4e9d67cf9cf97012d0a030919469069639184ae5f5e748b4fd0ff
+2023-10-04T03:28:41.9030244Z Remove container network: github_network_bea274a6440c4086a3182dbcfc2d3dd6
+2023-10-04T03:28:41.9036016Z ##[command]/usr/bin/docker network rm github_network_bea274a6440c4086a3182dbcfc2d3dd6
+2023-10-04T03:28:42.1020617Z github_network_bea274a6440c4086a3182dbcfc2d3dd6
+2023-10-04T03:28:42.1224325Z Cleaning up orphan processes

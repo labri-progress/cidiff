@@ -1,0 +1,1437 @@
+2023-09-09T10:08:37.8886187Z Requested labels: ubuntu-latest
+2023-09-09T10:08:37.8886458Z Job defined at: kotlin-orm/ktorm/.github/workflows/build.yml@refs/heads/v3.7.x
+2023-09-09T10:08:37.8886609Z Waiting for a runner to pick up this job...
+2023-09-09T10:08:39.5682877Z Job is waiting for a hosted runner to come online.
+2023-09-09T10:08:42.7689886Z Job is about to start running on the hosted runner: GitHub Actions 3 (hosted)
+2023-09-09T10:08:46.8112138Z Current runner version: '2.308.0'
+2023-09-09T10:08:46.8153189Z ##[group]Operating System
+2023-09-09T10:08:46.8153827Z Ubuntu
+2023-09-09T10:08:46.8154159Z 22.04.3
+2023-09-09T10:08:46.8154591Z LTS
+2023-09-09T10:08:46.8155063Z ##[endgroup]
+2023-09-09T10:08:46.8155591Z ##[group]Runner Image
+2023-09-09T10:08:46.8156882Z Image: ubuntu-22.04
+2023-09-09T10:08:46.8157408Z Version: 20230903.1.0
+2023-09-09T10:08:46.8158028Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20230903.1/images/linux/Ubuntu2204-Readme.md
+2023-09-09T10:08:46.8158820Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20230903.1
+2023-09-09T10:08:46.8159468Z ##[endgroup]
+2023-09-09T10:08:46.8159934Z ##[group]Runner Image Provisioner
+2023-09-09T10:08:46.8160368Z 2.0.299.1
+2023-09-09T10:08:46.8160884Z ##[endgroup]
+2023-09-09T10:08:46.8162323Z ##[group]GITHUB_TOKEN Permissions
+2023-09-09T10:08:46.8163049Z Actions: write
+2023-09-09T10:08:46.8163491Z Checks: write
+2023-09-09T10:08:46.8164060Z Contents: write
+2023-09-09T10:08:46.8164613Z Deployments: write
+2023-09-09T10:08:46.8164941Z Discussions: write
+2023-09-09T10:08:46.8165299Z Issues: write
+2023-09-09T10:08:46.8165644Z Metadata: read
+2023-09-09T10:08:46.8166020Z Packages: write
+2023-09-09T10:08:46.8166416Z Pages: write
+2023-09-09T10:08:46.8166781Z PullRequests: write
+2023-09-09T10:08:46.8167177Z RepositoryProjects: write
+2023-09-09T10:08:46.8167591Z SecurityEvents: write
+2023-09-09T10:08:46.8168140Z Statuses: write
+2023-09-09T10:08:46.8168560Z ##[endgroup]
+2023-09-09T10:08:46.8172687Z Secret source: Actions
+2023-09-09T10:08:46.8173300Z Prepare workflow directory
+2023-09-09T10:08:46.9138675Z Prepare all required actions
+2023-09-09T10:08:46.9374481Z Getting action download info
+2023-09-09T10:08:47.2130664Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-09-09T10:08:47.9073340Z Download action repository 'actions/setup-java@v3' (SHA:cd89f46ac9d01407894225f350157564c9c7cee2)
+2023-09-09T10:08:48.8319035Z Download action repository 'gradle/gradle-build-action@v2' (SHA:ef76a971e2fa3f867b617efd72f2fbd72cf6f8bc)
+2023-09-09T10:08:49.4746073Z Download action repository 'cicirello/jacoco-badge-generator@v2' (SHA:0f2af7c7d97b4c72ca5517dea291308ffb01ea2a)
+2023-09-09T10:08:50.1008164Z Complete job name: Build with JDK 11
+2023-09-09T10:08:50.1825338Z ##[group]Build container for action use: '/home/runner/work/_actions/cicirello/jacoco-badge-generator/v2/Dockerfile'.
+2023-09-09T10:08:50.1911610Z ##[command]/usr/bin/docker build -t ef7d85:4cdbe540e80749e1ba618bcca71634e1 -f "/home/runner/work/_actions/cicirello/jacoco-badge-generator/v2/Dockerfile" "/home/runner/work/_actions/cicirello/jacoco-badge-generator/v2"
+2023-09-09T10:08:51.0335915Z #0 building with "default" instance using docker driver
+2023-09-09T10:08:51.0336222Z 
+2023-09-09T10:08:51.0336365Z #1 [internal] load build definition from Dockerfile
+2023-09-09T10:08:51.0336642Z #1 transferring dockerfile: 228B done
+2023-09-09T10:08:51.0336855Z #1 DONE 0.0s
+2023-09-09T10:08:51.0337194Z 
+2023-09-09T10:08:51.0337304Z #2 [internal] load .dockerignore
+2023-09-09T10:08:51.0337565Z #2 transferring context: 59B done
+2023-09-09T10:08:51.0337786Z #2 DONE 0.0s
+2023-09-09T10:08:51.0337906Z 
+2023-09-09T10:08:51.0338060Z #3 [internal] load metadata for ghcr.io/cicirello/pyaction:4.22.0
+2023-09-09T10:08:51.9108614Z #3 DONE 1.0s
+2023-09-09T10:08:52.0336871Z 
+2023-09-09T10:08:52.0337466Z #4 [internal] load build context
+2023-09-09T10:08:52.0338082Z #4 transferring context: 174.52kB done
+2023-09-09T10:08:52.0338352Z #4 DONE 0.0s
+2023-09-09T10:08:52.0339030Z 
+2023-09-09T10:08:52.0339438Z #5 [1/2] FROM ghcr.io/cicirello/pyaction:4.22.0@sha256:2dbb061385987de71cd211831dc52e2f0140af3ba2b5e9867da5f359afb7eb61
+2023-09-09T10:08:52.0340240Z #5 resolve ghcr.io/cicirello/pyaction:4.22.0@sha256:2dbb061385987de71cd211831dc52e2f0140af3ba2b5e9867da5f359afb7eb61 0.0s done
+2023-09-09T10:08:52.0344697Z #5 sha256:2dbb061385987de71cd211831dc52e2f0140af3ba2b5e9867da5f359afb7eb61 3.14kB / 3.14kB done
+2023-09-09T10:08:52.0345600Z #5 sha256:435adf2f0511c474499aeba81b981efe09e2a7037bc5a81f290211e769169b1b 1.44kB / 1.44kB done
+2023-09-09T10:08:52.0347350Z #5 sha256:8a228f69a33bfdc823533d1089114b99c77b1b38a3af89bf329a4db2037bb8eb 8.64kB / 8.64kB done
+2023-09-09T10:08:52.0348262Z #5 sha256:52d2b7f179e32b4cbd579ee3c4958027988f9a8274850ab0c7c24661e3adaac5 0B / 29.12MB 0.1s
+2023-09-09T10:08:52.0349083Z #5 sha256:2b8a9a2240c1224b34f6aafbc3310f9a3fe65bd6893050906d02e89fc8326aa9 0B / 3.50MB 0.1s
+2023-09-09T10:08:52.0349510Z #5 sha256:0997a297b1044dfa3f763445f98c8ff3aba12388a2b065b946e300186829099f 0B / 12.83MB 0.1s
+2023-09-09T10:08:52.1854491Z #5 sha256:52d2b7f179e32b4cbd579ee3c4958027988f9a8274850ab0c7c24661e3adaac5 7.34MB / 29.12MB 0.2s
+2023-09-09T10:08:52.1856520Z #5 sha256:2b8a9a2240c1224b34f6aafbc3310f9a3fe65bd6893050906d02e89fc8326aa9 3.50MB / 3.50MB 0.2s done
+2023-09-09T10:08:52.1857248Z #5 sha256:26d7810ad132b262d5a6a6a31d90176cd77e07010ddbb2b6bb8a310a9f370ccb 0B / 245B 0.2s
+2023-09-09T10:08:52.3333878Z #5 sha256:52d2b7f179e32b4cbd579ee3c4958027988f9a8274850ab0c7c24661e3adaac5 29.12MB / 29.12MB 0.4s done
+2023-09-09T10:08:52.3338986Z #5 sha256:0997a297b1044dfa3f763445f98c8ff3aba12388a2b065b946e300186829099f 8.39MB / 12.83MB 0.4s
+2023-09-09T10:08:52.3342707Z #5 sha256:ac2674ddc9ab0a9809a44138607d96f474d1ad456566460071f4a0c1332b0757 0B / 3.39MB 0.4s
+2023-09-09T10:08:52.4835708Z #5 sha256:0997a297b1044dfa3f763445f98c8ff3aba12388a2b065b946e300186829099f 12.83MB / 12.83MB 0.5s done
+2023-09-09T10:08:52.4836982Z #5 sha256:26d7810ad132b262d5a6a6a31d90176cd77e07010ddbb2b6bb8a310a9f370ccb 245B / 245B 0.4s done
+2023-09-09T10:08:52.4837730Z #5 extracting sha256:52d2b7f179e32b4cbd579ee3c4958027988f9a8274850ab0c7c24661e3adaac5
+2023-09-09T10:08:52.4838333Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 0B / 47.00MB 0.5s
+2023-09-09T10:08:52.5978907Z #5 sha256:ac2674ddc9ab0a9809a44138607d96f474d1ad456566460071f4a0c1332b0757 1.05MB / 3.39MB 0.6s
+2023-09-09T10:08:52.7019358Z #5 sha256:ac2674ddc9ab0a9809a44138607d96f474d1ad456566460071f4a0c1332b0757 3.39MB / 3.39MB 0.6s done
+2023-09-09T10:08:52.7020735Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 3.15MB / 47.00MB 0.7s
+2023-09-09T10:08:52.8030551Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 9.44MB / 47.00MB 0.8s
+2023-09-09T10:08:52.9217241Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 15.73MB / 47.00MB 0.9s
+2023-09-09T10:08:53.0305929Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 22.02MB / 47.00MB 1.0s
+2023-09-09T10:08:53.1288954Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 27.26MB / 47.00MB 1.1s
+2023-09-09T10:08:53.2344150Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 39.85MB / 47.00MB 1.3s
+2023-09-09T10:08:53.3509413Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 46.14MB / 47.00MB 1.4s
+2023-09-09T10:08:53.5012268Z #5 sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 47.00MB / 47.00MB 1.5s done
+2023-09-09T10:08:54.4049325Z #5 extracting sha256:52d2b7f179e32b4cbd579ee3c4958027988f9a8274850ab0c7c24661e3adaac5 1.9s done
+2023-09-09T10:08:54.4049818Z #5 extracting sha256:2b8a9a2240c1224b34f6aafbc3310f9a3fe65bd6893050906d02e89fc8326aa9
+2023-09-09T10:08:54.5552566Z #5 extracting sha256:2b8a9a2240c1224b34f6aafbc3310f9a3fe65bd6893050906d02e89fc8326aa9 0.2s done
+2023-09-09T10:08:54.7055207Z #5 extracting sha256:0997a297b1044dfa3f763445f98c8ff3aba12388a2b065b946e300186829099f
+2023-09-09T10:08:55.4665716Z #5 extracting sha256:0997a297b1044dfa3f763445f98c8ff3aba12388a2b065b946e300186829099f 0.7s done
+2023-09-09T10:08:55.4666203Z #5 extracting sha256:26d7810ad132b262d5a6a6a31d90176cd77e07010ddbb2b6bb8a310a9f370ccb
+2023-09-09T10:08:55.6001215Z #5 extracting sha256:26d7810ad132b262d5a6a6a31d90176cd77e07010ddbb2b6bb8a310a9f370ccb done
+2023-09-09T10:08:55.6001717Z #5 extracting sha256:ac2674ddc9ab0a9809a44138607d96f474d1ad456566460071f4a0c1332b0757 0.1s
+2023-09-09T10:08:55.9477357Z #5 extracting sha256:ac2674ddc9ab0a9809a44138607d96f474d1ad456566460071f4a0c1332b0757 0.4s done
+2023-09-09T10:08:55.9478520Z #5 extracting sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a
+2023-09-09T10:08:57.9253397Z #5 extracting sha256:b9fe0e63cd9ed9b76edf9a3005ffcda3c55d2e39842c57e3fd07995f8ff9cd1a 2.0s done
+2023-09-09T10:08:58.5273919Z #5 DONE 6.6s
+2023-09-09T10:08:58.5274186Z 
+2023-09-09T10:08:58.5274287Z #6 [2/2] COPY src /
+2023-09-09T10:08:58.6709455Z #6 DONE 0.0s
+2023-09-09T10:08:58.6709625Z 
+2023-09-09T10:08:58.6709729Z #7 exporting to image
+2023-09-09T10:08:58.6709983Z #7 exporting layers
+2023-09-09T10:08:59.0546643Z #7 exporting layers 0.5s done
+2023-09-09T10:08:59.0547023Z #7 writing image sha256:145ad85b94a41d90a2ff8aa6894975a29e21431fb329c5c6304314fb3c1b3f6d done
+2023-09-09T10:08:59.0547447Z #7 naming to docker.io/library/ef7d85:4cdbe540e80749e1ba618bcca71634e1 done
+2023-09-09T10:08:59.0547748Z #7 DONE 0.5s
+2023-09-09T10:08:59.0563151Z ##[endgroup]
+2023-09-09T10:08:59.1073922Z ##[group]Run actions/checkout@v3
+2023-09-09T10:08:59.1074332Z with:
+2023-09-09T10:08:59.1074584Z   repository: kotlin-orm/ktorm
+2023-09-09T10:08:59.1075070Z   token: ***
+2023-09-09T10:08:59.1075320Z   ssh-strict: true
+2023-09-09T10:08:59.1075749Z   persist-credentials: true
+2023-09-09T10:08:59.1076005Z   clean: true
+2023-09-09T10:08:59.1076248Z   sparse-checkout-cone-mode: true
+2023-09-09T10:08:59.1076518Z   fetch-depth: 1
+2023-09-09T10:08:59.1076750Z   fetch-tags: false
+2023-09-09T10:08:59.1076974Z   lfs: false
+2023-09-09T10:08:59.1077192Z   submodules: false
+2023-09-09T10:08:59.1077493Z   set-safe-directory: true
+2023-09-09T10:08:59.1077743Z ##[endgroup]
+2023-09-09T10:08:59.4990274Z Syncing repository: kotlin-orm/ktorm
+2023-09-09T10:08:59.4992055Z ##[group]Getting Git version info
+2023-09-09T10:08:59.4992535Z Working directory is '/home/runner/work/ktorm/ktorm'
+2023-09-09T10:08:59.4993034Z [command]/usr/bin/git version
+2023-09-09T10:08:59.4993342Z git version 2.42.0
+2023-09-09T10:08:59.5015258Z ##[endgroup]
+2023-09-09T10:08:59.5040289Z Temporarily overriding HOME='/home/runner/work/_temp/a524bef3-4b2f-4737-81e1-d3e0deaaf234' before making global git config changes
+2023-09-09T10:08:59.5041956Z Adding repository directory to the temporary git global config as a safe directory
+2023-09-09T10:08:59.5047168Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ktorm/ktorm
+2023-09-09T10:08:59.5102108Z Deleting the contents of '/home/runner/work/ktorm/ktorm'
+2023-09-09T10:08:59.5107083Z ##[group]Initializing the repository
+2023-09-09T10:08:59.5111169Z [command]/usr/bin/git init /home/runner/work/ktorm/ktorm
+2023-09-09T10:08:59.5278998Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-09-09T10:08:59.5280093Z hint: is subject to change. To configure the initial branch name to use in all
+2023-09-09T10:08:59.5281184Z hint: of your new repositories, which will suppress this warning, call:
+2023-09-09T10:08:59.5281776Z hint: 
+2023-09-09T10:08:59.5282906Z hint: 	git config --global init.defaultBranch <name>
+2023-09-09T10:08:59.5283609Z hint: 
+2023-09-09T10:08:59.5284673Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-09-09T10:08:59.5285650Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-09-09T10:08:59.5286524Z hint: 
+2023-09-09T10:08:59.5287065Z hint: 	git branch -m <name>
+2023-09-09T10:08:59.5295458Z Initialized empty Git repository in /home/runner/work/ktorm/ktorm/.git/
+2023-09-09T10:08:59.5310716Z [command]/usr/bin/git remote add origin https://github.com/kotlin-orm/ktorm
+2023-09-09T10:08:59.5363656Z ##[endgroup]
+2023-09-09T10:08:59.5364411Z ##[group]Disabling automatic garbage collection
+2023-09-09T10:08:59.5367128Z [command]/usr/bin/git config --local gc.auto 0
+2023-09-09T10:08:59.5408842Z ##[endgroup]
+2023-09-09T10:08:59.5409778Z ##[group]Setting up auth
+2023-09-09T10:08:59.5418452Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-09-09T10:08:59.5458855Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-09-09T10:08:59.6023897Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-09-09T10:08:59.6060624Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-09-09T10:08:59.6353807Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-09-09T10:08:59.6404679Z ##[endgroup]
+2023-09-09T10:08:59.6405539Z ##[group]Fetching the repository
+2023-09-09T10:08:59.6419288Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +79411c75cab3007657379edec65287565b2fcfc9:refs/remotes/origin/v3.7.x
+2023-09-09T10:09:00.0375618Z remote: Enumerating objects: 482, done.        
+2023-09-09T10:09:00.0376454Z remote: Counting objects:   0% (1/482)        
+2023-09-09T10:09:00.0376930Z remote: Counting objects:   1% (5/482)        
+2023-09-09T10:09:00.0377383Z remote: Counting objects:   2% (10/482)        
+2023-09-09T10:09:00.0377721Z remote: Counting objects:   3% (15/482)        
+2023-09-09T10:09:00.0378011Z remote: Counting objects:   4% (20/482)        
+2023-09-09T10:09:00.0378296Z remote: Counting objects:   5% (25/482)        
+2023-09-09T10:09:00.0378580Z remote: Counting objects:   6% (29/482)        
+2023-09-09T10:09:00.0378853Z remote: Counting objects:   7% (34/482)        
+2023-09-09T10:09:00.0379136Z remote: Counting objects:   8% (39/482)        
+2023-09-09T10:09:00.0379419Z remote: Counting objects:   9% (44/482)        
+2023-09-09T10:09:00.0379706Z remote: Counting objects:  10% (49/482)        
+2023-09-09T10:09:00.0379972Z remote: Counting objects:  11% (54/482)        
+2023-09-09T10:09:00.0380476Z remote: Counting objects:  12% (58/482)        
+2023-09-09T10:09:00.0380751Z remote: Counting objects:  13% (63/482)        
+2023-09-09T10:09:00.0381023Z remote: Counting objects:  14% (68/482)        
+2023-09-09T10:09:00.0381280Z remote: Counting objects:  15% (73/482)        
+2023-09-09T10:09:00.0381551Z remote: Counting objects:  16% (78/482)        
+2023-09-09T10:09:00.0381821Z remote: Counting objects:  17% (82/482)        
+2023-09-09T10:09:00.0382095Z remote: Counting objects:  18% (87/482)        
+2023-09-09T10:09:00.0382349Z remote: Counting objects:  19% (92/482)        
+2023-09-09T10:09:00.0382618Z remote: Counting objects:  20% (97/482)        
+2023-09-09T10:09:00.0382894Z remote: Counting objects:  21% (102/482)        
+2023-09-09T10:09:00.0383175Z remote: Counting objects:  22% (107/482)        
+2023-09-09T10:09:00.0383437Z remote: Counting objects:  23% (111/482)        
+2023-09-09T10:09:00.0383712Z remote: Counting objects:  24% (116/482)        
+2023-09-09T10:09:00.0384004Z remote: Counting objects:  25% (121/482)        
+2023-09-09T10:09:00.0384370Z remote: Counting objects:  26% (126/482)        
+2023-09-09T10:09:00.0384635Z remote: Counting objects:  27% (131/482)        
+2023-09-09T10:09:00.0384925Z remote: Counting objects:  28% (135/482)        
+2023-09-09T10:09:00.0385201Z remote: Counting objects:  29% (140/482)        
+2023-09-09T10:09:00.0385478Z remote: Counting objects:  30% (145/482)        
+2023-09-09T10:09:00.0385738Z remote: Counting objects:  31% (150/482)        
+2023-09-09T10:09:00.0386012Z remote: Counting objects:  32% (155/482)        
+2023-09-09T10:09:00.0386289Z remote: Counting objects:  33% (160/482)        
+2023-09-09T10:09:00.0386564Z remote: Counting objects:  34% (164/482)        
+2023-09-09T10:09:00.0386838Z remote: Counting objects:  35% (169/482)        
+2023-09-09T10:09:00.0387273Z remote: Counting objects:  36% (174/482)        
+2023-09-09T10:09:00.0387555Z remote: Counting objects:  37% (179/482)        
+2023-09-09T10:09:00.0387840Z remote: Counting objects:  38% (184/482)        
+2023-09-09T10:09:00.0388455Z remote: Counting objects:  39% (188/482)        
+2023-09-09T10:09:00.0388721Z remote: Counting objects:  40% (193/482)        
+2023-09-09T10:09:00.0389003Z remote: Counting objects:  41% (198/482)        
+2023-09-09T10:09:00.0389286Z remote: Counting objects:  42% (203/482)        
+2023-09-09T10:09:00.0389564Z remote: Counting objects:  43% (208/482)        
+2023-09-09T10:09:00.0389825Z remote: Counting objects:  44% (213/482)        
+2023-09-09T10:09:00.0390104Z remote: Counting objects:  45% (217/482)        
+2023-09-09T10:09:00.0390544Z remote: Counting objects:  46% (222/482)        
+2023-09-09T10:09:00.0390819Z remote: Counting objects:  47% (227/482)        
+2023-09-09T10:09:00.0391072Z remote: Counting objects:  48% (232/482)        
+2023-09-09T10:09:00.0391341Z remote: Counting objects:  49% (237/482)        
+2023-09-09T10:09:00.0391612Z remote: Counting objects:  50% (241/482)        
+2023-09-09T10:09:00.0392074Z remote: Counting objects:  51% (246/482)        
+2023-09-09T10:09:00.0392355Z remote: Counting objects:  52% (251/482)        
+2023-09-09T10:09:00.0392624Z remote: Counting objects:  53% (256/482)        
+2023-09-09T10:09:00.0392897Z remote: Counting objects:  54% (261/482)        
+2023-09-09T10:09:00.0393171Z remote: Counting objects:  55% (266/482)        
+2023-09-09T10:09:00.0393429Z remote: Counting objects:  56% (270/482)        
+2023-09-09T10:09:00.0393699Z remote: Counting objects:  57% (275/482)        
+2023-09-09T10:09:00.0393972Z remote: Counting objects:  58% (280/482)        
+2023-09-09T10:09:00.0394245Z remote: Counting objects:  59% (285/482)        
+2023-09-09T10:09:00.0394501Z remote: Counting objects:  60% (290/482)        
+2023-09-09T10:09:00.0394770Z remote: Counting objects:  61% (295/482)        
+2023-09-09T10:09:00.0395041Z remote: Counting objects:  62% (299/482)        
+2023-09-09T10:09:00.0395487Z remote: Counting objects:  63% (304/482)        
+2023-09-09T10:09:00.0395805Z remote: Counting objects:  64% (309/482)        
+2023-09-09T10:09:00.0396078Z remote: Counting objects:  65% (314/482)        
+2023-09-09T10:09:00.0396362Z remote: Counting objects:  66% (319/482)        
+2023-09-09T10:09:00.0396647Z remote: Counting objects:  67% (323/482)        
+2023-09-09T10:09:00.0396927Z remote: Counting objects:  68% (328/482)        
+2023-09-09T10:09:00.0397388Z remote: Counting objects:  69% (333/482)        
+2023-09-09T10:09:00.0397657Z remote: Counting objects:  70% (338/482)        
+2023-09-09T10:09:00.0397940Z remote: Counting objects:  71% (343/482)        
+2023-09-09T10:09:00.0398226Z remote: Counting objects:  72% (348/482)        
+2023-09-09T10:09:00.0398511Z remote: Counting objects:  73% (352/482)        
+2023-09-09T10:09:00.0399583Z remote: Counting objects:  74% (357/482)        
+2023-09-09T10:09:00.0501028Z remote: Counting objects:  75% (362/482)        
+2023-09-09T10:09:00.0502300Z remote: Counting objects:  76% (367/482)        
+2023-09-09T10:09:00.0557001Z remote: Counting objects:  77% (372/482)        
+2023-09-09T10:09:00.0557591Z remote: Counting objects:  78% (376/482)        
+2023-09-09T10:09:00.0557991Z remote: Counting objects:  79% (381/482)        
+2023-09-09T10:09:00.0559520Z remote: Counting objects:  80% (386/482)        
+2023-09-09T10:09:00.0559951Z remote: Counting objects:  81% (391/482)        
+2023-09-09T10:09:00.0560529Z remote: Counting objects:  82% (396/482)        
+2023-09-09T10:09:00.0560993Z remote: Counting objects:  83% (401/482)        
+2023-09-09T10:09:00.0561911Z remote: Counting objects:  84% (405/482)        
+2023-09-09T10:09:00.0562627Z remote: Counting objects:  85% (410/482)        
+2023-09-09T10:09:00.0563224Z remote: Counting objects:  86% (415/482)        
+2023-09-09T10:09:00.0563837Z remote: Counting objects:  87% (420/482)        
+2023-09-09T10:09:00.0564463Z remote: Counting objects:  88% (425/482)        
+2023-09-09T10:09:00.0565061Z remote: Counting objects:  89% (429/482)        
+2023-09-09T10:09:00.0565664Z remote: Counting objects:  90% (434/482)        
+2023-09-09T10:09:00.0567318Z remote: Counting objects:  91% (439/482)        
+2023-09-09T10:09:00.0568821Z remote: Counting objects:  92% (444/482)        
+2023-09-09T10:09:00.0573678Z remote: Counting objects:  93% (449/482)        
+2023-09-09T10:09:00.0574006Z remote: Counting objects:  94% (454/482)        
+2023-09-09T10:09:00.0574476Z remote: Counting objects:  95% (458/482)        
+2023-09-09T10:09:00.0574751Z remote: Counting objects:  96% (463/482)        
+2023-09-09T10:09:00.0575040Z remote: Counting objects:  97% (468/482)        
+2023-09-09T10:09:00.0575325Z remote: Counting objects:  98% (473/482)        
+2023-09-09T10:09:00.0575610Z remote: Counting objects:  99% (478/482)        
+2023-09-09T10:09:00.0575897Z remote: Counting objects: 100% (482/482)        
+2023-09-09T10:09:00.0576184Z remote: Counting objects: 100% (482/482), done.        
+2023-09-09T10:09:00.0576505Z remote: Compressing objects:   0% (1/312)        
+2023-09-09T10:09:00.0576809Z remote: Compressing objects:   1% (4/312)        
+2023-09-09T10:09:00.0577440Z remote: Compressing objects:   2% (7/312)        
+2023-09-09T10:09:00.0577765Z remote: Compressing objects:   3% (10/312)        
+2023-09-09T10:09:00.0578069Z remote: Compressing objects:   4% (13/312)        
+2023-09-09T10:09:00.0578373Z remote: Compressing objects:   5% (16/312)        
+2023-09-09T10:09:00.0578672Z remote: Compressing objects:   6% (19/312)        
+2023-09-09T10:09:00.0578954Z remote: Compressing objects:   7% (22/312)        
+2023-09-09T10:09:00.0579254Z remote: Compressing objects:   8% (25/312)        
+2023-09-09T10:09:00.0579554Z remote: Compressing objects:   9% (29/312)        
+2023-09-09T10:09:00.0579856Z remote: Compressing objects:  10% (32/312)        
+2023-09-09T10:09:00.0580391Z remote: Compressing objects:  11% (35/312)        
+2023-09-09T10:09:00.0580729Z remote: Compressing objects:  12% (38/312)        
+2023-09-09T10:09:00.0581027Z remote: Compressing objects:  13% (41/312)        
+2023-09-09T10:09:00.0581336Z remote: Compressing objects:  14% (44/312)        
+2023-09-09T10:09:00.0581624Z remote: Compressing objects:  15% (47/312)        
+2023-09-09T10:09:00.0581919Z remote: Compressing objects:  16% (50/312)        
+2023-09-09T10:09:00.0582216Z remote: Compressing objects:  17% (54/312)        
+2023-09-09T10:09:00.0582842Z remote: Compressing objects:  18% (57/312)        
+2023-09-09T10:09:00.0583119Z remote: Compressing objects:  19% (60/312)        
+2023-09-09T10:09:00.0583415Z remote: Compressing objects:  20% (63/312)        
+2023-09-09T10:09:00.0583710Z remote: Compressing objects:  21% (66/312)        
+2023-09-09T10:09:00.0584003Z remote: Compressing objects:  22% (69/312)        
+2023-09-09T10:09:00.0584280Z remote: Compressing objects:  23% (72/312)        
+2023-09-09T10:09:00.0584573Z remote: Compressing objects:  24% (75/312)        
+2023-09-09T10:09:00.0584865Z remote: Compressing objects:  25% (78/312)        
+2023-09-09T10:09:00.0585160Z remote: Compressing objects:  26% (82/312)        
+2023-09-09T10:09:00.0585459Z remote: Compressing objects:  27% (85/312)        
+2023-09-09T10:09:00.0585743Z remote: Compressing objects:  28% (88/312)        
+2023-09-09T10:09:00.0586036Z remote: Compressing objects:  29% (91/312)        
+2023-09-09T10:09:00.0586330Z remote: Compressing objects:  30% (94/312)        
+2023-09-09T10:09:00.0586620Z remote: Compressing objects:  31% (97/312)        
+2023-09-09T10:09:00.0586900Z remote: Compressing objects:  32% (100/312)        
+2023-09-09T10:09:00.0745836Z remote: Compressing objects:  33% (103/312)        
+2023-09-09T10:09:00.0746209Z remote: Compressing objects:  34% (107/312)        
+2023-09-09T10:09:00.0746707Z remote: Compressing objects:  35% (110/312)        
+2023-09-09T10:09:00.0747023Z remote: Compressing objects:  36% (113/312)        
+2023-09-09T10:09:00.0747720Z remote: Compressing objects:  37% (116/312)        
+2023-09-09T10:09:00.0748124Z remote: Compressing objects:  38% (119/312)        
+2023-09-09T10:09:00.0748470Z remote: Compressing objects:  39% (122/312)        
+2023-09-09T10:09:00.0749273Z remote: Compressing objects:  40% (125/312)        
+2023-09-09T10:09:00.0749618Z remote: Compressing objects:  41% (128/312)        
+2023-09-09T10:09:00.0749962Z remote: Compressing objects:  42% (132/312)        
+2023-09-09T10:09:00.0750467Z remote: Compressing objects:  43% (135/312)        
+2023-09-09T10:09:00.0750797Z remote: Compressing objects:  44% (138/312)        
+2023-09-09T10:09:00.0751112Z remote: Compressing objects:  45% (141/312)        
+2023-09-09T10:09:00.0751589Z remote: Compressing objects:  46% (144/312)        
+2023-09-09T10:09:00.0751903Z remote: Compressing objects:  47% (147/312)        
+2023-09-09T10:09:00.0752216Z remote: Compressing objects:  48% (150/312)        
+2023-09-09T10:09:00.0752512Z remote: Compressing objects:  49% (153/312)        
+2023-09-09T10:09:00.0752828Z remote: Compressing objects:  50% (156/312)        
+2023-09-09T10:09:00.0753142Z remote: Compressing objects:  51% (160/312)        
+2023-09-09T10:09:00.0753633Z remote: Compressing objects:  52% (163/312)        
+2023-09-09T10:09:00.0753962Z remote: Compressing objects:  53% (166/312)        
+2023-09-09T10:09:00.0813574Z remote: Compressing objects:  54% (169/312)        
+2023-09-09T10:09:00.0814110Z remote: Compressing objects:  55% (172/312)        
+2023-09-09T10:09:00.0814440Z remote: Compressing objects:  56% (175/312)        
+2023-09-09T10:09:00.0814765Z remote: Compressing objects:  57% (178/312)        
+2023-09-09T10:09:00.0815064Z remote: Compressing objects:  58% (181/312)        
+2023-09-09T10:09:00.0815380Z remote: Compressing objects:  59% (185/312)        
+2023-09-09T10:09:00.0815698Z remote: Compressing objects:  60% (188/312)        
+2023-09-09T10:09:00.0816177Z remote: Compressing objects:  61% (191/312)        
+2023-09-09T10:09:00.0816538Z remote: Compressing objects:  62% (194/312)        
+2023-09-09T10:09:00.0816834Z remote: Compressing objects:  63% (197/312)        
+2023-09-09T10:09:00.0817143Z remote: Compressing objects:  64% (200/312)        
+2023-09-09T10:09:00.0817460Z remote: Compressing objects:  65% (203/312)        
+2023-09-09T10:09:00.0817780Z remote: Compressing objects:  66% (206/312)        
+2023-09-09T10:09:00.0818068Z remote: Compressing objects:  67% (210/312)        
+2023-09-09T10:09:00.0818372Z remote: Compressing objects:  68% (213/312)        
+2023-09-09T10:09:00.0818674Z remote: Compressing objects:  69% (216/312)        
+2023-09-09T10:09:00.0818977Z remote: Compressing objects:  70% (219/312)        
+2023-09-09T10:09:00.0819262Z remote: Compressing objects:  71% (222/312)        
+2023-09-09T10:09:00.0819564Z remote: Compressing objects:  72% (225/312)        
+2023-09-09T10:09:00.0819868Z remote: Compressing objects:  73% (228/312)        
+2023-09-09T10:09:00.0820170Z remote: Compressing objects:  74% (231/312)        
+2023-09-09T10:09:00.0820456Z remote: Compressing objects:  75% (234/312)        
+2023-09-09T10:09:00.0820758Z remote: Compressing objects:  76% (238/312)        
+2023-09-09T10:09:00.0821057Z remote: Compressing objects:  77% (241/312)        
+2023-09-09T10:09:00.0821374Z remote: Compressing objects:  78% (244/312)        
+2023-09-09T10:09:00.0821662Z remote: Compressing objects:  79% (247/312)        
+2023-09-09T10:09:00.0821963Z remote: Compressing objects:  80% (250/312)        
+2023-09-09T10:09:00.0822260Z remote: Compressing objects:  81% (253/312)        
+2023-09-09T10:09:00.0822560Z remote: Compressing objects:  82% (256/312)        
+2023-09-09T10:09:00.0822841Z remote: Compressing objects:  83% (259/312)        
+2023-09-09T10:09:00.0823141Z remote: Compressing objects:  84% (263/312)        
+2023-09-09T10:09:00.0823442Z remote: Compressing objects:  85% (266/312)        
+2023-09-09T10:09:00.0823744Z remote: Compressing objects:  86% (269/312)        
+2023-09-09T10:09:00.0824029Z remote: Compressing objects:  87% (272/312)        
+2023-09-09T10:09:00.0824331Z remote: Compressing objects:  88% (275/312)        
+2023-09-09T10:09:00.0824631Z remote: Compressing objects:  89% (278/312)        
+2023-09-09T10:09:00.0825033Z remote: Compressing objects:  90% (281/312)        
+2023-09-09T10:09:00.0825648Z remote: Compressing objects:  91% (284/312)        
+2023-09-09T10:09:00.0825953Z remote: Compressing objects:  92% (288/312)        
+2023-09-09T10:09:00.0826255Z remote: Compressing objects:  93% (291/312)        
+2023-09-09T10:09:00.0826539Z remote: Compressing objects:  94% (294/312)        
+2023-09-09T10:09:00.0826841Z remote: Compressing objects:  95% (297/312)        
+2023-09-09T10:09:00.0827143Z remote: Compressing objects:  96% (300/312)        
+2023-09-09T10:09:00.0827444Z remote: Compressing objects:  97% (303/312)        
+2023-09-09T10:09:00.0827728Z remote: Compressing objects:  98% (306/312)        
+2023-09-09T10:09:00.0828028Z remote: Compressing objects:  99% (309/312)        
+2023-09-09T10:09:00.0828330Z remote: Compressing objects: 100% (312/312)        
+2023-09-09T10:09:00.0828644Z remote: Compressing objects: 100% (312/312), done.        
+2023-09-09T10:09:00.0852345Z Receiving objects:   0% (1/482)
+2023-09-09T10:09:00.1002575Z Receiving objects:   1% (5/482)
+2023-09-09T10:09:00.1009536Z Receiving objects:   2% (10/482)
+2023-09-09T10:09:00.1010012Z Receiving objects:   3% (15/482)
+2023-09-09T10:09:00.1012457Z Receiving objects:   4% (20/482)
+2023-09-09T10:09:00.1196403Z Receiving objects:   5% (25/482)
+2023-09-09T10:09:00.1313041Z Receiving objects:   6% (29/482)
+2023-09-09T10:09:00.1313746Z Receiving objects:   7% (34/482)
+2023-09-09T10:09:00.1391336Z Receiving objects:   8% (39/482)
+2023-09-09T10:09:00.1392365Z Receiving objects:   9% (44/482)
+2023-09-09T10:09:00.1392979Z Receiving objects:  10% (49/482)
+2023-09-09T10:09:00.1402143Z Receiving objects:  11% (54/482)
+2023-09-09T10:09:00.1411930Z Receiving objects:  12% (58/482)
+2023-09-09T10:09:00.1421731Z Receiving objects:  13% (63/482)
+2023-09-09T10:09:00.1429005Z Receiving objects:  14% (68/482)
+2023-09-09T10:09:00.1433990Z Receiving objects:  15% (73/482)
+2023-09-09T10:09:00.1434648Z Receiving objects:  16% (78/482)
+2023-09-09T10:09:00.1439269Z Receiving objects:  17% (82/482)
+2023-09-09T10:09:00.1445386Z Receiving objects:  18% (87/482)
+2023-09-09T10:09:00.1446127Z Receiving objects:  19% (92/482)
+2023-09-09T10:09:00.1542265Z Receiving objects:  20% (97/482)
+2023-09-09T10:09:00.1542888Z Receiving objects:  21% (102/482)
+2023-09-09T10:09:00.1606701Z Receiving objects:  22% (107/482)
+2023-09-09T10:09:00.1608562Z Receiving objects:  23% (111/482)
+2023-09-09T10:09:00.1619801Z Receiving objects:  24% (116/482)
+2023-09-09T10:09:00.1620129Z Receiving objects:  25% (121/482)
+2023-09-09T10:09:00.1625566Z Receiving objects:  26% (126/482)
+2023-09-09T10:09:00.1625927Z Receiving objects:  27% (131/482)
+2023-09-09T10:09:00.1629142Z Receiving objects:  28% (135/482)
+2023-09-09T10:09:00.1629526Z Receiving objects:  29% (140/482)
+2023-09-09T10:09:00.1630823Z Receiving objects:  30% (145/482)
+2023-09-09T10:09:00.1631077Z Receiving objects:  31% (150/482)
+2023-09-09T10:09:00.1631333Z Receiving objects:  32% (155/482)
+2023-09-09T10:09:00.1631586Z Receiving objects:  33% (160/482)
+2023-09-09T10:09:00.1631865Z Receiving objects:  34% (164/482)
+2023-09-09T10:09:00.1632129Z Receiving objects:  35% (169/482)
+2023-09-09T10:09:00.1634853Z Receiving objects:  36% (174/482)
+2023-09-09T10:09:00.1635412Z Receiving objects:  37% (179/482)
+2023-09-09T10:09:00.1640814Z Receiving objects:  38% (184/482)
+2023-09-09T10:09:00.1641440Z Receiving objects:  39% (188/482)
+2023-09-09T10:09:00.1642513Z Receiving objects:  40% (193/482)
+2023-09-09T10:09:00.1643057Z Receiving objects:  41% (198/482)
+2023-09-09T10:09:00.1645762Z Receiving objects:  42% (203/482)
+2023-09-09T10:09:00.1646336Z Receiving objects:  43% (208/482)
+2023-09-09T10:09:00.1647939Z Receiving objects:  44% (213/482)
+2023-09-09T10:09:00.1648538Z Receiving objects:  45% (217/482)
+2023-09-09T10:09:00.1654088Z Receiving objects:  46% (222/482)
+2023-09-09T10:09:00.1654707Z Receiving objects:  47% (227/482)
+2023-09-09T10:09:00.1655766Z Receiving objects:  48% (232/482)
+2023-09-09T10:09:00.1656453Z Receiving objects:  49% (237/482)
+2023-09-09T10:09:00.1657538Z Receiving objects:  50% (241/482)
+2023-09-09T10:09:00.1659219Z Receiving objects:  51% (246/482)
+2023-09-09T10:09:00.1660064Z Receiving objects:  52% (251/482)
+2023-09-09T10:09:00.1660922Z Receiving objects:  53% (256/482)
+2023-09-09T10:09:00.1661624Z Receiving objects:  54% (261/482)
+2023-09-09T10:09:00.1662110Z Receiving objects:  55% (266/482)
+2023-09-09T10:09:00.1664315Z Receiving objects:  56% (270/482)
+2023-09-09T10:09:00.1664886Z Receiving objects:  57% (275/482)
+2023-09-09T10:09:00.1665644Z Receiving objects:  58% (280/482)
+2023-09-09T10:09:00.1666313Z Receiving objects:  59% (285/482)
+2023-09-09T10:09:00.1667524Z Receiving objects:  60% (290/482)
+2023-09-09T10:09:00.1669231Z Receiving objects:  61% (295/482)
+2023-09-09T10:09:00.1670093Z Receiving objects:  62% (299/482)
+2023-09-09T10:09:00.1670804Z Receiving objects:  63% (304/482)
+2023-09-09T10:09:00.1673230Z Receiving objects:  64% (309/482)
+2023-09-09T10:09:00.1673752Z Receiving objects:  65% (314/482)
+2023-09-09T10:09:00.1675804Z Receiving objects:  66% (319/482)
+2023-09-09T10:09:00.1676920Z Receiving objects:  67% (323/482)
+2023-09-09T10:09:00.1677817Z Receiving objects:  68% (328/482)
+2023-09-09T10:09:00.1679432Z Receiving objects:  69% (333/482)
+2023-09-09T10:09:00.1680768Z Receiving objects:  70% (338/482)
+2023-09-09T10:09:00.1681474Z Receiving objects:  71% (343/482)
+2023-09-09T10:09:00.2404307Z Receiving objects:  72% (348/482)
+2023-09-09T10:09:00.2405592Z remote: Total 482 (delta 89), reused 276 (delta 40), pack-reused 0        
+2023-09-09T10:09:00.2418060Z Receiving objects:  73% (352/482)
+2023-09-09T10:09:00.2418720Z Receiving objects:  74% (357/482)
+2023-09-09T10:09:00.2420607Z Receiving objects:  75% (362/482)
+2023-09-09T10:09:00.2432720Z Receiving objects:  76% (367/482)
+2023-09-09T10:09:00.2434454Z Receiving objects:  77% (372/482)
+2023-09-09T10:09:00.2435340Z Receiving objects:  78% (376/482)
+2023-09-09T10:09:00.2438568Z Receiving objects:  79% (381/482)
+2023-09-09T10:09:00.2442115Z Receiving objects:  80% (386/482)
+2023-09-09T10:09:00.2444810Z Receiving objects:  81% (391/482)
+2023-09-09T10:09:00.2449760Z Receiving objects:  82% (396/482)
+2023-09-09T10:09:00.2450917Z Receiving objects:  83% (401/482)
+2023-09-09T10:09:00.2452929Z Receiving objects:  84% (405/482)
+2023-09-09T10:09:00.2453487Z Receiving objects:  85% (410/482)
+2023-09-09T10:09:00.2457016Z Receiving objects:  86% (415/482)
+2023-09-09T10:09:00.2459242Z Receiving objects:  87% (420/482)
+2023-09-09T10:09:00.2461806Z Receiving objects:  88% (425/482)
+2023-09-09T10:09:00.2462358Z Receiving objects:  89% (429/482)
+2023-09-09T10:09:00.2464439Z Receiving objects:  90% (434/482)
+2023-09-09T10:09:00.2465132Z Receiving objects:  91% (439/482)
+2023-09-09T10:09:00.2469329Z Receiving objects:  92% (444/482)
+2023-09-09T10:09:00.2469873Z Receiving objects:  93% (449/482)
+2023-09-09T10:09:00.2475192Z Receiving objects:  94% (454/482)
+2023-09-09T10:09:00.2475744Z Receiving objects:  95% (458/482)
+2023-09-09T10:09:00.2476450Z Receiving objects:  96% (463/482)
+2023-09-09T10:09:00.2476933Z Receiving objects:  97% (468/482)
+2023-09-09T10:09:00.2477883Z Receiving objects:  98% (473/482)
+2023-09-09T10:09:00.2478390Z Receiving objects:  99% (478/482)
+2023-09-09T10:09:00.2481161Z Receiving objects: 100% (482/482)
+2023-09-09T10:09:00.2481997Z Receiving objects: 100% (482/482), 2.82 MiB | 17.81 MiB/s, done.
+2023-09-09T10:09:00.2483012Z Resolving deltas:   0% (0/89)
+2023-09-09T10:09:00.2483519Z Resolving deltas:   1% (1/89)
+2023-09-09T10:09:00.2485210Z Resolving deltas:   2% (2/89)
+2023-09-09T10:09:00.2485723Z Resolving deltas:   3% (3/89)
+2023-09-09T10:09:00.2486606Z Resolving deltas:   4% (4/89)
+2023-09-09T10:09:00.2487085Z Resolving deltas:   5% (5/89)
+2023-09-09T10:09:00.2489108Z Resolving deltas:   6% (6/89)
+2023-09-09T10:09:00.2489664Z Resolving deltas:   7% (7/89)
+2023-09-09T10:09:00.2490528Z Resolving deltas:   8% (8/89)
+2023-09-09T10:09:00.2491009Z Resolving deltas:  10% (9/89)
+2023-09-09T10:09:00.2493605Z Resolving deltas:  11% (10/89)
+2023-09-09T10:09:00.2494555Z Resolving deltas:  12% (11/89)
+2023-09-09T10:09:00.2495629Z Resolving deltas:  13% (12/89)
+2023-09-09T10:09:00.2496907Z Resolving deltas:  14% (13/89)
+2023-09-09T10:09:00.2499383Z Resolving deltas:  15% (14/89)
+2023-09-09T10:09:00.2500267Z Resolving deltas:  16% (15/89)
+2023-09-09T10:09:00.2501724Z Resolving deltas:  17% (16/89)
+2023-09-09T10:09:00.2501991Z Resolving deltas:  19% (17/89)
+2023-09-09T10:09:00.2502476Z Resolving deltas:  20% (18/89)
+2023-09-09T10:09:00.2502738Z Resolving deltas:  21% (19/89)
+2023-09-09T10:09:00.2503005Z Resolving deltas:  22% (20/89)
+2023-09-09T10:09:00.2503269Z Resolving deltas:  23% (21/89)
+2023-09-09T10:09:00.2503515Z Resolving deltas:  24% (22/89)
+2023-09-09T10:09:00.2504309Z Resolving deltas:  25% (23/89)
+2023-09-09T10:09:00.2504580Z Resolving deltas:  26% (24/89)
+2023-09-09T10:09:00.2504843Z Resolving deltas:  28% (25/89)
+2023-09-09T10:09:00.2505090Z Resolving deltas:  29% (26/89)
+2023-09-09T10:09:00.2505352Z Resolving deltas:  30% (27/89)
+2023-09-09T10:09:00.2505612Z Resolving deltas:  31% (28/89)
+2023-09-09T10:09:00.2516239Z Resolving deltas:  32% (29/89)
+2023-09-09T10:09:00.2516679Z Resolving deltas:  33% (30/89)
+2023-09-09T10:09:00.2516957Z Resolving deltas:  34% (31/89)
+2023-09-09T10:09:00.2517227Z Resolving deltas:  35% (32/89)
+2023-09-09T10:09:00.2517476Z Resolving deltas:  37% (33/89)
+2023-09-09T10:09:00.2518403Z Resolving deltas:  38% (34/89)
+2023-09-09T10:09:00.2518698Z Resolving deltas:  39% (35/89)
+2023-09-09T10:09:00.2518981Z Resolving deltas:  40% (36/89)
+2023-09-09T10:09:00.2520318Z Resolving deltas:  41% (37/89)
+2023-09-09T10:09:00.2520899Z Resolving deltas:  42% (38/89)
+2023-09-09T10:09:00.2521185Z Resolving deltas:  43% (39/89)
+2023-09-09T10:09:00.2521470Z Resolving deltas:  44% (40/89)
+2023-09-09T10:09:00.2522274Z Resolving deltas:  46% (41/89)
+2023-09-09T10:09:00.2522547Z Resolving deltas:  47% (42/89)
+2023-09-09T10:09:00.2522811Z Resolving deltas:  48% (43/89)
+2023-09-09T10:09:00.2523074Z Resolving deltas:  49% (44/89)
+2023-09-09T10:09:00.2547978Z Resolving deltas:  50% (45/89)
+2023-09-09T10:09:00.2548343Z Resolving deltas:  51% (46/89)
+2023-09-09T10:09:00.2548632Z Resolving deltas:  52% (47/89)
+2023-09-09T10:09:00.2548908Z Resolving deltas:  53% (48/89)
+2023-09-09T10:09:00.2549164Z Resolving deltas:  55% (49/89)
+2023-09-09T10:09:00.2549601Z Resolving deltas:  56% (50/89)
+2023-09-09T10:09:00.2549877Z Resolving deltas:  57% (51/89)
+2023-09-09T10:09:00.2550306Z Resolving deltas:  58% (52/89)
+2023-09-09T10:09:00.2550553Z Resolving deltas:  59% (53/89)
+2023-09-09T10:09:00.2550817Z Resolving deltas:  60% (54/89)
+2023-09-09T10:09:00.2551081Z Resolving deltas:  61% (55/89)
+2023-09-09T10:09:00.2551341Z Resolving deltas:  62% (56/89)
+2023-09-09T10:09:00.2551584Z Resolving deltas:  64% (57/89)
+2023-09-09T10:09:00.2551840Z Resolving deltas:  65% (58/89)
+2023-09-09T10:09:00.2552097Z Resolving deltas:  66% (59/89)
+2023-09-09T10:09:00.2552357Z Resolving deltas:  67% (60/89)
+2023-09-09T10:09:00.2552602Z Resolving deltas:  68% (61/89)
+2023-09-09T10:09:00.2552862Z Resolving deltas:  69% (62/89)
+2023-09-09T10:09:00.2553130Z Resolving deltas:  70% (63/89)
+2023-09-09T10:09:00.2553401Z Resolving deltas:  71% (64/89)
+2023-09-09T10:09:00.2553646Z Resolving deltas:  73% (65/89)
+2023-09-09T10:09:00.2554059Z Resolving deltas:  74% (66/89)
+2023-09-09T10:09:00.2554340Z Resolving deltas:  75% (67/89)
+2023-09-09T10:09:00.2554601Z Resolving deltas:  76% (68/89)
+2023-09-09T10:09:00.2554847Z Resolving deltas:  77% (69/89)
+2023-09-09T10:09:00.2555107Z Resolving deltas:  78% (70/89)
+2023-09-09T10:09:00.2555370Z Resolving deltas:  79% (71/89)
+2023-09-09T10:09:00.2555633Z Resolving deltas:  80% (72/89)
+2023-09-09T10:09:00.2555996Z Resolving deltas:  82% (73/89)
+2023-09-09T10:09:00.2556260Z Resolving deltas:  83% (74/89)
+2023-09-09T10:09:00.2556523Z Resolving deltas:  84% (75/89)
+2023-09-09T10:09:00.2556768Z Resolving deltas:  85% (76/89)
+2023-09-09T10:09:00.2557031Z Resolving deltas:  86% (77/89)
+2023-09-09T10:09:00.2557294Z Resolving deltas:  87% (78/89)
+2023-09-09T10:09:00.2557551Z Resolving deltas:  88% (79/89)
+2023-09-09T10:09:00.2557803Z Resolving deltas:  89% (80/89)
+2023-09-09T10:09:00.2558353Z Resolving deltas:  91% (81/89)
+2023-09-09T10:09:00.2558622Z Resolving deltas:  92% (82/89)
+2023-09-09T10:09:00.2558886Z Resolving deltas:  93% (83/89)
+2023-09-09T10:09:00.2559130Z Resolving deltas:  94% (84/89)
+2023-09-09T10:09:00.2559390Z Resolving deltas:  95% (85/89)
+2023-09-09T10:09:00.2559652Z Resolving deltas:  96% (86/89)
+2023-09-09T10:09:00.2559915Z Resolving deltas:  97% (87/89)
+2023-09-09T10:09:00.2560159Z Resolving deltas:  98% (88/89)
+2023-09-09T10:09:00.2560417Z Resolving deltas: 100% (89/89)
+2023-09-09T10:09:00.2560687Z Resolving deltas: 100% (89/89), done.
+2023-09-09T10:09:00.2714080Z From https://github.com/kotlin-orm/ktorm
+2023-09-09T10:09:00.2714962Z  * [new ref]         79411c75cab3007657379edec65287565b2fcfc9 -> origin/v3.7.x
+2023-09-09T10:09:00.2748316Z ##[endgroup]
+2023-09-09T10:09:00.2748795Z ##[group]Determining the checkout info
+2023-09-09T10:09:00.2751746Z ##[endgroup]
+2023-09-09T10:09:00.2752367Z ##[group]Checking out the ref
+2023-09-09T10:09:00.2759306Z [command]/usr/bin/git checkout --progress --force -B v3.7.x refs/remotes/origin/v3.7.x
+2023-09-09T10:09:00.3258551Z Switched to a new branch 'v3.7.x'
+2023-09-09T10:09:00.3259466Z branch 'v3.7.x' set up to track 'origin/v3.7.x'.
+2023-09-09T10:09:00.3270379Z ##[endgroup]
+2023-09-09T10:09:00.3333004Z [command]/usr/bin/git log -1 --format='%H'
+2023-09-09T10:09:00.3372350Z '79411c75cab3007657379edec65287565b2fcfc9'
+2023-09-09T10:09:00.3913599Z ##[group]Run actions/setup-java@v3
+2023-09-09T10:09:00.3913958Z with:
+2023-09-09T10:09:00.3914299Z   distribution: zulu
+2023-09-09T10:09:00.3914647Z   java-version: 11
+2023-09-09T10:09:00.3915055Z   java-package: jdk
+2023-09-09T10:09:00.3915346Z   check-latest: false
+2023-09-09T10:09:00.3915678Z   server-id: github
+2023-09-09T10:09:00.3916042Z   server-username: GITHUB_ACTOR
+2023-09-09T10:09:00.3916368Z   server-password: GITHUB_TOKEN
+2023-09-09T10:09:00.3916785Z   overwrite-settings: true
+2023-09-09T10:09:00.3917144Z   job-status: success
+2023-09-09T10:09:00.3917671Z   token: ***
+2023-09-09T10:09:00.3917988Z ##[endgroup]
+2023-09-09T10:09:00.6637072Z ##[group]Installed distributions
+2023-09-09T10:09:00.6694312Z Trying to resolve the latest version from remote
+2023-09-09T10:09:00.7383937Z Resolved latest version as 11.0.20+8
+2023-09-09T10:09:00.7384383Z Trying to download...
+2023-09-09T10:09:00.7388514Z Downloading Java 11.0.20+8 (Zulu) from https://cdn.azul.com/zulu/bin/zulu11.66.15-ca-jdk11.0.20-linux_x64.tar.gz ...
+2023-09-09T10:09:02.5005434Z Extracting Java archive...
+2023-09-09T10:09:02.5247503Z [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/8dc91950-e19e-4a92-b0d3-033c4313867c -f /home/runner/work/_temp/7a25a4c6-857f-41bd-89c7-ebf6e55759b5
+2023-09-09T10:09:06.7723903Z Java 11.0.20+8 was downloaded
+2023-09-09T10:09:06.7724951Z Setting Java 11.0.20+8 as the default
+2023-09-09T10:09:06.7753659Z Creating toolchains.xml for JDK version 11 from zulu
+2023-09-09T10:09:06.7873275Z Writing to /home/runner/.m2/toolchains.xml
+2023-09-09T10:09:06.7874510Z 
+2023-09-09T10:09:06.7877910Z Java configuration:
+2023-09-09T10:09:06.7879818Z   Distribution: zulu
+2023-09-09T10:09:06.7880623Z   Version: 11.0.20+8
+2023-09-09T10:09:06.7936095Z   Path: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:09:06.7936396Z 
+2023-09-09T10:09:06.7937106Z ##[endgroup]
+2023-09-09T10:09:06.7989030Z Creating settings.xml with server-id: github
+2023-09-09T10:09:06.7989416Z Writing to /home/runner/.m2/settings.xml
+2023-09-09T10:09:06.8218310Z ##[group]Run gradle/gradle-build-action@v2
+2023-09-09T10:09:06.8218993Z with:
+2023-09-09T10:09:06.8219340Z   cache-disabled: false
+2023-09-09T10:09:06.8219652Z   cache-read-only: true
+2023-09-09T10:09:06.8219897Z   cache-write-only: false
+2023-09-09T10:09:06.8220207Z   cache-overwrite-existing: false
+2023-09-09T10:09:06.8220613Z   gradle-home-cache-includes: caches
+notifications
+
+2023-09-09T10:09:06.8221147Z   generate-job-summary: true
+2023-09-09T10:09:06.8221420Z   dependency-graph: disabled
+2023-09-09T10:09:06.8222006Z   gradle-home-cache-strict-match: false
+2023-09-09T10:09:06.8222368Z   workflow-job-context: {
+  "java": 11
+}
+2023-09-09T10:09:06.8222772Z   gradle-home-cache-cleanup: false
+2023-09-09T10:09:06.8223235Z   github-token: ***
+2023-09-09T10:09:06.8223482Z env:
+2023-09-09T10:09:06.8223813Z   JAVA_HOME: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:09:06.8224275Z   JAVA_HOME_11_X64: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:09:06.8224718Z ##[endgroup]
+2023-09-09T10:09:07.1953275Z ##[group]Restore Gradle state from cache
+2023-09-09T10:09:07.5292167Z Gradle User Home cache not found. Will initialize empty.
+2023-09-09T10:09:07.5292925Z ##[endgroup]
+2023-09-09T10:09:07.5479794Z ##[group]Run ./gradlew assemble
+2023-09-09T10:09:07.5480483Z [36;1m./gradlew assemble[0m
+2023-09-09T10:09:07.5574494Z shell: /usr/bin/bash -e {0}
+2023-09-09T10:09:07.5575408Z env:
+2023-09-09T10:09:07.5575802Z   JAVA_HOME: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:09:07.5576238Z   JAVA_HOME_11_X64: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:09:07.5576705Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2023-09-09T10:09:07.5577030Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2023-09-09T10:09:07.5577490Z ##[endgroup]
+2023-09-09T10:09:07.7839403Z Downloading https://services.gradle.org/distributions/gradle-8.3-all.zip
+2023-09-09T10:09:10.0368723Z ...................10%...................20%...................30%...................40%...................50%...................60%...................70%...................80%...................90%...................100%
+2023-09-09T10:09:14.4045779Z 
+2023-09-09T10:09:14.4046393Z Welcome to Gradle 8.3!
+2023-09-09T10:09:14.4046996Z 
+2023-09-09T10:09:14.4047275Z Here are the highlights of this release:
+2023-09-09T10:09:14.4051372Z  - Faster Java compilation
+2023-09-09T10:09:14.4052115Z  - Reduced memory usage
+2023-09-09T10:09:14.4052666Z  - Support for running on Java 20
+2023-09-09T10:09:14.4052980Z 
+2023-09-09T10:09:14.4053547Z For more details see https://docs.gradle.org/8.3/release-notes.html
+2023-09-09T10:09:14.4053840Z 
+2023-09-09T10:09:14.5958739Z Starting a Gradle Daemon (subsequent builds will be faster)
+2023-09-09T10:10:47.3041283Z > Task :buildSrc:generateExternalPluginSpecBuilders
+2023-09-09T10:10:47.3052311Z > Task :buildSrc:extractPrecompiledScriptPluginPlugins
+2023-09-09T10:10:49.6959344Z > Task :buildSrc:compilePluginsBlocks
+2023-09-09T10:11:06.0983218Z > Task :buildSrc:generatePrecompiledScriptPluginAccessors
+2023-09-09T10:11:06.0984039Z > Task :buildSrc:generateScriptPluginAdapters
+2023-09-09T10:11:15.5966687Z > Task :buildSrc:pluginDescriptors
+2023-09-09T10:11:15.5967920Z > Task :buildSrc:processResources
+2023-09-09T10:11:36.0962499Z > Task :buildSrc:compileKotlin
+2023-09-09T10:12:04.5962972Z > Task :buildSrc:compileJava NO-SOURCE
+2023-09-09T10:12:04.5964133Z > Task :buildSrc:compileGroovy NO-SOURCE
+2023-09-09T10:12:04.5964803Z > Task :buildSrc:classes
+2023-09-09T10:12:04.8957894Z > Task :buildSrc:jar
+2023-09-09T10:12:18.7959619Z > Task :ktorm-core:generateTuples
+2023-09-09T10:12:23.6959137Z > Task :ktorm-core:processResources NO-SOURCE
+2023-09-09T10:12:23.6960180Z > Task :ktorm-global:processResources NO-SOURCE
+2023-09-09T10:12:23.7959002Z > Task :ktorm-jackson:generatePackageVersion
+2023-09-09T10:12:23.7960228Z > Task :ktorm-jackson:processResources
+2023-09-09T10:12:23.7961167Z > Task :ktorm-ksp-annotations:processResources NO-SOURCE
+2023-09-09T10:12:26.1963131Z > Task :ktorm-ksp-spi:compileKotlin
+2023-09-09T10:12:26.1964219Z > Task :ktorm-ksp-spi:compileJava NO-SOURCE
+2023-09-09T10:12:26.1965233Z > Task :ktorm-ksp-spi:processResources NO-SOURCE
+2023-09-09T10:12:26.1966189Z > Task :ktorm-ksp-spi:classes UP-TO-DATE
+2023-09-09T10:12:26.1966631Z > Task :ktorm-ksp-spi:jar
+2023-09-09T10:12:26.2107010Z > Task :ktorm-ksp-compiler:processResources
+2023-09-09T10:12:26.3013393Z > Task :ktorm-ksp-compiler-maven-plugin:processResources
+2023-09-09T10:12:26.3014163Z > Task :ktorm-ksp-spi:assemble
+2023-09-09T10:12:26.3014866Z > Task :ktorm-support-mysql:processResources
+2023-09-09T10:12:26.3015913Z > Task :ktorm-support-oracle:processResources
+2023-09-09T10:12:26.3016519Z > Task :ktorm-support-postgresql:processResources
+2023-09-09T10:12:26.3959672Z > Task :ktorm-support-sqlite:processResources
+2023-09-09T10:12:26.3960126Z > Task :ktorm-support-sqlserver:processResources
+2023-09-09T10:12:48.7969529Z > Task :ktorm-core:compileKotlin
+2023-09-09T10:13:08.0960485Z > Task :ktorm-core:compileJava NO-SOURCE
+2023-09-09T10:13:08.0961342Z > Task :ktorm-core:classes UP-TO-DATE
+2023-09-09T10:13:08.1960616Z > Task :ktorm-core:jar
+2023-09-09T10:13:08.7980770Z > Task :ktorm-core:addMainModuleInfo
+2023-09-09T10:13:08.7985115Z > Task :ktorm-core:assemble
+2023-09-09T10:13:11.9960978Z > Task :ktorm-global:compileKotlin
+2023-09-09T10:13:11.9961903Z > Task :ktorm-global:compileJava NO-SOURCE
+2023-09-09T10:13:11.9963936Z > Task :ktorm-global:classes UP-TO-DATE
+2023-09-09T10:13:12.0959663Z > Task :ktorm-global:jar
+2023-09-09T10:13:12.1963176Z > Task :ktorm-global:addMainModuleInfo
+2023-09-09T10:13:12.1963860Z > Task :ktorm-global:assemble
+2023-09-09T10:13:13.6961138Z > Task :ktorm-jackson:compileKotlin
+2023-09-09T10:13:13.6962072Z > Task :ktorm-jackson:compileJava NO-SOURCE
+2023-09-09T10:13:13.7049820Z > Task :ktorm-jackson:classes
+2023-09-09T10:13:13.7051035Z > Task :ktorm-jackson:jar
+2023-09-09T10:13:13.7959765Z > Task :ktorm-jackson:addMainModuleInfo
+2023-09-09T10:13:13.7960652Z > Task :ktorm-jackson:assemble
+2023-09-09T10:13:13.8959693Z > Task :ktorm-ksp-annotations:compileKotlin
+2023-09-09T10:13:13.8960604Z > Task :ktorm-ksp-annotations:compileJava NO-SOURCE
+2023-09-09T10:13:13.9076117Z > Task :ktorm-ksp-annotations:classes UP-TO-DATE
+2023-09-09T10:13:13.9959202Z > Task :ktorm-ksp-annotations:jar
+2023-09-09T10:13:14.0960814Z > Task :ktorm-ksp-annotations:addMainModuleInfo
+2023-09-09T10:13:14.0961767Z > Task :ktorm-ksp-annotations:assemble
+2023-09-09T10:13:18.0960914Z > Task :ktorm-support-mysql:compileKotlin
+2023-09-09T10:13:18.0961901Z > Task :ktorm-support-mysql:compileJava NO-SOURCE
+2023-09-09T10:13:18.0963270Z > Task :ktorm-support-mysql:classes
+2023-09-09T10:13:18.0963963Z > Task :ktorm-support-mysql:jar
+2023-09-09T10:13:18.1959321Z > Task :ktorm-support-mysql:addMainModuleInfo
+2023-09-09T10:13:18.1960404Z > Task :ktorm-support-mysql:assemble
+2023-09-09T10:13:19.2961902Z > Task :ktorm-support-oracle:compileKotlin
+2023-09-09T10:13:19.2963331Z > Task :ktorm-support-oracle:compileJava NO-SOURCE
+2023-09-09T10:13:19.2964258Z > Task :ktorm-support-oracle:classes
+2023-09-09T10:13:19.2966119Z > Task :ktorm-support-oracle:jar
+2023-09-09T10:13:19.3959398Z > Task :ktorm-support-oracle:addMainModuleInfo
+2023-09-09T10:13:19.3960583Z > Task :ktorm-support-oracle:assemble
+2023-09-09T10:13:22.9959644Z > Task :ktorm-ksp-compiler:compileKotlin
+2023-09-09T10:13:22.9960607Z > Task :ktorm-ksp-compiler:compileJava NO-SOURCE
+2023-09-09T10:13:22.9961110Z > Task :ktorm-ksp-compiler:classes
+2023-09-09T10:13:23.0959452Z > Task :ktorm-ksp-compiler:jar
+2023-09-09T10:13:23.0960358Z > Task :ktorm-ksp-compiler:assemble
+2023-09-09T10:13:26.5961731Z > Task :ktorm-support-postgresql:compileKotlin
+2023-09-09T10:13:35.7966046Z > Task :ktorm-support-postgresql:compileJava NO-SOURCE
+2023-09-09T10:13:35.7967101Z > Task :ktorm-support-postgresql:classes
+2023-09-09T10:13:35.7968244Z > Task :ktorm-support-postgresql:jar
+2023-09-09T10:13:35.8967344Z > Task :ktorm-support-postgresql:addMainModuleInfo
+2023-09-09T10:13:35.8968600Z > Task :ktorm-support-postgresql:assemble
+2023-09-09T10:13:39.1959391Z > Task :ktorm-ksp-compiler-maven-plugin:compileKotlin
+2023-09-09T10:13:39.1960259Z > Task :ktorm-ksp-compiler-maven-plugin:compileJava NO-SOURCE
+2023-09-09T10:13:39.1961093Z > Task :ktorm-ksp-compiler-maven-plugin:classes
+2023-09-09T10:13:39.1961643Z > Task :ktorm-ksp-compiler-maven-plugin:jar
+2023-09-09T10:13:39.1962189Z > Task :ktorm-ksp-compiler-maven-plugin:assemble
+2023-09-09T10:13:40.0960425Z > Task :ktorm-support-sqlite:compileKotlin
+2023-09-09T10:13:40.0961212Z > Task :ktorm-support-sqlite:compileJava NO-SOURCE
+2023-09-09T10:13:40.0962411Z > Task :ktorm-support-sqlite:classes
+2023-09-09T10:13:40.0962911Z > Task :ktorm-support-sqlite:jar
+2023-09-09T10:13:40.1973093Z > Task :ktorm-support-sqlite:addMainModuleInfo
+2023-09-09T10:13:40.1973838Z > Task :ktorm-support-sqlite:assemble
+2023-09-09T10:13:40.6960730Z > Task :ktorm-support-sqlserver:compileKotlin
+2023-09-09T10:13:40.6961806Z > Task :ktorm-support-sqlserver:compileJava NO-SOURCE
+2023-09-09T10:13:40.6962898Z > Task :ktorm-support-sqlserver:classes
+2023-09-09T10:13:40.6963476Z > Task :ktorm-support-sqlserver:jar
+2023-09-09T10:13:40.6963899Z > Task :ktorm-support-sqlserver:addMainModuleInfo
+2023-09-09T10:13:40.6964790Z > Task :ktorm-support-sqlserver:assemble
+2023-09-09T10:13:40.7960408Z 
+2023-09-09T10:13:40.7961143Z BUILD SUCCESSFUL in 4m 33s
+2023-09-09T10:13:40.7961664Z 52 actionable tasks: 52 executed
+2023-09-09T10:13:41.0008915Z 
+2023-09-09T10:13:41.0009436Z Publishing build scan...
+2023-09-09T10:13:41.5959045Z https://gradle.com/s/apkvqordmwbhe
+2023-09-09T10:13:41.5959347Z 
+2023-09-09T10:13:41.9371428Z ##[group]Run ./gradlew check
+2023-09-09T10:13:41.9371740Z [36;1m./gradlew check[0m
+2023-09-09T10:13:41.9435395Z shell: /usr/bin/bash -e {0}
+2023-09-09T10:13:41.9435617Z env:
+2023-09-09T10:13:41.9435897Z   JAVA_HOME: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:13:41.9436256Z   JAVA_HOME_11_X64: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:13:41.9436590Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2023-09-09T10:13:41.9436891Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2023-09-09T10:13:41.9437132Z ##[endgroup]
+2023-09-09T10:13:43.7525063Z > Task :buildSrc:generateExternalPluginSpecBuilders UP-TO-DATE
+2023-09-09T10:13:43.7542079Z > Task :buildSrc:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+2023-09-09T10:13:43.7574172Z > Task :buildSrc:compilePluginsBlocks UP-TO-DATE
+2023-09-09T10:13:43.7585893Z > Task :buildSrc:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+2023-09-09T10:13:43.7598382Z > Task :buildSrc:generateScriptPluginAdapters UP-TO-DATE
+2023-09-09T10:13:43.8478842Z > Task :buildSrc:compileKotlin UP-TO-DATE
+2023-09-09T10:13:43.8479660Z > Task :buildSrc:compileJava NO-SOURCE
+2023-09-09T10:13:43.8480214Z > Task :buildSrc:compileGroovy NO-SOURCE
+2023-09-09T10:13:43.8480747Z > Task :buildSrc:pluginDescriptors UP-TO-DATE
+2023-09-09T10:13:43.8481285Z > Task :buildSrc:processResources UP-TO-DATE
+2023-09-09T10:13:43.8482085Z > Task :buildSrc:classes UP-TO-DATE
+2023-09-09T10:13:43.8482520Z > Task :buildSrc:jar UP-TO-DATE
+2023-09-09T10:13:45.1454576Z > Task :ktorm-core:checkSourceHeader
+2023-09-09T10:13:57.9478399Z 
+2023-09-09T10:13:57.9479740Z > Task :ktorm-core:detekt
+2023-09-09T10:13:57.9480236Z ..............................................
+2023-09-09T10:13:57.9480484Z 
+2023-09-09T10:13:57.9480690Z 46 kotlin files were analyzed.
+2023-09-09T10:13:58.0451683Z Complexity Report:
+2023-09-09T10:13:58.0452738Z 	- 14,427 lines of code (loc)
+2023-09-09T10:13:58.0453206Z 	- 7,712 source lines of code (sloc)
+2023-09-09T10:13:58.0453729Z 	- 5,807 logical lines of code (lloc)
+2023-09-09T10:13:58.0454213Z 	- 4,982 comment lines of code (cloc)
+2023-09-09T10:13:58.0454669Z 	- 2,003 cyclomatic complexity (mcc)
+2023-09-09T10:13:58.0455144Z 	- 981 cognitive complexity
+2023-09-09T10:13:58.0455577Z 	- 0 number of total code smells
+2023-09-09T10:13:58.0455997Z 	- 64% comment source ratio
+2023-09-09T10:13:58.0456383Z 	- 344 mcc per 1,000 lloc
+2023-09-09T10:13:58.0456782Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:13:58.0457049Z 
+2023-09-09T10:13:58.0457237Z Project Statistics:
+2023-09-09T10:13:58.0457800Z 	- number of properties: 515
+2023-09-09T10:13:58.0458207Z 	- number of functions: 973
+2023-09-09T10:13:58.0458600Z 	- number of classes: 166
+2023-09-09T10:13:58.0459032Z 	- number of packages: 6
+2023-09-09T10:13:58.0459435Z 	- number of kt files: 46
+2023-09-09T10:13:58.0459673Z 
+2023-09-09T10:13:58.0460286Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-core/build/reports/detekt/detekt.sarif
+2023-09-09T10:13:58.0461645Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-core/build/reports/detekt/detekt.xml
+2023-09-09T10:13:58.0462402Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-core/build/reports/detekt/detekt.txt
+2023-09-09T10:13:58.0463149Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-core/build/reports/detekt/detekt.html
+2023-09-09T10:13:58.0463897Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-core/build/reports/detekt/detekt.md
+2023-09-09T10:13:58.1472669Z 
+2023-09-09T10:13:58.1473779Z > Task :ktorm-core:generateTuples
+2023-09-09T10:13:58.1474738Z > Task :ktorm-core:compileKotlin UP-TO-DATE
+2023-09-09T10:13:58.1475788Z > Task :ktorm-core:compileJava NO-SOURCE
+2023-09-09T10:13:58.1601888Z > Task :ktorm-core:processResources NO-SOURCE
+2023-09-09T10:13:58.1602458Z > Task :ktorm-core:classes UP-TO-DATE
+2023-09-09T10:13:58.1603229Z > Task :ktorm-core:jar UP-TO-DATE
+2023-09-09T10:13:58.1603675Z > Task :ktorm-core:addMainModuleInfo UP-TO-DATE
+2023-09-09T10:13:58.7453264Z > Task :ktorm-core:processTestResources
+2023-09-09T10:13:58.7454603Z > Task :ktorm-global:checkSourceHeader
+2023-09-09T10:13:59.6466409Z 
+2023-09-09T10:13:59.6467128Z > Task :ktorm-global:detekt
+2023-09-09T10:13:59.6467453Z .....
+2023-09-09T10:13:59.6467584Z 
+2023-09-09T10:13:59.6467698Z 5 kotlin files were analyzed.
+2023-09-09T10:13:59.6467963Z Complexity Report:
+2023-09-09T10:13:59.6468451Z 	- 786 lines of code (loc)
+2023-09-09T10:13:59.6468760Z 	- 300 source lines of code (sloc)
+2023-09-09T10:13:59.6469091Z 	- 211 logical lines of code (lloc)
+2023-09-09T10:13:59.6469418Z 	- 411 comment lines of code (cloc)
+2023-09-09T10:13:59.6469741Z 	- 49 cyclomatic complexity (mcc)
+2023-09-09T10:13:59.6470031Z 	- 2 cognitive complexity
+2023-09-09T10:13:59.6470341Z 	- 0 number of total code smells
+2023-09-09T10:13:59.6470650Z 	- 137% comment source ratio
+2023-09-09T10:13:59.6471015Z 	- 232 mcc per 1,000 lloc
+2023-09-09T10:13:59.6471301Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:13:59.6471462Z 
+2023-09-09T10:13:59.6471564Z Project Statistics:
+2023-09-09T10:13:59.6471864Z 	- number of properties: 10
+2023-09-09T10:13:59.6472340Z 	- number of functions: 42
+2023-09-09T10:13:59.6472804Z 	- number of classes: 0
+2023-09-09T10:13:59.6473109Z 	- number of packages: 1
+2023-09-09T10:13:59.6473415Z 	- number of kt files: 5
+2023-09-09T10:13:59.6473578Z 
+2023-09-09T10:13:59.6474267Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-global/build/reports/detekt/detekt.sarif
+2023-09-09T10:13:59.6475084Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-global/build/reports/detekt/detekt.xml
+2023-09-09T10:13:59.6475938Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-global/build/reports/detekt/detekt.txt
+2023-09-09T10:13:59.6476978Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-global/build/reports/detekt/detekt.html
+2023-09-09T10:13:59.6477833Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-global/build/reports/detekt/detekt.md
+2023-09-09T10:13:59.6478139Z 
+2023-09-09T10:13:59.6478354Z > Task :ktorm-global:compileKotlin UP-TO-DATE
+2023-09-09T10:13:59.6478751Z > Task :ktorm-global:compileJava NO-SOURCE
+2023-09-09T10:13:59.6479152Z > Task :ktorm-global:processResources NO-SOURCE
+2023-09-09T10:13:59.6479541Z > Task :ktorm-global:classes UP-TO-DATE
+2023-09-09T10:13:59.6480034Z > Task :ktorm-global:processTestResources NO-SOURCE
+2023-09-09T10:13:59.6480433Z > Task :ktorm-jackson:checkSourceHeader
+2023-09-09T10:14:00.7451483Z 
+2023-09-09T10:14:00.7463154Z > Task :ktorm-jackson:detekt
+2023-09-09T10:14:00.7463539Z ......
+2023-09-09T10:14:00.7463697Z 
+2023-09-09T10:14:00.7465032Z 6 kotlin files were analyzed.
+2023-09-09T10:14:00.7465346Z Complexity Report:
+2023-09-09T10:14:00.7466332Z 	- 684 lines of code (loc)
+2023-09-09T10:14:00.7466855Z 	- 462 source lines of code (sloc)
+2023-09-09T10:14:00.7467243Z 	- 312 logical lines of code (lloc)
+2023-09-09T10:14:00.7467602Z 	- 135 comment lines of code (cloc)
+2023-09-09T10:14:00.7467945Z 	- 76 cyclomatic complexity (mcc)
+2023-09-09T10:14:00.7468288Z 	- 75 cognitive complexity
+2023-09-09T10:14:00.7468629Z 	- 0 number of total code smells
+2023-09-09T10:14:00.7468967Z 	- 29% comment source ratio
+2023-09-09T10:14:00.7469275Z 	- 243 mcc per 1,000 lloc
+2023-09-09T10:14:00.7469614Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:14:00.7469797Z 
+2023-09-09T10:14:00.7469912Z Project Statistics:
+2023-09-09T10:14:00.7470243Z 	- number of properties: 59
+2023-09-09T10:14:00.7470557Z 	- number of functions: 25
+2023-09-09T10:14:00.7470872Z 	- number of classes: 6
+2023-09-09T10:14:00.7471190Z 	- number of packages: 1
+2023-09-09T10:14:00.7471507Z 	- number of kt files: 6
+2023-09-09T10:14:00.7471660Z 
+2023-09-09T10:14:00.7472453Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-jackson/build/reports/detekt/detekt.sarif
+2023-09-09T10:14:00.7473330Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-jackson/build/reports/detekt/detekt.xml
+2023-09-09T10:14:00.7474085Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-jackson/build/reports/detekt/detekt.txt
+2023-09-09T10:14:00.7474809Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-jackson/build/reports/detekt/detekt.html
+2023-09-09T10:14:00.7475535Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-jackson/build/reports/detekt/detekt.md
+2023-09-09T10:14:00.7475853Z 
+2023-09-09T10:14:00.7476099Z > Task :ktorm-jackson:generatePackageVersion UP-TO-DATE
+2023-09-09T10:14:00.7478411Z > Task :ktorm-jackson:compileKotlin UP-TO-DATE
+2023-09-09T10:14:00.7479025Z > Task :ktorm-jackson:compileJava NO-SOURCE
+2023-09-09T10:14:00.7479440Z > Task :ktorm-jackson:processResources UP-TO-DATE
+2023-09-09T10:14:00.7479826Z > Task :ktorm-jackson:classes UP-TO-DATE
+2023-09-09T10:14:00.7480352Z > Task :ktorm-jackson:jar UP-TO-DATE
+2023-09-09T10:14:00.7480923Z > Task :ktorm-jackson:addMainModuleInfo UP-TO-DATE
+2023-09-09T10:14:04.3489982Z > Task :ktorm-jackson:compileTestKotlin
+2023-09-09T10:14:04.3493146Z > Task :ktorm-jackson:compileTestJava NO-SOURCE
+2023-09-09T10:14:04.3493807Z > Task :ktorm-jackson:processTestResources NO-SOURCE
+2023-09-09T10:14:04.3494377Z > Task :ktorm-jackson:testClasses UP-TO-DATE
+2023-09-09T10:14:15.9452935Z > Task :ktorm-jackson:test
+2023-09-09T10:14:15.9453435Z > Task :ktorm-jackson:check
+2023-09-09T10:14:15.9453779Z > Task :ktorm-ksp-annotations:checkSourceHeader
+2023-09-09T10:14:16.5456504Z 
+2023-09-09T10:14:16.5460441Z > Task :ktorm-ksp-annotations:detekt
+2023-09-09T10:14:16.5460732Z ......
+2023-09-09T10:14:16.5461826Z 
+2023-09-09T10:14:16.5462282Z 6 kotlin files were analyzed.
+2023-09-09T10:14:16.5478937Z Complexity Report:
+2023-09-09T10:14:16.5479798Z 	- 441 lines of code (loc)
+2023-09-09T10:14:16.5556742Z 	- 132 source lines of code (sloc)
+2023-09-09T10:14:16.5557278Z 	- 100 logical lines of code (lloc)
+2023-09-09T10:14:16.5557760Z 	- 287 comment lines of code (cloc)
+2023-09-09T10:14:16.5558076Z 	- 19 cyclomatic complexity (mcc)
+2023-09-09T10:14:16.5558361Z 	- 13 cognitive complexity
+2023-09-09T10:14:16.5558656Z 	- 0 number of total code smells
+2023-09-09T10:14:16.5558955Z 	- 217% comment source ratio
+2023-09-09T10:14:16.5559458Z 	- 190 mcc per 1,000 lloc
+2023-09-09T10:14:16.5562227Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:14:16.5562432Z 
+2023-09-09T10:14:16.5562552Z Project Statistics:
+2023-09-09T10:14:16.5563513Z 	- number of properties: 10
+2023-09-09T10:14:16.5563935Z 	- number of functions: 7
+2023-09-09T10:14:16.5564238Z 	- number of classes: 6
+2023-09-09T10:14:16.5564559Z 	- number of packages: 1
+2023-09-09T10:14:16.5564880Z 	- number of kt files: 6
+2023-09-09T10:14:16.5565549Z 
+2023-09-09T10:14:16.5566166Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-annotations/build/reports/detekt/detekt.sarif
+2023-09-09T10:14:16.5567326Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-annotations/build/reports/detekt/detekt.xml
+2023-09-09T10:14:16.5568263Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-annotations/build/reports/detekt/detekt.txt
+2023-09-09T10:14:16.5571110Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-annotations/build/reports/detekt/detekt.html
+2023-09-09T10:14:16.5571886Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-annotations/build/reports/detekt/detekt.md
+2023-09-09T10:14:16.6469750Z 
+2023-09-09T10:14:16.6471281Z > Task :ktorm-ksp-annotations:compileKotlin UP-TO-DATE
+2023-09-09T10:14:16.6473880Z > Task :ktorm-ksp-annotations:compileJava NO-SOURCE
+2023-09-09T10:14:16.6474793Z > Task :ktorm-ksp-annotations:processResources NO-SOURCE
+2023-09-09T10:14:16.6475382Z > Task :ktorm-ksp-annotations:classes UP-TO-DATE
+2023-09-09T10:14:16.6475943Z > Task :ktorm-ksp-annotations:jar UP-TO-DATE
+2023-09-09T10:14:16.6476525Z > Task :ktorm-ksp-annotations:addMainModuleInfo UP-TO-DATE
+2023-09-09T10:14:17.8451983Z > Task :ktorm-ksp-annotations:compileTestKotlin
+2023-09-09T10:14:17.9452891Z > Task :ktorm-ksp-annotations:compileTestJava NO-SOURCE
+2023-09-09T10:14:17.9453859Z > Task :ktorm-ksp-annotations:processTestResources NO-SOURCE
+2023-09-09T10:14:17.9454498Z > Task :ktorm-ksp-annotations:testClasses UP-TO-DATE
+2023-09-09T10:14:20.3474609Z > Task :ktorm-core:compileTestKotlin
+2023-09-09T10:14:22.0452923Z > Task :ktorm-ksp-annotations:test
+2023-09-09T10:14:22.0454124Z > Task :ktorm-core:compileTestJava NO-SOURCE
+2023-09-09T10:14:22.0454933Z > Task :ktorm-core:testClasses
+2023-09-09T10:14:22.1452952Z > Task :ktorm-core:testJar
+2023-09-09T10:14:32.5453592Z > Task :ktorm-core:test
+2023-09-09T10:14:32.5454549Z > Task :ktorm-core:check
+2023-09-09T10:14:32.6453721Z > Task :ktorm-ksp-annotations:check
+2023-09-09T10:14:32.6471404Z > Task :ktorm-ksp-compiler:checkSourceHeader
+2023-09-09T10:14:35.1472043Z 
+2023-09-09T10:14:35.1473528Z > Task :ktorm-ksp-compiler:detekt
+2023-09-09T10:14:35.1484199Z ..................
+2023-09-09T10:14:35.1485004Z 
+2023-09-09T10:14:35.1485214Z 18 kotlin files were analyzed.
+2023-09-09T10:14:35.1485633Z Complexity Report:
+2023-09-09T10:14:35.1486325Z 	- 1,936 lines of code (loc)
+2023-09-09T10:14:35.1487361Z 	- 1,311 source lines of code (sloc)
+2023-09-09T10:14:35.1488883Z 	- 930 logical lines of code (lloc)
+2023-09-09T10:14:35.1489543Z 	- 319 comment lines of code (cloc)
+2023-09-09T10:14:35.1490031Z 	- 253 cyclomatic complexity (mcc)
+2023-09-09T10:14:35.1490499Z 	- 203 cognitive complexity
+2023-09-09T10:14:35.1492409Z 	- 0 number of total code smells
+2023-09-09T10:14:35.1492913Z 	- 24% comment source ratio
+2023-09-09T10:14:35.1495858Z 	- 272 mcc per 1,000 lloc
+2023-09-09T10:14:35.1496683Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:14:35.1497093Z 
+2023-09-09T10:14:35.1497384Z Project Statistics:
+2023-09-09T10:14:35.1497874Z 	- number of properties: 141
+2023-09-09T10:14:35.1498331Z 	- number of functions: 74
+2023-09-09T10:14:35.1498747Z 	- number of classes: 5
+2023-09-09T10:14:35.1499156Z 	- number of packages: 5
+2023-09-09T10:14:35.1499603Z 	- number of kt files: 18
+2023-09-09T10:14:35.1499871Z 
+2023-09-09T10:14:35.1500575Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler/build/reports/detekt/detekt.sarif
+2023-09-09T10:14:35.1501562Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler/build/reports/detekt/detekt.xml
+2023-09-09T10:14:35.1502473Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler/build/reports/detekt/detekt.txt
+2023-09-09T10:14:35.1504778Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler/build/reports/detekt/detekt.html
+2023-09-09T10:14:35.1506383Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler/build/reports/detekt/detekt.md
+2023-09-09T10:14:35.1506819Z 
+2023-09-09T10:14:35.1507340Z > Task :ktorm-ksp-spi:compileKotlin UP-TO-DATE
+2023-09-09T10:14:35.2460288Z > Task :ktorm-ksp-spi:compileJava NO-SOURCE
+2023-09-09T10:14:35.2461434Z > Task :ktorm-ksp-spi:processResources NO-SOURCE
+2023-09-09T10:14:35.2462545Z > Task :ktorm-ksp-spi:classes UP-TO-DATE
+2023-09-09T10:14:35.2463517Z > Task :ktorm-ksp-spi:jar UP-TO-DATE
+2023-09-09T10:14:35.2464016Z > Task :ktorm-ksp-compiler:compileKotlin UP-TO-DATE
+2023-09-09T10:14:35.2464676Z > Task :ktorm-ksp-compiler:compileJava NO-SOURCE
+2023-09-09T10:14:35.2465602Z > Task :ktorm-ksp-compiler:processResources UP-TO-DATE
+2023-09-09T10:14:35.2466526Z > Task :ktorm-ksp-compiler:classes UP-TO-DATE
+2023-09-09T10:14:35.2467154Z > Task :ktorm-ksp-compiler:jar UP-TO-DATE
+2023-09-09T10:14:40.3455348Z > Task :ktorm-global:compileTestKotlin
+2023-09-09T10:14:44.1452843Z > Task :ktorm-global:compileTestJava NO-SOURCE
+2023-09-09T10:14:44.1454188Z > Task :ktorm-global:testClasses UP-TO-DATE
+2023-09-09T10:14:48.4451340Z > Task :ktorm-ksp-compiler:compileTestKotlin
+2023-09-09T10:14:53.2459329Z > Task :ktorm-global:test
+2023-09-09T10:14:53.2460771Z > Task :ktorm-global:check
+2023-09-09T10:14:53.2461871Z > Task :ktorm-ksp-compiler:compileTestJava NO-SOURCE
+2023-09-09T10:14:53.2462560Z > Task :ktorm-ksp-compiler:processTestResources
+2023-09-09T10:14:53.2463162Z > Task :ktorm-ksp-compiler:testClasses
+2023-09-09T10:15:23.2452784Z > Task :ktorm-ksp-compiler:test
+2023-09-09T10:16:19.9452797Z > Task :ktorm-ksp-compiler:check
+2023-09-09T10:16:19.9453976Z > Task :ktorm-ksp-compiler-maven-plugin:checkSourceHeader
+2023-09-09T10:16:20.1488405Z 
+2023-09-09T10:16:20.1496947Z > Task :ktorm-ksp-compiler-maven-plugin:detekt
+2023-09-09T10:16:20.1497494Z .
+2023-09-09T10:16:20.1497705Z 
+2023-09-09T10:16:20.1497907Z 1 kotlin file was analyzed.
+2023-09-09T10:16:20.1498218Z Complexity Report:
+2023-09-09T10:16:20.1498630Z 	- 209 lines of code (loc)
+2023-09-09T10:16:20.1499057Z 	- 163 source lines of code (sloc)
+2023-09-09T10:16:20.1499479Z 	- 119 logical lines of code (lloc)
+2023-09-09T10:16:20.1499880Z 	- 18 comment lines of code (cloc)
+2023-09-09T10:16:20.1500290Z 	- 43 cyclomatic complexity (mcc)
+2023-09-09T10:16:20.1500881Z 	- 31 cognitive complexity
+2023-09-09T10:16:20.1501293Z 	- 0 number of total code smells
+2023-09-09T10:16:20.1501672Z 	- 11% comment source ratio
+2023-09-09T10:16:20.1502061Z 	- 361 mcc per 1,000 lloc
+2023-09-09T10:16:20.1502457Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:16:20.1502707Z 
+2023-09-09T10:16:20.1502885Z Project Statistics:
+2023-09-09T10:16:20.1503278Z 	- number of properties: 23
+2023-09-09T10:16:20.1503829Z 	- number of functions: 9
+2023-09-09T10:16:20.1504183Z 	- number of classes: 1
+2023-09-09T10:16:20.1504580Z 	- number of packages: 1
+2023-09-09T10:16:20.1505142Z 	- number of kt files: 1
+2023-09-09T10:16:20.1505595Z 
+2023-09-09T10:16:20.1506265Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler-maven-plugin/build/reports/detekt/detekt.sarif
+2023-09-09T10:16:20.1507440Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler-maven-plugin/build/reports/detekt/detekt.xml
+2023-09-09T10:16:20.1508373Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler-maven-plugin/build/reports/detekt/detekt.txt
+2023-09-09T10:16:20.1509289Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler-maven-plugin/build/reports/detekt/detekt.html
+2023-09-09T10:16:20.1510204Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-compiler-maven-plugin/build/reports/detekt/detekt.md
+2023-09-09T10:16:20.7445869Z 
+2023-09-09T10:16:20.7528654Z > Task :ktorm-ksp-compiler-maven-plugin:compileKotlin UP-TO-DATE
+2023-09-09T10:16:20.7529520Z > Task :ktorm-ksp-compiler-maven-plugin:compileJava NO-SOURCE
+2023-09-09T10:16:20.7529997Z > Task :ktorm-ksp-compiler-maven-plugin:processResources UP-TO-DATE
+2023-09-09T10:16:20.7530448Z > Task :ktorm-ksp-compiler-maven-plugin:classes UP-TO-DATE
+2023-09-09T10:16:20.7530906Z > Task :ktorm-ksp-compiler-maven-plugin:compileTestKotlin NO-SOURCE
+2023-09-09T10:16:20.7531357Z > Task :ktorm-ksp-compiler-maven-plugin:compileTestJava NO-SOURCE
+2023-09-09T10:16:20.7531831Z > Task :ktorm-ksp-compiler-maven-plugin:processTestResources NO-SOURCE
+2023-09-09T10:16:20.7532292Z > Task :ktorm-ksp-compiler-maven-plugin:testClasses UP-TO-DATE
+2023-09-09T10:16:20.7532711Z > Task :ktorm-ksp-compiler-maven-plugin:test NO-SOURCE
+2023-09-09T10:16:20.7533099Z > Task :ktorm-ksp-compiler-maven-plugin:check
+2023-09-09T10:16:20.7533991Z > Task :ktorm-ksp-spi:checkSourceHeader
+2023-09-09T10:16:20.7534220Z 
+2023-09-09T10:16:20.7534385Z > Task :ktorm-ksp-spi:detekt
+2023-09-09T10:16:20.7534604Z .....
+2023-09-09T10:16:20.7534721Z 
+2023-09-09T10:16:20.7534831Z 5 kotlin files were analyzed.
+2023-09-09T10:16:20.7535054Z Complexity Report:
+2023-09-09T10:16:20.7535339Z 	- 287 lines of code (loc)
+2023-09-09T10:16:20.7535634Z 	- 61 source lines of code (sloc)
+2023-09-09T10:16:20.7535934Z 	- 37 logical lines of code (lloc)
+2023-09-09T10:16:20.7536223Z 	- 177 comment lines of code (cloc)
+2023-09-09T10:16:20.7536533Z 	- 11 cyclomatic complexity (mcc)
+2023-09-09T10:16:20.7536823Z 	- 0 cognitive complexity
+2023-09-09T10:16:20.7537295Z 	- 0 number of total code smells
+2023-09-09T10:16:20.7537580Z 	- 290% comment source ratio
+2023-09-09T10:16:20.7537865Z 	- 297 mcc per 1,000 lloc
+2023-09-09T10:16:20.7538157Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:16:20.7538314Z 
+2023-09-09T10:16:20.7538412Z Project Statistics:
+2023-09-09T10:16:20.7538681Z 	- number of properties: 0
+2023-09-09T10:16:20.7538988Z 	- number of functions: 11
+2023-09-09T10:16:20.7539261Z 	- number of classes: 5
+2023-09-09T10:16:20.7539523Z 	- number of packages: 1
+2023-09-09T10:16:20.7539798Z 	- number of kt files: 5
+2023-09-09T10:16:20.7539945Z 
+2023-09-09T10:16:20.7540436Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-spi/build/reports/detekt/detekt.sarif
+2023-09-09T10:16:20.7541316Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-spi/build/reports/detekt/detekt.xml
+2023-09-09T10:16:20.7541954Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-spi/build/reports/detekt/detekt.txt
+2023-09-09T10:16:20.7542576Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-spi/build/reports/detekt/detekt.html
+2023-09-09T10:16:20.7543181Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-ksp-spi/build/reports/detekt/detekt.md
+2023-09-09T10:16:20.7543461Z 
+2023-09-09T10:16:20.7543665Z > Task :ktorm-ksp-spi:compileTestKotlin NO-SOURCE
+2023-09-09T10:16:20.7544036Z > Task :ktorm-ksp-spi:compileTestJava NO-SOURCE
+2023-09-09T10:16:20.7544414Z > Task :ktorm-ksp-spi:processTestResources NO-SOURCE
+2023-09-09T10:16:20.7544763Z > Task :ktorm-ksp-spi:testClasses UP-TO-DATE
+2023-09-09T10:16:20.7545091Z > Task :ktorm-ksp-spi:test NO-SOURCE
+2023-09-09T10:16:20.7545388Z > Task :ktorm-ksp-spi:check
+2023-09-09T10:16:20.7545718Z > Task :ktorm-support-mysql:checkSourceHeader
+2023-09-09T10:16:21.2532530Z 
+2023-09-09T10:16:21.2533410Z > Task :ktorm-support-mysql:detekt
+2023-09-09T10:16:21.2534299Z ...........
+2023-09-09T10:16:21.2534801Z 
+2023-09-09T10:16:21.2535380Z 11 kotlin files were analyzed.
+2023-09-09T10:16:21.2535903Z Complexity Report:
+2023-09-09T10:16:21.2536735Z 	- 1,405 lines of code (loc)
+2023-09-09T10:16:21.2537324Z 	- 604 source lines of code (sloc)
+2023-09-09T10:16:21.2539262Z 	- 418 logical lines of code (lloc)
+2023-09-09T10:16:21.2540396Z 	- 655 comment lines of code (cloc)
+2023-09-09T10:16:21.2541321Z 	- 115 cyclomatic complexity (mcc)
+2023-09-09T10:16:21.2542442Z 	- 65 cognitive complexity
+2023-09-09T10:16:21.2543348Z 	- 0 number of total code smells
+2023-09-09T10:16:21.2543943Z 	- 108% comment source ratio
+2023-09-09T10:16:21.2544750Z 	- 275 mcc per 1,000 lloc
+2023-09-09T10:16:21.2545332Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:16:21.2546540Z 
+2023-09-09T10:16:21.2561490Z Project Statistics:
+2023-09-09T10:16:21.2561914Z 	- number of properties: 36
+2023-09-09T10:16:21.2562331Z 	- number of functions: 57
+2023-09-09T10:16:21.2562643Z 	- number of classes: 28
+2023-09-09T10:16:21.2562926Z 	- number of packages: 1
+2023-09-09T10:16:21.2563226Z 	- number of kt files: 11
+2023-09-09T10:16:21.2563392Z 
+2023-09-09T10:16:21.2563939Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-support-mysql/build/reports/detekt/detekt.sarif
+2023-09-09T10:16:21.2565051Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-mysql/build/reports/detekt/detekt.xml
+2023-09-09T10:16:21.2565827Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-support-mysql/build/reports/detekt/detekt.txt
+2023-09-09T10:16:21.2566521Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-mysql/build/reports/detekt/detekt.html
+2023-09-09T10:16:21.2567225Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-support-mysql/build/reports/detekt/detekt.md
+2023-09-09T10:16:21.2567537Z 
+2023-09-09T10:16:21.2567995Z > Task :ktorm-support-mysql:compileKotlin UP-TO-DATE
+2023-09-09T10:16:21.2568433Z > Task :ktorm-support-mysql:compileJava NO-SOURCE
+2023-09-09T10:16:21.2568971Z > Task :ktorm-support-mysql:processResources UP-TO-DATE
+2023-09-09T10:16:21.2569359Z > Task :ktorm-support-mysql:classes UP-TO-DATE
+2023-09-09T10:16:23.2451176Z > Task :ktorm-support-mysql:processTestResources
+2023-09-09T10:16:23.2452042Z > Task :ktorm-support-oracle:checkSourceHeader
+2023-09-09T10:16:23.4454662Z 
+2023-09-09T10:16:23.4458421Z > Task :ktorm-support-oracle:detekt
+2023-09-09T10:16:23.4524893Z ..
+2023-09-09T10:16:23.4525067Z 
+2023-09-09T10:16:23.4525882Z 2 kotlin files were analyzed.
+2023-09-09T10:16:23.4526141Z Complexity Report:
+2023-09-09T10:16:23.4526699Z 	- 136 lines of code (loc)
+2023-09-09T10:16:23.4527167Z 	- 71 source lines of code (sloc)
+2023-09-09T10:16:23.4527467Z 	- 52 logical lines of code (lloc)
+2023-09-09T10:16:23.4528730Z 	- 43 comment lines of code (cloc)
+2023-09-09T10:16:23.4529028Z 	- 14 cyclomatic complexity (mcc)
+2023-09-09T10:16:23.4529303Z 	- 5 cognitive complexity
+2023-09-09T10:16:23.4529579Z 	- 0 number of total code smells
+2023-09-09T10:16:23.4529835Z 	- 60% comment source ratio
+2023-09-09T10:16:23.4530276Z 	- 269 mcc per 1,000 lloc
+2023-09-09T10:16:23.4530891Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:16:23.4531072Z 
+2023-09-09T10:16:23.4531191Z Project Statistics:
+2023-09-09T10:16:23.4531452Z 	- number of properties: 4
+2023-09-09T10:16:23.4531910Z 	- number of functions: 5
+2023-09-09T10:16:23.4532178Z 	- number of classes: 2
+2023-09-09T10:16:23.4532631Z 	- number of packages: 1
+2023-09-09T10:16:23.4532895Z 	- number of kt files: 2
+2023-09-09T10:16:23.4533046Z 
+2023-09-09T10:16:23.4533750Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-support-oracle/build/reports/detekt/detekt.sarif
+2023-09-09T10:16:23.4534688Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-oracle/build/reports/detekt/detekt.xml
+2023-09-09T10:16:23.4535564Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-support-oracle/build/reports/detekt/detekt.txt
+2023-09-09T10:16:23.4536356Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-oracle/build/reports/detekt/detekt.html
+2023-09-09T10:16:23.4537341Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-support-oracle/build/reports/detekt/detekt.md
+2023-09-09T10:16:23.5451484Z 
+2023-09-09T10:16:23.5453506Z > Task :ktorm-support-oracle:compileKotlin UP-TO-DATE
+2023-09-09T10:16:23.5453975Z > Task :ktorm-support-oracle:compileJava NO-SOURCE
+2023-09-09T10:16:23.5454392Z > Task :ktorm-support-oracle:processResources UP-TO-DATE
+2023-09-09T10:16:23.5454780Z > Task :ktorm-support-oracle:classes UP-TO-DATE
+2023-09-09T10:16:28.9481453Z > Task :ktorm-support-oracle:compileTestKotlin
+2023-09-09T10:16:28.9482519Z > Task :ktorm-support-oracle:compileTestJava NO-SOURCE
+2023-09-09T10:16:28.9483041Z > Task :ktorm-support-oracle:processTestResources
+2023-09-09T10:16:28.9483521Z > Task :ktorm-support-oracle:testClasses
+2023-09-09T10:16:30.0451121Z > Task :ktorm-support-mysql:compileTestKotlin
+2023-09-09T10:16:58.9451227Z > Task :ktorm-support-oracle:test
+2023-09-09T10:21:25.6454656Z > Task :ktorm-support-mysql:compileTestJava NO-SOURCE
+2023-09-09T10:21:25.6456256Z > Task :ktorm-support-mysql:testClasses
+2023-09-09T10:21:55.6450858Z > Task :ktorm-support-mysql:test
+2023-09-09T10:22:40.4479327Z > Task :ktorm-support-mysql:check
+2023-09-09T10:22:40.4480105Z > Task :ktorm-support-oracle:check
+2023-09-09T10:22:40.4480698Z > Task :ktorm-support-postgresql:checkSourceHeader
+2023-09-09T10:22:41.5464295Z 
+2023-09-09T10:22:41.5466130Z > Task :ktorm-support-postgresql:detekt
+2023-09-09T10:22:41.5466821Z .............
+2023-09-09T10:22:41.5468612Z 
+2023-09-09T10:22:41.5468924Z 13 kotlin files were analyzed.
+2023-09-09T10:22:41.5469487Z Complexity Report:
+2023-09-09T10:22:41.5469928Z 	- 2,920 lines of code (loc)
+2023-09-09T10:22:41.5470416Z 	- 1,237 source lines of code (sloc)
+2023-09-09T10:22:41.5471049Z 	- 900 logical lines of code (lloc)
+2023-09-09T10:22:41.5472093Z 	- 1,401 comment lines of code (cloc)
+2023-09-09T10:22:41.5472547Z 	- 250 cyclomatic complexity (mcc)
+2023-09-09T10:22:41.5473020Z 	- 149 cognitive complexity
+2023-09-09T10:22:41.5474013Z 	- 0 number of total code smells
+2023-09-09T10:22:41.5474489Z 	- 113% comment source ratio
+2023-09-09T10:22:41.5475424Z 	- 277 mcc per 1,000 lloc
+2023-09-09T10:22:41.5476145Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:22:41.5476382Z 
+2023-09-09T10:22:41.5476555Z Project Statistics:
+2023-09-09T10:22:41.5477102Z 	- number of properties: 92
+2023-09-09T10:22:41.5477481Z 	- number of functions: 141
+2023-09-09T10:22:41.5477858Z 	- number of classes: 38
+2023-09-09T10:22:41.5478234Z 	- number of packages: 1
+2023-09-09T10:22:41.5478613Z 	- number of kt files: 13
+2023-09-09T10:22:41.5478843Z 
+2023-09-09T10:22:41.5479428Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-support-postgresql/build/reports/detekt/detekt.sarif
+2023-09-09T10:22:41.5480284Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-postgresql/build/reports/detekt/detekt.xml
+2023-09-09T10:22:41.5481090Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-support-postgresql/build/reports/detekt/detekt.txt
+2023-09-09T10:22:41.5482037Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-postgresql/build/reports/detekt/detekt.html
+2023-09-09T10:22:41.5482815Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-support-postgresql/build/reports/detekt/detekt.md
+2023-09-09T10:22:41.5483369Z 
+2023-09-09T10:22:41.5483680Z > Task :ktorm-support-postgresql:compileKotlin UP-TO-DATE
+2023-09-09T10:22:41.5484167Z > Task :ktorm-support-postgresql:compileJava NO-SOURCE
+2023-09-09T10:22:41.5484698Z > Task :ktorm-support-postgresql:processResources UP-TO-DATE
+2023-09-09T10:22:41.5485210Z > Task :ktorm-support-postgresql:classes UP-TO-DATE
+2023-09-09T10:22:42.3451395Z > Task :ktorm-support-postgresql:processTestResources
+2023-09-09T10:22:42.3452638Z > Task :ktorm-support-sqlite:checkSourceHeader
+2023-09-09T10:22:43.5453069Z 
+2023-09-09T10:22:43.5454697Z > Task :ktorm-support-sqlite:detekt
+2023-09-09T10:22:43.5455662Z ......
+2023-09-09T10:22:43.5456037Z 
+2023-09-09T10:22:43.5458195Z 6 kotlin files were analyzed.
+2023-09-09T10:22:43.5458731Z Complexity Report:
+2023-09-09T10:22:43.5460866Z 	- 1,595 lines of code (loc)
+2023-09-09T10:22:43.5461359Z 	- 661 source lines of code (sloc)
+2023-09-09T10:22:43.5461826Z 	- 500 logical lines of code (lloc)
+2023-09-09T10:22:43.5462413Z 	- 816 comment lines of code (cloc)
+2023-09-09T10:22:43.5462852Z 	- 121 cyclomatic complexity (mcc)
+2023-09-09T10:22:43.5463271Z 	- 79 cognitive complexity
+2023-09-09T10:22:43.5463702Z 	- 0 number of total code smells
+2023-09-09T10:22:43.5464123Z 	- 123% comment source ratio
+2023-09-09T10:22:43.5464523Z 	- 242 mcc per 1,000 lloc
+2023-09-09T10:22:43.5464908Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:22:43.5465167Z 
+2023-09-09T10:22:43.5465352Z Project Statistics:
+2023-09-09T10:22:43.5465753Z 	- number of properties: 69
+2023-09-09T10:22:43.5466535Z 	- number of functions: 51
+2023-09-09T10:22:43.5466997Z 	- number of classes: 10
+2023-09-09T10:22:43.5467406Z 	- number of packages: 1
+2023-09-09T10:22:43.5467803Z 	- number of kt files: 6
+2023-09-09T10:22:43.5468201Z 
+2023-09-09T10:22:43.5468793Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlite/build/reports/detekt/detekt.sarif
+2023-09-09T10:22:43.5469655Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlite/build/reports/detekt/detekt.xml
+2023-09-09T10:22:43.5470466Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlite/build/reports/detekt/detekt.txt
+2023-09-09T10:22:43.5488116Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlite/build/reports/detekt/detekt.html
+2023-09-09T10:22:43.5489035Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlite/build/reports/detekt/detekt.md
+2023-09-09T10:22:43.6450858Z 
+2023-09-09T10:22:43.6452257Z > Task :ktorm-support-sqlite:compileKotlin UP-TO-DATE
+2023-09-09T10:22:43.6452879Z > Task :ktorm-support-sqlite:compileJava NO-SOURCE
+2023-09-09T10:22:43.6453416Z > Task :ktorm-support-sqlite:processResources UP-TO-DATE
+2023-09-09T10:22:43.6453926Z > Task :ktorm-support-sqlite:classes UP-TO-DATE
+2023-09-09T10:22:51.7450656Z > Task :ktorm-support-sqlite:compileTestKotlin
+2023-09-09T10:22:51.8454475Z > Task :ktorm-support-sqlite:compileTestJava NO-SOURCE
+2023-09-09T10:22:51.8455553Z > Task :ktorm-support-sqlite:processTestResources
+2023-09-09T10:22:51.8456477Z > Task :ktorm-support-sqlite:testClasses
+2023-09-09T10:22:53.3450489Z > Task :ktorm-support-postgresql:compileTestKotlin
+2023-09-09T10:22:57.8449917Z > Task :ktorm-support-sqlite:test
+2023-09-09T10:22:57.9451599Z > Task :ktorm-support-postgresql:compileTestJava NO-SOURCE
+2023-09-09T10:22:57.9452621Z > Task :ktorm-support-postgresql:testClasses
+2023-09-09T10:23:27.8450319Z > Task :ktorm-support-postgresql:test
+2023-09-09T10:23:38.0452101Z > Task :ktorm-support-postgresql:check
+2023-09-09T10:23:38.0452956Z > Task :ktorm-support-sqlite:check
+2023-09-09T10:23:38.0453733Z > Task :ktorm-support-sqlserver:checkSourceHeader
+2023-09-09T10:23:38.2449374Z 
+2023-09-09T10:23:38.2450653Z > Task :ktorm-support-sqlserver:detekt
+2023-09-09T10:23:38.2451320Z ...
+2023-09-09T10:23:38.2451751Z 
+2023-09-09T10:23:38.2453572Z 3 kotlin files were analyzed.
+2023-09-09T10:23:38.2590124Z Complexity Report:
+2023-09-09T10:23:38.2591065Z 	- 261 lines of code (loc)
+2023-09-09T10:23:38.2591743Z 	- 154 source lines of code (sloc)
+2023-09-09T10:23:38.2592265Z 	- 109 logical lines of code (lloc)
+2023-09-09T10:23:38.2592617Z 	- 69 comment lines of code (cloc)
+2023-09-09T10:23:38.2593826Z 	- 28 cyclomatic complexity (mcc)
+2023-09-09T10:23:38.2594459Z 	- 19 cognitive complexity
+2023-09-09T10:23:38.2595022Z 	- 0 number of total code smells
+2023-09-09T10:23:38.2722316Z 	- 44% comment source ratio
+2023-09-09T10:23:38.2722679Z 	- 256 mcc per 1,000 lloc
+2023-09-09T10:23:38.2723007Z 	- 0 code smells per 1,000 lloc
+2023-09-09T10:23:38.2723181Z 
+2023-09-09T10:23:38.2723292Z Project Statistics:
+2023-09-09T10:23:38.2723586Z 	- number of properties: 18
+2023-09-09T10:23:38.2724090Z 	- number of functions: 11
+2023-09-09T10:23:38.2724407Z 	- number of classes: 2
+2023-09-09T10:23:38.2724693Z 	- number of packages: 1
+2023-09-09T10:23:38.2727206Z 	- number of kt files: 3
+2023-09-09T10:23:38.2727386Z 
+2023-09-09T10:23:38.2728429Z Successfully generated SARIF: a standard format for the output of static analysis tools at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlserver/build/reports/detekt/detekt.sarif
+2023-09-09T10:23:38.2729277Z Successfully generated Checkstyle XML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlserver/build/reports/detekt/detekt.xml
+2023-09-09T10:23:38.2730305Z Successfully generated plain text report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlserver/build/reports/detekt/detekt.txt
+2023-09-09T10:23:38.2731092Z Successfully generated HTML report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlserver/build/reports/detekt/detekt.html
+2023-09-09T10:23:38.2732129Z Successfully generated Markdown report at file:///home/runner/work/ktorm/ktorm/ktorm-support-sqlserver/build/reports/detekt/detekt.md
+2023-09-09T10:23:38.2732833Z 
+2023-09-09T10:23:38.2733302Z > Task :ktorm-support-sqlserver:compileKotlin UP-TO-DATE
+2023-09-09T10:23:38.2733774Z > Task :ktorm-support-sqlserver:compileJava NO-SOURCE
+2023-09-09T10:23:38.2734434Z > Task :ktorm-support-sqlserver:processResources UP-TO-DATE
+2023-09-09T10:23:38.2735323Z > Task :ktorm-support-sqlserver:classes UP-TO-DATE
+2023-09-09T10:23:38.5452386Z > Task :ktorm-support-sqlserver:processTestResources
+2023-09-09T10:23:41.4450646Z > Task :ktorm-support-sqlserver:compileTestKotlin
+2023-09-09T10:23:41.4451711Z > Task :ktorm-support-sqlserver:compileTestJava NO-SOURCE
+2023-09-09T10:23:41.4452572Z > Task :ktorm-support-sqlserver:testClasses
+2023-09-09T10:24:11.4450535Z > Task :ktorm-support-sqlserver:test
+2023-09-09T10:24:32.7454825Z > Task :ktorm-support-sqlserver:check
+2023-09-09T10:24:32.7455123Z 
+2023-09-09T10:24:32.7455255Z BUILD SUCCESSFUL in 10m 50s
+2023-09-09T10:24:32.7455693Z 91 actionable tasks: 53 executed, 38 up-to-date
+2023-09-09T10:24:32.7455904Z 
+2023-09-09T10:24:32.7456005Z Publishing build scan...
+2023-09-09T10:24:33.1450596Z https://gradle.com/s/3gzrtkvicfynw
+2023-09-09T10:24:33.1450886Z 
+2023-09-09T10:24:33.1760880Z ##[group]Run ./gradlew jacocoTestReport
+2023-09-09T10:24:33.1761504Z [36;1m./gradlew jacocoTestReport[0m
+2023-09-09T10:24:33.1961549Z shell: /usr/bin/bash -e {0}
+2023-09-09T10:24:33.1961842Z env:
+2023-09-09T10:24:33.1962383Z   JAVA_HOME: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:24:33.1962970Z   JAVA_HOME_11_X64: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:24:33.1963402Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2023-09-09T10:24:33.1963767Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2023-09-09T10:24:33.1964108Z ##[endgroup]
+2023-09-09T10:24:35.1992661Z > Task :buildSrc:generateExternalPluginSpecBuilders UP-TO-DATE
+2023-09-09T10:24:35.2004240Z > Task :buildSrc:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+2023-09-09T10:24:35.2026819Z > Task :buildSrc:compilePluginsBlocks UP-TO-DATE
+2023-09-09T10:24:35.2031851Z > Task :buildSrc:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+2023-09-09T10:24:35.2045225Z > Task :buildSrc:generateScriptPluginAdapters UP-TO-DATE
+2023-09-09T10:24:35.2913955Z > Task :buildSrc:compileKotlin UP-TO-DATE
+2023-09-09T10:24:35.2934804Z > Task :buildSrc:compileJava NO-SOURCE
+2023-09-09T10:24:35.2935245Z > Task :buildSrc:compileGroovy NO-SOURCE
+2023-09-09T10:24:35.2935826Z > Task :buildSrc:pluginDescriptors UP-TO-DATE
+2023-09-09T10:24:35.2936344Z > Task :buildSrc:processResources UP-TO-DATE
+2023-09-09T10:24:35.2936829Z > Task :buildSrc:classes UP-TO-DATE
+2023-09-09T10:24:35.2937263Z > Task :buildSrc:jar UP-TO-DATE
+2023-09-09T10:24:35.9909638Z > Task :ktorm-core:generateTuples
+2023-09-09T10:24:36.0911249Z > Task :ktorm-core:compileKotlin UP-TO-DATE
+2023-09-09T10:24:36.0912914Z > Task :ktorm-core:compileJava NO-SOURCE
+2023-09-09T10:24:36.0913367Z > Task :ktorm-core:processResources NO-SOURCE
+2023-09-09T10:24:36.0914012Z > Task :ktorm-core:classes UP-TO-DATE
+2023-09-09T10:24:38.1912217Z > Task :ktorm-core:jacocoTestReport
+2023-09-09T10:24:38.1925724Z > Task :ktorm-core:jar UP-TO-DATE
+2023-09-09T10:24:38.1926208Z > Task :ktorm-core:addMainModuleInfo UP-TO-DATE
+2023-09-09T10:24:38.1926861Z > Task :ktorm-global:compileKotlin UP-TO-DATE
+2023-09-09T10:24:38.1927542Z > Task :ktorm-global:compileJava NO-SOURCE
+2023-09-09T10:24:38.1928273Z > Task :ktorm-global:processResources NO-SOURCE
+2023-09-09T10:24:38.1928968Z > Task :ktorm-global:classes UP-TO-DATE
+2023-09-09T10:24:38.3912723Z > Task :ktorm-global:jacocoTestReport
+2023-09-09T10:24:38.3913274Z > Task :ktorm-jackson:generatePackageVersion UP-TO-DATE
+2023-09-09T10:24:38.3914029Z > Task :ktorm-jackson:compileKotlin UP-TO-DATE
+2023-09-09T10:24:38.3914832Z > Task :ktorm-jackson:compileJava NO-SOURCE
+2023-09-09T10:24:38.3915392Z > Task :ktorm-jackson:processResources UP-TO-DATE
+2023-09-09T10:24:38.3915976Z > Task :ktorm-jackson:classes UP-TO-DATE
+2023-09-09T10:24:38.5910522Z > Task :ktorm-jackson:jacocoTestReport
+2023-09-09T10:24:38.5912805Z > Task :ktorm-ksp-annotations:compileKotlin UP-TO-DATE
+2023-09-09T10:24:38.5913244Z > Task :ktorm-ksp-annotations:compileJava NO-SOURCE
+2023-09-09T10:24:38.5913928Z > Task :ktorm-ksp-annotations:processResources NO-SOURCE
+2023-09-09T10:24:38.5914490Z > Task :ktorm-ksp-annotations:classes UP-TO-DATE
+2023-09-09T10:24:38.6912465Z > Task :ktorm-ksp-annotations:jacocoTestReport
+2023-09-09T10:24:38.6938450Z > Task :ktorm-ksp-annotations:jar UP-TO-DATE
+2023-09-09T10:24:38.6938929Z > Task :ktorm-ksp-annotations:addMainModuleInfo UP-TO-DATE
+2023-09-09T10:24:38.6939556Z > Task :ktorm-ksp-spi:compileKotlin UP-TO-DATE
+2023-09-09T10:24:38.6942221Z > Task :ktorm-ksp-spi:compileJava NO-SOURCE
+2023-09-09T10:24:38.6942903Z > Task :ktorm-ksp-spi:processResources NO-SOURCE
+2023-09-09T10:24:38.6944955Z > Task :ktorm-ksp-spi:classes UP-TO-DATE
+2023-09-09T10:24:38.6945855Z > Task :ktorm-ksp-spi:jar UP-TO-DATE
+2023-09-09T10:24:38.7918740Z > Task :ktorm-ksp-compiler:compileKotlin UP-TO-DATE
+2023-09-09T10:24:38.7919724Z > Task :ktorm-ksp-compiler:compileJava NO-SOURCE
+2023-09-09T10:24:38.7920508Z > Task :ktorm-ksp-compiler:processResources UP-TO-DATE
+2023-09-09T10:24:38.7921734Z > Task :ktorm-ksp-compiler:classes UP-TO-DATE
+2023-09-09T10:24:39.1908675Z > Task :ktorm-ksp-compiler:jacocoTestReport
+2023-09-09T10:24:39.1910647Z > Task :ktorm-ksp-compiler:jar UP-TO-DATE
+2023-09-09T10:24:39.2949224Z > Task :ktorm-ksp-compiler-maven-plugin:compileKotlin UP-TO-DATE
+2023-09-09T10:24:39.2950525Z > Task :ktorm-ksp-compiler-maven-plugin:compileJava NO-SOURCE
+2023-09-09T10:24:39.2951870Z > Task :ktorm-ksp-compiler-maven-plugin:processResources UP-TO-DATE
+2023-09-09T10:24:39.2952868Z > Task :ktorm-ksp-compiler-maven-plugin:classes UP-TO-DATE
+2023-09-09T10:24:39.2954163Z > Task :ktorm-ksp-compiler-maven-plugin:jacocoTestReport SKIPPED
+2023-09-09T10:24:39.2954756Z > Task :ktorm-ksp-spi:jacocoTestReport SKIPPED
+2023-09-09T10:24:39.2955525Z > Task :ktorm-support-mysql:compileKotlin UP-TO-DATE
+2023-09-09T10:24:39.2956173Z > Task :ktorm-support-mysql:compileJava NO-SOURCE
+2023-09-09T10:24:39.2956753Z > Task :ktorm-support-mysql:processResources UP-TO-DATE
+2023-09-09T10:24:39.2957320Z > Task :ktorm-support-mysql:classes UP-TO-DATE
+2023-09-09T10:24:39.4906554Z > Task :ktorm-support-mysql:jacocoTestReport
+2023-09-09T10:24:39.4907482Z > Task :ktorm-support-oracle:compileKotlin UP-TO-DATE
+2023-09-09T10:24:39.4908366Z > Task :ktorm-support-oracle:compileJava NO-SOURCE
+2023-09-09T10:24:39.4908975Z > Task :ktorm-support-oracle:processResources UP-TO-DATE
+2023-09-09T10:24:39.4909549Z > Task :ktorm-support-oracle:classes UP-TO-DATE
+2023-09-09T10:24:39.5907264Z > Task :ktorm-support-oracle:jacocoTestReport
+2023-09-09T10:24:39.6907921Z > Task :ktorm-support-postgresql:compileKotlin UP-TO-DATE
+2023-09-09T10:24:39.6910051Z > Task :ktorm-support-postgresql:compileJava NO-SOURCE
+2023-09-09T10:24:39.6910882Z > Task :ktorm-support-postgresql:processResources UP-TO-DATE
+2023-09-09T10:24:39.6911876Z > Task :ktorm-support-postgresql:classes UP-TO-DATE
+2023-09-09T10:24:39.7934279Z > Task :ktorm-support-postgresql:jacocoTestReport
+2023-09-09T10:24:39.8910946Z > Task :ktorm-support-sqlite:compileKotlin UP-TO-DATE
+2023-09-09T10:24:39.8912054Z > Task :ktorm-support-sqlite:compileJava NO-SOURCE
+2023-09-09T10:24:39.8912781Z > Task :ktorm-support-sqlite:processResources UP-TO-DATE
+2023-09-09T10:24:39.9030643Z > Task :ktorm-support-sqlite:classes UP-TO-DATE
+2023-09-09T10:24:39.9908869Z > Task :ktorm-support-sqlite:jacocoTestReport
+2023-09-09T10:24:40.0917330Z > Task :ktorm-support-sqlserver:compileKotlin UP-TO-DATE
+2023-09-09T10:24:40.0918193Z > Task :ktorm-support-sqlserver:compileJava NO-SOURCE
+2023-09-09T10:24:40.0918703Z > Task :ktorm-support-sqlserver:processResources UP-TO-DATE
+2023-09-09T10:24:40.0919150Z > Task :ktorm-support-sqlserver:classes UP-TO-DATE
+2023-09-09T10:24:40.1910406Z > Task :ktorm-support-sqlserver:jacocoTestReport
+2023-09-09T10:24:40.1911098Z 
+2023-09-09T10:24:40.1912973Z BUILD SUCCESSFUL in 6s
+2023-09-09T10:24:40.1914193Z 47 actionable tasks: 11 executed, 36 up-to-date
+2023-09-09T10:24:40.1914717Z 
+2023-09-09T10:24:40.1916992Z Publishing build scan...
+2023-09-09T10:24:40.7910776Z https://gradle.com/s/ojdnd3aimgml4
+2023-09-09T10:24:40.7920633Z 
+2023-09-09T10:24:40.8398481Z ##[group]Run cicirello/jacoco-badge-generator@v2
+2023-09-09T10:24:40.8398826Z with:
+2023-09-09T10:24:40.8399061Z   generate-branches-badge: true
+2023-09-09T10:24:40.8400130Z   jacoco-csv-file: ktorm-core/build/reports/jacoco/test/jacocoTestReport.csv ktorm-global/build/reports/jacoco/test/jacocoTestReport.csv ktorm-jackson/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-mysql/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-oracle/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-postgresql/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-sqlite/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-sqlserver/build/reports/jacoco/test/jacocoTestReport.csv
+
+2023-09-09T10:24:40.8401238Z   badges-directory: .github/badges
+2023-09-09T10:24:40.8401545Z   coverage-badge-filename: jacoco.svg
+2023-09-09T10:24:40.8401847Z   branches-badge-filename: branches.svg
+2023-09-09T10:24:40.8402240Z   generate-coverage-badge: true
+2023-09-09T10:24:40.8402564Z   coverage-label: coverage
+2023-09-09T10:24:40.8402804Z   branches-label: branches
+2023-09-09T10:24:40.8403061Z   on-missing-report: fail
+2023-09-09T10:24:40.8403340Z   fail-if-coverage-less-than: 0
+2023-09-09T10:24:40.8403631Z   fail-if-branches-less-than: 0
+2023-09-09T10:24:40.8403911Z   fail-on-coverage-decrease: false
+2023-09-09T10:24:40.8404216Z   fail-on-branches-decrease: false
+2023-09-09T10:24:40.8404491Z   intervals: 100 90 80 70 60 0
+2023-09-09T10:24:40.8404787Z   colors: #4c1 #97ca00 #a4a61d #dfb317 #fe7d37 #e05d44
+2023-09-09T10:24:40.8405234Z   generate-coverage-endpoint: false
+2023-09-09T10:24:40.8405539Z   generate-branches-endpoint: false
+2023-09-09T10:24:40.8405849Z   coverage-endpoint-filename: jacoco.json
+2023-09-09T10:24:40.8406178Z   branches-endpoint-filename: branches.json
+2023-09-09T10:24:40.8406448Z   generate-summary: false
+2023-09-09T10:24:40.8406732Z   summary-filename: coverage-summary.json
+2023-09-09T10:24:40.8407033Z   generate-workflow-summary: true
+2023-09-09T10:24:40.8407285Z env:
+2023-09-09T10:24:40.8407539Z   JAVA_HOME: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:24:40.8408152Z   JAVA_HOME_11_X64: /opt/hostedtoolcache/Java_Zulu_jdk/11.0.20-8/x64
+2023-09-09T10:24:40.8408496Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2023-09-09T10:24:40.8408889Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2023-09-09T10:24:40.8409134Z ##[endgroup]
+2023-09-09T10:24:40.9011874Z ##[command]/usr/bin/docker run --name ef7d854cdbe540e80749e1ba618bcca71634e1_4e50e9 --label ef7d85 --workdir /github/workspace --rm -e "JAVA_HOME" -e "JAVA_HOME_11_X64" -e "GRADLE_BUILD_ACTION_SETUP_COMPLETED" -e "GRADLE_BUILD_ACTION_CACHE_RESTORED" -e "INPUT_GENERATE-BRANCHES-BADGE" -e "INPUT_JACOCO-CSV-FILE" -e "INPUT_BADGES-DIRECTORY" -e "INPUT_COVERAGE-BADGE-FILENAME" -e "INPUT_BRANCHES-BADGE-FILENAME" -e "INPUT_GENERATE-COVERAGE-BADGE" -e "INPUT_COVERAGE-LABEL" -e "INPUT_BRANCHES-LABEL" -e "INPUT_ON-MISSING-REPORT" -e "INPUT_FAIL-IF-COVERAGE-LESS-THAN" -e "INPUT_FAIL-IF-BRANCHES-LESS-THAN" -e "INPUT_FAIL-ON-COVERAGE-DECREASE" -e "INPUT_FAIL-ON-BRANCHES-DECREASE" -e "INPUT_INTERVALS" -e "INPUT_COLORS" -e "INPUT_GENERATE-COVERAGE-ENDPOINT" -e "INPUT_GENERATE-BRANCHES-ENDPOINT" -e "INPUT_COVERAGE-ENDPOINT-FILENAME" -e "INPUT_BRANCHES-ENDPOINT-FILENAME" -e "INPUT_GENERATE-SUMMARY" -e "INPUT_SUMMARY-FILENAME" -e "INPUT_GENERATE-WORKFLOW-SUMMARY" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/ktorm/ktorm":"/github/workspace" ef7d85:4cdbe540e80749e1ba618bcca71634e1  "ktorm-core/build/reports/jacoco/test/jacocoTestReport.csv ktorm-global/build/reports/jacoco/test/jacocoTestReport.csv ktorm-jackson/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-mysql/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-oracle/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-postgresql/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-sqlite/build/reports/jacoco/test/jacocoTestReport.csv ktorm-support-sqlserver/build/reports/jacoco/test/jacocoTestReport.csv
+" ".github/badges" "jacoco.svg" "branches.svg" "true" "true" "fail" "0" "0" "false" "false" "100 90 80 70 60 0" "#4c1 #97ca00 #a4a61d #dfb317 #fe7d37 #e05d44" "false" "false" "jacoco.json" "branches.json" "false" "coverage-summary.json" "true" "coverage" "branches"
+2023-09-09T10:24:41.9543279Z Post job cleanup.
+2023-09-09T10:24:42.3415372Z In final post-action step, saving state and writing summary
+2023-09-09T10:24:42.3437133Z Cache is read-only: will not save state for use in subsequent builds.
+2023-09-09T10:24:42.3444459Z Writing job summary
+2023-09-09T10:24:42.3704801Z Post job cleanup.
+2023-09-09T10:24:42.5996549Z Post job cleanup.
+2023-09-09T10:24:42.7811883Z [command]/usr/bin/git version
+2023-09-09T10:24:42.7955570Z git version 2.42.0
+2023-09-09T10:24:42.8028645Z Temporarily overriding HOME='/home/runner/work/_temp/d234261f-12c6-4a96-982d-6189a9ec3b7c' before making global git config changes
+2023-09-09T10:24:42.8030697Z Adding repository directory to the temporary git global config as a safe directory
+2023-09-09T10:24:42.8039698Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ktorm/ktorm
+2023-09-09T10:24:42.8152571Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-09-09T10:24:42.8222958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-09-09T10:24:42.9030694Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-09-09T10:24:42.9071369Z http.https://github.com/.extraheader
+2023-09-09T10:24:42.9105651Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-09-09T10:24:42.9155175Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-09-09T10:24:42.9796233Z Cleaning up orphan processes
+2023-09-09T10:24:43.0193816Z Terminate orphan process: pid (1973) (java)
+2023-09-09T10:24:43.0227174Z Terminate orphan process: pid (2101) (java)

@@ -1,0 +1,598 @@
+2023-11-12T21:53:02.6988335Z Requested labels: ubuntu-22.04
+2023-11-12T21:53:02.6988628Z Job defined at: k8sgpt-ai/k8sgpt/.github/workflows/build_container.yaml@refs/pull/252/merge
+2023-11-12T21:53:02.6988738Z Waiting for a runner to pick up this job...
+2023-11-12T21:53:02.8882922Z Job is waiting for a hosted runner to come online.
+2023-11-12T21:53:05.7558300Z Job is about to start running on the hosted runner: GitHub Actions 6 (hosted)
+2023-11-12T21:53:07.9628262Z Current runner version: '2.311.0'
+2023-11-12T21:53:07.9650645Z ##[group]Operating System
+2023-11-12T21:53:07.9651369Z Ubuntu
+2023-11-12T21:53:07.9651672Z 22.04.3
+2023-11-12T21:53:07.9652133Z LTS
+2023-11-12T21:53:07.9652428Z ##[endgroup]
+2023-11-12T21:53:07.9652808Z ##[group]Runner Image
+2023-11-12T21:53:07.9653330Z Image: ubuntu-22.04
+2023-11-12T21:53:07.9653723Z Version: 20231030.2.0
+2023-11-12T21:53:07.9654716Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231030.2/images/linux/Ubuntu2204-Readme.md
+2023-11-12T21:53:07.9656490Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231030.2
+2023-11-12T21:53:07.9657358Z ##[endgroup]
+2023-11-12T21:53:07.9657741Z ##[group]Runner Image Provisioner
+2023-11-12T21:53:07.9658293Z 2.0.312.1
+2023-11-12T21:53:07.9658629Z ##[endgroup]
+2023-11-12T21:53:07.9659651Z ##[group]GITHUB_TOKEN Permissions
+2023-11-12T21:53:07.9661192Z Contents: read
+2023-11-12T21:53:07.9661618Z Metadata: read
+2023-11-12T21:53:07.9662322Z Packages: read
+2023-11-12T21:53:07.9662786Z ##[endgroup]
+2023-11-12T21:53:07.9665754Z Secret source: Actions
+2023-11-12T21:53:07.9666314Z Prepare workflow directory
+2023-11-12T21:53:08.0671918Z Prepare all required actions
+2023-11-12T21:53:08.0830003Z Getting action download info
+2023-11-12T21:53:08.3202378Z Download action repository 'actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11' (SHA:b4ffde65f46336ab88eb53be808477a3936bae11)
+2023-11-12T21:53:08.4299746Z Download action repository 'docker/setup-buildx-action@f95db51fddba0c2d1ec667646a06c2ce06100226' (SHA:f95db51fddba0c2d1ec667646a06c2ce06100226)
+2023-11-12T21:53:08.8688576Z Download action repository 'docker/build-push-action@0565240e2d4ab88bba5387d719585280857ece09' (SHA:0565240e2d4ab88bba5387d719585280857ece09)
+2023-11-12T21:53:09.3328913Z Download action repository 'actions/upload-artifact@a8a3f3ad30e3422c9c7b888a15615d19a852ae32' (SHA:a8a3f3ad30e3422c9c7b888a15615d19a852ae32)
+2023-11-12T21:53:09.4498256Z Complete job name: Build Container Image
+2023-11-12T21:53:09.5319421Z ##[group]Run actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+2023-11-12T21:53:09.5320123Z with:
+2023-11-12T21:53:09.5320454Z   repository: k8sgpt-ai/k8sgpt
+2023-11-12T21:53:09.5321019Z   token: ***
+2023-11-12T21:53:09.5321400Z   ssh-strict: true
+2023-11-12T21:53:09.5321740Z   persist-credentials: true
+2023-11-12T21:53:09.5322122Z   clean: true
+2023-11-12T21:53:09.5322483Z   sparse-checkout-cone-mode: true
+2023-11-12T21:53:09.5322874Z   fetch-depth: 1
+2023-11-12T21:53:09.5323208Z   fetch-tags: false
+2023-11-12T21:53:09.5323591Z   show-progress: true
+2023-11-12T21:53:09.5323936Z   lfs: false
+2023-11-12T21:53:09.5324261Z   submodules: false
+2023-11-12T21:53:09.5324621Z   set-safe-directory: true
+2023-11-12T21:53:09.5324977Z env:
+2023-11-12T21:53:09.5325298Z   GO_VERSION: ~1.20
+2023-11-12T21:53:09.5325651Z   IMAGE_NAME: k8sgpt
+2023-11-12T21:53:09.5325983Z   BRANCH: PR-252
+2023-11-12T21:53:09.5326320Z   DATETIME: 202311122153
+2023-11-12T21:53:09.5326818Z   BUILD_TIME: 2023-11-12_21:53:00
+2023-11-12T21:53:09.5327192Z   GIT_SHA: 08584b6
+2023-11-12T21:53:09.5327587Z   RELEASE_REGISTRY: localhost:5000/k8sgpt
+2023-11-12T21:53:09.5328024Z ##[endgroup]
+2023-11-12T21:53:09.6886554Z Syncing repository: k8sgpt-ai/k8sgpt
+2023-11-12T21:53:09.6888883Z ##[group]Getting Git version info
+2023-11-12T21:53:09.6889823Z Working directory is '/home/runner/work/k8sgpt/k8sgpt'
+2023-11-12T21:53:09.6891150Z [command]/usr/bin/git version
+2023-11-12T21:53:09.6891737Z git version 2.42.0
+2023-11-12T21:53:09.6893782Z ##[endgroup]
+2023-11-12T21:53:09.6908354Z Temporarily overriding HOME='/home/runner/work/_temp/a8c05033-f302-4f7d-b536-46923b630869' before making global git config changes
+2023-11-12T21:53:09.6910084Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-12T21:53:09.6911602Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k8sgpt/k8sgpt
+2023-11-12T21:53:09.6913726Z Deleting the contents of '/home/runner/work/k8sgpt/k8sgpt'
+2023-11-12T21:53:09.6920083Z ##[group]Initializing the repository
+2023-11-12T21:53:09.6922493Z [command]/usr/bin/git init /home/runner/work/k8sgpt/k8sgpt
+2023-11-12T21:53:09.6983828Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-12T21:53:09.6985175Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-12T21:53:09.6986368Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-12T21:53:09.6987386Z hint: 
+2023-11-12T21:53:09.6988019Z hint: 	git config --global init.defaultBranch <name>
+2023-11-12T21:53:09.6988748Z hint: 
+2023-11-12T21:53:09.6989655Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-12T21:53:09.6991044Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-12T21:53:09.6991966Z hint: 
+2023-11-12T21:53:09.6992603Z hint: 	git branch -m <name>
+2023-11-12T21:53:09.6996728Z Initialized empty Git repository in /home/runner/work/k8sgpt/k8sgpt/.git/
+2023-11-12T21:53:09.7005346Z [command]/usr/bin/git remote add origin https://github.com/k8sgpt-ai/k8sgpt
+2023-11-12T21:53:09.7038487Z ##[endgroup]
+2023-11-12T21:53:09.7039112Z ##[group]Disabling automatic garbage collection
+2023-11-12T21:53:09.7041042Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-12T21:53:09.7069231Z ##[endgroup]
+2023-11-12T21:53:09.7069924Z ##[group]Setting up auth
+2023-11-12T21:53:09.7074504Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-12T21:53:09.7103238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-12T21:53:09.7393562Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-12T21:53:09.7421580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-12T21:53:09.7648273Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-12T21:53:09.7703925Z ##[endgroup]
+2023-11-12T21:53:09.7705068Z ##[group]Fetching the repository
+2023-11-12T21:53:09.7714747Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +08584b6e16043fb142aefe5be114e08992fcf861:refs/remotes/pull/252/merge
+2023-11-12T21:53:10.3485833Z From https://github.com/k8sgpt-ai/k8sgpt
+2023-11-12T21:53:10.3487274Z  * [new ref]         08584b6e16043fb142aefe5be114e08992fcf861 -> pull/252/merge
+2023-11-12T21:53:10.3510518Z ##[endgroup]
+2023-11-12T21:53:10.3511154Z ##[group]Determining the checkout info
+2023-11-12T21:53:10.3512568Z ##[endgroup]
+2023-11-12T21:53:10.3513260Z ##[group]Checking out the ref
+2023-11-12T21:53:10.3517106Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/252/merge
+2023-11-12T21:53:10.3823610Z Note: switching to 'refs/remotes/pull/252/merge'.
+2023-11-12T21:53:10.3824228Z 
+2023-11-12T21:53:10.3824846Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-11-12T21:53:10.3826218Z changes and commit them, and you can discard any commits you make in this
+2023-11-12T21:53:10.3827407Z state without impacting any branches by switching back to a branch.
+2023-11-12T21:53:10.3828077Z 
+2023-11-12T21:53:10.3828382Z If you want to create a new branch to retain commits you create, you may
+2023-11-12T21:53:10.3829304Z do so (now or later) by using -c with the switch command. Example:
+2023-11-12T21:53:10.3829688Z 
+2023-11-12T21:53:10.3829870Z   git switch -c <new-branch-name>
+2023-11-12T21:53:10.3830157Z 
+2023-11-12T21:53:10.3830298Z Or undo this operation with:
+2023-11-12T21:53:10.3830632Z 
+2023-11-12T21:53:10.3830770Z   git switch -
+2023-11-12T21:53:10.3830944Z 
+2023-11-12T21:53:10.3831399Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-11-12T21:53:10.3832433Z 
+2023-11-12T21:53:10.3832902Z HEAD is now at 08584b6 Merge 6297da2b2f7639b85feb086f33e520dc098020b9 into 45312788c3c15e141027c3fc8e428cfaa71d3ace
+2023-11-12T21:53:10.3834455Z ##[endgroup]
+2023-11-12T21:53:10.3866424Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-12T21:53:10.3889386Z '08584b6e16043fb142aefe5be114e08992fcf861'
+2023-11-12T21:53:10.4211242Z ##[group]Run docker/setup-buildx-action@f95db51fddba0c2d1ec667646a06c2ce06100226
+2023-11-12T21:53:10.4211868Z with:
+2023-11-12T21:53:10.4212183Z   driver: docker-container
+2023-11-12T21:53:10.4212993Z   buildkitd-flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+2023-11-12T21:53:10.4213686Z   install: false
+2023-11-12T21:53:10.4214008Z   use: true
+2023-11-12T21:53:10.4214371Z   cleanup: true
+2023-11-12T21:53:10.4214662Z env:
+2023-11-12T21:53:10.4214955Z   GO_VERSION: ~1.20
+2023-11-12T21:53:10.4215644Z   IMAGE_NAME: k8sgpt
+2023-11-12T21:53:10.4215981Z   BRANCH: PR-252
+2023-11-12T21:53:10.4216326Z   DATETIME: 202311122153
+2023-11-12T21:53:10.4216765Z   BUILD_TIME: 2023-11-12_21:53:00
+2023-11-12T21:53:10.4217110Z   GIT_SHA: 08584b6
+2023-11-12T21:53:10.4217466Z   RELEASE_REGISTRY: localhost:5000/k8sgpt
+2023-11-12T21:53:10.4217969Z ##[endgroup]
+2023-11-12T21:53:10.5629408Z ##[group]Docker info
+2023-11-12T21:53:10.5660931Z [command]/usr/bin/docker version
+2023-11-12T21:53:10.6122576Z Client: Docker Engine - Community
+2023-11-12T21:53:10.6127675Z  Version:           24.0.7
+2023-11-12T21:53:10.6128654Z  API version:       1.43
+2023-11-12T21:53:10.6129292Z  Go version:        go1.20.10
+2023-11-12T21:53:10.6129902Z  Git commit:        afdd53b
+2023-11-12T21:53:10.6130488Z  Built:             Thu Oct 26 09:07:41 2023
+2023-11-12T21:53:10.6130992Z  OS/Arch:           linux/amd64
+2023-11-12T21:53:10.6131389Z  Context:           default
+2023-11-12T21:53:10.6131612Z 
+2023-11-12T21:53:10.6131943Z Server: Docker Engine - Community
+2023-11-12T21:53:10.6132327Z  Engine:
+2023-11-12T21:53:10.6132640Z   Version:          24.0.7
+2023-11-12T21:53:10.6133133Z   API version:      1.43 (minimum version 1.12)
+2023-11-12T21:53:10.6133566Z   Go version:       go1.20.10
+2023-11-12T21:53:10.6134279Z   Git commit:       311b9ff
+2023-11-12T21:53:10.6135367Z   Built:            Thu Oct 26 09:07:41 2023
+2023-11-12T21:53:10.6135829Z   OS/Arch:          linux/amd64
+2023-11-12T21:53:10.6136240Z   Experimental:     false
+2023-11-12T21:53:10.6136766Z  containerd:
+2023-11-12T21:53:10.6137056Z   Version:          1.6.24
+2023-11-12T21:53:10.6137526Z   GitCommit:        61f9fd88f79f081d64d6fa3bb1a0dc71ec870523
+2023-11-12T21:53:10.6138087Z  runc:
+2023-11-12T21:53:10.6138354Z   Version:          1.1.9
+2023-11-12T21:53:10.6138818Z   GitCommit:        v1.1.9-0-gccaecfc
+2023-11-12T21:53:10.6139334Z  docker-init:
+2023-11-12T21:53:10.6139626Z   Version:          0.19.0
+2023-11-12T21:53:10.6139985Z   GitCommit:        de40ad0
+2023-11-12T21:53:10.6187882Z [command]/usr/bin/docker info
+2023-11-12T21:53:10.8096309Z Client: Docker Engine - Community
+2023-11-12T21:53:10.8097081Z  Version:    24.0.7
+2023-11-12T21:53:10.8097846Z  Context:    default
+2023-11-12T21:53:10.8098510Z  Debug Mode: false
+2023-11-12T21:53:10.8099132Z  Plugins:
+2023-11-12T21:53:10.8099661Z   buildx: Docker Buildx (Docker Inc.)
+2023-11-12T21:53:10.8100168Z     Version:  v0.11.2
+2023-11-12T21:53:10.8100773Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2023-11-12T21:53:10.8101352Z   compose: Docker Compose (Docker Inc.)
+2023-11-12T21:53:10.8101800Z     Version:  v2.23.0
+2023-11-12T21:53:10.8102343Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2023-11-12T21:53:10.8102746Z 
+2023-11-12T21:53:10.8102907Z Server:
+2023-11-12T21:53:10.8103222Z  Containers: 0
+2023-11-12T21:53:10.8103587Z   Running: 0
+2023-11-12T21:53:10.8103953Z   Paused: 0
+2023-11-12T21:53:10.8104270Z   Stopped: 0
+2023-11-12T21:53:10.8104619Z  Images: 19
+2023-11-12T21:53:10.8104967Z  Server Version: 24.0.7
+2023-11-12T21:53:10.8105367Z  Storage Driver: overlay2
+2023-11-12T21:53:10.8105815Z   Backing Filesystem: extfs
+2023-11-12T21:53:10.8106571Z   Supports d_type: true
+2023-11-12T21:53:10.8106958Z   Using metacopy: false
+2023-11-12T21:53:10.8107402Z   Native Overlay Diff: false
+2023-11-12T21:53:10.8107802Z   userxattr: false
+2023-11-12T21:53:10.8108205Z  Logging Driver: json-file
+2023-11-12T21:53:10.8108647Z  Cgroup Driver: cgroupfs
+2023-11-12T21:53:10.8109238Z  Cgroup Version: 2
+2023-11-12T21:53:10.8109609Z  Plugins:
+2023-11-12T21:53:10.8109960Z   Volume: local
+2023-11-12T21:53:10.8110384Z   Network: bridge host ipvlan macvlan null overlay
+2023-11-12T21:53:10.8111214Z   Log: awslogs fluentd gcplogs gelf journald json-file local logentries splunk syslog
+2023-11-12T21:53:10.8111929Z  Swarm: inactive
+2023-11-12T21:53:10.8112292Z  Runtimes: io.containerd.runc.v2 runc
+2023-11-12T21:53:10.8112723Z  Default Runtime: runc
+2023-11-12T21:53:10.8113339Z  Init Binary: docker-init
+2023-11-12T21:53:10.8113928Z  containerd version: 61f9fd88f79f081d64d6fa3bb1a0dc71ec870523
+2023-11-12T21:53:10.8114532Z  runc version: v1.1.9-0-gccaecfc
+2023-11-12T21:53:10.8114978Z  init version: de40ad0
+2023-11-12T21:53:10.8115333Z  Security Options:
+2023-11-12T21:53:10.8115675Z   apparmor
+2023-11-12T21:53:10.8115994Z   seccomp
+2023-11-12T21:53:10.8116328Z    Profile: builtin
+2023-11-12T21:53:10.8116651Z   cgroupns
+2023-11-12T21:53:10.8117031Z  Kernel Version: 6.2.0-1015-azure
+2023-11-12T21:53:10.8117465Z  Operating System: Ubuntu 22.04.3 LTS
+2023-11-12T21:53:10.8117863Z  OSType: linux
+2023-11-12T21:53:10.8118459Z  Architecture: x86_64
+2023-11-12T21:53:10.8119013Z  CPUs: 4
+2023-11-12T21:53:10.8119433Z  Total Memory: 15.61GiB
+2023-11-12T21:53:10.8119939Z  Name: fv-az1146-81
+2023-11-12T21:53:10.8120399Z  ID: 5ee0a90d-9ba7-4120-a52c-7d8898402fd7
+2023-11-12T21:53:10.8120835Z  Docker Root Dir: /var/lib/docker
+2023-11-12T21:53:10.8121279Z  Debug Mode: false
+2023-11-12T21:53:10.8121638Z  Username: githubactions
+2023-11-12T21:53:10.8122167Z  Experimental: false
+2023-11-12T21:53:10.8122811Z  Insecure Registries:
+2023-11-12T21:53:10.8123316Z   127.0.0.0/8
+2023-11-12T21:53:10.8123779Z  Live Restore Enabled: false
+2023-11-12T21:53:10.8124179Z 
+2023-11-12T21:53:10.8125219Z ##[endgroup]
+2023-11-12T21:53:10.8721135Z ##[group]Buildx version
+2023-11-12T21:53:10.8747673Z [command]/usr/bin/docker buildx version
+2023-11-12T21:53:10.9246296Z github.com/docker/buildx v0.11.2 9872040
+2023-11-12T21:53:10.9276058Z ##[endgroup]
+2023-11-12T21:53:10.9284270Z ##[group]Creating a new builder instance
+2023-11-12T21:53:10.9935628Z [command]/usr/bin/docker buildx create --name builder-1f337c69-1315-4161-9e8e-028dc9b09bf7 --driver docker-container --buildkitd-flags --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use
+2023-11-12T21:53:11.0562838Z builder-1f337c69-1315-4161-9e8e-028dc9b09bf7
+2023-11-12T21:53:11.0593458Z ##[endgroup]
+2023-11-12T21:53:11.0594490Z ##[group]Booting builder
+2023-11-12T21:53:11.0621899Z [command]/usr/bin/docker buildx inspect --bootstrap --builder builder-1f337c69-1315-4161-9e8e-028dc9b09bf7
+2023-11-12T21:53:11.1168837Z #1 [internal] booting buildkit
+2023-11-12T21:53:11.2670891Z #1 pulling image moby/buildkit:buildx-stable-1
+2023-11-12T21:53:11.8700584Z #1 pulling image moby/buildkit:buildx-stable-1 0.7s done
+2023-11-12T21:53:11.8702725Z #1 creating container buildx_buildkit_builder-1f337c69-1315-4161-9e8e-028dc9b09bf70
+2023-11-12T21:53:12.4044583Z #1 creating container buildx_buildkit_builder-1f337c69-1315-4161-9e8e-028dc9b09bf70 0.6s done
+2023-11-12T21:53:12.4049759Z #1 DONE 1.3s
+2023-11-12T21:53:12.5082079Z Name:          builder-1f337c69-1315-4161-9e8e-028dc9b09bf7
+2023-11-12T21:53:12.5083368Z Driver:        docker-container
+2023-11-12T21:53:12.5084165Z Last Activity: 2023-11-12 21:53:11 +0000 UTC
+2023-11-12T21:53:12.5088517Z 
+2023-11-12T21:53:12.5089655Z Nodes:
+2023-11-12T21:53:12.5090640Z Name:      builder-1f337c69-1315-4161-9e8e-028dc9b09bf70
+2023-11-12T21:53:12.5091437Z Endpoint:  unix:///var/run/docker.sock
+2023-11-12T21:53:12.5092129Z Status:    running
+2023-11-12T21:53:12.5093380Z Flags:     --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+2023-11-12T21:53:12.5094652Z Buildkit:  v0.12.3
+2023-11-12T21:53:12.5095434Z Platforms: linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/386
+2023-11-12T21:53:12.5096107Z Labels:
+2023-11-12T21:53:12.5096488Z  org.mobyproject.buildkit.worker.executor:         oci
+2023-11-12T21:53:12.5097364Z  org.mobyproject.buildkit.worker.hostname:         6968b4be7a7b
+2023-11-12T21:53:12.5098084Z  org.mobyproject.buildkit.worker.network:          host
+2023-11-12T21:53:12.5098803Z  org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+2023-11-12T21:53:12.5099398Z  org.mobyproject.buildkit.worker.selinux.enabled:  false
+2023-11-12T21:53:12.5100087Z  org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+2023-11-12T21:53:12.5100620Z GC Policy rule#0:
+2023-11-12T21:53:12.5100916Z  All:           false
+2023-11-12T21:53:12.5101675Z  Filters:       type==source.local,type==exec.cachemount,type==source.git.checkout
+2023-11-12T21:53:12.5102676Z  Keep Duration: 48h0m0s
+2023-11-12T21:53:12.5103223Z  Keep Bytes:    488.3MiB
+2023-11-12T21:53:12.5103941Z GC Policy rule#1:
+2023-11-12T21:53:12.5104516Z  All:           false
+2023-11-12T21:53:12.5105057Z  Keep Duration: 1440h0m0s
+2023-11-12T21:53:12.5105835Z  Keep Bytes:    8.382GiB
+2023-11-12T21:53:12.5106452Z GC Policy rule#2:
+2023-11-12T21:53:12.5106988Z  All:        false
+2023-11-12T21:53:12.5107706Z  Keep Bytes: 8.382GiB
+2023-11-12T21:53:12.5108298Z GC Policy rule#3:
+2023-11-12T21:53:12.5108754Z  All:        true
+2023-11-12T21:53:12.5109493Z  Keep Bytes: 8.382GiB
+2023-11-12T21:53:12.5129037Z ##[endgroup]
+2023-11-12T21:53:12.6413930Z ##[group]Inspect builder
+2023-11-12T21:53:12.6455918Z {
+2023-11-12T21:53:12.6456440Z   "nodes": [
+2023-11-12T21:53:12.6456910Z     {
+2023-11-12T21:53:12.6459857Z       "name": "builder-1f337c69-1315-4161-9e8e-028dc9b09bf70",
+2023-11-12T21:53:12.6461380Z       "endpoint": "unix:///var/run/docker.sock",
+2023-11-12T21:53:12.6462464Z       "status": "running",
+2023-11-12T21:53:12.6464317Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+2023-11-12T21:53:12.6466199Z       "buildkit": "v0.12.3",
+2023-11-12T21:53:12.6467425Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+2023-11-12T21:53:12.6468646Z       "labels": {
+2023-11-12T21:53:12.6469764Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2023-11-12T21:53:12.6470997Z         "org.mobyproject.buildkit.worker.hostname": "6968b4be7a7b",
+2023-11-12T21:53:12.6472132Z         "org.mobyproject.buildkit.worker.network": "host",
+2023-11-12T21:53:12.6473629Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2023-11-12T21:53:12.6474971Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2023-11-12T21:53:12.6476346Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2023-11-12T21:53:12.6477340Z       },
+2023-11-12T21:53:12.6478029Z       "gcPolicy": [
+2023-11-12T21:53:12.6478650Z         {
+2023-11-12T21:53:12.6479151Z           "all": false,
+2023-11-12T21:53:12.6479884Z           "filter": [
+2023-11-12T21:53:12.6480728Z             "type==source.local",
+2023-11-12T21:53:12.6481352Z             "type==exec.cachemount",
+2023-11-12T21:53:12.6482107Z             "type==source.git.checkout"
+2023-11-12T21:53:12.6483552Z           ],
+2023-11-12T21:53:12.6484199Z           "keepDuration": "48h0m0s",
+2023-11-12T21:53:12.6485293Z           "keepBytes": "488.3MiB"
+2023-11-12T21:53:12.6486021Z         },
+2023-11-12T21:53:12.6486426Z         {
+2023-11-12T21:53:12.6486909Z           "all": false,
+2023-11-12T21:53:12.6487562Z           "keepDuration": "1440h0m0s",
+2023-11-12T21:53:12.6488198Z           "keepBytes": "8.382GiB"
+2023-11-12T21:53:12.6488809Z         },
+2023-11-12T21:53:12.6489326Z         {
+2023-11-12T21:53:12.6489738Z           "all": false,
+2023-11-12T21:53:12.6490305Z           "keepBytes": "8.382GiB"
+2023-11-12T21:53:12.6490978Z         },
+2023-11-12T21:53:12.6491372Z         {
+2023-11-12T21:53:12.6492141Z           "all": true,
+2023-11-12T21:53:12.6492767Z           "keepBytes": "8.382GiB"
+2023-11-12T21:53:12.6493331Z         }
+2023-11-12T21:53:12.6495784Z       ]
+2023-11-12T21:53:12.6496265Z     }
+2023-11-12T21:53:12.6496682Z   ],
+2023-11-12T21:53:12.6497547Z   "name": "builder-1f337c69-1315-4161-9e8e-028dc9b09bf7",
+2023-11-12T21:53:12.6498681Z   "driver": "docker-container",
+2023-11-12T21:53:12.6499464Z   "lastActivity": "2023-11-12T21:53:11.000Z"
+2023-11-12T21:53:12.6500239Z }
+2023-11-12T21:53:12.6501059Z ##[endgroup]
+2023-11-12T21:53:12.6501967Z ##[group]BuildKit version
+2023-11-12T21:53:12.6502787Z builder-1f337c69-1315-4161-9e8e-028dc9b09bf70: v0.12.3
+2023-11-12T21:53:12.6503944Z ##[endgroup]
+2023-11-12T21:53:12.6720661Z ##[group]Run docker/build-push-action@0565240e2d4ab88bba5387d719585280857ece09
+2023-11-12T21:53:12.6721284Z with:
+2023-11-12T21:53:12.6721576Z   context: .
+2023-11-12T21:53:12.6721980Z   platforms: linux/amd64
+2023-11-12T21:53:12.6722349Z   file: ./container/Dockerfile
+2023-11-12T21:53:12.6722745Z   target: production
+2023-11-12T21:53:12.6723180Z   tags: localhost:5000/k8sgpt/k8sgpt:dev-202311122153
+
+2023-11-12T21:53:12.6723871Z   build-args: GIT_HASH=08584b6
+RELEASE_VERSION=dev-202311122153
+BUILD_TIME=2023-11-12_21:53:00
+
+2023-11-12T21:53:12.6724572Z   builder: builder-1f337c69-1315-4161-9e8e-028dc9b09bf7
+2023-11-12T21:53:12.6725074Z   push: false
+2023-11-12T21:53:12.6725444Z   cache-from: type=gha,scope=252/merge-k8sgpt
+2023-11-12T21:53:12.6725927Z   cache-to: type=gha,scope=252/merge-k8sgpt
+2023-11-12T21:53:12.6726443Z   outputs: type=docker,dest=/tmp/k8sgpt-image.tar
+2023-11-12T21:53:12.6726888Z   load: false
+2023-11-12T21:53:12.6727212Z   no-cache: false
+2023-11-12T21:53:12.6727650Z   pull: false
+2023-11-12T21:53:12.6728158Z   github-token: ***
+2023-11-12T21:53:12.6728527Z env:
+2023-11-12T21:53:12.6728782Z   GO_VERSION: ~1.20
+2023-11-12T21:53:12.6729128Z   IMAGE_NAME: k8sgpt
+2023-11-12T21:53:12.6729524Z   BRANCH: PR-252
+2023-11-12T21:53:12.6729813Z   DATETIME: 202311122153
+2023-11-12T21:53:12.6730190Z   BUILD_TIME: 2023-11-12_21:53:00
+2023-11-12T21:53:12.6730617Z   GIT_SHA: 08584b6
+2023-11-12T21:53:12.6730931Z   RELEASE_REGISTRY: localhost:5000/k8sgpt
+2023-11-12T21:53:12.6731352Z ##[endgroup]
+2023-11-12T21:53:12.8190013Z ##[group]GitHub Actions runtime token ACs
+2023-11-12T21:53:12.8205987Z refs/pull/252/merge: read/write
+2023-11-12T21:53:12.8206700Z refs/heads/main: read
+2023-11-12T21:53:12.8207897Z ##[endgroup]
+2023-11-12T21:53:12.8208956Z ##[group]Docker info
+2023-11-12T21:53:12.8246140Z [command]/usr/bin/docker version
+2023-11-12T21:53:12.8446987Z Client: Docker Engine - Community
+2023-11-12T21:53:12.8449477Z  Version:           24.0.7
+2023-11-12T21:53:12.8450151Z  API version:       1.43
+2023-11-12T21:53:12.8450758Z  Go version:        go1.20.10
+2023-11-12T21:53:12.8451318Z  Git commit:        afdd53b
+2023-11-12T21:53:12.8451878Z  Built:             Thu Oct 26 09:07:41 2023
+2023-11-12T21:53:12.8452324Z  OS/Arch:           linux/amd64
+2023-11-12T21:53:12.8452679Z  Context:           default
+2023-11-12T21:53:12.8452998Z 
+2023-11-12T21:53:12.8453239Z Server: Docker Engine - Community
+2023-11-12T21:53:12.8453617Z  Engine:
+2023-11-12T21:53:12.8453882Z   Version:          24.0.7
+2023-11-12T21:53:12.8454365Z   API version:      1.43 (minimum version 1.12)
+2023-11-12T21:53:12.8454809Z   Go version:       go1.20.10
+2023-11-12T21:53:12.8455405Z   Git commit:       311b9ff
+2023-11-12T21:53:12.8455943Z   Built:            Thu Oct 26 09:07:41 2023
+2023-11-12T21:53:12.8456362Z   OS/Arch:          linux/amd64
+2023-11-12T21:53:12.8456805Z   Experimental:     false
+2023-11-12T21:53:12.8457248Z  containerd:
+2023-11-12T21:53:12.8457556Z   Version:          1.6.24
+2023-11-12T21:53:12.8457970Z   GitCommit:        61f9fd88f79f081d64d6fa3bb1a0dc71ec870523
+2023-11-12T21:53:12.8459307Z  runc:
+2023-11-12T21:53:12.8459832Z   Version:          1.1.9
+2023-11-12T21:53:12.8460627Z   GitCommit:        v1.1.9-0-gccaecfc
+2023-11-12T21:53:12.8461593Z  docker-init:
+2023-11-12T21:53:12.8462166Z   Version:          0.19.0
+2023-11-12T21:53:12.8463257Z   GitCommit:        de40ad0
+2023-11-12T21:53:12.8491583Z [command]/usr/bin/docker info
+2023-11-12T21:53:12.9050093Z Client: Docker Engine - Community
+2023-11-12T21:53:12.9050860Z  Version:    24.0.7
+2023-11-12T21:53:12.9051494Z  Context:    default
+2023-11-12T21:53:12.9052066Z  Debug Mode: false
+2023-11-12T21:53:12.9052842Z  Plugins:
+2023-11-12T21:53:12.9053363Z   buildx: Docker Buildx (Docker Inc.)
+2023-11-12T21:53:12.9054276Z     Version:  v0.11.2
+2023-11-12T21:53:12.9056954Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2023-11-12T21:53:12.9057774Z   compose: Docker Compose (Docker Inc.)
+2023-11-12T21:53:12.9058663Z     Version:  v2.23.0
+2023-11-12T21:53:12.9060644Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2023-11-12T21:53:12.9061429Z 
+2023-11-12T21:53:12.9061626Z Server:
+2023-11-12T21:53:12.9062151Z  Containers: 1
+2023-11-12T21:53:12.9064851Z   Running: 1
+2023-11-12T21:53:12.9065321Z   Paused: 0
+2023-11-12T21:53:12.9066304Z   Stopped: 0
+2023-11-12T21:53:12.9066835Z  Images: 19
+2023-11-12T21:53:12.9067284Z  Server Version: 24.0.7
+2023-11-12T21:53:12.9067977Z  Storage Driver: overlay2
+2023-11-12T21:53:12.9068942Z   Backing Filesystem: extfs
+2023-11-12T21:53:12.9069516Z   Supports d_type: true
+2023-11-12T21:53:12.9070242Z   Using metacopy: false
+2023-11-12T21:53:12.9070817Z   Native Overlay Diff: false
+2023-11-12T21:53:12.9071574Z   userxattr: false
+2023-11-12T21:53:12.9075391Z  Logging Driver: json-file
+2023-11-12T21:53:12.9076107Z  Cgroup Driver: cgroupfs
+2023-11-12T21:53:12.9076835Z  Cgroup Version: 2
+2023-11-12T21:53:12.9077523Z  Plugins:
+2023-11-12T21:53:12.9077954Z   Volume: local
+2023-11-12T21:53:12.9078743Z   Network: bridge host ipvlan macvlan null overlay
+2023-11-12T21:53:12.9080022Z   Log: awslogs fluentd gcplogs gelf journald json-file local logentries splunk syslog
+2023-11-12T21:53:12.9081144Z  Swarm: inactive
+2023-11-12T21:53:12.9081659Z  Runtimes: runc io.containerd.runc.v2
+2023-11-12T21:53:12.9082306Z  Default Runtime: runc
+2023-11-12T21:53:12.9083293Z  Init Binary: docker-init
+2023-11-12T21:53:12.9084001Z  containerd version: 61f9fd88f79f081d64d6fa3bb1a0dc71ec870523
+2023-11-12T21:53:12.9084891Z  runc version: v1.1.9-0-gccaecfc
+2023-11-12T21:53:12.9085603Z  init version: de40ad0
+2023-11-12T21:53:12.9086093Z  Security Options:
+2023-11-12T21:53:12.9086576Z   apparmor
+2023-11-12T21:53:12.9087119Z   seccomp
+2023-11-12T21:53:12.9087527Z    Profile: builtin
+2023-11-12T21:53:12.9088037Z   cgroupns
+2023-11-12T21:53:12.9088665Z  Kernel Version: 6.2.0-1015-azure
+2023-11-12T21:53:12.9089262Z  Operating System: Ubuntu 22.04.3 LTS
+2023-11-12T21:53:12.9089912Z  OSType: linux
+2023-11-12T21:53:12.9090483Z  Architecture: x86_64
+2023-11-12T21:53:12.9090956Z  CPUs: 4
+2023-11-12T21:53:12.9091433Z  Total Memory: 15.61GiB
+2023-11-12T21:53:12.9092092Z  Name: fv-az1146-81
+2023-11-12T21:53:12.9092671Z  ID: 5ee0a90d-9ba7-4120-a52c-7d8898402fd7
+2023-11-12T21:53:12.9093377Z  Docker Root Dir: /var/lib/docker
+2023-11-12T21:53:12.9094066Z  Debug Mode: false
+2023-11-12T21:53:12.9094541Z  Username: githubactions
+2023-11-12T21:53:12.9095295Z  Experimental: false
+2023-11-12T21:53:12.9095931Z  Insecure Registries:
+2023-11-12T21:53:12.9096397Z   127.0.0.0/8
+2023-11-12T21:53:12.9096902Z  Live Restore Enabled: false
+2023-11-12T21:53:12.9097259Z 
+2023-11-12T21:53:12.9098012Z ##[endgroup]
+2023-11-12T21:53:12.9098855Z ##[group]Proxy configuration
+2023-11-12T21:53:12.9099549Z No proxy configuration found
+2023-11-12T21:53:12.9100437Z ##[endgroup]
+2023-11-12T21:53:12.9631739Z ##[group]Buildx version
+2023-11-12T21:53:12.9651202Z [command]/usr/bin/docker buildx version
+2023-11-12T21:53:13.0117233Z github.com/docker/buildx v0.11.2 9872040
+2023-11-12T21:53:13.0147202Z ##[endgroup]
+2023-11-12T21:53:13.2253678Z [command]/usr/bin/docker buildx build --build-arg GIT_HASH=08584b6 --build-arg RELEASE_VERSION=dev-202311122153 --build-arg BUILD_TIME=2023-11-12_21:53:00 --cache-from type=gha,scope=252/merge-k8sgpt --cache-to type=gha,scope=252/merge-k8sgpt --file ./container/Dockerfile --iidfile /tmp/docker-actions-toolkit-kDu5eh/iidfile --output type=docker,dest=/tmp/k8sgpt-image.tar --platform linux/amd64 --tag localhost:5000/k8sgpt/k8sgpt:dev-202311122153 --target production --builder builder-1f337c69-1315-4161-9e8e-028dc9b09bf7 --metadata-file /tmp/docker-actions-toolkit-kDu5eh/metadata-file .
+2023-11-12T21:53:13.5513470Z #0 building with "builder-1f337c69-1315-4161-9e8e-028dc9b09bf7" instance using docker-container driver
+2023-11-12T21:53:13.5514545Z 
+2023-11-12T21:53:13.5514877Z #1 [internal] load build definition from Dockerfile
+2023-11-12T21:53:13.5515923Z #1 transferring dockerfile: 1.33kB done
+2023-11-12T21:53:13.5516607Z #1 DONE 0.0s
+2023-11-12T21:53:13.5516957Z 
+2023-11-12T21:53:13.5517739Z #2 [internal] load metadata for gcr.io/distroless/static:latest
+2023-11-12T21:53:13.7012289Z #2 ...
+2023-11-12T21:53:13.7012670Z 
+2023-11-12T21:53:13.7013411Z #3 [auth] library/golang:pull token for registry-1.docker.io
+2023-11-12T21:53:13.7014054Z #3 DONE 0.0s
+2023-11-12T21:53:13.8513858Z 
+2023-11-12T21:53:13.8514812Z #4 [internal] load metadata for docker.io/library/golang:1.20.4-alpine3.16
+2023-11-12T21:53:14.0022893Z #4 DONE 0.5s
+2023-11-12T21:53:14.0023250Z 
+2023-11-12T21:53:14.0023562Z #2 [internal] load metadata for gcr.io/distroless/static:latest
+2023-11-12T21:53:14.2864621Z #2 DONE 0.7s
+2023-11-12T21:53:14.2865301Z 
+2023-11-12T21:53:14.2865982Z #5 [internal] load .dockerignore
+2023-11-12T21:53:14.2866945Z #5 transferring context: 2B done
+2023-11-12T21:53:14.2867684Z #5 DONE 0.0s
+2023-11-12T21:53:14.2867958Z 
+2023-11-12T21:53:14.2868222Z #6 [internal] load build context
+2023-11-12T21:53:14.2868893Z #6 DONE 0.0s
+2023-11-12T21:53:14.2869183Z 
+2023-11-12T21:53:14.2870788Z #7 [builder 1/6] FROM docker.io/library/golang:1.20.4-alpine3.16@sha256:6469405d7297f82d56195c90a3270b0806ef4bd897aa0628477d9959ab97a577
+2023-11-12T21:53:14.2872952Z #7 resolve docker.io/library/golang:1.20.4-alpine3.16@sha256:6469405d7297f82d56195c90a3270b0806ef4bd897aa0628477d9959ab97a577 done
+2023-11-12T21:53:14.2873896Z #7 DONE 0.0s
+2023-11-12T21:53:14.2874110Z 
+2023-11-12T21:53:14.2874836Z #8 [production 1/3] FROM gcr.io/distroless/static:latest@sha256:6706c73aae2afaa8201d63cc3dda48753c09bcd6c300762251065c0f7e602b25
+2023-11-12T21:53:14.2876440Z #8 resolve gcr.io/distroless/static:latest@sha256:6706c73aae2afaa8201d63cc3dda48753c09bcd6c300762251065c0f7e602b25 done
+2023-11-12T21:53:14.2877282Z #8 DONE 0.0s
+2023-11-12T21:53:14.2877491Z 
+2023-11-12T21:53:14.2877856Z #9 importing cache manifest from gha:10637359919066742938
+2023-11-12T21:53:14.2878459Z #9 DONE 0.1s
+2023-11-12T21:53:14.4041751Z 
+2023-11-12T21:53:14.4049361Z #8 [production 1/3] FROM gcr.io/distroless/static:latest@sha256:6706c73aae2afaa8201d63cc3dda48753c09bcd6c300762251065c0f7e602b25
+2023-11-12T21:53:14.5108889Z #8 ...
+2023-11-12T21:53:14.5109671Z 
+2023-11-12T21:53:14.5109982Z #6 [internal] load build context
+2023-11-12T21:53:14.5110872Z #6 transferring context: 8.47MB 0.1s done
+2023-11-12T21:53:14.5111356Z #6 DONE 0.1s
+2023-11-12T21:53:14.5111557Z 
+2023-11-12T21:53:14.5112210Z #8 [production 1/3] FROM gcr.io/distroless/static:latest@sha256:6706c73aae2afaa8201d63cc3dda48753c09bcd6c300762251065c0f7e602b25
+2023-11-12T21:53:14.5113508Z #8 sha256:5627a970d25e752d971a501ec7e35d0d6fdcd4a3ce9e958715a686853024794a 130.56kB / 130.56kB 0.1s done
+2023-11-12T21:53:14.6150771Z #8 sha256:7c881f9ab25e0d86562a123b5fb56aebf8aa0ddd7d48ef602faf8d1e7cf43d8c 355B / 355B 0.2s done
+2023-11-12T21:53:14.6152093Z #8 sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f 385B / 385B 0.2s done
+2023-11-12T21:53:14.6153286Z #8 sha256:1e3d9b7d145208fa8fa3ee1c9612d0adaac7255f1bbc9ddea7e461e0b317805c 113B / 113B 0.2s done
+2023-11-12T21:53:14.7205035Z #8 sha256:e8c73c638ae9ec5ad70c49df7e484040d889cca6b4a9af056579c3d058ea93f0 198B / 198B 0.1s done
+2023-11-12T21:53:14.7207106Z #8 sha256:fcb6f6d2c9986d9cd6a2ea3cc2936e5fc613e09f1af9042329011e43057f3265 317B / 317B 0.1s done
+2023-11-12T21:53:14.7208949Z #8 sha256:b02a7525f878e61fc1ef8a7405a2cc17f866e8de222c1c98fd6681aff6e509db 716.49kB / 716.49kB 0.1s done
+2023-11-12T21:53:14.7211081Z #8 sha256:07a64a71e01156f8f99039bc246149925c6d1480d3957de78510bbec6ec68f7a 103.74kB / 103.74kB 0.1s done
+2023-11-12T21:53:14.7212893Z #8 extracting sha256:07a64a71e01156f8f99039bc246149925c6d1480d3957de78510bbec6ec68f7a 0.0s done
+2023-11-12T21:53:14.8709445Z #8 sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58 21.20kB / 21.20kB 0.1s done
+2023-11-12T21:53:14.8711122Z #8 extracting sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58 done
+2023-11-12T21:53:14.8712787Z #8 extracting sha256:b02a7525f878e61fc1ef8a7405a2cc17f866e8de222c1c98fd6681aff6e509db
+2023-11-12T21:53:14.9835555Z #8 extracting sha256:b02a7525f878e61fc1ef8a7405a2cc17f866e8de222c1c98fd6681aff6e509db 0.2s done
+2023-11-12T21:53:14.9836788Z #8 DONE 0.7s
+2023-11-12T21:53:14.9843760Z 
+2023-11-12T21:53:14.9845353Z #7 [builder 1/6] FROM docker.io/library/golang:1.20.4-alpine3.16@sha256:6469405d7297f82d56195c90a3270b0806ef4bd897aa0628477d9959ab97a577
+2023-11-12T21:53:14.9847290Z #7 sha256:e5c6d73ebe0e3d04fa63c4d8115218008933b08b40f2b0dd5ec8369bd9472740 155B / 155B 0.1s done
+2023-11-12T21:53:14.9848689Z #7 sha256:65d52c8ad3c485a42affe0f6bb1797d97df31a9900f74dca16b5a207487e58dd 284.76kB / 284.76kB 0.1s done
+2023-11-12T21:53:14.9850324Z #7 sha256:fd88c46576ef5766ce11dd13a3109191c0d456923814205c7e455be598448476 74.45MB / 100.88MB 0.6s
+2023-11-12T21:53:14.9851771Z #7 sha256:91d30c5bc19582de1415b18f1ec5bcbf52a558b62cf6cc201c9669df9f748c22 2.81MB / 2.81MB 0.2s done
+2023-11-12T21:53:14.9852727Z #7 extracting sha256:91d30c5bc19582de1415b18f1ec5bcbf52a558b62cf6cc201c9669df9f748c22 0.1s done
+2023-11-12T21:53:14.9854195Z #7 extracting sha256:65d52c8ad3c485a42affe0f6bb1797d97df31a9900f74dca16b5a207487e58dd 0.1s done
+2023-11-12T21:53:15.1026965Z #7 ...
+2023-11-12T21:53:15.1027325Z 
+2023-11-12T21:53:15.1028118Z #8 [production 1/3] FROM gcr.io/distroless/static:latest@sha256:6706c73aae2afaa8201d63cc3dda48753c09bcd6c300762251065c0f7e602b25
+2023-11-12T21:53:15.1029627Z #8 extracting sha256:fcb6f6d2c9986d9cd6a2ea3cc2936e5fc613e09f1af9042329011e43057f3265 done
+2023-11-12T21:53:15.1031423Z #8 extracting sha256:e8c73c638ae9ec5ad70c49df7e484040d889cca6b4a9af056579c3d058ea93f0 done
+2023-11-12T21:53:15.1032636Z #8 extracting sha256:1e3d9b7d145208fa8fa3ee1c9612d0adaac7255f1bbc9ddea7e461e0b317805c done
+2023-11-12T21:53:15.1033737Z #8 extracting sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f done
+2023-11-12T21:53:15.1034833Z #8 extracting sha256:7c881f9ab25e0d86562a123b5fb56aebf8aa0ddd7d48ef602faf8d1e7cf43d8c done
+2023-11-12T21:53:15.1035991Z #8 extracting sha256:5627a970d25e752d971a501ec7e35d0d6fdcd4a3ce9e958715a686853024794a done
+2023-11-12T21:53:15.1037081Z #8 DONE 0.7s
+2023-11-12T21:53:15.1037561Z 
+2023-11-12T21:53:15.1038503Z #7 [builder 1/6] FROM docker.io/library/golang:1.20.4-alpine3.16@sha256:6469405d7297f82d56195c90a3270b0806ef4bd897aa0628477d9959ab97a577
+2023-11-12T21:53:15.1039691Z #7 sha256:fd88c46576ef5766ce11dd13a3109191c0d456923814205c7e455be598448476 94.37MB / 100.88MB 0.8s
+2023-11-12T21:53:15.2219436Z #7 sha256:fd88c46576ef5766ce11dd13a3109191c0d456923814205c7e455be598448476 100.88MB / 100.88MB 0.9s done
+2023-11-12T21:53:15.3724513Z #7 extracting sha256:fd88c46576ef5766ce11dd13a3109191c0d456923814205c7e455be598448476
+2023-11-12T21:53:18.2278230Z #7 extracting sha256:fd88c46576ef5766ce11dd13a3109191c0d456923814205c7e455be598448476 2.9s done
+2023-11-12T21:53:18.2279941Z #7 extracting sha256:e5c6d73ebe0e3d04fa63c4d8115218008933b08b40f2b0dd5ec8369bd9472740 done
+2023-11-12T21:53:18.2281299Z #7 DONE 3.8s
+2023-11-12T21:53:18.2281599Z 
+2023-11-12T21:53:18.2281871Z #10 [builder 2/6] WORKDIR /workspace
+2023-11-12T21:53:18.8113286Z #10 DONE 0.6s
+2023-11-12T21:53:18.8113647Z 
+2023-11-12T21:53:18.8113924Z #11 [builder 3/6] COPY go.mod go.sum ./
+2023-11-12T21:53:18.8114653Z #11 DONE 0.0s
+2023-11-12T21:53:18.8114926Z 
+2023-11-12T21:53:18.8115293Z #12 [builder 4/6] RUN go mod download
+2023-11-12T21:53:18.8116107Z #12 0.105 go: errors parsing go.mod:
+2023-11-12T21:53:18.8117957Z #12 0.105 /workspace/go.mod:204: replace oras.land/oras-go: version "v2.3.1" invalid: should be v0 or v1, not v2
+2023-11-12T21:53:18.8423925Z #12 ERROR: process "/bin/sh -c go mod download" did not complete successfully: exit code: 1
+2023-11-12T21:53:18.8425066Z ------
+2023-11-12T21:53:18.8425550Z  > [builder 4/6] RUN go mod download:
+2023-11-12T21:53:18.8427055Z 0.105 go: errors parsing go.mod:
+2023-11-12T21:53:18.8428661Z 0.105 /workspace/go.mod:204: replace oras.land/oras-go: version "v2.3.1" invalid: should be v0 or v1, not v2
+2023-11-12T21:53:18.8429935Z ------
+2023-11-12T21:53:18.8437779Z Dockerfile:21
+2023-11-12T21:53:18.8438927Z --------------------
+2023-11-12T21:53:18.8439418Z   19 |     
+2023-11-12T21:53:18.8440378Z   20 |     COPY go.mod go.sum ./
+2023-11-12T21:53:18.8441026Z   21 | >>> RUN go mod download
+2023-11-12T21:53:18.8441577Z   22 |     
+2023-11-12T21:53:18.8442170Z   23 |     COPY ./ ./
+2023-11-12T21:53:18.8442666Z --------------------
+2023-11-12T21:53:18.8443755Z ERROR: failed to solve: process "/bin/sh -c go mod download" did not complete successfully: exit code: 1
+2023-11-12T21:53:18.8531458Z ##[error]buildx failed with: ERROR: failed to solve: process "/bin/sh -c go mod download" did not complete successfully: exit code: 1
+2023-11-12T21:53:18.8667685Z Post job cleanup.
+2023-11-12T21:53:18.9997737Z ##[group]Removing temp folder /tmp/docker-actions-toolkit-kDu5eh
+2023-11-12T21:53:19.0012588Z ##[endgroup]
+2023-11-12T21:53:19.0129747Z Post job cleanup.
+2023-11-12T21:53:19.1450423Z ##[group]Removing builder
+2023-11-12T21:53:19.2951135Z [command]/usr/bin/docker buildx rm builder-1f337c69-1315-4161-9e8e-028dc9b09bf7
+2023-11-12T21:53:19.9444383Z builder-1f337c69-1315-4161-9e8e-028dc9b09bf7 removed
+2023-11-12T21:53:19.9473266Z ##[endgroup]
+2023-11-12T21:53:19.9474779Z ##[group]Cleaning up certificates
+2023-11-12T21:53:19.9488093Z ##[endgroup]
+2023-11-12T21:53:19.9660866Z Post job cleanup.
+2023-11-12T21:53:20.0384993Z [command]/usr/bin/git version
+2023-11-12T21:53:20.0424272Z git version 2.42.0
+2023-11-12T21:53:20.0464176Z Temporarily overriding HOME='/home/runner/work/_temp/321875e1-5696-427c-a61b-bd17b6992595' before making global git config changes
+2023-11-12T21:53:20.0466090Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-12T21:53:20.0469710Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k8sgpt/k8sgpt
+2023-11-12T21:53:20.0503839Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-12T21:53:20.0535683Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-12T21:53:20.0774466Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-12T21:53:20.0794633Z http.https://github.com/.extraheader
+2023-11-12T21:53:20.0805589Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-12T21:53:20.0835849Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-12T21:53:20.1280387Z Cleaning up orphan processes

@@ -20,7 +20,7 @@ CI runs `./gradlew build` and then the installed CLI on one pair of logs, on pus
 
 ```bash
 build/install/cidiff-shadow/bin/cidiff \
-  data/breakages/cidiff_75/pass.log data/breakages/cidiff_75/fail.log \
+  data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log \
   -o parser GITHUB -o client METRICS
 ```
 
@@ -60,7 +60,7 @@ To add an option, declare the constant in `Options`, put its default in the cons
 - Each side must have exactly one action per line, in line order. `ADDED` actions have a null `left` and `DELETED` actions have a null `right`.
 - `Utils.alignLines` changes the index of the lines it receives.
 - The `DRAINSIM` metric relies on the static `Drain.INSTANCE`, which only the `DRAIN` parser sets. Without it, every similarity is 0.
-- The `GITHUB` parser only strips timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/breakages/cidiff_11`) are not cleaned, so almost nothing matches.
+- The `GITHUB` parser only strips timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/samples/cidiff_11`) are not cleaned, so almost nothing matches.
 - `DrainParserTest` is disabled (its `@Test` is commented out), so the Drain parser has no test coverage.
 
 ## Tests
@@ -69,7 +69,10 @@ Tests use JUnit 5. For differs, build inputs with `TestHelpers.makeLog` and chec
 
 ## Data
 
-`data/` contains pairs of logs (`pass.log`, `fail.log`) with manually annotated `groundtruth` files. The format is described in `data/breakages/README.md`. Treat these files as a research dataset: do not edit, reformat or regenerate them unless asked. The logs can be large, so search them rather than reading them whole.
+- `data/annotated/`: 100 pairs of logs (`success.log`, `failure.log`) with annotated error lines, from the paper. Compare the added lines with `annotations.csv` to see if a change of an algorithm improves the results. Read its `README.md` first, because the line numbers follow a special rule.
+- `data/samples/`: a few difficult pairs (`pass.log`, `fail.log`) to try CiDiff.
+
+Do not edit, reformat or regenerate these files unless asked. Some logs are large, so search them rather than reading them whole.
 
 ## Conventions
 

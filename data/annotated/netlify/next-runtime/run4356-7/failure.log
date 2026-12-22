@@ -1,0 +1,900 @@
+2023-11-13T11:30:17.6200473Z Requested labels: ubuntu-latest
+2023-11-13T11:30:17.6200816Z Job defined at: netlify/next-runtime/.github/workflows/cypress-demo.yml@refs/pull/2366/merge
+2023-11-13T11:30:17.6200984Z Waiting for a runner to pick up this job...
+2023-11-13T11:30:20.8501006Z Job is waiting for a hosted runner to come online.
+2023-11-13T11:30:22.0719697Z Job is about to start running on the hosted runner: GitHub Actions 39 (hosted)
+2023-11-13T11:30:27.2785058Z Current runner version: '2.311.0'
+2023-11-13T11:30:27.2812651Z ##[group]Operating System
+2023-11-13T11:30:27.2813658Z Ubuntu
+2023-11-13T11:30:27.2814230Z 22.04.3
+2023-11-13T11:30:27.2814843Z LTS
+2023-11-13T11:30:27.2815456Z ##[endgroup]
+2023-11-13T11:30:27.2816033Z ##[group]Runner Image
+2023-11-13T11:30:27.2816750Z Image: ubuntu-22.04
+2023-11-13T11:30:27.2817365Z Version: 20231030.2.0
+2023-11-13T11:30:27.2818722Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231030.2/images/linux/Ubuntu2204-Readme.md
+2023-11-13T11:30:27.2820586Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231030.2
+2023-11-13T11:30:27.2821720Z ##[endgroup]
+2023-11-13T11:30:27.2822377Z ##[group]Runner Image Provisioner
+2023-11-13T11:30:27.2823160Z 2.0.312.1
+2023-11-13T11:30:27.2823715Z ##[endgroup]
+2023-11-13T11:30:27.2826384Z ##[group]GITHUB_TOKEN Permissions
+2023-11-13T11:30:27.2828353Z Actions: write
+2023-11-13T11:30:27.2829002Z Checks: write
+2023-11-13T11:30:27.2829803Z Contents: write
+2023-11-13T11:30:27.2830581Z Deployments: write
+2023-11-13T11:30:27.2831240Z Discussions: write
+2023-11-13T11:30:27.2831864Z Issues: write
+2023-11-13T11:30:27.2832513Z Metadata: read
+2023-11-13T11:30:27.2833162Z Packages: write
+2023-11-13T11:30:27.2833761Z Pages: write
+2023-11-13T11:30:27.2834412Z PullRequests: write
+2023-11-13T11:30:27.2835037Z RepositoryProjects: write
+2023-11-13T11:30:27.2835813Z SecurityEvents: write
+2023-11-13T11:30:27.2836509Z Statuses: write
+2023-11-13T11:30:27.2837086Z ##[endgroup]
+2023-11-13T11:30:27.2840873Z Secret source: Actions
+2023-11-13T11:30:27.2841809Z Prepare workflow directory
+2023-11-13T11:30:27.3486208Z Prepare all required actions
+2023-11-13T11:30:27.3644641Z Getting action download info
+2023-11-13T11:30:27.6881695Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-11-13T11:30:27.8343623Z Download action repository 'navikt/github-app-token-generator@v1' (SHA:a3831f44404199df32d8f39f7c0ad9bb8fa18b1c)
+2023-11-13T11:30:28.2587513Z Download action repository 'actions/setup-node@v3' (SHA:1a4442cacd436585916779262731d5b162bc6ec7)
+2023-11-13T11:30:28.3747168Z Download action repository 'denoland/setup-deno@v1' (SHA:0df5d9c641efdff149993c321fc27c11c5df8623)
+2023-11-13T11:30:28.9827267Z Download action repository 'cypress-io/github-action@v5' (SHA:248bde77443c376edc45906ede03a1aba9da0462)
+2023-11-13T11:30:29.8600277Z Complete job name: Cypress (8)
+2023-11-13T11:30:29.9231908Z ##[group]Build container for action use: '/home/runner/work/_actions/navikt/github-app-token-generator/v1/Dockerfile'.
+2023-11-13T11:30:29.9317910Z ##[command]/usr/bin/docker build -t 5e4c4c:ec95b507d38346c89ac7047c05075a93 -f "/home/runner/work/_actions/navikt/github-app-token-generator/v1/Dockerfile" "/home/runner/work/_actions/navikt/github-app-token-generator/v1"
+2023-11-13T11:30:30.4267331Z #0 building with "default" instance using docker driver
+2023-11-13T11:30:30.4267946Z 
+2023-11-13T11:30:30.4268216Z #1 [internal] load .dockerignore
+2023-11-13T11:30:30.4268950Z #1 transferring context: 2B done
+2023-11-13T11:30:30.4269619Z #1 DONE 0.0s
+2023-11-13T11:30:30.4269900Z 
+2023-11-13T11:30:30.4270222Z #2 [internal] load build definition from Dockerfile
+2023-11-13T11:30:30.4271001Z #2 transferring dockerfile: 251B done
+2023-11-13T11:30:30.4271738Z #2 DONE 0.0s
+2023-11-13T11:30:30.4272017Z 
+2023-11-13T11:30:30.4272500Z #3 [internal] load metadata for docker.io/library/ruby:alpine3.12
+2023-11-13T11:30:30.6861698Z #3 ...
+2023-11-13T11:30:30.6862341Z 
+2023-11-13T11:30:30.6862864Z #4 [auth] library/ruby:pull token for registry-1.docker.io
+2023-11-13T11:30:30.6863622Z #4 DONE 0.0s
+2023-11-13T11:30:30.8362970Z 
+2023-11-13T11:30:30.8364238Z #3 [internal] load metadata for docker.io/library/ruby:alpine3.12
+2023-11-13T11:30:31.6981426Z #3 DONE 1.4s
+2023-11-13T11:30:31.8085141Z 
+2023-11-13T11:30:31.8089095Z #5 [internal] load build context
+2023-11-13T11:30:31.8092126Z #5 transferring context: 1.46kB done
+2023-11-13T11:30:31.8093450Z #5 DONE 0.0s
+2023-11-13T11:30:31.8096181Z 
+2023-11-13T11:30:31.8097159Z #6 [1/4] FROM docker.io/library/ruby:alpine3.12@sha256:b3e8f19adb779fcac36c0d09f244bff026f69ad7f2807646b0475aa63b0c911c
+2023-11-13T11:30:31.8099990Z #6 resolve docker.io/library/ruby:alpine3.12@sha256:b3e8f19adb779fcac36c0d09f244bff026f69ad7f2807646b0475aa63b0c911c done
+2023-11-13T11:30:31.8102191Z #6 sha256:7af90a4c754fd9af881154f180d1524bf9c06fe42214357917677d01aea0fa75 1.36kB / 1.36kB done
+2023-11-13T11:30:31.8103505Z #6 sha256:08d2b0ca08c1ccdeaf0a28a7f78e2300e861a4e235d99b72abaf83a0fd11e60d 6.05kB / 6.05kB done
+2023-11-13T11:30:31.8105425Z #6 sha256:339de151aab4bc06eed8409daae147c408478cb538dacb90cc63f19ad4eba80b 0B / 2.80MB 0.1s
+2023-11-13T11:30:31.8107117Z #6 sha256:467b8fbfadaf6004690377bd47dacd9f3cb1b32c529c126b5f3131f5a54b3c6b 0B / 1.20MB 0.1s
+2023-11-13T11:30:31.8108397Z #6 sha256:b8f201a2281a386a91906846f1f508eadbe78e0cba8c5b0101df9d9612add16d 0B / 223B 0.1s
+2023-11-13T11:30:31.8109597Z #6 sha256:b3e8f19adb779fcac36c0d09f244bff026f69ad7f2807646b0475aa63b0c911c 1.43kB / 1.43kB done
+2023-11-13T11:30:31.9134654Z #6 sha256:339de151aab4bc06eed8409daae147c408478cb538dacb90cc63f19ad4eba80b 2.10MB / 2.80MB 0.2s
+2023-11-13T11:30:31.9136916Z #6 sha256:467b8fbfadaf6004690377bd47dacd9f3cb1b32c529c126b5f3131f5a54b3c6b 1.20MB / 1.20MB 0.1s done
+2023-11-13T11:30:31.9138454Z #6 sha256:b8f201a2281a386a91906846f1f508eadbe78e0cba8c5b0101df9d9612add16d 223B / 223B 0.1s done
+2023-11-13T11:30:31.9139605Z #6 sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 0B / 28.81MB 0.2s
+2023-11-13T11:30:31.9140790Z #6 sha256:5767f68f2afb8a10ac6080794247e86af6ba230128877bb1722550d09bd95c69 0B / 170B 0.2s
+2023-11-13T11:30:32.0364386Z #6 sha256:339de151aab4bc06eed8409daae147c408478cb538dacb90cc63f19ad4eba80b 2.80MB / 2.80MB 0.2s done
+2023-11-13T11:30:32.0366850Z #6 sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 16.78MB / 28.81MB 0.3s
+2023-11-13T11:30:32.0368837Z #6 sha256:5767f68f2afb8a10ac6080794247e86af6ba230128877bb1722550d09bd95c69 170B / 170B 0.2s done
+2023-11-13T11:30:32.0371151Z #6 extracting sha256:339de151aab4bc06eed8409daae147c408478cb538dacb90cc63f19ad4eba80b 0.1s done
+2023-11-13T11:30:32.0373287Z #6 extracting sha256:467b8fbfadaf6004690377bd47dacd9f3cb1b32c529c126b5f3131f5a54b3c6b
+2023-11-13T11:30:32.1621378Z #6 sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 28.81MB / 28.81MB 0.4s
+2023-11-13T11:30:32.1624052Z #6 extracting sha256:467b8fbfadaf6004690377bd47dacd9f3cb1b32c529c126b5f3131f5a54b3c6b 0.0s done
+2023-11-13T11:30:32.1626225Z #6 extracting sha256:b8f201a2281a386a91906846f1f508eadbe78e0cba8c5b0101df9d9612add16d done
+2023-11-13T11:30:32.1628228Z #6 extracting sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac
+2023-11-13T11:30:32.2910072Z #6 sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 28.81MB / 28.81MB 0.4s done
+2023-11-13T11:30:33.2048006Z #6 extracting sha256:690ff36fdc7c2e135de7835e3e5c03e7bf61865fcf9f488d05593a7ab1a263ac 1.0s done
+2023-11-13T11:30:33.5059237Z #6 extracting sha256:5767f68f2afb8a10ac6080794247e86af6ba230128877bb1722550d09bd95c69 done
+2023-11-13T11:30:33.5060270Z #6 DONE 1.7s
+2023-11-13T11:30:33.5060664Z 
+2023-11-13T11:30:33.5060880Z #7 [2/4] WORKDIR /action
+2023-11-13T11:30:33.5061462Z #7 DONE 0.0s
+2023-11-13T11:30:33.5061819Z 
+2023-11-13T11:30:33.5062179Z #8 [3/4] RUN gem install jwt &&     apk add jq &&     apk add curl
+2023-11-13T11:30:33.9472514Z #8 0.542 Successfully installed jwt-2.7.1
+2023-11-13T11:30:33.9473724Z #8 0.542 1 gem installed
+2023-11-13T11:30:34.0980068Z #8 0.549 fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/main/x86_64/APKINDEX.tar.gz
+2023-11-13T11:30:34.0981753Z #8 0.598 fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/community/x86_64/APKINDEX.tar.gz
+2023-11-13T11:30:34.2482112Z #8 0.700 (1/2) Installing oniguruma (6.9.5-r2)
+2023-11-13T11:30:34.2483475Z #8 0.715 (2/2) Installing jq (1.6-r1)
+2023-11-13T11:30:34.2484619Z #8 0.722 Executing busybox-1.31.1-r20.trigger
+2023-11-13T11:30:34.2485694Z #8 0.727 OK: 21 MiB in 38 packages
+2023-11-13T11:30:34.3522307Z #8 0.852 (1/3) Installing nghttp2-libs (1.41.0-r0)
+2023-11-13T11:30:34.3524372Z #8 0.860 (2/3) Installing libcurl (7.79.1-r1)
+2023-11-13T11:30:34.3525347Z #8 0.866 (3/3) Installing curl (7.79.1-r1)
+2023-11-13T11:30:34.3526677Z #8 0.870 Executing busybox-1.31.1-r20.trigger
+2023-11-13T11:30:34.3527687Z #8 0.874 OK: 21 MiB in 41 packages
+2023-11-13T11:30:34.3528459Z #8 DONE 0.9s
+2023-11-13T11:30:34.3528953Z 
+2023-11-13T11:30:34.3529450Z #9 [4/4] COPY generate_jwt.rb get-installation-access-token.sh ./
+2023-11-13T11:30:34.3530329Z #9 DONE 0.0s
+2023-11-13T11:30:34.5023607Z 
+2023-11-13T11:30:34.5024505Z #10 exporting to image
+2023-11-13T11:30:34.5025741Z #10 exporting layers
+2023-11-13T11:30:35.0385765Z #10 exporting layers 0.7s done
+2023-11-13T11:30:35.0387569Z #10 writing image sha256:9a973827e3a8dc58f4fd12fa120442ff9fae246aa7a9d4536ee5a4eac2e544aa done
+2023-11-13T11:30:35.0389513Z #10 naming to docker.io/library/5e4c4c:ec95b507d38346c89ac7047c05075a93 done
+2023-11-13T11:30:35.0390941Z #10 DONE 0.7s
+2023-11-13T11:30:35.0433418Z ##[endgroup]
+2023-11-13T11:30:35.0808454Z ##[group]Run actions/checkout@v3
+2023-11-13T11:30:35.0809245Z with:
+2023-11-13T11:30:35.0809781Z   repository: netlify/next-runtime
+2023-11-13T11:30:35.0810637Z   token: ***
+2023-11-13T11:30:35.0811229Z   ssh-strict: true
+2023-11-13T11:30:35.0811804Z   persist-credentials: true
+2023-11-13T11:30:35.0812434Z   clean: true
+2023-11-13T11:30:35.0813034Z   sparse-checkout-cone-mode: true
+2023-11-13T11:30:35.0813633Z   fetch-depth: 1
+2023-11-13T11:30:35.0814196Z   fetch-tags: false
+2023-11-13T11:30:35.0814719Z   lfs: false
+2023-11-13T11:30:35.0815332Z   submodules: false
+2023-11-13T11:30:35.0815919Z   set-safe-directory: true
+2023-11-13T11:30:35.0816479Z ##[endgroup]
+2023-11-13T11:30:35.3091855Z Syncing repository: netlify/next-runtime
+2023-11-13T11:30:35.3094253Z ##[group]Getting Git version info
+2023-11-13T11:30:35.3095305Z Working directory is '/home/runner/work/next-runtime/next-runtime'
+2023-11-13T11:30:35.3096585Z [command]/usr/bin/git version
+2023-11-13T11:30:35.3097275Z git version 2.42.0
+2023-11-13T11:30:35.3099671Z ##[endgroup]
+2023-11-13T11:30:35.3113101Z Temporarily overriding HOME='/home/runner/work/_temp/d611f899-5f05-4612-8a80-436852b3fbcb' before making global git config changes
+2023-11-13T11:30:35.3114523Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T11:30:35.3115836Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime
+2023-11-13T11:30:35.3150788Z Deleting the contents of '/home/runner/work/next-runtime/next-runtime'
+2023-11-13T11:30:35.3154623Z ##[group]Initializing the repository
+2023-11-13T11:30:35.3157827Z [command]/usr/bin/git init /home/runner/work/next-runtime/next-runtime
+2023-11-13T11:30:35.3294459Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-13T11:30:35.3296464Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-13T11:30:35.3298317Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-13T11:30:35.3299498Z hint: 
+2023-11-13T11:30:35.3300283Z hint: 	git config --global init.defaultBranch <name>
+2023-11-13T11:30:35.3301084Z hint: 
+2023-11-13T11:30:35.3301808Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-13T11:30:35.3302950Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-13T11:30:35.3303820Z hint: 
+2023-11-13T11:30:35.3304411Z hint: 	git branch -m <name>
+2023-11-13T11:30:35.3310591Z Initialized empty Git repository in /home/runner/work/next-runtime/next-runtime/.git/
+2023-11-13T11:30:35.3319935Z [command]/usr/bin/git remote add origin https://github.com/netlify/next-runtime
+2023-11-13T11:30:35.3368913Z ##[endgroup]
+2023-11-13T11:30:35.3370563Z ##[group]Disabling automatic garbage collection
+2023-11-13T11:30:35.3373842Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-13T11:30:35.3410982Z ##[endgroup]
+2023-11-13T11:30:35.3412615Z ##[group]Setting up auth
+2023-11-13T11:30:35.3417373Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T11:30:35.3455425Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T11:30:35.3851502Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T11:30:35.3886495Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T11:30:35.4123967Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-13T11:30:35.4165457Z ##[endgroup]
+2023-11-13T11:30:35.4166484Z ##[group]Fetching the repository
+2023-11-13T11:30:35.4174344Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +82208b64b927ac2ca4c8ac5963c10e01cec21928:refs/remotes/pull/2366/merge
+2023-11-13T11:30:35.8143382Z remote: Enumerating objects: 1947, done.        
+2023-11-13T11:30:35.8144756Z remote: Counting objects:   0% (1/1947)        
+2023-11-13T11:30:35.8145639Z remote: Counting objects:   1% (20/1947)        
+2023-11-13T11:30:35.8146414Z remote: Counting objects:   2% (39/1947)        
+2023-11-13T11:30:35.8147213Z remote: Counting objects:   3% (59/1947)        
+2023-11-13T11:30:35.8147990Z remote: Counting objects:   4% (78/1947)        
+2023-11-13T11:30:35.8148688Z remote: Counting objects:   5% (98/1947)        
+2023-11-13T11:30:35.8149462Z remote: Counting objects:   6% (117/1947)        
+2023-11-13T11:30:35.8150200Z remote: Counting objects:   7% (137/1947)        
+2023-11-13T11:30:35.8150983Z remote: Counting objects:   8% (156/1947)        
+2023-11-13T11:30:35.8151767Z remote: Counting objects:   9% (176/1947)        
+2023-11-13T11:30:35.8152493Z remote: Counting objects:  10% (195/1947)        
+2023-11-13T11:30:35.8153250Z remote: Counting objects:  11% (215/1947)        
+2023-11-13T11:30:35.8154036Z remote: Counting objects:  12% (234/1947)        
+2023-11-13T11:30:35.8154724Z remote: Counting objects:  13% (254/1947)        
+2023-11-13T11:30:35.8155453Z remote: Counting objects:  14% (273/1947)        
+2023-11-13T11:30:35.8156132Z remote: Counting objects:  15% (293/1947)        
+2023-11-13T11:30:35.8156875Z remote: Counting objects:  16% (312/1947)        
+2023-11-13T11:30:35.8157611Z remote: Counting objects:  17% (331/1947)        
+2023-11-13T11:30:35.8158302Z remote: Counting objects:  18% (351/1947)        
+2023-11-13T11:30:35.8159040Z remote: Counting objects:  19% (370/1947)        
+2023-11-13T11:30:35.8160059Z remote: Counting objects:  20% (390/1947)        
+2023-11-13T11:30:35.8160793Z remote: Counting objects:  21% (409/1947)        
+2023-11-13T11:30:35.8161529Z remote: Counting objects:  22% (429/1947)        
+2023-11-13T11:30:35.8162210Z remote: Counting objects:  23% (448/1947)        
+2023-11-13T11:30:35.8162979Z remote: Counting objects:  24% (468/1947)        
+2023-11-13T11:30:35.8163726Z remote: Counting objects:  25% (487/1947)        
+2023-11-13T11:30:35.8164390Z remote: Counting objects:  26% (507/1947)        
+2023-11-13T11:30:35.8165124Z remote: Counting objects:  27% (526/1947)        
+2023-11-13T11:30:35.8165836Z remote: Counting objects:  28% (546/1947)        
+2023-11-13T11:30:35.8166581Z remote: Counting objects:  29% (565/1947)        
+2023-11-13T11:30:35.8167342Z remote: Counting objects:  30% (585/1947)        
+2023-11-13T11:30:35.8168044Z remote: Counting objects:  31% (604/1947)        
+2023-11-13T11:30:35.8168774Z remote: Counting objects:  32% (624/1947)        
+2023-11-13T11:30:35.8169516Z remote: Counting objects:  33% (643/1947)        
+2023-11-13T11:30:35.8170191Z remote: Counting objects:  34% (662/1947)        
+2023-11-13T11:30:35.8170916Z remote: Counting objects:  35% (682/1947)        
+2023-11-13T11:30:35.8171830Z remote: Counting objects:  36% (701/1947)        
+2023-11-13T11:30:35.8172606Z remote: Counting objects:  37% (721/1947)        
+2023-11-13T11:30:35.8173326Z remote: Counting objects:  38% (740/1947)        
+2023-11-13T11:30:35.8173995Z remote: Counting objects:  39% (760/1947)        
+2023-11-13T11:30:35.8174730Z remote: Counting objects:  40% (779/1947)        
+2023-11-13T11:30:35.8175499Z remote: Counting objects:  41% (799/1947)        
+2023-11-13T11:30:35.8176176Z remote: Counting objects:  42% (818/1947)        
+2023-11-13T11:30:35.8176921Z remote: Counting objects:  43% (838/1947)        
+2023-11-13T11:30:35.8177572Z remote: Counting objects:  44% (857/1947)        
+2023-11-13T11:30:35.8178303Z remote: Counting objects:  45% (877/1947)        
+2023-11-13T11:30:35.8179034Z remote: Counting objects:  46% (896/1947)        
+2023-11-13T11:30:35.8179686Z remote: Counting objects:  47% (916/1947)        
+2023-11-13T11:30:35.8180421Z remote: Counting objects:  48% (935/1947)        
+2023-11-13T11:30:35.8181350Z remote: Counting objects:  49% (955/1947)        
+2023-11-13T11:30:35.8182030Z remote: Counting objects:  50% (974/1947)        
+2023-11-13T11:30:35.8182796Z remote: Counting objects:  51% (993/1947)        
+2023-11-13T11:30:35.8183485Z remote: Counting objects:  52% (1013/1947)        
+2023-11-13T11:30:35.8184246Z remote: Counting objects:  53% (1032/1947)        
+2023-11-13T11:30:35.8185022Z remote: Counting objects:  54% (1052/1947)        
+2023-11-13T11:30:35.8185732Z remote: Counting objects:  55% (1071/1947)        
+2023-11-13T11:30:35.8186500Z remote: Counting objects:  56% (1091/1947)        
+2023-11-13T11:30:35.8187275Z remote: Counting objects:  57% (1110/1947)        
+2023-11-13T11:30:35.8187985Z remote: Counting objects:  58% (1130/1947)        
+2023-11-13T11:30:35.8188741Z remote: Counting objects:  59% (1149/1947)        
+2023-11-13T11:30:35.8189447Z remote: Counting objects:  60% (1169/1947)        
+2023-11-13T11:30:35.8190220Z remote: Counting objects:  61% (1188/1947)        
+2023-11-13T11:30:35.8190994Z remote: Counting objects:  62% (1208/1947)        
+2023-11-13T11:30:35.8191691Z remote: Counting objects:  63% (1227/1947)        
+2023-11-13T11:30:35.8192508Z remote: Counting objects:  64% (1247/1947)        
+2023-11-13T11:30:35.8193253Z remote: Counting objects:  65% (1266/1947)        
+2023-11-13T11:30:35.8193951Z remote: Counting objects:  66% (1286/1947)        
+2023-11-13T11:30:35.8194711Z remote: Counting objects:  67% (1305/1947)        
+2023-11-13T11:30:35.8195404Z remote: Counting objects:  68% (1324/1947)        
+2023-11-13T11:30:35.8196160Z remote: Counting objects:  69% (1344/1947)        
+2023-11-13T11:30:35.8196928Z remote: Counting objects:  70% (1363/1947)        
+2023-11-13T11:30:35.8197603Z remote: Counting objects:  71% (1383/1947)        
+2023-11-13T11:30:35.8198366Z remote: Counting objects:  72% (1402/1947)        
+2023-11-13T11:30:35.8199119Z remote: Counting objects:  73% (1422/1947)        
+2023-11-13T11:30:35.8200047Z remote: Counting objects:  74% (1441/1947)        
+2023-11-13T11:30:35.8200845Z remote: Counting objects:  75% (1461/1947)        
+2023-11-13T11:30:35.8201536Z remote: Counting objects:  76% (1480/1947)        
+2023-11-13T11:30:35.8202279Z remote: Counting objects:  77% (1500/1947)        
+2023-11-13T11:30:35.8203034Z remote: Counting objects:  78% (1519/1947)        
+2023-11-13T11:30:35.8203720Z remote: Counting objects:  79% (1539/1947)        
+2023-11-13T11:30:35.8204461Z remote: Counting objects:  80% (1558/1947)        
+2023-11-13T11:30:35.8205233Z remote: Counting objects:  81% (1578/1947)        
+2023-11-13T11:30:35.8205924Z remote: Counting objects:  82% (1597/1947)        
+2023-11-13T11:30:35.8206655Z remote: Counting objects:  83% (1617/1947)        
+2023-11-13T11:30:35.8273533Z remote: Counting objects:  84% (1636/1947)        
+2023-11-13T11:30:35.8275146Z remote: Counting objects:  85% (1655/1947)        
+2023-11-13T11:30:35.8276306Z remote: Counting objects:  86% (1675/1947)        
+2023-11-13T11:30:35.8277205Z remote: Counting objects:  87% (1694/1947)        
+2023-11-13T11:30:35.8278463Z remote: Counting objects:  88% (1714/1947)        
+2023-11-13T11:30:35.8279447Z remote: Counting objects:  89% (1733/1947)        
+2023-11-13T11:30:35.8280796Z remote: Counting objects:  90% (1753/1947)        
+2023-11-13T11:30:35.8281647Z remote: Counting objects:  91% (1772/1947)        
+2023-11-13T11:30:35.8282440Z remote: Counting objects:  92% (1792/1947)        
+2023-11-13T11:30:35.8283171Z remote: Counting objects:  93% (1811/1947)        
+2023-11-13T11:30:35.8283953Z remote: Counting objects:  94% (1831/1947)        
+2023-11-13T11:30:35.8284674Z remote: Counting objects:  95% (1850/1947)        
+2023-11-13T11:30:35.8285473Z remote: Counting objects:  96% (1870/1947)        
+2023-11-13T11:30:35.8286259Z remote: Counting objects:  97% (1889/1947)        
+2023-11-13T11:30:35.8286979Z remote: Counting objects:  98% (1909/1947)        
+2023-11-13T11:30:35.8287765Z remote: Counting objects:  99% (1928/1947)        
+2023-11-13T11:30:35.8288720Z remote: Counting objects: 100% (1947/1947)        
+2023-11-13T11:30:35.8289476Z remote: Counting objects: 100% (1947/1947), done.        
+2023-11-13T11:30:35.8290359Z remote: Compressing objects:   0% (1/1283)        
+2023-11-13T11:30:35.8291105Z remote: Compressing objects:   1% (13/1283)        
+2023-11-13T11:30:35.8291927Z remote: Compressing objects:   2% (26/1283)        
+2023-11-13T11:30:35.8292709Z remote: Compressing objects:   3% (39/1283)        
+2023-11-13T11:30:35.8293428Z remote: Compressing objects:   4% (52/1283)        
+2023-11-13T11:30:35.8294190Z remote: Compressing objects:   5% (65/1283)        
+2023-11-13T11:30:35.8294956Z remote: Compressing objects:   6% (77/1283)        
+2023-11-13T11:30:35.8295662Z remote: Compressing objects:   7% (90/1283)        
+2023-11-13T11:30:35.8296489Z remote: Compressing objects:   8% (103/1283)        
+2023-11-13T11:30:35.8403522Z remote: Compressing objects:   9% (116/1283)        
+2023-11-13T11:30:35.8404965Z remote: Compressing objects:  10% (129/1283)        
+2023-11-13T11:30:35.8405998Z remote: Compressing objects:  11% (142/1283)        
+2023-11-13T11:30:35.8406914Z remote: Compressing objects:  12% (154/1283)        
+2023-11-13T11:30:35.8407901Z remote: Compressing objects:  13% (167/1283)        
+2023-11-13T11:30:35.8408884Z remote: Compressing objects:  14% (180/1283)        
+2023-11-13T11:30:35.8409789Z remote: Compressing objects:  15% (193/1283)        
+2023-11-13T11:30:35.8410764Z remote: Compressing objects:  16% (206/1283)        
+2023-11-13T11:30:35.8411630Z remote: Compressing objects:  17% (219/1283)        
+2023-11-13T11:30:35.8412434Z remote: Compressing objects:  18% (231/1283)        
+2023-11-13T11:30:35.8413243Z remote: Compressing objects:  19% (244/1283)        
+2023-11-13T11:30:35.8413969Z remote: Compressing objects:  20% (257/1283)        
+2023-11-13T11:30:35.8414757Z remote: Compressing objects:  21% (270/1283)        
+2023-11-13T11:30:35.8415543Z remote: Compressing objects:  22% (283/1283)        
+2023-11-13T11:30:35.8416261Z remote: Compressing objects:  23% (296/1283)        
+2023-11-13T11:30:35.8417043Z remote: Compressing objects:  24% (308/1283)        
+2023-11-13T11:30:35.8417763Z remote: Compressing objects:  25% (321/1283)        
+2023-11-13T11:30:35.8418544Z remote: Compressing objects:  26% (334/1283)        
+2023-11-13T11:30:35.8420034Z remote: Compressing objects:  27% (347/1283)        
+2023-11-13T11:30:35.8421437Z remote: Compressing objects:  28% (360/1283)        
+2023-11-13T11:30:35.8422467Z remote: Compressing objects:  29% (373/1283)        
+2023-11-13T11:30:35.8423280Z remote: Compressing objects:  30% (385/1283)        
+2023-11-13T11:30:35.8424004Z remote: Compressing objects:  31% (398/1283)        
+2023-11-13T11:30:35.8424775Z remote: Compressing objects:  32% (411/1283)        
+2023-11-13T11:30:35.8425597Z remote: Compressing objects:  33% (424/1283)        
+2023-11-13T11:30:35.8426302Z remote: Compressing objects:  34% (437/1283)        
+2023-11-13T11:30:35.8427094Z remote: Compressing objects:  35% (450/1283)        
+2023-11-13T11:30:35.8428042Z remote: Compressing objects:  36% (462/1283)        
+2023-11-13T11:30:35.8428840Z remote: Compressing objects:  37% (475/1283)        
+2023-11-13T11:30:35.8429623Z remote: Compressing objects:  38% (488/1283)        
+2023-11-13T11:30:35.8430363Z remote: Compressing objects:  39% (501/1283)        
+2023-11-13T11:30:35.8431145Z remote: Compressing objects:  40% (514/1283)        
+2023-11-13T11:30:35.8431913Z remote: Compressing objects:  41% (527/1283)        
+2023-11-13T11:30:35.8432627Z remote: Compressing objects:  42% (539/1283)        
+2023-11-13T11:30:35.8433412Z remote: Compressing objects:  43% (552/1283)        
+2023-11-13T11:30:35.8434134Z remote: Compressing objects:  44% (565/1283)        
+2023-11-13T11:30:35.8434942Z remote: Compressing objects:  45% (578/1283)        
+2023-11-13T11:30:35.8435728Z remote: Compressing objects:  46% (591/1283)        
+2023-11-13T11:30:35.8436430Z remote: Compressing objects:  47% (604/1283)        
+2023-11-13T11:30:35.8437488Z remote: Compressing objects:  48% (616/1283)        
+2023-11-13T11:30:35.8438184Z remote: Compressing objects:  49% (629/1283)        
+2023-11-13T11:30:35.8438955Z remote: Compressing objects:  50% (642/1283)        
+2023-11-13T11:30:35.8440136Z remote: Compressing objects:  51% (655/1283)        
+2023-11-13T11:30:35.8440914Z remote: Compressing objects:  52% (668/1283)        
+2023-11-13T11:30:35.8441694Z remote: Compressing objects:  53% (680/1283)        
+2023-11-13T11:30:35.8442477Z remote: Compressing objects:  54% (693/1283)        
+2023-11-13T11:30:35.8443182Z remote: Compressing objects:  55% (706/1283)        
+2023-11-13T11:30:35.8443942Z remote: Compressing objects:  56% (719/1283)        
+2023-11-13T11:30:35.8465203Z remote: Compressing objects:  57% (732/1283)        
+2023-11-13T11:30:35.8466631Z remote: Compressing objects:  58% (745/1283)        
+2023-11-13T11:30:35.8467656Z remote: Compressing objects:  59% (757/1283)        
+2023-11-13T11:30:35.8468560Z remote: Compressing objects:  60% (770/1283)        
+2023-11-13T11:30:35.8469579Z remote: Compressing objects:  61% (783/1283)        
+2023-11-13T11:30:35.8470535Z remote: Compressing objects:  62% (796/1283)        
+2023-11-13T11:30:35.8471422Z remote: Compressing objects:  63% (809/1283)        
+2023-11-13T11:30:35.8472243Z remote: Compressing objects:  64% (822/1283)        
+2023-11-13T11:30:35.8473006Z remote: Compressing objects:  65% (834/1283)        
+2023-11-13T11:30:35.8473729Z remote: Compressing objects:  66% (847/1283)        
+2023-11-13T11:30:35.8474530Z remote: Compressing objects:  67% (860/1283)        
+2023-11-13T11:30:35.8475237Z remote: Compressing objects:  68% (873/1283)        
+2023-11-13T11:30:35.8476024Z remote: Compressing objects:  69% (886/1283)        
+2023-11-13T11:30:35.8476800Z remote: Compressing objects:  70% (899/1283)        
+2023-11-13T11:30:35.8477523Z remote: Compressing objects:  71% (911/1283)        
+2023-11-13T11:30:35.8478302Z remote: Compressing objects:  72% (924/1283)        
+2023-11-13T11:30:35.8479092Z remote: Compressing objects:  73% (937/1283)        
+2023-11-13T11:30:35.8480018Z remote: Compressing objects:  74% (950/1283)        
+2023-11-13T11:30:35.8481331Z remote: Compressing objects:  75% (963/1283)        
+2023-11-13T11:30:35.8482683Z remote: Compressing objects:  76% (976/1283)        
+2023-11-13T11:30:35.8484086Z remote: Compressing objects:  77% (988/1283)        
+2023-11-13T11:30:35.8485425Z remote: Compressing objects:  78% (1001/1283)        
+2023-11-13T11:30:35.8486212Z remote: Compressing objects:  79% (1014/1283)        
+2023-11-13T11:30:35.8487026Z remote: Compressing objects:  80% (1027/1283)        
+2023-11-13T11:30:35.8487845Z remote: Compressing objects:  81% (1040/1283)        
+2023-11-13T11:30:35.8488585Z remote: Compressing objects:  82% (1053/1283)        
+2023-11-13T11:30:35.8489394Z remote: Compressing objects:  83% (1065/1283)        
+2023-11-13T11:30:35.8490307Z remote: Compressing objects:  84% (1078/1283)        
+2023-11-13T11:30:35.8491137Z remote: Compressing objects:  85% (1091/1283)        
+2023-11-13T11:30:35.8492163Z remote: Compressing objects:  86% (1104/1283)        
+2023-11-13T11:30:35.8492886Z remote: Compressing objects:  87% (1117/1283)        
+2023-11-13T11:30:35.8493701Z remote: Compressing objects:  88% (1130/1283)        
+2023-11-13T11:30:35.8494504Z remote: Compressing objects:  89% (1142/1283)        
+2023-11-13T11:30:35.8495253Z remote: Compressing objects:  90% (1155/1283)        
+2023-11-13T11:30:35.8496034Z remote: Compressing objects:  91% (1168/1283)        
+2023-11-13T11:30:35.8496825Z remote: Compressing objects:  92% (1181/1283)        
+2023-11-13T11:30:35.8497530Z remote: Compressing objects:  93% (1194/1283)        
+2023-11-13T11:30:35.8498320Z remote: Compressing objects:  94% (1207/1283)        
+2023-11-13T11:30:35.8499048Z remote: Compressing objects:  95% (1219/1283)        
+2023-11-13T11:30:35.8499814Z remote: Compressing objects:  96% (1232/1283)        
+2023-11-13T11:30:35.8500597Z remote: Compressing objects:  97% (1245/1283)        
+2023-11-13T11:30:35.8501463Z remote: Compressing objects:  98% (1258/1283)        
+2023-11-13T11:30:35.8502248Z remote: Compressing objects:  99% (1271/1283)        
+2023-11-13T11:30:35.8503031Z remote: Compressing objects: 100% (1283/1283)        
+2023-11-13T11:30:35.8503808Z remote: Compressing objects: 100% (1283/1283), done.        
+2023-11-13T11:30:35.8652815Z Receiving objects:   0% (1/1947)
+2023-11-13T11:30:35.8779807Z Receiving objects:   1% (20/1947)
+2023-11-13T11:30:35.8841395Z Receiving objects:   2% (39/1947)
+2023-11-13T11:30:35.8860998Z Receiving objects:   3% (59/1947)
+2023-11-13T11:30:35.8862693Z Receiving objects:   4% (78/1947)
+2023-11-13T11:30:35.8864447Z Receiving objects:   5% (98/1947)
+2023-11-13T11:30:35.8867572Z Receiving objects:   6% (117/1947)
+2023-11-13T11:30:35.8870898Z Receiving objects:   7% (137/1947)
+2023-11-13T11:30:35.8872982Z Receiving objects:   8% (156/1947)
+2023-11-13T11:30:35.8874834Z Receiving objects:   9% (176/1947)
+2023-11-13T11:30:35.8967743Z Receiving objects:  10% (195/1947)
+2023-11-13T11:30:35.8970238Z Receiving objects:  11% (215/1947)
+2023-11-13T11:30:35.8972569Z Receiving objects:  12% (234/1947)
+2023-11-13T11:30:35.8984396Z Receiving objects:  13% (254/1947)
+2023-11-13T11:30:35.9058543Z Receiving objects:  14% (273/1947)
+2023-11-13T11:30:35.9059974Z Receiving objects:  15% (293/1947)
+2023-11-13T11:30:35.9157419Z Receiving objects:  16% (312/1947)
+2023-11-13T11:30:35.9159277Z Receiving objects:  17% (331/1947)
+2023-11-13T11:30:35.9161993Z Receiving objects:  18% (351/1947)
+2023-11-13T11:30:35.9163703Z Receiving objects:  19% (370/1947)
+2023-11-13T11:30:35.9165582Z Receiving objects:  20% (390/1947)
+2023-11-13T11:30:35.9170797Z Receiving objects:  21% (409/1947)
+2023-11-13T11:30:35.9172407Z Receiving objects:  22% (429/1947)
+2023-11-13T11:30:35.9173485Z Receiving objects:  23% (448/1947)
+2023-11-13T11:30:35.9175023Z Receiving objects:  24% (468/1947)
+2023-11-13T11:30:35.9469144Z Receiving objects:  25% (487/1947)
+2023-11-13T11:30:35.9473193Z Receiving objects:  26% (507/1947)
+2023-11-13T11:30:35.9484828Z Receiving objects:  27% (526/1947)
+2023-11-13T11:30:35.9491639Z Receiving objects:  28% (546/1947)
+2023-11-13T11:30:35.9500308Z Receiving objects:  29% (565/1947)
+2023-11-13T11:30:35.9501416Z Receiving objects:  30% (585/1947)
+2023-11-13T11:30:35.9502526Z Receiving objects:  31% (604/1947)
+2023-11-13T11:30:35.9503937Z Receiving objects:  32% (624/1947)
+2023-11-13T11:30:35.9505309Z Receiving objects:  33% (643/1947)
+2023-11-13T11:30:35.9508181Z Receiving objects:  34% (662/1947)
+2023-11-13T11:30:35.9509787Z Receiving objects:  35% (682/1947)
+2023-11-13T11:30:35.9510801Z Receiving objects:  36% (701/1947)
+2023-11-13T11:30:35.9511846Z Receiving objects:  37% (721/1947)
+2023-11-13T11:30:35.9513024Z Receiving objects:  38% (740/1947)
+2023-11-13T11:30:35.9530861Z Receiving objects:  39% (760/1947)
+2023-11-13T11:30:35.9532849Z Receiving objects:  40% (779/1947)
+2023-11-13T11:30:35.9541104Z Receiving objects:  41% (799/1947)
+2023-11-13T11:30:35.9543169Z Receiving objects:  42% (818/1947)
+2023-11-13T11:30:35.9549232Z Receiving objects:  43% (838/1947)
+2023-11-13T11:30:35.9550240Z Receiving objects:  44% (857/1947)
+2023-11-13T11:30:35.9551387Z Receiving objects:  45% (877/1947)
+2023-11-13T11:30:35.9552502Z Receiving objects:  46% (896/1947)
+2023-11-13T11:30:35.9553490Z Receiving objects:  47% (916/1947)
+2023-11-13T11:30:35.9554632Z Receiving objects:  48% (935/1947)
+2023-11-13T11:30:35.9555704Z Receiving objects:  49% (955/1947)
+2023-11-13T11:30:35.9556650Z Receiving objects:  50% (974/1947)
+2023-11-13T11:30:35.9557710Z Receiving objects:  51% (993/1947)
+2023-11-13T11:30:35.9558661Z Receiving objects:  52% (1013/1947)
+2023-11-13T11:30:35.9559922Z Receiving objects:  53% (1032/1947)
+2023-11-13T11:30:35.9561032Z Receiving objects:  54% (1052/1947)
+2023-11-13T11:30:35.9562021Z Receiving objects:  55% (1071/1947)
+2023-11-13T11:30:35.9563092Z Receiving objects:  56% (1091/1947)
+2023-11-13T11:30:35.9564215Z Receiving objects:  57% (1110/1947)
+2023-11-13T11:30:35.9565217Z Receiving objects:  58% (1130/1947)
+2023-11-13T11:30:35.9566528Z Receiving objects:  59% (1149/1947)
+2023-11-13T11:30:35.9567553Z Receiving objects:  60% (1169/1947)
+2023-11-13T11:30:35.9568666Z Receiving objects:  61% (1188/1947)
+2023-11-13T11:30:35.9569761Z Receiving objects:  62% (1208/1947)
+2023-11-13T11:30:35.9570794Z Receiving objects:  63% (1227/1947)
+2023-11-13T11:30:35.9571858Z Receiving objects:  64% (1247/1947)
+2023-11-13T11:30:35.9574647Z Receiving objects:  65% (1266/1947)
+2023-11-13T11:30:35.9575555Z Receiving objects:  66% (1286/1947)
+2023-11-13T11:30:35.9576704Z Receiving objects:  67% (1305/1947)
+2023-11-13T11:30:35.9578234Z Receiving objects:  68% (1324/1947)
+2023-11-13T11:30:35.9578973Z Receiving objects:  69% (1344/1947)
+2023-11-13T11:30:35.9586088Z Receiving objects:  70% (1363/1947)
+2023-11-13T11:30:35.9587566Z Receiving objects:  71% (1383/1947)
+2023-11-13T11:30:35.9588782Z Receiving objects:  72% (1402/1947)
+2023-11-13T11:30:35.9590109Z Receiving objects:  73% (1422/1947)
+2023-11-13T11:30:35.9591252Z Receiving objects:  74% (1441/1947)
+2023-11-13T11:30:35.9592456Z Receiving objects:  75% (1461/1947)
+2023-11-13T11:30:35.9593701Z Receiving objects:  76% (1480/1947)
+2023-11-13T11:30:35.9594613Z Receiving objects:  77% (1500/1947)
+2023-11-13T11:30:35.9595339Z Receiving objects:  78% (1519/1947)
+2023-11-13T11:30:35.9596315Z Receiving objects:  79% (1539/1947)
+2023-11-13T11:30:35.9597457Z Receiving objects:  80% (1558/1947)
+2023-11-13T11:30:35.9600310Z Receiving objects:  81% (1578/1947)
+2023-11-13T11:30:35.9601638Z Receiving objects:  82% (1597/1947)
+2023-11-13T11:30:35.9606112Z Receiving objects:  83% (1617/1947)
+2023-11-13T11:30:35.9607864Z Receiving objects:  84% (1636/1947)
+2023-11-13T11:30:35.9612753Z Receiving objects:  85% (1655/1947)
+2023-11-13T11:30:35.9615414Z Receiving objects:  86% (1675/1947)
+2023-11-13T11:30:35.9616524Z Receiving objects:  87% (1694/1947)
+2023-11-13T11:30:35.9621621Z Receiving objects:  88% (1714/1947)
+2023-11-13T11:30:35.9629587Z Receiving objects:  89% (1733/1947)
+2023-11-13T11:30:35.9630827Z remote: Total 1947 (delta 231), reused 1697 (delta 193), pack-reused 0        
+2023-11-13T11:30:35.9631737Z Receiving objects:  90% (1753/1947)
+2023-11-13T11:30:35.9633323Z Receiving objects:  91% (1772/1947)
+2023-11-13T11:30:35.9635030Z Receiving objects:  92% (1792/1947)
+2023-11-13T11:30:35.9636642Z Receiving objects:  93% (1811/1947)
+2023-11-13T11:30:35.9640584Z Receiving objects:  94% (1831/1947)
+2023-11-13T11:30:35.9641799Z Receiving objects:  95% (1850/1947)
+2023-11-13T11:30:35.9645258Z Receiving objects:  96% (1870/1947)
+2023-11-13T11:30:35.9646289Z Receiving objects:  97% (1889/1947)
+2023-11-13T11:30:35.9651397Z Receiving objects:  98% (1909/1947)
+2023-11-13T11:30:35.9654824Z Receiving objects:  99% (1928/1947)
+2023-11-13T11:30:35.9655736Z Receiving objects: 100% (1947/1947)
+2023-11-13T11:30:35.9656646Z Receiving objects: 100% (1947/1947), 1.06 MiB | 9.27 MiB/s, done.
+2023-11-13T11:30:35.9659604Z Resolving deltas:   0% (0/231)
+2023-11-13T11:30:35.9660660Z Resolving deltas:   1% (3/231)
+2023-11-13T11:30:35.9662172Z Resolving deltas:   2% (5/231)
+2023-11-13T11:30:35.9663186Z Resolving deltas:   3% (7/231)
+2023-11-13T11:30:35.9664117Z Resolving deltas:   4% (10/231)
+2023-11-13T11:30:35.9665180Z Resolving deltas:   5% (12/231)
+2023-11-13T11:30:35.9666190Z Resolving deltas:   6% (14/231)
+2023-11-13T11:30:35.9667329Z Resolving deltas:   7% (17/231)
+2023-11-13T11:30:35.9668370Z Resolving deltas:   8% (19/231)
+2023-11-13T11:30:35.9669293Z Resolving deltas:   9% (21/231)
+2023-11-13T11:30:35.9670290Z Resolving deltas:  10% (24/231)
+2023-11-13T11:30:35.9671155Z Resolving deltas:  11% (26/231)
+2023-11-13T11:30:35.9672336Z Resolving deltas:  12% (28/231)
+2023-11-13T11:30:35.9673526Z Resolving deltas:  13% (31/231)
+2023-11-13T11:30:35.9674594Z Resolving deltas:  14% (33/231)
+2023-11-13T11:30:35.9675803Z Resolving deltas:  15% (35/231)
+2023-11-13T11:30:35.9676984Z Resolving deltas:  16% (37/231)
+2023-11-13T11:30:35.9678059Z Resolving deltas:  17% (40/231)
+2023-11-13T11:30:35.9679264Z Resolving deltas:  18% (42/231)
+2023-11-13T11:30:35.9680813Z Resolving deltas:  19% (44/231)
+2023-11-13T11:30:35.9682040Z Resolving deltas:  20% (47/231)
+2023-11-13T11:30:35.9683188Z Resolving deltas:  21% (49/231)
+2023-11-13T11:30:35.9684198Z Resolving deltas:  22% (51/231)
+2023-11-13T11:30:35.9685388Z Resolving deltas:  23% (54/231)
+2023-11-13T11:30:35.9686575Z Resolving deltas:  24% (56/231)
+2023-11-13T11:30:35.9687612Z Resolving deltas:  25% (58/231)
+2023-11-13T11:30:35.9688746Z Resolving deltas:  26% (61/231)
+2023-11-13T11:30:35.9689786Z Resolving deltas:  27% (63/231)
+2023-11-13T11:30:35.9690682Z Resolving deltas:  28% (65/231)
+2023-11-13T11:30:35.9691757Z Resolving deltas:  29% (67/231)
+2023-11-13T11:30:35.9692719Z Resolving deltas:  30% (70/231)
+2023-11-13T11:30:35.9693758Z Resolving deltas:  31% (72/231)
+2023-11-13T11:30:35.9694859Z Resolving deltas:  32% (74/231)
+2023-11-13T11:30:35.9695826Z Resolving deltas:  33% (77/231)
+2023-11-13T11:30:35.9696883Z Resolving deltas:  34% (79/231)
+2023-11-13T11:30:35.9697563Z Resolving deltas:  35% (81/231)
+2023-11-13T11:30:35.9698470Z Resolving deltas:  36% (84/231)
+2023-11-13T11:30:35.9699630Z Resolving deltas:  37% (86/231)
+2023-11-13T11:30:35.9700688Z Resolving deltas:  38% (88/231)
+2023-11-13T11:30:35.9701749Z Resolving deltas:  39% (91/231)
+2023-11-13T11:30:35.9702644Z Resolving deltas:  40% (93/231)
+2023-11-13T11:30:35.9703806Z Resolving deltas:  41% (95/231)
+2023-11-13T11:30:35.9704995Z Resolving deltas:  42% (98/231)
+2023-11-13T11:30:35.9706003Z Resolving deltas:  43% (100/231)
+2023-11-13T11:30:35.9707141Z Resolving deltas:  44% (102/231)
+2023-11-13T11:30:35.9708346Z Resolving deltas:  45% (104/231)
+2023-11-13T11:30:35.9709397Z Resolving deltas:  46% (107/231)
+2023-11-13T11:30:35.9710294Z Resolving deltas:  47% (109/231)
+2023-11-13T11:30:35.9711454Z Resolving deltas:  48% (111/231)
+2023-11-13T11:30:35.9712251Z Resolving deltas:  49% (114/231)
+2023-11-13T11:30:35.9712927Z Resolving deltas:  50% (116/231)
+2023-11-13T11:30:35.9713589Z Resolving deltas:  51% (118/231)
+2023-11-13T11:30:35.9714162Z Resolving deltas:  52% (121/231)
+2023-11-13T11:30:35.9714814Z Resolving deltas:  53% (123/231)
+2023-11-13T11:30:35.9715386Z Resolving deltas:  54% (125/231)
+2023-11-13T11:30:35.9716017Z Resolving deltas:  55% (128/231)
+2023-11-13T11:30:35.9716716Z Resolving deltas:  56% (130/231)
+2023-11-13T11:30:35.9717302Z Resolving deltas:  57% (132/231)
+2023-11-13T11:30:35.9718122Z Resolving deltas:  58% (134/231)
+2023-11-13T11:30:35.9718775Z Resolving deltas:  59% (137/231)
+2023-11-13T11:30:35.9719350Z Resolving deltas:  60% (139/231)
+2023-11-13T11:30:35.9720547Z Resolving deltas:  61% (141/231)
+2023-11-13T11:30:35.9721242Z Resolving deltas:  62% (144/231)
+2023-11-13T11:30:35.9721908Z Resolving deltas:  63% (146/231)
+2023-11-13T11:30:35.9722625Z Resolving deltas:  64% (148/231)
+2023-11-13T11:30:35.9723197Z Resolving deltas:  65% (151/231)
+2023-11-13T11:30:35.9724097Z Resolving deltas:  66% (153/231)
+2023-11-13T11:30:35.9724723Z Resolving deltas:  67% (155/231)
+2023-11-13T11:30:35.9725291Z Resolving deltas:  68% (158/231)
+2023-11-13T11:30:35.9726289Z Resolving deltas:  69% (160/231)
+2023-11-13T11:30:35.9727200Z Resolving deltas:  70% (162/231)
+2023-11-13T11:30:35.9728131Z Resolving deltas:  71% (165/231)
+2023-11-13T11:30:35.9728844Z Resolving deltas:  72% (167/231)
+2023-11-13T11:30:35.9729421Z Resolving deltas:  73% (169/231)
+2023-11-13T11:30:35.9730039Z Resolving deltas:  74% (171/231)
+2023-11-13T11:30:35.9730675Z Resolving deltas:  75% (174/231)
+2023-11-13T11:30:35.9731280Z Resolving deltas:  76% (176/231)
+2023-11-13T11:30:35.9731913Z Resolving deltas:  77% (178/231)
+2023-11-13T11:30:35.9732586Z Resolving deltas:  78% (181/231)
+2023-11-13T11:30:35.9733491Z Resolving deltas:  79% (183/231)
+2023-11-13T11:30:35.9734168Z Resolving deltas:  80% (185/231)
+2023-11-13T11:30:35.9734872Z Resolving deltas:  81% (189/231)
+2023-11-13T11:30:35.9735592Z Resolving deltas:  82% (190/231)
+2023-11-13T11:30:35.9736382Z Resolving deltas:  83% (192/231)
+2023-11-13T11:30:35.9737041Z Resolving deltas:  84% (195/231)
+2023-11-13T11:30:35.9737670Z Resolving deltas:  85% (197/231)
+2023-11-13T11:30:35.9738420Z Resolving deltas:  86% (199/231)
+2023-11-13T11:30:35.9739075Z Resolving deltas:  87% (201/231)
+2023-11-13T11:30:35.9739735Z Resolving deltas:  88% (204/231)
+2023-11-13T11:30:35.9740322Z Resolving deltas:  89% (206/231)
+2023-11-13T11:30:35.9740965Z Resolving deltas:  90% (208/231)
+2023-11-13T11:30:35.9741536Z Resolving deltas:  91% (211/231)
+2023-11-13T11:30:35.9742164Z Resolving deltas:  92% (213/231)
+2023-11-13T11:30:35.9742802Z Resolving deltas:  93% (215/231)
+2023-11-13T11:30:35.9743373Z Resolving deltas:  94% (218/231)
+2023-11-13T11:30:35.9744007Z Resolving deltas:  95% (220/231)
+2023-11-13T11:30:35.9744651Z Resolving deltas:  96% (222/231)
+2023-11-13T11:30:35.9745221Z Resolving deltas:  97% (225/231)
+2023-11-13T11:30:35.9745834Z Resolving deltas:  98% (227/231)
+2023-11-13T11:30:35.9746401Z Resolving deltas:  99% (230/231)
+2023-11-13T11:30:35.9747036Z Resolving deltas: 100% (231/231)
+2023-11-13T11:30:35.9747700Z Resolving deltas: 100% (231/231), done.
+2023-11-13T11:30:35.9815306Z From https://github.com/netlify/next-runtime
+2023-11-13T11:30:35.9816516Z  * [new ref]         82208b64b927ac2ca4c8ac5963c10e01cec21928 -> pull/2366/merge
+2023-11-13T11:30:35.9841432Z ##[endgroup]
+2023-11-13T11:30:35.9843292Z ##[group]Determining the checkout info
+2023-11-13T11:30:35.9845185Z ##[endgroup]
+2023-11-13T11:30:35.9846645Z ##[group]Checking out the ref
+2023-11-13T11:30:35.9850058Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2366/merge
+2023-11-13T11:30:36.0728058Z Note: switching to 'refs/remotes/pull/2366/merge'.
+2023-11-13T11:30:36.0728674Z 
+2023-11-13T11:30:36.0729309Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-11-13T11:30:36.0730468Z changes and commit them, and you can discard any commits you make in this
+2023-11-13T11:30:36.0732282Z state without impacting any branches by switching back to a branch.
+2023-11-13T11:30:36.0733202Z 
+2023-11-13T11:30:36.0733862Z If you want to create a new branch to retain commits you create, you may
+2023-11-13T11:30:36.0735769Z do so (now or later) by using -c with the switch command. Example:
+2023-11-13T11:30:36.0736691Z 
+2023-11-13T11:30:36.0737331Z   git switch -c <new-branch-name>
+2023-11-13T11:30:36.0737983Z 
+2023-11-13T11:30:36.0738351Z Or undo this operation with:
+2023-11-13T11:30:36.0739082Z 
+2023-11-13T11:30:36.0739427Z   git switch -
+2023-11-13T11:30:36.0739928Z 
+2023-11-13T11:30:36.0740717Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-11-13T11:30:36.0741699Z 
+2023-11-13T11:30:36.0742734Z HEAD is now at 82208b6 Merge b2500539f5bb0625adc2465a29d9240796c5d017 into 85530c0c3d769d6453050615fda6b1c658cc295b
+2023-11-13T11:30:36.0746256Z ##[endgroup]
+2023-11-13T11:30:36.0787985Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-13T11:30:36.0819500Z '82208b64b927ac2ca4c8ac5963c10e01cec21928'
+2023-11-13T11:30:36.1122336Z ##[group]Run navikt/github-app-token-generator@v1
+2023-11-13T11:30:36.1123649Z with:
+2023-11-13T11:30:36.1136142Z   private-key: ***
+
+2023-11-13T11:30:36.1136876Z   app-id: ***
+2023-11-13T11:30:36.1137465Z ##[endgroup]
+2023-11-13T11:30:36.1389446Z ##[command]/usr/bin/docker run --name e4c4cec95b507d38346c89ac7047c05075a93_cce37f --label 5e4c4c --workdir /github/workspace --rm -e "INPUT_PRIVATE-KEY" -e "INPUT_APP-ID" -e "INPUT_REPO" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/next-runtime/next-runtime":"/github/workspace" 5e4c4c:ec95b507d38346c89ac7047c05075a93  "***
+" "***"
+2023-11-13T11:30:37.1834787Z ##[group]Run actions/checkout@v3
+2023-11-13T11:30:37.1835224Z with:
+2023-11-13T11:30:37.1835610Z   repository: netlify/wait-for-deploy-action
+2023-11-13T11:30:37.1836259Z   token: ***
+2023-11-13T11:30:37.1836682Z   path: ./.github/actions/wait-for-netlify-deploy
+2023-11-13T11:30:37.1837190Z   ssh-strict: true
+2023-11-13T11:30:37.1837566Z   persist-credentials: true
+2023-11-13T11:30:37.1837963Z   clean: true
+2023-11-13T11:30:37.1838327Z   sparse-checkout-cone-mode: true
+2023-11-13T11:30:37.1838755Z   fetch-depth: 1
+2023-11-13T11:30:37.1839101Z   fetch-tags: false
+2023-11-13T11:30:37.1839643Z   lfs: false
+2023-11-13T11:30:37.1840086Z   submodules: false
+2023-11-13T11:30:37.1840457Z   set-safe-directory: true
+2023-11-13T11:30:37.1840845Z ##[endgroup]
+2023-11-13T11:30:37.2684771Z Syncing repository: netlify/wait-for-deploy-action
+2023-11-13T11:30:37.2694863Z ##[group]Getting Git version info
+2023-11-13T11:30:37.2696623Z Working directory is '/home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy'
+2023-11-13T11:30:37.2726910Z [command]/usr/bin/git version
+2023-11-13T11:30:37.2770467Z git version 2.42.0
+2023-11-13T11:30:37.2793431Z ##[endgroup]
+2023-11-13T11:30:37.2807822Z Temporarily overriding HOME='/home/runner/work/_temp/7fbfc246-5ba1-46b4-ad69-d27f8ac10363' before making global git config changes
+2023-11-13T11:30:37.2810006Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T11:30:37.2814287Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy
+2023-11-13T11:30:37.2855872Z ##[group]Initializing the repository
+2023-11-13T11:30:37.2860605Z [command]/usr/bin/git init /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy
+2023-11-13T11:30:37.2898707Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-13T11:30:37.2900119Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-13T11:30:37.2901691Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-13T11:30:37.2902475Z hint: 
+2023-11-13T11:30:37.2903080Z hint: 	git config --global init.defaultBranch <name>
+2023-11-13T11:30:37.2904281Z hint: 
+2023-11-13T11:30:37.2905575Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-13T11:30:37.2907552Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-13T11:30:37.2908915Z hint: 
+2023-11-13T11:30:37.2909642Z hint: 	git branch -m <name>
+2023-11-13T11:30:37.2911389Z Initialized empty Git repository in /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy/.git/
+2023-11-13T11:30:37.2917719Z [command]/usr/bin/git remote add origin https://github.com/netlify/wait-for-deploy-action
+2023-11-13T11:30:37.2957586Z ##[endgroup]
+2023-11-13T11:30:37.2958694Z ##[group]Disabling automatic garbage collection
+2023-11-13T11:30:37.2962090Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-13T11:30:37.3001974Z ##[endgroup]
+2023-11-13T11:30:37.3003027Z ##[group]Setting up auth
+2023-11-13T11:30:37.3009249Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T11:30:37.3048765Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T11:30:37.3290975Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T11:30:37.3333727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T11:30:37.3587913Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-13T11:30:37.3637646Z ##[endgroup]
+2023-11-13T11:30:37.3639185Z ##[group]Determining the default branch
+2023-11-13T11:30:37.3642678Z Retrieving the default branch name
+2023-11-13T11:30:37.6981143Z Default branch 'main'
+2023-11-13T11:30:37.6982126Z ##[endgroup]
+2023-11-13T11:30:37.6982751Z ##[group]Fetching the repository
+2023-11-13T11:30:37.6987414Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+2023-11-13T11:30:38.3536641Z remote: Enumerating objects: 23, done.        
+2023-11-13T11:30:38.3537859Z remote: Counting objects:   4% (1/23)        
+2023-11-13T11:30:38.3538583Z remote: Counting objects:   8% (2/23)        
+2023-11-13T11:30:38.3539284Z remote: Counting objects:  13% (3/23)        
+2023-11-13T11:30:38.3540178Z remote: Counting objects:  17% (4/23)        
+2023-11-13T11:30:38.3540955Z remote: Counting objects:  21% (5/23)        
+2023-11-13T11:30:38.3541491Z remote: Counting objects:  26% (6/23)        
+2023-11-13T11:30:38.3542043Z remote: Counting objects:  30% (7/23)        
+2023-11-13T11:30:38.3542570Z remote: Counting objects:  34% (8/23)        
+2023-11-13T11:30:38.3543090Z remote: Counting objects:  39% (9/23)        
+2023-11-13T11:30:38.3543616Z remote: Counting objects:  43% (10/23)        
+2023-11-13T11:30:38.3544175Z remote: Counting objects:  47% (11/23)        
+2023-11-13T11:30:38.3544701Z remote: Counting objects:  52% (12/23)        
+2023-11-13T11:30:38.3545214Z remote: Counting objects:  56% (13/23)        
+2023-11-13T11:30:38.3545724Z remote: Counting objects:  60% (14/23)        
+2023-11-13T11:30:38.3546235Z remote: Counting objects:  65% (15/23)        
+2023-11-13T11:30:38.3546747Z remote: Counting objects:  69% (16/23)        
+2023-11-13T11:30:38.3547284Z remote: Counting objects:  73% (17/23)        
+2023-11-13T11:30:38.3547814Z remote: Counting objects:  78% (18/23)        
+2023-11-13T11:30:38.3548329Z remote: Counting objects:  82% (19/23)        
+2023-11-13T11:30:38.3548856Z remote: Counting objects:  86% (20/23)        
+2023-11-13T11:30:38.3549374Z remote: Counting objects:  91% (21/23)        
+2023-11-13T11:30:38.3549884Z remote: Counting objects:  95% (22/23)        
+2023-11-13T11:30:38.3550393Z remote: Counting objects: 100% (23/23)        
+2023-11-13T11:30:38.3550941Z remote: Counting objects: 100% (23/23), done.        
+2023-11-13T11:30:38.3551814Z remote: Compressing objects:   4% (1/22)        
+2023-11-13T11:30:38.3552379Z remote: Compressing objects:   9% (2/22)        
+2023-11-13T11:30:38.3552922Z remote: Compressing objects:  13% (3/22)        
+2023-11-13T11:30:38.3553460Z remote: Compressing objects:  18% (4/22)        
+2023-11-13T11:30:38.3553997Z remote: Compressing objects:  22% (5/22)        
+2023-11-13T11:30:38.3554531Z remote: Compressing objects:  27% (6/22)        
+2023-11-13T11:30:38.3555062Z remote: Compressing objects:  31% (7/22)        
+2023-11-13T11:30:38.3555622Z remote: Compressing objects:  36% (8/22)        
+2023-11-13T11:30:38.3556133Z remote: Compressing objects:  40% (9/22)        
+2023-11-13T11:30:38.3556652Z remote: Compressing objects:  45% (10/22)        
+2023-11-13T11:30:38.3557185Z remote: Compressing objects:  50% (11/22)        
+2023-11-13T11:30:38.3557715Z remote: Compressing objects:  54% (12/22)        
+2023-11-13T11:30:38.3558231Z remote: Compressing objects:  59% (13/22)        
+2023-11-13T11:30:38.3558754Z remote: Compressing objects:  63% (14/22)        
+2023-11-13T11:30:38.3559264Z remote: Compressing objects:  68% (15/22)        
+2023-11-13T11:30:38.3560039Z remote: Compressing objects:  72% (16/22)        
+2023-11-13T11:30:38.3560558Z remote: Compressing objects:  77% (17/22)        
+2023-11-13T11:30:38.3561068Z remote: Compressing objects:  81% (18/22)        
+2023-11-13T11:30:38.3561593Z remote: Compressing objects:  86% (19/22)        
+2023-11-13T11:30:38.3562107Z remote: Compressing objects:  90% (20/22)        
+2023-11-13T11:30:38.3562615Z remote: Compressing objects:  95% (21/22)        
+2023-11-13T11:30:38.3563128Z remote: Compressing objects: 100% (22/22)        
+2023-11-13T11:30:38.3563885Z remote: Compressing objects: 100% (22/22), done.        
+2023-11-13T11:30:38.4113202Z remote: Total 23 (delta 0), reused 16 (delta 0), pack-reused 0        
+2023-11-13T11:30:38.4249932Z From https://github.com/netlify/wait-for-deploy-action
+2023-11-13T11:30:38.4250794Z  * [new branch]      main       -> origin/main
+2023-11-13T11:30:38.4272847Z ##[endgroup]
+2023-11-13T11:30:38.4273606Z ##[group]Determining the checkout info
+2023-11-13T11:30:38.4275039Z ##[endgroup]
+2023-11-13T11:30:38.4275768Z ##[group]Checking out the ref
+2023-11-13T11:30:38.4280155Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2023-11-13T11:30:38.4366993Z Switched to a new branch 'main'
+2023-11-13T11:30:38.4368147Z branch 'main' set up to track 'origin/main'.
+2023-11-13T11:30:38.4374274Z ##[endgroup]
+2023-11-13T11:30:38.4418901Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-13T11:30:38.4451928Z '081bc999c0de0cf2ba4e1cae85be8f947b8bbafe'
+2023-11-13T11:30:38.4693750Z Prepare all required actions
+2023-11-13T11:30:38.4694295Z Getting action download info
+2023-11-13T11:30:38.6632472Z Download action repository 'tj-actions/branch-names@v6' (SHA:2e5354c6733793113f416314375826df030ada23)
+2023-11-13T11:30:39.0290528Z Download action repository 'actions/github-script@v6' (SHA:d7906e4ad0b1822421a7e6a35d5ca353c962f410)
+2023-11-13T11:30:39.5007606Z ##[group]Run ./.github/actions/wait-for-netlify-deploy
+2023-11-13T11:30:39.5008150Z with:
+2023-11-13T11:30:39.5008535Z   site-name: netlify-plugin-nextjs-demo
+2023-11-13T11:30:39.5009010Z   timeout: 300
+2023-11-13T11:30:39.5009379Z   default-branch: main
+2023-11-13T11:30:39.5009778Z   poll-interval: 10
+2023-11-13T11:30:39.5010156Z ##[endgroup]
+2023-11-13T11:30:39.5278123Z ##[group]Run tj-actions/branch-names@v6
+2023-11-13T11:30:39.5278590Z with:
+2023-11-13T11:30:39.5278924Z ##[endgroup]
+2023-11-13T11:30:39.5370665Z ##[group]Run # "Set branch names..."
+2023-11-13T11:30:39.5371258Z [36;1m# "Set branch names..."[0m
+2023-11-13T11:30:39.5371846Z [36;1mif [[ "refs/pull/2366/merge" != "refs/tags/"* ]]; then[0m
+2023-11-13T11:30:39.5372463Z [36;1m  BASE_REF=$(printf "%q" "main")[0m
+2023-11-13T11:30:39.5373054Z [36;1m  HEAD_REF=$(printf "%q" "renovate/netlify-packages")[0m
+2023-11-13T11:30:39.5373684Z [36;1m  REF=$(printf "%q" "refs/pull/2366/merge")[0m
+2023-11-13T11:30:39.5374424Z [36;1m[0m
+2023-11-13T11:30:39.5374809Z [36;1m  BASE_REF=${BASE_REF/refs\/heads\//}[0m
+2023-11-13T11:30:39.5375330Z [36;1m  HEAD_REF=${HEAD_REF/refs\/heads\//}[0m
+2023-11-13T11:30:39.5375828Z [36;1m  REF_BRANCH=${REF/refs\/pull\//}[0m
+2023-11-13T11:30:39.5376376Z [36;1m  REF_BRANCH=${REF_BRANCH/refs\/heads\//}[0m
+2023-11-13T11:30:39.5376882Z [36;1m  [0m
+2023-11-13T11:30:39.5377273Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5377963Z [36;1m    echo "::set-output name=base_ref_branch::$(eval printf "%s" "$BASE_REF")"[0m
+2023-11-13T11:30:39.5378815Z [36;1m    echo "::set-output name=head_ref_branch::$(eval printf "%s" "$HEAD_REF")"[0m
+2023-11-13T11:30:39.5379634Z [36;1m    echo "::set-output name=ref_branch::$(eval printf "%s" "$REF_BRANCH")"[0m
+2023-11-13T11:30:39.5380259Z [36;1m  else[0m
+2023-11-13T11:30:39.5380812Z [36;1m    echo "base_ref_branch=$(eval printf "%s" "$BASE_REF")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5381654Z [36;1m    echo "head_ref_branch=$(eval printf "%s" "$HEAD_REF")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5382503Z [36;1m    echo "ref_branch=$(eval printf "%s" "$REF_BRANCH")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5383132Z [36;1m  fi[0m
+2023-11-13T11:30:39.5383469Z [36;1melse[0m
+2023-11-13T11:30:39.5383835Z [36;1m  BASE_REF=$(printf "%q" "")[0m
+2023-11-13T11:30:39.5384333Z [36;1m  BASE_REF=${BASE_REF/refs\/heads\//}[0m
+2023-11-13T11:30:39.5384811Z [36;1m  [0m
+2023-11-13T11:30:39.5385197Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5385878Z [36;1m    echo "::set-output name=base_ref_branch::$(eval printf "%s" "$BASE_REF")"[0m
+2023-11-13T11:30:39.5386516Z [36;1m  else[0m
+2023-11-13T11:30:39.5387075Z [36;1m    echo "base_ref_branch=$(eval printf "%s" "$BASE_REF")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5387716Z [36;1m  fi[0m
+2023-11-13T11:30:39.5388050Z [36;1mfi[0m
+2023-11-13T11:30:39.5444962Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T11:30:39.5445561Z ##[endgroup]
+2023-11-13T11:30:39.5643290Z ##[group]Run # "Set the current branch name..."
+2023-11-13T11:30:39.5643870Z [36;1m# "Set the current branch name..."[0m
+2023-11-13T11:30:39.5644481Z [36;1mif [[ "refs/pull/2366/merge" != "refs/tags/"* ]]; then[0m
+2023-11-13T11:30:39.5645302Z [36;1m  if [[ pull_request == 'pull_request' || pull_request == 'pull_request_target' ]]; then[0m
+2023-11-13T11:30:39.5646048Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5646732Z [36;1m      echo "::set-output name=current_branch::renovate/netlify-packages"[0m
+2023-11-13T11:30:39.5647374Z [36;1m    else[0m
+2023-11-13T11:30:39.5648146Z [36;1m      echo "current_branch=renovate/netlify-packages" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5648794Z [36;1m    fi[0m
+2023-11-13T11:30:39.5649157Z [36;1m  else[0m
+2023-11-13T11:30:39.5649563Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5650173Z [36;1m      echo "::set-output name=current_branch::2366/merge"[0m
+2023-11-13T11:30:39.5650745Z [36;1m    else[0m
+2023-11-13T11:30:39.5651239Z [36;1m      echo "current_branch=2366/merge" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5651817Z [36;1m    fi[0m
+2023-11-13T11:30:39.5652176Z [36;1m  fi[0m
+2023-11-13T11:30:39.5652525Z [36;1mfi[0m
+2023-11-13T11:30:39.5691166Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T11:30:39.5691740Z ##[endgroup]
+2023-11-13T11:30:39.5779471Z ##[group]Run # "Set the default branch name..."
+2023-11-13T11:30:39.5780051Z [36;1m# "Set the default branch name..."[0m
+2023-11-13T11:30:39.5780657Z [36;1mif [[ "refs/pull/2366/merge" != "refs/tags/"* ]]; then[0m
+2023-11-13T11:30:39.5781425Z [36;1m  if [[ "renovate/netlify-packages" == "main" && "false" != "true" ]]; then[0m
+2023-11-13T11:30:39.5782130Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5782696Z [36;1m      echo "::set-output name=is_default::true"[0m
+2023-11-13T11:30:39.5783506Z [36;1m      echo "::set-output name=default_branch::main"[0m
+2023-11-13T11:30:39.5784042Z [36;1m    else[0m
+2023-11-13T11:30:39.5784483Z [36;1m      echo "is_default=true" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5785098Z [36;1m      echo "default_branch=main" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5785641Z [36;1m    fi[0m
+2023-11-13T11:30:39.5785995Z [36;1m  else[0m
+2023-11-13T11:30:39.5786393Z [36;1m    if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5786956Z [36;1m      echo "::set-output name=is_default::false"[0m
+2023-11-13T11:30:39.5787566Z [36;1m      echo "::set-output name=default_branch::main"[0m
+2023-11-13T11:30:39.5788104Z [36;1m    else[0m
+2023-11-13T11:30:39.5788551Z [36;1m      echo "is_default=false" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5789191Z [36;1m      echo "default_branch=main" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5789895Z [36;1m    fi[0m
+2023-11-13T11:30:39.5790246Z [36;1m  fi[0m
+2023-11-13T11:30:39.5790589Z [36;1mfi[0m
+2023-11-13T11:30:39.5828758Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T11:30:39.5829317Z ##[endgroup]
+2023-11-13T11:30:39.5916700Z ##[group]Run # "Set the tag name..."
+2023-11-13T11:30:39.5917203Z [36;1m# "Set the tag name..."[0m
+2023-11-13T11:30:39.5917773Z [36;1mif [[ "refs/pull/2366/merge" == "refs/tags/"* ]]; then[0m
+2023-11-13T11:30:39.5918421Z [36;1m  REF=$(printf "%q" "refs/pull/2366/merge")[0m
+2023-11-13T11:30:39.5918963Z [36;1m  TAG=${REF/refs\/tags\//}[0m
+2023-11-13T11:30:39.5919403Z [36;1m[0m
+2023-11-13T11:30:39.5920140Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5920778Z [36;1m    echo "::set-output name=tag::$(eval printf "%s" "$TAG")"[0m
+2023-11-13T11:30:39.5921438Z [36;1m    echo "::set-output name=is_tag::true"[0m
+2023-11-13T11:30:39.5921953Z [36;1m  else[0m
+2023-11-13T11:30:39.5922463Z [36;1m    echo "tag=$(eval printf "%s" "$TAG")" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5923137Z [36;1m    echo "is_tag=true" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5923654Z [36;1m  fi[0m
+2023-11-13T11:30:39.5924006Z [36;1melse[0m
+2023-11-13T11:30:39.5924400Z [36;1m  if [[ -z "$GITHUB_OUTPUT" ]]; then[0m
+2023-11-13T11:30:39.5924946Z [36;1m    echo "::set-output name=is_tag::false"[0m
+2023-11-13T11:30:39.5925449Z [36;1m  else[0m
+2023-11-13T11:30:39.5925876Z [36;1m    echo "is_tag=false" >> "$GITHUB_OUTPUT"[0m
+2023-11-13T11:30:39.5926379Z [36;1m  fi[0m
+2023-11-13T11:30:39.5926725Z [36;1mfi[0m
+2023-11-13T11:30:39.5965312Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2023-11-13T11:30:39.5965891Z ##[endgroup]
+2023-11-13T11:30:39.6164284Z ##[group]Run actions/github-script@v6
+2023-11-13T11:30:39.6164732Z with:
+2023-11-13T11:30:39.6165930Z   script: const waitForDeploy = require(`/home/runner/work/next-runtime/next-runtime/./.github/actions/wait-for-netlify-deploy`)
+await waitForDeploy({ github, context, core })
+
+2023-11-13T11:30:39.6167180Z   github-token: ***
+2023-11-13T11:30:39.6167556Z   debug: false
+2023-11-13T11:30:39.6167942Z   user-agent: actions/github-script
+2023-11-13T11:30:39.6168402Z   result-encoding: json
+2023-11-13T11:30:39.6168786Z   retries: 0
+2023-11-13T11:30:39.6169192Z   retry-exempt-status-codes: 400,401,403,404,422
+2023-11-13T11:30:39.6169750Z env:
+2023-11-13T11:30:39.6170116Z   SITE_NAME: netlify-plugin-nextjs-demo
+2023-11-13T11:30:39.6170584Z   DEFAULT_BRANCH: main
+2023-11-13T11:30:39.6171000Z   CURRENT_BRANCH: renovate/netlify-packages
+2023-11-13T11:30:39.6171470Z   TIMEOUT: 300
+2023-11-13T11:30:39.6171827Z   POLL_INTERVAL: 10
+2023-11-13T11:30:39.6172193Z ##[endgroup]
+2023-11-13T11:30:39.7020240Z ##[group]Waiting for Netlify deploy.
+2023-11-13T11:30:39.7022644Z Check the queue: https://app.netlify.com/sites/netlify-plugin-nextjs-demo/deploys
+2023-11-13T11:32:12.1620117Z ##[endgroup]
+2023-11-13T11:32:12.1620899Z ##[group]Deploy Preview processing.
+2023-11-13T11:32:12.1622048Z https://app.netlify.com/sites/netlify-plugin-nextjs-demo/deploys/655208c555e4ef0008726239
+2023-11-13T11:35:47.4225546Z ##[endgroup]
+2023-11-13T11:35:47.4253452Z ##[error]Timeout exceeded
+2023-11-13T11:35:47.4389578Z Post job cleanup.
+2023-11-13T11:35:47.5214800Z [command]/usr/bin/git version
+2023-11-13T11:35:47.5260162Z git version 2.42.0
+2023-11-13T11:35:47.5299620Z Temporarily overriding HOME='/home/runner/work/_temp/1d5dd0b7-0e87-41ff-b6a0-36cbb19e7046' before making global git config changes
+2023-11-13T11:35:47.5301152Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T11:35:47.5307878Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime/.github/actions/wait-for-netlify-deploy
+2023-11-13T11:35:47.5350188Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T11:35:47.5390292Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T11:35:47.5636414Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T11:35:47.5667029Z http.https://github.com/.extraheader
+2023-11-13T11:35:47.5678805Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-13T11:35:47.5718986Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T11:35:47.6089044Z Post job cleanup.
+2023-11-13T11:35:47.6980692Z [command]/usr/bin/git version
+2023-11-13T11:35:47.7026483Z git version 2.42.0
+2023-11-13T11:35:47.7068148Z Temporarily overriding HOME='/home/runner/work/_temp/9733e54a-5e08-48fc-9689-2ab4b447287f' before making global git config changes
+2023-11-13T11:35:47.7070359Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-13T11:35:47.7075269Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/next-runtime/next-runtime
+2023-11-13T11:35:47.7116663Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-13T11:35:47.7155788Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-13T11:35:47.7398743Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-13T11:35:47.7428249Z http.https://github.com/.extraheader
+2023-11-13T11:35:47.7439336Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-13T11:35:47.7477068Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-13T11:35:47.7945784Z Cleaning up orphan processes

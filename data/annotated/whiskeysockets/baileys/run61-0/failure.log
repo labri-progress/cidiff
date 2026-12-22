@@ -1,0 +1,711 @@
+2023-09-28T00:08:54.0982280Z Requested labels: ubuntu-latest
+2023-09-28T00:08:54.0982512Z Job defined at: WhiskeySockets/Baileys/.github/workflows/update-nightly.yml@refs/heads/master
+2023-09-28T00:08:54.0982617Z Waiting for a runner to pick up this job...
+2023-09-28T00:08:54.7460952Z Job is waiting for a hosted runner to come online.
+2023-09-28T00:08:59.1310511Z Job is about to start running on the hosted runner: GitHub Actions 1 (hosted)
+2023-09-28T00:09:03.2798420Z Current runner version: '2.309.0'
+2023-09-28T00:09:03.2826499Z ##[group]Operating System
+2023-09-28T00:09:03.2827032Z Ubuntu
+2023-09-28T00:09:03.2827523Z 22.04.3
+2023-09-28T00:09:03.2827857Z LTS
+2023-09-28T00:09:03.2828165Z ##[endgroup]
+2023-09-28T00:09:03.2828453Z ##[group]Runner Image
+2023-09-28T00:09:03.2828797Z Image: ubuntu-22.04
+2023-09-28T00:09:03.2829209Z Version: 20230924.1.0
+2023-09-28T00:09:03.2829763Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20230924.1/images/linux/Ubuntu2204-Readme.md
+2023-09-28T00:09:03.2830334Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20230924.1
+2023-09-28T00:09:03.2830798Z ##[endgroup]
+2023-09-28T00:09:03.2831239Z ##[group]Runner Image Provisioner
+2023-09-28T00:09:03.2831558Z 2.0.310.1
+2023-09-28T00:09:03.2831857Z ##[endgroup]
+2023-09-28T00:09:03.2832462Z ##[group]GITHUB_TOKEN Permissions
+2023-09-28T00:09:03.2834353Z Contents: write
+2023-09-28T00:09:03.2834693Z Metadata: read
+2023-09-28T00:09:03.2835256Z ##[endgroup]
+2023-09-28T00:09:03.2839149Z Secret source: Actions
+2023-09-28T00:09:03.2839644Z Prepare workflow directory
+2023-09-28T00:09:03.3664264Z Prepare all required actions
+2023-09-28T00:09:03.3873446Z Getting action download info
+2023-09-28T00:09:03.6891279Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-09-28T00:09:04.5698928Z Download action repository 'actions/setup-node@v3.6.0' (SHA:64ed1c7eab4cce3362f8c340dee64e5eaeef8f7c)
+2023-09-28T00:09:05.4485830Z Download action repository 'actions/cache@v3' (SHA:704facf57e6136b1bc63b828d79edcd491f0ee84)
+2023-09-28T00:09:06.3974248Z Download action repository 'richardsimko/update-tag@v1' (SHA:782c008c16efcff2a27f83238dc4b05ffd8f4b52)
+2023-09-28T00:09:07.3065250Z Download action repository 'meeDamian/github-release@2.0' (SHA:7ae19492500104f636b3fee4d8103af0fed36c8e)
+2023-09-28T00:09:07.9769293Z Complete job name: update-nightly
+2023-09-28T00:09:08.0577940Z ##[group]Build container for action use: '/home/runner/work/_actions/meeDamian/github-release/2.0/Dockerfile'.
+2023-09-28T00:09:08.0660191Z ##[command]/usr/bin/docker build -t 94351b:3941da8ce85e429c927ff928835e17ba -f "/home/runner/work/_actions/meeDamian/github-release/2.0/Dockerfile" "/home/runner/work/_actions/meeDamian/github-release/2.0"
+2023-09-28T00:09:08.6070993Z #0 building with "default" instance using docker driver
+2023-09-28T00:09:08.6075936Z 
+2023-09-28T00:09:08.6079561Z #1 [internal] load .dockerignore
+2023-09-28T00:09:08.6083213Z #1 transferring context: 2B done
+2023-09-28T00:09:08.6085531Z #1 DONE 0.0s
+2023-09-28T00:09:08.6086116Z 
+2023-09-28T00:09:08.6086471Z #2 [internal] load build definition from Dockerfile
+2023-09-28T00:09:08.6090354Z #2 transferring dockerfile: 146B done
+2023-09-28T00:09:08.6090883Z #2 DONE 0.0s
+2023-09-28T00:09:08.6091226Z 
+2023-09-28T00:09:08.6095390Z #3 [internal] load metadata for docker.io/library/alpine:3.11
+2023-09-28T00:09:08.7562508Z #3 ...
+2023-09-28T00:09:08.7562832Z 
+2023-09-28T00:09:08.7563062Z #4 [auth] library/alpine:pull token for registry-1.docker.io
+2023-09-28T00:09:08.7563387Z #4 DONE 0.0s
+2023-09-28T00:09:08.9057832Z 
+2023-09-28T00:09:08.9058444Z #3 [internal] load metadata for docker.io/library/alpine:3.11
+2023-09-28T00:09:09.4579335Z #3 DONE 1.0s
+2023-09-28T00:09:09.4580386Z 
+2023-09-28T00:09:09.4581023Z #5 [internal] load build context
+2023-09-28T00:09:09.5636121Z #5 transferring context: 8.84kB done
+2023-09-28T00:09:09.5636591Z #5 DONE 0.0s
+2023-09-28T00:09:09.5636738Z 
+2023-09-28T00:09:09.5636990Z #6 [1/3] FROM docker.io/library/alpine:3.11@sha256:bcae378eacedab83da66079d9366c8f5df542d7ed9ab23bf487e3e1a8481375d
+2023-09-28T00:09:09.5637552Z #6 resolve docker.io/library/alpine:3.11@sha256:bcae378eacedab83da66079d9366c8f5df542d7ed9ab23bf487e3e1a8481375d done
+2023-09-28T00:09:09.5638012Z #6 sha256:a0ce0e57c6900f6f13cee6f1c1e0337cedd745ebc1bac226c61eb574667c6d04 528B / 528B done
+2023-09-28T00:09:09.5638445Z #6 sha256:a787cb9865032e5b5a407ecdf34b57a23a4a076aaa043d71742ddb6726ec9229 1.47kB / 1.47kB done
+2023-09-28T00:09:09.5639255Z #6 sha256:79e9f2f55bf5465a02ee6a6170e66005b20c7aa6b115af6fcd04fad706ea651a 0B / 2.82MB 0.1s
+2023-09-28T00:09:09.6695313Z #6 sha256:79e9f2f55bf5465a02ee6a6170e66005b20c7aa6b115af6fcd04fad706ea651a 2.82MB / 2.82MB 0.2s
+2023-09-28T00:09:09.6699691Z #6 sha256:bcae378eacedab83da66079d9366c8f5df542d7ed9ab23bf487e3e1a8481375d 1.64kB / 1.64kB done
+2023-09-28T00:09:09.6700721Z #6 extracting sha256:79e9f2f55bf5465a02ee6a6170e66005b20c7aa6b115af6fcd04fad706ea651a
+2023-09-28T00:09:09.7875695Z #6 sha256:79e9f2f55bf5465a02ee6a6170e66005b20c7aa6b115af6fcd04fad706ea651a 2.82MB / 2.82MB 0.2s done
+2023-09-28T00:09:09.7876828Z #6 extracting sha256:79e9f2f55bf5465a02ee6a6170e66005b20c7aa6b115af6fcd04fad706ea651a 0.1s done
+2023-09-28T00:09:09.7878237Z #6 DONE 0.3s
+2023-09-28T00:09:09.9386294Z 
+2023-09-28T00:09:09.9392081Z #7 [2/3] RUN apk add --no-cache file curl jq
+2023-09-28T00:09:10.0892373Z #7 0.227 fetch http://dl-cdn.alpinelinux.org/alpine/v3.11/main/x86_64/APKINDEX.tar.gz
+2023-09-28T00:09:10.3908683Z #7 0.454 fetch http://dl-cdn.alpinelinux.org/alpine/v3.11/community/x86_64/APKINDEX.tar.gz
+2023-09-28T00:09:10.4957645Z #7 0.708 (1/8) Installing ca-certificates (20191127-r2)
+2023-09-28T00:09:10.6045439Z #7 0.734 (2/8) Installing nghttp2-libs (1.40.0-r1)
+2023-09-28T00:09:10.6047149Z #7 0.746 (3/8) Installing libcurl (7.79.1-r0)
+2023-09-28T00:09:10.6048350Z #7 0.769 (4/8) Installing curl (7.79.1-r0)
+2023-09-28T00:09:10.6048724Z #7 0.781 (5/8) Installing libmagic (5.37-r1)
+2023-09-28T00:09:10.6048975Z #7 0.816 (6/8) Installing file (5.37-r1)
+2023-09-28T00:09:10.7556586Z #7 0.827 (7/8) Installing oniguruma (6.9.4-r1)
+2023-09-28T00:09:10.7557099Z #7 0.843 (8/8) Installing jq (1.6-r0)
+2023-09-28T00:09:10.7559037Z #7 0.863 Executing busybox-1.31.1-r11.trigger
+2023-09-28T00:09:10.7559636Z #7 0.864 Executing ca-certificates-20191127-r2.trigger
+2023-09-28T00:09:10.7560451Z #7 0.901 OK: 14 MiB in 22 packages
+2023-09-28T00:09:10.9060794Z #7 DONE 1.0s
+2023-09-28T00:09:10.9061536Z 
+2023-09-28T00:09:10.9062447Z #8 [3/3] COPY entrypoint.sh /
+2023-09-28T00:09:10.9062929Z #8 DONE 0.0s
+2023-09-28T00:09:10.9063508Z 
+2023-09-28T00:09:10.9063743Z #9 exporting to image
+2023-09-28T00:09:10.9064479Z #9 exporting layers
+2023-09-28T00:09:11.0071503Z #9 exporting layers 0.2s done
+2023-09-28T00:09:11.0177882Z #9 writing image sha256:c0435283e4033240345feac5bdf3b865ed5a11638a6078b6c9d836de68b3b923 done
+2023-09-28T00:09:11.0178646Z #9 naming to docker.io/library/94351b:3941da8ce85e429c927ff928835e17ba done
+2023-09-28T00:09:11.0179314Z #9 DONE 0.2s
+2023-09-28T00:09:11.0213938Z ##[endgroup]
+2023-09-28T00:09:11.0652465Z ##[group]Run actions/checkout@v3
+2023-09-28T00:09:11.0652716Z with:
+2023-09-28T00:09:11.0652914Z   fetch-depth: 0
+2023-09-28T00:09:11.0653188Z   repository: WhiskeySockets/Baileys
+2023-09-28T00:09:11.0653684Z   token: ***
+2023-09-28T00:09:11.0653890Z   ssh-strict: true
+2023-09-28T00:09:11.0654117Z   persist-credentials: true
+2023-09-28T00:09:11.0654341Z   clean: true
+2023-09-28T00:09:11.0654559Z   sparse-checkout-cone-mode: true
+2023-09-28T00:09:11.0654852Z   fetch-tags: false
+2023-09-28T00:09:11.0655058Z   lfs: false
+2023-09-28T00:09:11.0655247Z   submodules: false
+2023-09-28T00:09:11.0655465Z   set-safe-directory: true
+2023-09-28T00:09:11.0655684Z ##[endgroup]
+2023-09-28T00:09:11.3212607Z Syncing repository: WhiskeySockets/Baileys
+2023-09-28T00:09:11.3214507Z ##[group]Getting Git version info
+2023-09-28T00:09:11.3214979Z Working directory is '/home/runner/work/Baileys/Baileys'
+2023-09-28T00:09:11.3216281Z [command]/usr/bin/git version
+2023-09-28T00:09:11.3216595Z git version 2.42.0
+2023-09-28T00:09:11.3217691Z ##[endgroup]
+2023-09-28T00:09:11.3235552Z Temporarily overriding HOME='/home/runner/work/_temp/1e949d16-8a47-4d53-8d33-f8cb1579390a' before making global git config changes
+2023-09-28T00:09:11.3236044Z Adding repository directory to the temporary git global config as a safe directory
+2023-09-28T00:09:11.3241876Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Baileys/Baileys
+2023-09-28T00:09:11.3297242Z Deleting the contents of '/home/runner/work/Baileys/Baileys'
+2023-09-28T00:09:11.3305216Z ##[group]Initializing the repository
+2023-09-28T00:09:11.3310282Z [command]/usr/bin/git init /home/runner/work/Baileys/Baileys
+2023-09-28T00:09:11.3385439Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-09-28T00:09:11.3386087Z hint: is subject to change. To configure the initial branch name to use in all
+2023-09-28T00:09:11.3387232Z hint: of your new repositories, which will suppress this warning, call:
+2023-09-28T00:09:11.3387698Z hint: 
+2023-09-28T00:09:11.3388628Z hint: 	git config --global init.defaultBranch <name>
+2023-09-28T00:09:11.3389100Z hint: 
+2023-09-28T00:09:11.3390082Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-09-28T00:09:11.3390715Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-09-28T00:09:11.3391532Z hint: 
+2023-09-28T00:09:11.3391990Z hint: 	git branch -m <name>
+2023-09-28T00:09:11.3402456Z Initialized empty Git repository in /home/runner/work/Baileys/Baileys/.git/
+2023-09-28T00:09:11.3418520Z [command]/usr/bin/git remote add origin https://github.com/WhiskeySockets/Baileys
+2023-09-28T00:09:11.3472514Z ##[endgroup]
+2023-09-28T00:09:11.3473087Z ##[group]Disabling automatic garbage collection
+2023-09-28T00:09:11.3478161Z [command]/usr/bin/git config --local gc.auto 0
+2023-09-28T00:09:11.3521268Z ##[endgroup]
+2023-09-28T00:09:11.3521791Z ##[group]Setting up auth
+2023-09-28T00:09:11.3531898Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-09-28T00:09:11.3578551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-09-28T00:09:11.3995526Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-09-28T00:09:11.4012748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-09-28T00:09:11.4275029Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-09-28T00:09:11.4317961Z ##[endgroup]
+2023-09-28T00:09:11.4318602Z ##[group]Fetching the repository
+2023-09-28T00:09:11.4329427Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --progress --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2023-09-28T00:09:12.0280086Z remote: Enumerating objects: 75803, done.        
+2023-09-28T00:09:12.0286999Z remote: Counting objects:   0% (1/9197)        
+2023-09-28T00:09:12.0302976Z remote: Counting objects:   1% (92/9197)        
+2023-09-28T00:09:12.0304558Z remote: Counting objects:   2% (184/9197)        
+2023-09-28T00:09:12.0304922Z remote: Counting objects:   3% (276/9197)        
+2023-09-28T00:09:12.0311253Z remote: Counting objects:   4% (368/9197)        
+2023-09-28T00:09:12.0312008Z remote: Counting objects:   5% (460/9197)        
+2023-09-28T00:09:12.0312699Z remote: Counting objects:   6% (552/9197)        
+2023-09-28T00:09:12.0316188Z remote: Counting objects:   7% (644/9197)        
+2023-09-28T00:09:12.0316645Z remote: Counting objects:   8% (736/9197)        
+2023-09-28T00:09:12.0317268Z remote: Counting objects:   9% (828/9197)        
+2023-09-28T00:09:12.0317548Z remote: Counting objects:  10% (920/9197)        
+2023-09-28T00:09:12.0317841Z remote: Counting objects:  11% (1012/9197)        
+2023-09-28T00:09:12.0320284Z remote: Counting objects:  12% (1104/9197)        
+2023-09-28T00:09:12.0321481Z remote: Counting objects:  13% (1196/9197)        
+2023-09-28T00:09:12.0322370Z remote: Counting objects:  14% (1288/9197)        
+2023-09-28T00:09:12.0324110Z remote: Counting objects:  15% (1380/9197)        
+2023-09-28T00:09:12.0324849Z remote: Counting objects:  16% (1472/9197)        
+2023-09-28T00:09:12.0361966Z remote: Counting objects:  17% (1564/9197)        
+2023-09-28T00:09:12.0363617Z remote: Counting objects:  18% (1656/9197)        
+2023-09-28T00:09:12.0368782Z remote: Counting objects:  19% (1748/9197)        
+2023-09-28T00:09:12.0369213Z remote: Counting objects:  20% (1840/9197)        
+2023-09-28T00:09:12.0369607Z remote: Counting objects:  21% (1932/9197)        
+2023-09-28T00:09:12.0369896Z remote: Counting objects:  22% (2024/9197)        
+2023-09-28T00:09:12.0370281Z remote: Counting objects:  23% (2116/9197)        
+2023-09-28T00:09:12.0370596Z remote: Counting objects:  24% (2208/9197)        
+2023-09-28T00:09:12.0370843Z remote: Counting objects:  25% (2300/9197)        
+2023-09-28T00:09:12.0371166Z remote: Counting objects:  26% (2392/9197)        
+2023-09-28T00:09:12.0371424Z remote: Counting objects:  27% (2484/9197)        
+2023-09-28T00:09:12.0371754Z remote: Counting objects:  28% (2576/9197)        
+2023-09-28T00:09:12.0372053Z remote: Counting objects:  29% (2668/9197)        
+2023-09-28T00:09:12.0372316Z remote: Counting objects:  30% (2760/9197)        
+2023-09-28T00:09:12.0372664Z remote: Counting objects:  31% (2852/9197)        
+2023-09-28T00:09:12.0372936Z remote: Counting objects:  32% (2944/9197)        
+2023-09-28T00:09:12.0373410Z remote: Counting objects:  33% (3036/9197)        
+2023-09-28T00:09:12.0373705Z remote: Counting objects:  34% (3127/9197)        
+2023-09-28T00:09:12.0373953Z remote: Counting objects:  35% (3219/9197)        
+2023-09-28T00:09:12.0374249Z remote: Counting objects:  36% (3311/9197)        
+2023-09-28T00:09:12.0374504Z remote: Counting objects:  37% (3403/9197)        
+2023-09-28T00:09:12.0374772Z remote: Counting objects:  38% (3495/9197)        
+2023-09-28T00:09:12.0375013Z remote: Counting objects:  39% (3587/9197)        
+2023-09-28T00:09:12.0375260Z remote: Counting objects:  40% (3679/9197)        
+2023-09-28T00:09:12.0375511Z remote: Counting objects:  41% (3771/9197)        
+2023-09-28T00:09:12.0375754Z remote: Counting objects:  42% (3863/9197)        
+2023-09-28T00:09:12.0376170Z remote: Counting objects:  43% (3955/9197)        
+2023-09-28T00:09:12.0376467Z remote: Counting objects:  44% (4047/9197)        
+2023-09-28T00:09:12.0376712Z remote: Counting objects:  45% (4139/9197)        
+2023-09-28T00:09:12.0376968Z remote: Counting objects:  46% (4231/9197)        
+2023-09-28T00:09:12.0377347Z remote: Counting objects:  47% (4323/9197)        
+2023-09-28T00:09:12.0377597Z remote: Counting objects:  48% (4415/9197)        
+2023-09-28T00:09:12.0377835Z remote: Counting objects:  49% (4507/9197)        
+2023-09-28T00:09:12.0378522Z remote: Counting objects:  50% (4599/9197)        
+2023-09-28T00:09:12.0378799Z remote: Counting objects:  51% (4691/9197)        
+2023-09-28T00:09:12.0379042Z remote: Counting objects:  52% (4783/9197)        
+2023-09-28T00:09:12.0379349Z remote: Counting objects:  53% (4875/9197)        
+2023-09-28T00:09:12.0379725Z remote: Counting objects:  54% (4967/9197)        
+2023-09-28T00:09:12.0380018Z remote: Counting objects:  55% (5059/9197)        
+2023-09-28T00:09:12.0380403Z remote: Counting objects:  56% (5151/9197)        
+2023-09-28T00:09:12.0380694Z remote: Counting objects:  57% (5243/9197)        
+2023-09-28T00:09:12.0381030Z remote: Counting objects:  58% (5335/9197)        
+2023-09-28T00:09:12.0381274Z remote: Counting objects:  59% (5427/9197)        
+2023-09-28T00:09:12.0381527Z remote: Counting objects:  60% (5519/9197)        
+2023-09-28T00:09:12.0381934Z remote: Counting objects:  61% (5611/9197)        
+2023-09-28T00:09:12.0382194Z remote: Counting objects:  62% (5703/9197)        
+2023-09-28T00:09:12.0382474Z remote: Counting objects:  63% (5795/9197)        
+2023-09-28T00:09:12.0396366Z remote: Counting objects:  64% (5887/9197)        
+2023-09-28T00:09:12.0417947Z remote: Counting objects:  65% (5979/9197)        
+2023-09-28T00:09:12.0418254Z remote: Counting objects:  66% (6071/9197)        
+2023-09-28T00:09:12.0418505Z remote: Counting objects:  67% (6162/9197)        
+2023-09-28T00:09:12.0418792Z remote: Counting objects:  68% (6254/9197)        
+2023-09-28T00:09:12.0419340Z remote: Counting objects:  69% (6346/9197)        
+2023-09-28T00:09:12.0419662Z remote: Counting objects:  70% (6438/9197)        
+2023-09-28T00:09:12.0419931Z remote: Counting objects:  71% (6530/9197)        
+2023-09-28T00:09:12.0420200Z remote: Counting objects:  72% (6622/9197)        
+2023-09-28T00:09:12.0420484Z remote: Counting objects:  73% (6714/9197)        
+2023-09-28T00:09:12.0420739Z remote: Counting objects:  74% (6806/9197)        
+2023-09-28T00:09:12.0421005Z remote: Counting objects:  75% (6898/9197)        
+2023-09-28T00:09:12.0421246Z remote: Counting objects:  76% (6990/9197)        
+2023-09-28T00:09:12.0421499Z remote: Counting objects:  77% (7082/9197)        
+2023-09-28T00:09:12.0421763Z remote: Counting objects:  78% (7174/9197)        
+2023-09-28T00:09:12.0422014Z remote: Counting objects:  79% (7266/9197)        
+2023-09-28T00:09:12.0422265Z remote: Counting objects:  80% (7358/9197)        
+2023-09-28T00:09:12.0422512Z remote: Counting objects:  81% (7450/9197)        
+2023-09-28T00:09:12.0422757Z remote: Counting objects:  82% (7542/9197)        
+2023-09-28T00:09:12.0423003Z remote: Counting objects:  83% (7634/9197)        
+2023-09-28T00:09:12.0423249Z remote: Counting objects:  84% (7726/9197)        
+2023-09-28T00:09:12.0423542Z remote: Counting objects:  85% (7818/9197)        
+2023-09-28T00:09:12.0423815Z remote: Counting objects:  86% (7910/9197)        
+2023-09-28T00:09:12.0424065Z remote: Counting objects:  87% (8002/9197)        
+2023-09-28T00:09:12.0424330Z remote: Counting objects:  88% (8094/9197)        
+2023-09-28T00:09:12.0424621Z remote: Counting objects:  89% (8186/9197)        
+2023-09-28T00:09:12.0424902Z remote: Counting objects:  90% (8278/9197)        
+2023-09-28T00:09:12.0425183Z remote: Counting objects:  91% (8370/9197)        
+2023-09-28T00:09:12.0425444Z remote: Counting objects:  92% (8462/9197)        
+2023-09-28T00:09:12.0425694Z remote: Counting objects:  93% (8554/9197)        
+2023-09-28T00:09:12.0426048Z remote: Counting objects:  94% (8646/9197)        
+2023-09-28T00:09:12.0426317Z remote: Counting objects:  95% (8738/9197)        
+2023-09-28T00:09:12.0426556Z remote: Counting objects:  96% (8830/9197)        
+2023-09-28T00:09:12.0426831Z remote: Counting objects:  97% (8922/9197)        
+2023-09-28T00:09:12.0427137Z remote: Counting objects:  98% (9014/9197)        
+2023-09-28T00:09:12.0427381Z remote: Counting objects:  99% (9106/9197)        
+2023-09-28T00:09:12.0427625Z remote: Counting objects: 100% (9197/9197)        
+2023-09-28T00:09:12.0428161Z remote: Counting objects: 100% (9197/9197), done.        
+2023-09-28T00:09:12.1040174Z remote: Compressing objects:   0% (1/751)        
+2023-09-28T00:09:12.2168242Z remote: Compressing objects:   1% (8/751)        
+2023-09-28T00:09:12.2484918Z remote: Compressing objects:   2% (16/751)        
+2023-09-28T00:09:12.2777476Z remote: Compressing objects:   3% (23/751)        
+2023-09-28T00:09:12.3667045Z remote: Compressing objects:   4% (31/751)        
+2023-09-28T00:09:12.3930412Z remote: Compressing objects:   5% (38/751)        
+2023-09-28T00:09:12.4145994Z remote: Compressing objects:   6% (46/751)        
+2023-09-28T00:09:12.4362916Z remote: Compressing objects:   7% (53/751)        
+2023-09-28T00:09:12.4500710Z remote: Compressing objects:   8% (61/751)        
+2023-09-28T00:09:12.4657584Z remote: Compressing objects:   9% (68/751)        
+2023-09-28T00:09:12.4787723Z remote: Compressing objects:  10% (76/751)        
+2023-09-28T00:09:12.4980282Z remote: Compressing objects:  11% (83/751)        
+2023-09-28T00:09:12.5080240Z remote: Compressing objects:  12% (91/751)        
+2023-09-28T00:09:12.5391484Z remote: Compressing objects:  13% (98/751)        
+2023-09-28T00:09:12.5572824Z remote: Compressing objects:  14% (106/751)        
+2023-09-28T00:09:12.5717213Z remote: Compressing objects:  15% (113/751)        
+2023-09-28T00:09:12.5825751Z remote: Compressing objects:  16% (121/751)        
+2023-09-28T00:09:12.5944874Z remote: Compressing objects:  17% (128/751)        
+2023-09-28T00:09:12.6132605Z remote: Compressing objects:  18% (136/751)        
+2023-09-28T00:09:12.6399045Z remote: Compressing objects:  19% (143/751)        
+2023-09-28T00:09:12.6593602Z remote: Compressing objects:  20% (151/751)        
+2023-09-28T00:09:12.6759909Z remote: Compressing objects:  21% (158/751)        
+2023-09-28T00:09:12.6985585Z remote: Compressing objects:  22% (166/751)        
+2023-09-28T00:09:12.7193620Z remote: Compressing objects:  23% (173/751)        
+2023-09-28T00:09:12.7337396Z remote: Compressing objects:  24% (181/751)        
+2023-09-28T00:09:12.7573869Z remote: Compressing objects:  25% (188/751)        
+2023-09-28T00:09:12.7719178Z remote: Compressing objects:  26% (196/751)        
+2023-09-28T00:09:12.7873467Z remote: Compressing objects:  27% (203/751)        
+2023-09-28T00:09:12.8043669Z remote: Compressing objects:  28% (211/751)        
+2023-09-28T00:09:12.8216925Z remote: Compressing objects:  29% (218/751)        
+2023-09-28T00:09:12.8358044Z remote: Compressing objects:  30% (226/751)        
+2023-09-28T00:09:12.8508813Z remote: Compressing objects:  31% (233/751)        
+2023-09-28T00:09:12.8633148Z remote: Compressing objects:  32% (241/751)        
+2023-09-28T00:09:12.8783205Z remote: Compressing objects:  33% (248/751)        
+2023-09-28T00:09:12.8903760Z remote: Compressing objects:  34% (256/751)        
+2023-09-28T00:09:12.9052934Z remote: Compressing objects:  35% (263/751)        
+2023-09-28T00:09:12.9191764Z remote: Compressing objects:  36% (271/751)        
+2023-09-28T00:09:12.9420555Z remote: Compressing objects:  37% (278/751)        
+2023-09-28T00:09:12.9524882Z remote: Compressing objects:  38% (286/751)        
+2023-09-28T00:09:12.9627447Z remote: Compressing objects:  39% (293/751)        
+2023-09-28T00:09:12.9721447Z remote: Compressing objects:  40% (301/751)        
+2023-09-28T00:09:12.9810293Z remote: Compressing objects:  41% (308/751)        
+2023-09-28T00:09:12.9894490Z remote: Compressing objects:  42% (316/751)        
+2023-09-28T00:09:12.9988420Z remote: Compressing objects:  43% (323/751)        
+2023-09-28T00:09:13.0058882Z remote: Compressing objects:  44% (331/751)        
+2023-09-28T00:09:13.0139940Z remote: Compressing objects:  45% (338/751)        
+2023-09-28T00:09:13.0217927Z remote: Compressing objects:  46% (346/751)        
+2023-09-28T00:09:13.0313996Z remote: Compressing objects:  47% (353/751)        
+2023-09-28T00:09:13.0401383Z remote: Compressing objects:  48% (361/751)        
+2023-09-28T00:09:13.0481783Z remote: Compressing objects:  48% (364/751)        
+2023-09-28T00:09:13.0603627Z remote: Compressing objects:  49% (368/751)        
+2023-09-28T00:09:13.0700148Z remote: Compressing objects:  50% (376/751)        
+2023-09-28T00:09:13.0794387Z remote: Compressing objects:  51% (384/751)        
+2023-09-28T00:09:13.0875120Z remote: Compressing objects:  52% (391/751)        
+2023-09-28T00:09:13.0939682Z remote: Compressing objects:  53% (399/751)        
+2023-09-28T00:09:13.1017548Z remote: Compressing objects:  54% (406/751)        
+2023-09-28T00:09:13.1086123Z remote: Compressing objects:  55% (414/751)        
+2023-09-28T00:09:13.1147659Z remote: Compressing objects:  56% (421/751)        
+2023-09-28T00:09:13.1202886Z remote: Compressing objects:  57% (429/751)        
+2023-09-28T00:09:13.1274045Z remote: Compressing objects:  58% (436/751)        
+2023-09-28T00:09:13.1334832Z remote: Compressing objects:  59% (444/751)        
+2023-09-28T00:09:13.1416930Z remote: Compressing objects:  60% (451/751)        
+2023-09-28T00:09:13.1472957Z remote: Compressing objects:  61% (459/751)        
+2023-09-28T00:09:13.1540206Z remote: Compressing objects:  62% (466/751)        
+2023-09-28T00:09:13.1615311Z remote: Compressing objects:  63% (474/751)        
+2023-09-28T00:09:13.1678020Z remote: Compressing objects:  64% (481/751)        
+2023-09-28T00:09:13.1716115Z remote: Compressing objects:  65% (489/751)        
+2023-09-28T00:09:13.1774347Z remote: Compressing objects:  66% (496/751)        
+2023-09-28T00:09:13.1839683Z remote: Compressing objects:  67% (504/751)        
+2023-09-28T00:09:13.1866776Z remote: Compressing objects:  68% (511/751)        
+2023-09-28T00:09:13.1917360Z remote: Compressing objects:  69% (519/751)        
+2023-09-28T00:09:13.1949580Z remote: Compressing objects:  70% (526/751)        
+2023-09-28T00:09:13.1994989Z remote: Compressing objects:  71% (534/751)        
+2023-09-28T00:09:13.2059568Z remote: Compressing objects:  72% (541/751)        
+2023-09-28T00:09:13.2095412Z remote: Compressing objects:  73% (549/751)        
+2023-09-28T00:09:13.2126826Z remote: Compressing objects:  74% (556/751)        
+2023-09-28T00:09:13.2202734Z remote: Compressing objects:  75% (564/751)        
+2023-09-28T00:09:13.2264660Z remote: Compressing objects:  76% (571/751)        
+2023-09-28T00:09:13.2305830Z remote: Compressing objects:  77% (579/751)        
+2023-09-28T00:09:13.2370980Z remote: Compressing objects:  78% (586/751)        
+2023-09-28T00:09:13.2424414Z remote: Compressing objects:  79% (594/751)        
+2023-09-28T00:09:13.2466420Z remote: Compressing objects:  80% (601/751)        
+2023-09-28T00:09:13.2509955Z remote: Compressing objects:  81% (609/751)        
+2023-09-28T00:09:13.2514341Z remote: Compressing objects:  82% (616/751)        
+2023-09-28T00:09:13.2569292Z remote: Compressing objects:  83% (624/751)        
+2023-09-28T00:09:13.2569676Z remote: Compressing objects:  84% (631/751)        
+2023-09-28T00:09:13.2569977Z remote: Compressing objects:  85% (639/751)        
+2023-09-28T00:09:13.2596195Z remote: Compressing objects:  86% (646/751)        
+2023-09-28T00:09:13.2597352Z remote: Compressing objects:  87% (654/751)        
+2023-09-28T00:09:13.2599592Z remote: Compressing objects:  88% (661/751)        
+2023-09-28T00:09:13.2600527Z remote: Compressing objects:  89% (669/751)        
+2023-09-28T00:09:13.2601174Z remote: Compressing objects:  90% (676/751)        
+2023-09-28T00:09:13.2607116Z remote: Compressing objects:  91% (684/751)        
+2023-09-28T00:09:13.2607969Z remote: Compressing objects:  92% (691/751)        
+2023-09-28T00:09:13.2609037Z remote: Compressing objects:  93% (699/751)        
+2023-09-28T00:09:13.2611242Z remote: Compressing objects:  94% (706/751)        
+2023-09-28T00:09:13.2614878Z remote: Compressing objects:  95% (714/751)        
+2023-09-28T00:09:13.2619018Z remote: Compressing objects:  96% (721/751)        
+2023-09-28T00:09:13.2623053Z remote: Compressing objects:  97% (729/751)        
+2023-09-28T00:09:13.2627099Z remote: Compressing objects:  98% (736/751)        
+2023-09-28T00:09:13.2632777Z remote: Compressing objects:  99% (744/751)        
+2023-09-28T00:09:13.2636375Z remote: Compressing objects: 100% (751/751)        
+2023-09-28T00:09:13.2640159Z remote: Compressing objects: 100% (751/751), done.        
+2023-09-28T00:09:13.3978157Z Receiving objects:   0% (1/75803)
+2023-09-28T00:09:13.4212185Z Receiving objects:   1% (759/75803)
+2023-09-28T00:09:13.8432740Z Receiving objects:   2% (1517/75803)
+2023-09-28T00:09:13.8797331Z Receiving objects:   3% (2275/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:13.9040945Z Receiving objects:   4% (3033/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:13.9289380Z Receiving objects:   5% (3791/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:13.9560063Z Receiving objects:   6% (4549/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:13.9854628Z Receiving objects:   7% (5307/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.0103575Z Receiving objects:   8% (6065/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.0310797Z Receiving objects:   9% (6823/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.0509403Z Receiving objects:  10% (7581/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.0848958Z Receiving objects:  11% (8339/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.1054865Z Receiving objects:  12% (9097/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.1273224Z Receiving objects:  13% (9855/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.1408203Z Receiving objects:  14% (10613/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.1586935Z Receiving objects:  15% (11371/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.1745826Z Receiving objects:  16% (12129/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.1922164Z Receiving objects:  17% (12887/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.2081808Z Receiving objects:  18% (13645/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.2233707Z Receiving objects:  19% (14403/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.2337698Z Receiving objects:  20% (15161/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.2481557Z Receiving objects:  21% (15919/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.2638430Z Receiving objects:  22% (16677/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.2648475Z Receiving objects:  23% (17435/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.2911273Z Receiving objects:  23% (17471/75803), 5.07 MiB | 10.13 MiB/s
+2023-09-28T00:09:14.3086588Z Receiving objects:  24% (18193/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.3264932Z Receiving objects:  25% (18951/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.3447515Z Receiving objects:  26% (19709/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.3908142Z Receiving objects:  27% (20467/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.4099530Z Receiving objects:  28% (21225/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.4292294Z Receiving objects:  29% (21983/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.4414723Z Receiving objects:  30% (22741/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.4554182Z Receiving objects:  31% (23499/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.4730087Z Receiving objects:  32% (24257/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.4922925Z Receiving objects:  33% (25015/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.5061134Z Receiving objects:  34% (25774/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.5121830Z Receiving objects:  35% (26532/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.5215259Z Receiving objects:  36% (27290/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.5348299Z Receiving objects:  37% (28048/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.5472761Z Receiving objects:  38% (28806/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.5758619Z Receiving objects:  39% (29564/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.5914479Z Receiving objects:  40% (30322/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.6057821Z Receiving objects:  41% (31080/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.6233275Z Receiving objects:  42% (31838/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.6381372Z Receiving objects:  43% (32596/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.6553903Z Receiving objects:  44% (33354/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.6717254Z Receiving objects:  45% (34112/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.6913334Z Receiving objects:  46% (34870/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.7311186Z Receiving objects:  47% (35628/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.7461240Z Receiving objects:  48% (36386/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.7643543Z Receiving objects:  49% (37144/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.7788126Z Receiving objects:  50% (37902/75803), 22.80 MiB | 22.80 MiB/s
+2023-09-28T00:09:14.7862767Z Receiving objects:  51% (38660/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.7989986Z Receiving objects:  52% (39418/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.8180328Z Receiving objects:  53% (40176/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.8309697Z Receiving objects:  54% (40934/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.8478735Z Receiving objects:  55% (41692/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.8632414Z Receiving objects:  56% (42450/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.8790576Z Receiving objects:  57% (43208/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.8934980Z Receiving objects:  58% (43966/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.9040051Z Receiving objects:  59% (44724/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.9186958Z Receiving objects:  60% (45482/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.9421686Z Receiving objects:  61% (46240/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:14.9676238Z Receiving objects:  62% (46998/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0010872Z Receiving objects:  63% (47756/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0118720Z Receiving objects:  64% (48514/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0300402Z Receiving objects:  65% (49272/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0365366Z Receiving objects:  66% (50030/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0431678Z Receiving objects:  67% (50789/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0517277Z Receiving objects:  68% (51547/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0629769Z Receiving objects:  69% (52305/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0731068Z Receiving objects:  70% (53063/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0818826Z Receiving objects:  71% (53821/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0886033Z Receiving objects:  72% (54579/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.0991920Z Receiving objects:  73% (55337/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.1192574Z Receiving objects:  74% (56095/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.1265072Z Receiving objects:  75% (56853/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.1568148Z Receiving objects:  76% (57611/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.1854185Z Receiving objects:  77% (58369/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.1989379Z Receiving objects:  78% (59127/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.2100734Z Receiving objects:  79% (59885/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.2151786Z Receiving objects:  80% (60643/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.2438028Z Receiving objects:  81% (61401/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.2471635Z Receiving objects:  82% (62159/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.2654297Z Receiving objects:  83% (62917/75803), 41.80 MiB | 27.87 MiB/s
+2023-09-28T00:09:15.2686466Z Receiving objects:  83% (63648/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.2754526Z Receiving objects:  84% (63675/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.2837759Z Receiving objects:  85% (64433/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.3001496Z Receiving objects:  86% (65191/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.3348582Z Receiving objects:  87% (65949/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.4062664Z Receiving objects:  88% (66707/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.4194755Z Receiving objects:  89% (67465/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.4347394Z Receiving objects:  90% (68223/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.4493770Z Receiving objects:  91% (68981/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.4600495Z Receiving objects:  92% (69739/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.4897114Z Receiving objects:  93% (70497/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5049847Z Receiving objects:  94% (71255/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5125166Z Receiving objects:  95% (72013/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5309698Z Receiving objects:  96% (72771/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5442822Z Receiving objects:  97% (73529/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5566929Z Receiving objects:  98% (74287/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5784125Z Receiving objects:  99% (75045/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5785196Z remote: Total 75803 (delta 9085), reused 8535 (delta 8444), pack-reused 66606        
+2023-09-28T00:09:15.5809215Z Receiving objects: 100% (75803/75803), 60.27 MiB | 30.13 MiB/s
+2023-09-28T00:09:15.5810187Z Receiving objects: 100% (75803/75803), 71.28 MiB | 30.78 MiB/s, done.
+2023-09-28T00:09:15.8588185Z Resolving deltas:   0% (0/72046)
+2023-09-28T00:09:16.1058868Z Resolving deltas:   1% (721/72046)
+2023-09-28T00:09:16.5882559Z Resolving deltas:   2% (1441/72046)
+2023-09-28T00:09:16.6411923Z Resolving deltas:   2% (2079/72046)
+2023-09-28T00:09:17.1103643Z Resolving deltas:   3% (2162/72046)
+2023-09-28T00:09:17.5728273Z Resolving deltas:   4% (2882/72046)
+2023-09-28T00:09:17.5885484Z Resolving deltas:   5% (3603/72046)
+2023-09-28T00:09:18.0192965Z Resolving deltas:   5% (3628/72046)
+2023-09-28T00:09:18.4756052Z Resolving deltas:   6% (4323/72046)
+2023-09-28T00:09:18.5884605Z Resolving deltas:   7% (5044/72046)
+2023-09-28T00:09:18.9492959Z Resolving deltas:   7% (5220/72046)
+2023-09-28T00:09:19.3897349Z Resolving deltas:   8% (5764/72046)
+2023-09-28T00:09:19.5883237Z Resolving deltas:   9% (6485/72046)
+2023-09-28T00:09:19.7893790Z Resolving deltas:   9% (6784/72046)
+2023-09-28T00:09:20.2399670Z Resolving deltas:  10% (7205/72046)
+2023-09-28T00:09:20.5884792Z Resolving deltas:  11% (7926/72046)
+2023-09-28T00:09:20.7050333Z Resolving deltas:  11% (8467/72046)
+2023-09-28T00:09:21.1660056Z Resolving deltas:  12% (8646/72046)
+2023-09-28T00:09:21.5885748Z Resolving deltas:  13% (9366/72046)
+2023-09-28T00:09:21.6403687Z Resolving deltas:  13% (10003/72046)
+2023-09-28T00:09:22.0948412Z Resolving deltas:  14% (10087/72046)
+2023-09-28T00:09:22.5516841Z Resolving deltas:  15% (10807/72046)
+2023-09-28T00:09:22.5884851Z Resolving deltas:  16% (11528/72046)
+2023-09-28T00:09:23.0340263Z Resolving deltas:  16% (11581/72046)
+2023-09-28T00:09:23.4775725Z Resolving deltas:  17% (12248/72046)
+2023-09-28T00:09:23.5888209Z Resolving deltas:  18% (12969/72046)
+2023-09-28T00:09:23.9368151Z Resolving deltas:  18% (13149/72046)
+2023-09-28T00:09:24.4040310Z Resolving deltas:  19% (13689/72046)
+2023-09-28T00:09:24.5892070Z Resolving deltas:  20% (14410/72046)
+2023-09-28T00:09:24.8839256Z Resolving deltas:  20% (14697/72046)
+2023-09-28T00:09:25.3473122Z Resolving deltas:  21% (15130/72046)
+2023-09-28T00:09:25.5882712Z Resolving deltas:  22% (15851/72046)
+2023-09-28T00:09:25.8047104Z Resolving deltas:  22% (16237/72046)
+2023-09-28T00:09:26.2708561Z Resolving deltas:  23% (16571/72046)
+2023-09-28T00:09:26.5884532Z Resolving deltas:  24% (17292/72046)
+2023-09-28T00:09:26.7504629Z Resolving deltas:  24% (17749/72046)
+2023-09-28T00:09:27.2204657Z Resolving deltas:  25% (18012/72046)
+2023-09-28T00:09:27.5888274Z Resolving deltas:  26% (18732/72046)
+2023-09-28T00:09:27.6796794Z Resolving deltas:  26% (19307/72046)
+2023-09-28T00:09:28.1232417Z Resolving deltas:  27% (19453/72046)
+2023-09-28T00:09:28.5884918Z Resolving deltas:  28% (20173/72046)
+2023-09-28T00:09:28.5919529Z Resolving deltas:  28% (20889/72046)
+2023-09-28T00:09:29.0833901Z Resolving deltas:  29% (20894/72046)
+2023-09-28T00:09:29.5378466Z Resolving deltas:  30% (21614/72046)
+2023-09-28T00:09:29.5891686Z Resolving deltas:  31% (22335/72046)
+2023-09-28T00:09:29.9949467Z Resolving deltas:  31% (22416/72046)
+2023-09-28T00:09:30.4831452Z Resolving deltas:  32% (23055/72046)
+2023-09-28T00:09:30.5887270Z Resolving deltas:  33% (23776/72046)
+2023-09-28T00:09:30.9041583Z Resolving deltas:  33% (23949/72046)
+2023-09-28T00:09:31.3660500Z Resolving deltas:  34% (24496/72046)
+2023-09-28T00:09:31.5885292Z Resolving deltas:  35% (25217/72046)
+2023-09-28T00:09:31.8425325Z Resolving deltas:  35% (25547/72046)
+2023-09-28T00:09:32.3266723Z Resolving deltas:  36% (25937/72046)
+2023-09-28T00:09:32.5882247Z Resolving deltas:  37% (26658/72046)
+2023-09-28T00:09:32.7572260Z Resolving deltas:  37% (27091/72046)
+2023-09-28T00:09:33.1991426Z Resolving deltas:  38% (27378/72046)
+2023-09-28T00:09:33.5896104Z Resolving deltas:  39% (28098/72046)
+2023-09-28T00:09:33.6470149Z Resolving deltas:  39% (28727/72046)
+2023-09-28T00:09:34.0882067Z Resolving deltas:  40% (28819/72046)
+2023-09-28T00:09:34.5370657Z Resolving deltas:  41% (29539/72046)
+2023-09-28T00:09:34.5885099Z Resolving deltas:  42% (30260/72046)
+2023-09-28T00:09:34.9874283Z Resolving deltas:  42% (30344/72046)
+2023-09-28T00:09:35.4559381Z Resolving deltas:  43% (30980/72046)
+2023-09-28T00:09:35.5891601Z Resolving deltas:  44% (31701/72046)
+2023-09-28T00:09:35.9143842Z Resolving deltas:  44% (31895/72046)
+2023-09-28T00:09:36.3411234Z Resolving deltas:  45% (32421/72046)
+2023-09-28T00:09:36.5890879Z Resolving deltas:  46% (33142/72046)
+2023-09-28T00:09:36.7728323Z Resolving deltas:  46% (33566/72046)
+2023-09-28T00:09:37.2078652Z Resolving deltas:  47% (33862/72046)
+2023-09-28T00:09:37.5885254Z Resolving deltas:  48% (34583/72046)
+2023-09-28T00:09:37.6361420Z Resolving deltas:  48% (35222/72046)
+2023-09-28T00:09:38.0871627Z Resolving deltas:  49% (35303/72046)
+2023-09-28T00:09:38.3574946Z Resolving deltas:  50% (36023/72046)
+2023-09-28T00:09:38.5883188Z Resolving deltas:  51% (36744/72046)
+2023-09-28T00:09:38.8031001Z Resolving deltas:  51% (37118/72046)
+2023-09-28T00:09:39.2434089Z Resolving deltas:  52% (37464/72046)
+2023-09-28T00:09:39.5884827Z Resolving deltas:  53% (38185/72046)
+2023-09-28T00:09:39.6788367Z Resolving deltas:  53% (38753/72046)
+2023-09-28T00:09:40.1158222Z Resolving deltas:  54% (38905/72046)
+2023-09-28T00:09:40.5536744Z Resolving deltas:  55% (39626/72046)
+2023-09-28T00:09:40.5884486Z Resolving deltas:  56% (40346/72046)
+2023-09-28T00:09:40.9889005Z Resolving deltas:  56% (40402/72046)
+2023-09-28T00:09:41.3995170Z Resolving deltas:  57% (41067/72046)
+2023-09-28T00:09:41.5891400Z Resolving deltas:  58% (41787/72046)
+2023-09-28T00:09:41.8254559Z Resolving deltas:  58% (42117/72046)
+2023-09-28T00:09:42.2645178Z Resolving deltas:  59% (42508/72046)
+2023-09-28T00:09:42.5883143Z Resolving deltas:  60% (43228/72046)
+2023-09-28T00:09:42.6979190Z Resolving deltas:  60% (43773/72046)
+2023-09-28T00:09:43.1340553Z Resolving deltas:  61% (43949/72046)
+2023-09-28T00:09:43.5369127Z Resolving deltas:  62% (44669/72046)
+2023-09-28T00:09:43.5887062Z Resolving deltas:  63% (45389/72046)
+2023-09-28T00:09:43.9626473Z Resolving deltas:  63% (45479/72046)
+2023-09-28T00:09:44.3341599Z Resolving deltas:  64% (46110/72046)
+2023-09-28T00:09:44.3803697Z Resolving deltas:  65% (46830/72046)
+2023-09-28T00:09:44.4268393Z Resolving deltas:  66% (47551/72046)
+2023-09-28T00:09:44.4705362Z Resolving deltas:  67% (48271/72046)
+2023-09-28T00:09:44.5121926Z Resolving deltas:  68% (48992/72046)
+2023-09-28T00:09:44.5649527Z Resolving deltas:  69% (49712/72046)
+2023-09-28T00:09:44.5882742Z Resolving deltas:  70% (50433/72046)
+2023-09-28T00:09:44.6278522Z Resolving deltas:  70% (50613/72046)
+2023-09-28T00:09:44.6710400Z Resolving deltas:  71% (51153/72046)
+2023-09-28T00:09:44.7132017Z Resolving deltas:  72% (51874/72046)
+2023-09-28T00:09:44.7646053Z Resolving deltas:  73% (52594/72046)
+2023-09-28T00:09:44.8226931Z Resolving deltas:  74% (53315/72046)
+2023-09-28T00:09:44.8804127Z Resolving deltas:  75% (54035/72046)
+2023-09-28T00:09:44.9371737Z Resolving deltas:  76% (54755/72046)
+2023-09-28T00:09:45.0127445Z Resolving deltas:  77% (55476/72046)
+2023-09-28T00:09:45.1225597Z Resolving deltas:  78% (56196/72046)
+2023-09-28T00:09:45.1383104Z Resolving deltas:  79% (56917/72046)
+2023-09-28T00:09:45.1506180Z Resolving deltas:  80% (57637/72046)
+2023-09-28T00:09:45.1621130Z Resolving deltas:  81% (58359/72046)
+2023-09-28T00:09:45.1797501Z Resolving deltas:  82% (59078/72046)
+2023-09-28T00:09:45.2047907Z Resolving deltas:  83% (59799/72046)
+2023-09-28T00:09:45.2174485Z Resolving deltas:  84% (60519/72046)
+2023-09-28T00:09:45.2312773Z Resolving deltas:  85% (61240/72046)
+2023-09-28T00:09:45.2669053Z Resolving deltas:  86% (61960/72046)
+2023-09-28T00:09:45.5374726Z Resolving deltas:  87% (62681/72046)
+2023-09-28T00:09:45.5882838Z Resolving deltas:  88% (63401/72046)
+2023-09-28T00:09:45.9875503Z Resolving deltas:  88% (63477/72046)
+2023-09-28T00:09:46.4452921Z Resolving deltas:  89% (64121/72046)
+2023-09-28T00:09:46.5882768Z Resolving deltas:  90% (64842/72046)
+2023-09-28T00:09:46.9130814Z Resolving deltas:  90% (65062/72046)
+2023-09-28T00:09:47.3990974Z Resolving deltas:  91% (65562/72046)
+2023-09-28T00:09:47.5885239Z Resolving deltas:  92% (66283/72046)
+2023-09-28T00:09:47.8714020Z Resolving deltas:  92% (66569/72046)
+2023-09-28T00:09:48.2359229Z Resolving deltas:  93% (67003/72046)
+2023-09-28T00:09:48.3875909Z Resolving deltas:  94% (67724/72046)
+2023-09-28T00:09:48.5587940Z Resolving deltas:  95% (68444/72046)
+2023-09-28T00:09:48.5882471Z Resolving deltas:  96% (69165/72046)
+2023-09-28T00:09:48.9736710Z Resolving deltas:  96% (69261/72046)
+2023-09-28T00:09:49.4419585Z Resolving deltas:  97% (69885/72046)
+2023-09-28T00:09:49.5888435Z Resolving deltas:  98% (70606/72046)
+2023-09-28T00:09:49.8952611Z Resolving deltas:  98% (70839/72046)
+2023-09-28T00:09:50.3480301Z Resolving deltas:  99% (71326/72046)
+2023-09-28T00:09:50.3526729Z Resolving deltas: 100% (72046/72046)
+2023-09-28T00:09:50.3527611Z Resolving deltas: 100% (72046/72046), done.
+2023-09-28T00:09:50.4900915Z From https://github.com/WhiskeySockets/Baileys
+2023-09-28T00:09:50.4902418Z  * [new branch]          SheIITear-patch-1   -> origin/SheIITear-patch-1
+2023-09-28T00:09:50.4994426Z  * [new branch]          core                -> origin/core
+2023-09-28T00:09:50.4994849Z  * [new branch]          docs                -> origin/docs
+2023-09-28T00:09:50.4995437Z  * [new branch]          fix-contact-notifs  -> origin/fix-contact-notifs
+2023-09-28T00:09:50.4995929Z  * [new branch]          gh-pages            -> origin/gh-pages
+2023-09-28T00:09:50.4996327Z  * [new branch]          master              -> origin/master
+2023-09-28T00:09:50.4996820Z  * [new branch]          multi-device        -> origin/multi-device
+2023-09-28T00:09:50.4997478Z  * [new branch]          multi-device-legacy -> origin/multi-device-legacy
+2023-09-28T00:09:50.4998037Z  * [new branch]          new-notice          -> origin/new-notice
+2023-09-28T00:09:50.4998515Z  * [new branch]          store-crashfix      -> origin/store-crashfix
+2023-09-28T00:09:50.4999024Z  * [new branch]          update-proto/stable -> origin/update-proto/stable
+2023-09-28T00:09:50.4999492Z  * [new tag]             0.9.0               -> 0.9.0
+2023-09-28T00:09:50.4999919Z  * [new tag]             1.0.0-b_1           -> 1.0.0-b_1
+2023-09-28T00:09:50.5000358Z  * [new tag]             1.0.0-b_2           -> 1.0.0-b_2
+2023-09-28T00:09:50.5000758Z  * [new tag]             1.0.2               -> 1.0.2
+2023-09-28T00:09:50.5001111Z  * [new tag]             1.1.0               -> 1.1.0
+2023-09-28T00:09:50.5001519Z  * [new tag]             2.1.0               -> 2.1.0
+2023-09-28T00:09:50.5001943Z  * [new tag]             2.2.0               -> 2.2.0
+2023-09-28T00:09:50.5002656Z  * [new tag]             nightly             -> nightly
+2023-09-28T00:09:50.5003022Z  * [new tag]             v3.0.0              -> v3.0.0
+2023-09-28T00:09:50.5003415Z  * [new tag]             v3.1.0              -> v3.1.0
+2023-09-28T00:09:50.5003864Z  * [new tag]             v3.2.0              -> v3.2.0
+2023-09-28T00:09:50.5004204Z  * [new tag]             v3.2.1              -> v3.2.1
+2023-09-28T00:09:50.5004594Z  * [new tag]             v3.2.2              -> v3.2.2
+2023-09-28T00:09:50.5005000Z  * [new tag]             v3.2.4              -> v3.2.4
+2023-09-28T00:09:50.5005327Z  * [new tag]             v3.3.0              -> v3.3.0
+2023-09-28T00:09:50.5005829Z  * [new tag]             v3.3.1              -> v3.3.1
+2023-09-28T00:09:50.5008410Z  * [new tag]             v3.3.2              -> v3.3.2
+2023-09-28T00:09:50.5008796Z  * [new tag]             v3.4.1              -> v3.4.1
+2023-09-28T00:09:50.5009143Z  * [new tag]             v3.5.0              -> v3.5.0
+2023-09-28T00:09:50.5009530Z  * [new tag]             v3.5.1              -> v3.5.1
+2023-09-28T00:09:50.5010027Z  * [new tag]             v3.5.2              -> v3.5.2
+2023-09-28T00:09:50.5010384Z  * [new tag]             v3.5.3              -> v3.5.3
+2023-09-28T00:09:50.5010783Z  * [new tag]             v6.0.0              -> v6.0.0
+2023-09-28T00:09:50.5011173Z  * [new tag]             v6.0.1              -> v6.0.1
+2023-09-28T00:09:50.5011496Z  * [new tag]             v6.1.0              -> v6.1.0
+2023-09-28T00:09:50.5012179Z  * [new tag]             v6.2.0              -> v6.2.0
+2023-09-28T00:09:50.5012559Z  * [new tag]             v6.2.1              -> v6.2.1
+2023-09-28T00:09:50.5012960Z  * [new tag]             v6.3.0              -> v6.3.0
+2023-09-28T00:09:50.5013301Z  * [new tag]             v6.3.1              -> v6.3.1
+2023-09-28T00:09:50.5013750Z  * [new tag]             v6.4.0              -> v6.4.0
+2023-09-28T00:09:50.5014119Z  * [new tag]             v6.4.1              -> v6.4.1
+2023-09-28T00:09:50.5023407Z [command]/usr/bin/git branch --list --remote origin/master
+2023-09-28T00:09:50.5046870Z   origin/master
+2023-09-28T00:09:50.5057601Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+2023-09-28T00:09:50.5085508Z f50842fd7a444b9ab59f814464ae0e2e9ac8dfb2
+2023-09-28T00:09:50.5093709Z ##[endgroup]
+2023-09-28T00:09:50.5094262Z ##[group]Determining the checkout info
+2023-09-28T00:09:50.5098077Z ##[endgroup]
+2023-09-28T00:09:50.5099028Z ##[group]Checking out the ref
+2023-09-28T00:09:50.5104372Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2023-09-28T00:09:50.5538379Z Reset branch 'master'
+2023-09-28T00:09:50.5544533Z branch 'master' set up to track 'origin/master'.
+2023-09-28T00:09:50.5557952Z ##[endgroup]
+2023-09-28T00:09:50.5617362Z [command]/usr/bin/git log -1 --format='%H'
+2023-09-28T00:09:50.5651879Z 'f50842fd7a444b9ab59f814464ae0e2e9ac8dfb2'
+2023-09-28T00:09:50.5996180Z ##[group]Run git fetch --tags -f || true
+2023-09-28T00:09:50.5996580Z [36;1mgit fetch --tags -f || true[0m
+2023-09-28T00:09:50.6062648Z shell: /usr/bin/bash -e {0}
+2023-09-28T00:09:50.6063024Z ##[endgroup]
+2023-09-28T00:09:51.0564113Z ##[group]Run actions/setup-node@v3.6.0
+2023-09-28T00:09:51.0564414Z with:
+2023-09-28T00:09:51.0564767Z   node-version: 18.x
+2023-09-28T00:09:51.0565072Z   always-auth: false
+2023-09-28T00:09:51.0565309Z   check-latest: false
+2023-09-28T00:09:51.0565787Z   token: ***
+2023-09-28T00:09:51.0567273Z ##[endgroup]
+2023-09-28T00:09:51.2999685Z Found in cache @ /opt/hostedtoolcache/node/18.18.0/x64
+2023-09-28T00:09:51.3012472Z ##[group]Environment details
+2023-09-28T00:09:51.8662152Z node: v18.18.0
+2023-09-28T00:09:51.8662740Z npm: 9.8.1
+2023-09-28T00:09:51.8663082Z yarn: 1.22.19
+2023-09-28T00:09:51.8664116Z ##[endgroup]
+2023-09-28T00:09:51.8910007Z ##[group]Run echo "dir=$(yarn cache dir)" >> $GITHUB_OUTPUT
+2023-09-28T00:09:51.8910353Z [36;1mecho "dir=$(yarn cache dir)" >> $GITHUB_OUTPUT[0m
+2023-09-28T00:09:51.8973956Z shell: /usr/bin/bash -e {0}
+2023-09-28T00:09:51.8974196Z ##[endgroup]
+2023-09-28T00:09:52.3673307Z ##[group]Run actions/cache@v3
+2023-09-28T00:09:52.3673537Z with:
+2023-09-28T00:09:52.3673739Z   path: /home/runner/.cache/yarn/v6
+2023-09-28T00:09:52.3674104Z   key: Linux-yarn-7f14b23c61e97e01c41b0b8c63731d34b14d5cca9a796e0dc5b91892b56c3005
+2023-09-28T00:09:52.3674449Z   restore-keys: Linux-yarn-
+
+2023-09-28T00:09:52.3674684Z   enableCrossOsArchive: false
+2023-09-28T00:09:52.3674931Z   fail-on-cache-miss: false
+2023-09-28T00:09:52.3675166Z   lookup-only: false
+2023-09-28T00:09:52.3675365Z ##[endgroup]
+2023-09-28T00:09:52.8040754Z Cache not found for input keys: Linux-yarn-7f14b23c61e97e01c41b0b8c63731d34b14d5cca9a796e0dc5b91892b56c3005, Linux-yarn-
+2023-09-28T00:09:52.8143121Z ##[group]Run yarn
+2023-09-28T00:09:52.8143367Z [36;1myarn[0m
+2023-09-28T00:09:52.8203773Z shell: /usr/bin/bash -e {0}
+2023-09-28T00:09:52.8204000Z ##[endgroup]
+2023-09-28T00:09:53.0324198Z yarn install v1.22.19
+2023-09-28T00:09:53.1391939Z [1/4] Resolving packages...
+2023-09-28T00:09:53.5299894Z [2/4] Fetching packages...
+2023-09-28T00:10:07.9807878Z [3/4] Linking dependencies...
+2023-09-28T00:10:16.2127949Z [4/4] Building fresh packages...
+2023-09-28T00:10:18.1486133Z $ tsc
+2023-09-28T00:10:24.5111008Z ##[error]src/Defaults/index.ts(53,14): error TS2741: Property 'socket' is missing in type '{ version: WAVersion; browser: [string, string, string]; waWebSocketUrl: string; connectTimeoutMs: number; keepAliveIntervalMs: number; logger: Logger<{ timestamp: () => string; } & ChildLoggerOptions>; ... 18 more ...; makeSignalRepository: (auth: SignalAuthState) => SignalRepository; }' but required in type 'SocketConfig'.
+2023-09-28T00:10:24.5941839Z error Command failed with exit code 2.
+2023-09-28T00:10:24.5943052Z info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
+2023-09-28T00:10:24.6363819Z ##[error]Process completed with exit code 2.
+2023-09-28T00:10:24.6461059Z Post job cleanup.
+2023-09-28T00:10:24.7594693Z [command]/usr/bin/git version
+2023-09-28T00:10:24.7649731Z git version 2.42.0
+2023-09-28T00:10:24.7710172Z Temporarily overriding HOME='/home/runner/work/_temp/28ad7fab-c099-4cd6-8a1a-1763d343fa04' before making global git config changes
+2023-09-28T00:10:24.7714146Z Adding repository directory to the temporary git global config as a safe directory
+2023-09-28T00:10:24.7722565Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Baileys/Baileys
+2023-09-28T00:10:24.7772507Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-09-28T00:10:24.7818370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-09-28T00:10:24.8088193Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-09-28T00:10:24.8116638Z http.https://github.com/.extraheader
+2023-09-28T00:10:24.8146563Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-09-28T00:10:24.8191951Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-09-28T00:10:24.8735001Z Cleaning up orphan processes

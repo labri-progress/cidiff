@@ -1,0 +1,626 @@
+2023-11-08T16:48:58.1975244Z Requested labels: ubuntu-22.04
+2023-11-08T16:48:58.1975564Z Job defined at: canonical/pylxd/.github/workflows/tests.yml@refs/pull/567/merge
+2023-11-08T16:48:58.1975722Z Waiting for a runner to pick up this job...
+2023-11-08T16:49:00.3902752Z Job is waiting for a hosted runner to come online.
+2023-11-08T16:49:01.5234990Z Job is about to start running on the hosted runner: GitHub Actions 17 (hosted)
+2023-11-08T16:49:05.7611493Z Current runner version: '2.311.0'
+2023-11-08T16:49:05.7638814Z ##[group]Operating System
+2023-11-08T16:49:05.7639502Z Ubuntu
+2023-11-08T16:49:05.7639978Z 22.04.3
+2023-11-08T16:49:05.7640281Z LTS
+2023-11-08T16:49:05.7640604Z ##[endgroup]
+2023-11-08T16:49:05.7641052Z ##[group]Runner Image
+2023-11-08T16:49:05.7641464Z Image: ubuntu-22.04
+2023-11-08T16:49:05.7641867Z Version: 20231030.2.0
+2023-11-08T16:49:05.7642925Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20231030.2/images/linux/Ubuntu2204-Readme.md
+2023-11-08T16:49:05.7644353Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20231030.2
+2023-11-08T16:49:05.7645177Z ##[endgroup]
+2023-11-08T16:49:05.7645652Z ##[group]Runner Image Provisioner
+2023-11-08T16:49:05.7646129Z 2.0.312.1
+2023-11-08T16:49:05.7646451Z ##[endgroup]
+2023-11-08T16:49:05.7647391Z ##[group]GITHUB_TOKEN Permissions
+2023-11-08T16:49:05.7648956Z Contents: read
+2023-11-08T16:49:05.7649509Z Metadata: read
+2023-11-08T16:49:05.7650044Z ##[endgroup]
+2023-11-08T16:49:05.7653232Z Secret source: None
+2023-11-08T16:49:05.7653767Z Prepare workflow directory
+2023-11-08T16:49:05.8266070Z Prepare all required actions
+2023-11-08T16:49:05.8422087Z Getting action download info
+2023-11-08T16:49:06.1453460Z Download action repository 'actions/checkout@v4' (SHA:b4ffde65f46336ab88eb53be808477a3936bae11)
+2023-11-08T16:49:06.2676791Z Download action repository 'actions/setup-python@v4' (SHA:65d7f2d534ac1bc67fcd62888c5f4f3d2cb2b236)
+2023-11-08T16:49:06.4530128Z Complete job name: Tests (3.10)
+2023-11-08T16:49:06.5457876Z ##[group]Run actions/checkout@v4
+2023-11-08T16:49:06.5458500Z with:
+2023-11-08T16:49:06.5459036Z   repository: canonical/pylxd
+2023-11-08T16:49:06.5459756Z   token: ***
+2023-11-08T16:49:06.5460186Z   ssh-strict: true
+2023-11-08T16:49:06.5460726Z   persist-credentials: true
+2023-11-08T16:49:06.5461190Z   clean: true
+2023-11-08T16:49:06.5461608Z   sparse-checkout-cone-mode: true
+2023-11-08T16:49:06.5462211Z   fetch-depth: 1
+2023-11-08T16:49:06.5462619Z   fetch-tags: false
+2023-11-08T16:49:06.5463040Z   show-progress: true
+2023-11-08T16:49:06.5463551Z   lfs: false
+2023-11-08T16:49:06.5463898Z   submodules: false
+2023-11-08T16:49:06.5464322Z   set-safe-directory: true
+2023-11-08T16:49:06.5464889Z ##[endgroup]
+2023-11-08T16:49:06.7860225Z Syncing repository: canonical/pylxd
+2023-11-08T16:49:06.7863339Z ##[group]Getting Git version info
+2023-11-08T16:49:06.7864762Z Working directory is '/home/runner/work/pylxd/pylxd'
+2023-11-08T16:49:06.7866884Z [command]/usr/bin/git version
+2023-11-08T16:49:06.7867981Z git version 2.42.0
+2023-11-08T16:49:06.7880002Z ##[endgroup]
+2023-11-08T16:49:06.7901156Z Temporarily overriding HOME='/home/runner/work/_temp/dd9b5100-2d06-4559-b0f0-c522f917c743' before making global git config changes
+2023-11-08T16:49:06.7903918Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-08T16:49:06.7906412Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pylxd/pylxd
+2023-11-08T16:49:06.7939296Z Deleting the contents of '/home/runner/work/pylxd/pylxd'
+2023-11-08T16:49:06.7945136Z ##[group]Initializing the repository
+2023-11-08T16:49:06.7948750Z [command]/usr/bin/git init /home/runner/work/pylxd/pylxd
+2023-11-08T16:49:06.8041416Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-11-08T16:49:06.8043436Z hint: is subject to change. To configure the initial branch name to use in all
+2023-11-08T16:49:06.8044825Z hint: of your new repositories, which will suppress this warning, call:
+2023-11-08T16:49:06.8045756Z hint: 
+2023-11-08T16:49:06.8046410Z hint: 	git config --global init.defaultBranch <name>
+2023-11-08T16:49:06.8047074Z hint: 
+2023-11-08T16:49:06.8048237Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-11-08T16:49:06.8049405Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-11-08T16:49:06.8050265Z hint: 
+2023-11-08T16:49:06.8050903Z hint: 	git branch -m <name>
+2023-11-08T16:49:06.8052840Z Initialized empty Git repository in /home/runner/work/pylxd/pylxd/.git/
+2023-11-08T16:49:06.8063971Z [command]/usr/bin/git remote add origin https://github.com/canonical/pylxd
+2023-11-08T16:49:06.8094624Z ##[endgroup]
+2023-11-08T16:49:06.8095740Z ##[group]Disabling automatic garbage collection
+2023-11-08T16:49:06.8097109Z [command]/usr/bin/git config --local gc.auto 0
+2023-11-08T16:49:06.8124680Z ##[endgroup]
+2023-11-08T16:49:06.8125563Z ##[group]Setting up auth
+2023-11-08T16:49:06.8129805Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-08T16:49:06.8158309Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-08T16:49:06.8473330Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-08T16:49:06.8501361Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-08T16:49:06.8729184Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-11-08T16:49:06.8761265Z ##[endgroup]
+2023-11-08T16:49:06.8762551Z ##[group]Fetching the repository
+2023-11-08T16:49:06.8771337Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +edffea90f3aa941f489b9f4971c027133ceedc95:refs/remotes/pull/567/merge
+2023-11-08T16:49:07.1957900Z From https://github.com/canonical/pylxd
+2023-11-08T16:49:07.1959170Z  * [new ref]         edffea90f3aa941f489b9f4971c027133ceedc95 -> pull/567/merge
+2023-11-08T16:49:07.1985642Z ##[endgroup]
+2023-11-08T16:49:07.1986310Z ##[group]Determining the checkout info
+2023-11-08T16:49:07.1987624Z ##[endgroup]
+2023-11-08T16:49:07.1988325Z ##[group]Checking out the ref
+2023-11-08T16:49:07.1991919Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/567/merge
+2023-11-08T16:49:07.2107033Z Note: switching to 'refs/remotes/pull/567/merge'.
+2023-11-08T16:49:07.2107621Z 
+2023-11-08T16:49:07.2108345Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-11-08T16:49:07.2109702Z changes and commit them, and you can discard any commits you make in this
+2023-11-08T16:49:07.2110622Z state without impacting any branches by switching back to a branch.
+2023-11-08T16:49:07.2111079Z 
+2023-11-08T16:49:07.2111393Z If you want to create a new branch to retain commits you create, you may
+2023-11-08T16:49:07.2112287Z do so (now or later) by using -c with the switch command. Example:
+2023-11-08T16:49:07.2112685Z 
+2023-11-08T16:49:07.2112874Z   git switch -c <new-branch-name>
+2023-11-08T16:49:07.2113228Z 
+2023-11-08T16:49:07.2113465Z Or undo this operation with:
+2023-11-08T16:49:07.2113853Z 
+2023-11-08T16:49:07.2114222Z   git switch -
+2023-11-08T16:49:07.2114443Z 
+2023-11-08T16:49:07.2114814Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-11-08T16:49:07.2115253Z 
+2023-11-08T16:49:07.2115728Z HEAD is now at edffea9 Merge 4af15473c3bbac17360e596016de673869c6a7e3 into 761d965afa1f56b26fee677c3e2de2da53ab0353
+2023-11-08T16:49:07.2117283Z ##[endgroup]
+2023-11-08T16:49:07.2147521Z [command]/usr/bin/git log -1 --format='%H'
+2023-11-08T16:49:07.2169731Z 'edffea90f3aa941f489b9f4971c027133ceedc95'
+2023-11-08T16:49:07.2509161Z ##[group]Run actions/setup-python@v4
+2023-11-08T16:49:07.2509738Z with:
+2023-11-08T16:49:07.2510076Z   python-version: 3.10
+2023-11-08T16:49:07.2510409Z   check-latest: false
+2023-11-08T16:49:07.2510998Z   token: ***
+2023-11-08T16:49:07.2511367Z   update-environment: true
+2023-11-08T16:49:07.2511724Z   allow-prereleases: false
+2023-11-08T16:49:07.2512172Z ##[endgroup]
+2023-11-08T16:49:07.4554614Z ##[group]Installed versions
+2023-11-08T16:49:07.4631402Z Successfully set up CPython (3.10.13)
+2023-11-08T16:49:07.4632750Z ##[endgroup]
+2023-11-08T16:49:07.4769145Z ##[group]Run set -x
+2023-11-08T16:49:07.4769568Z [36;1mset -x[0m
+2023-11-08T16:49:07.4770038Z [36;1m[0m
+2023-11-08T16:49:07.4770514Z [36;1msudo apt-get autopurge moby-containerd docker uidmap -y[0m
+2023-11-08T16:49:07.4771048Z [36;1msudo ip link delete docker0[0m
+2023-11-08T16:49:07.4771567Z [36;1msudo nft flush ruleset[0m
+2023-11-08T16:49:07.4771958Z [36;1m[0m
+2023-11-08T16:49:07.4772243Z [36;1msudo snap refresh lxd[0m
+2023-11-08T16:49:07.4772724Z [36;1msudo adduser "$USER" lxd[0m
+2023-11-08T16:49:07.4773129Z [36;1msudo lxd init --auto[0m
+2023-11-08T16:49:07.4773481Z [36;1m[0m
+2023-11-08T16:49:07.4773906Z [36;1mpip install --upgrade pip tox codecov[0m
+2023-11-08T16:49:07.4834274Z shell: /usr/bin/bash -e {0}
+2023-11-08T16:49:07.4834703Z env:
+2023-11-08T16:49:07.4835088Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:07.4835895Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.13/x64/lib/pkgconfig
+2023-11-08T16:49:07.4836627Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:07.4837282Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:07.4837859Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:07.4838426Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.13/x64/lib
+2023-11-08T16:49:07.4838967Z ##[endgroup]
+2023-11-08T16:49:07.4981635Z + sudo apt-get autopurge moby-containerd docker uidmap -y
+2023-11-08T16:49:08.3168836Z Reading package lists...
+2023-11-08T16:49:08.4750712Z Building dependency tree...
+2023-11-08T16:49:08.4765786Z Reading state information...
+2023-11-08T16:49:08.5829446Z Package 'docker' is not installed, so not removed
+2023-11-08T16:49:08.5830801Z Package 'moby-containerd' is not installed, so not removed
+2023-11-08T16:49:08.5831694Z The following packages will be REMOVED:
+2023-11-08T16:49:08.5833203Z   buildah* glib-networking* glib-networking-common* glib-networking-services*
+2023-11-08T16:49:08.5834729Z   gsettings-desktop-schemas* libavahi-glib1* liblldb-13* liblldb-15*
+2023-11-08T16:49:08.5836034Z   libostree-1-1* libproxy1v5* libsoup2.4-1* libsoup2.4-common*
+2023-11-08T16:49:08.5837295Z   session-migration* uidmap*
+2023-11-08T16:49:08.8368783Z 0 upgraded, 0 newly installed, 14 to remove and 19 not upgraded.
+2023-11-08T16:49:08.8370155Z After this operation, 56.8 MB disk space will be freed.
+2023-11-08T16:49:08.8839751Z (Reading database ... 
+2023-11-08T16:49:08.8840337Z (Reading database ... 5%
+2023-11-08T16:49:08.8840812Z (Reading database ... 10%
+2023-11-08T16:49:08.8841433Z (Reading database ... 15%
+2023-11-08T16:49:08.8841898Z (Reading database ... 20%
+2023-11-08T16:49:08.8842326Z (Reading database ... 25%
+2023-11-08T16:49:08.8842857Z (Reading database ... 30%
+2023-11-08T16:49:08.8843307Z (Reading database ... 35%
+2023-11-08T16:49:08.8843742Z (Reading database ... 40%
+2023-11-08T16:49:08.8844295Z (Reading database ... 45%
+2023-11-08T16:49:08.8844718Z (Reading database ... 50%
+2023-11-08T16:49:08.9251240Z (Reading database ... 55%
+2023-11-08T16:49:08.9650495Z (Reading database ... 60%
+2023-11-08T16:49:09.0005523Z (Reading database ... 65%
+2023-11-08T16:49:09.0534974Z (Reading database ... 70%
+2023-11-08T16:49:09.1280565Z (Reading database ... 75%
+2023-11-08T16:49:09.1730973Z (Reading database ... 80%
+2023-11-08T16:49:09.2418767Z (Reading database ... 85%
+2023-11-08T16:49:09.3352153Z (Reading database ... 90%
+2023-11-08T16:49:09.3986339Z (Reading database ... 95%
+2023-11-08T16:49:09.3987264Z (Reading database ... 100%
+2023-11-08T16:49:09.3988209Z (Reading database ... 270296 files and directories currently installed.)
+2023-11-08T16:49:09.4043891Z Removing buildah (1.23.1+ds1-2) ...
+2023-11-08T16:49:09.4676320Z Removing libostree-1-1:amd64 (2022.2-3) ...
+2023-11-08T16:49:09.5358744Z Removing libsoup2.4-1:amd64 (2.74.2-3) ...
+2023-11-08T16:49:09.5575935Z Removing glib-networking:amd64 (2.72.0-1) ...
+2023-11-08T16:49:09.5806738Z Removing glib-networking-services (2.72.0-1) ...
+2023-11-08T16:49:09.6035850Z Removing glib-networking-common (2.72.0-1) ...
+2023-11-08T16:49:09.6259716Z Removing gsettings-desktop-schemas (42.0-1ubuntu1) ...
+2023-11-08T16:49:09.6526185Z Removing libavahi-glib1:amd64 (0.8-5ubuntu5.1) ...
+2023-11-08T16:49:09.6759123Z Removing liblldb-13 (1:13.0.1-2ubuntu2.2) ...
+2023-11-08T16:49:09.7043051Z Removing liblldb-15 (1:15.0.7-0ubuntu0.22.04.3) ...
+2023-11-08T16:49:09.7329669Z Removing libproxy1v5:amd64 (0.4.17-2) ...
+2023-11-08T16:49:09.7563436Z Removing libsoup2.4-common (2.74.2-3) ...
+2023-11-08T16:49:09.7819120Z Removing session-migration (0.3.6) ...
+2023-11-08T16:49:09.8548386Z Removing uidmap (1:4.8.1-2ubuntu2.1) ...
+2023-11-08T16:49:09.9010464Z Processing triggers for libc-bin (2.35-0ubuntu3.4) ...
+2023-11-08T16:49:10.1956932Z Processing triggers for man-db (2.10.2-1) ...
+2023-11-08T16:49:10.6245068Z Processing triggers for libglib2.0-0:amd64 (2.72.4-0ubuntu2.2) ...
+2023-11-08T16:49:10.6907585Z (Reading database ... 
+2023-11-08T16:49:10.6909268Z (Reading database ... 5%
+2023-11-08T16:49:10.6909962Z (Reading database ... 10%
+2023-11-08T16:49:10.6912190Z (Reading database ... 15%
+2023-11-08T16:49:10.6913508Z (Reading database ... 20%
+2023-11-08T16:49:10.6914167Z (Reading database ... 25%
+2023-11-08T16:49:10.6917381Z (Reading database ... 30%
+2023-11-08T16:49:10.6918193Z (Reading database ... 35%
+2023-11-08T16:49:10.6919299Z (Reading database ... 40%
+2023-11-08T16:49:10.6919949Z (Reading database ... 45%
+2023-11-08T16:49:10.6920493Z (Reading database ... 50%
+2023-11-08T16:49:10.6941462Z (Reading database ... 55%
+2023-11-08T16:49:10.6978599Z (Reading database ... 60%
+2023-11-08T16:49:10.7002272Z (Reading database ... 65%
+2023-11-08T16:49:10.7098234Z (Reading database ... 70%
+2023-11-08T16:49:10.7282463Z (Reading database ... 75%
+2023-11-08T16:49:10.7321182Z (Reading database ... 80%
+2023-11-08T16:49:10.7401510Z (Reading database ... 85%
+2023-11-08T16:49:10.7719708Z (Reading database ... 90%
+2023-11-08T16:49:10.7761791Z (Reading database ... 95%
+2023-11-08T16:49:10.7762491Z (Reading database ... 100%
+2023-11-08T16:49:10.7763339Z (Reading database ... 270059 files and directories currently installed.)
+2023-11-08T16:49:10.7817835Z Purging configuration files for session-migration (0.3.6) ...
+2023-11-08T16:49:12.1139693Z + sudo ip link delete docker0
+2023-11-08T16:49:12.1950721Z + sudo nft flush ruleset
+2023-11-08T16:49:12.2641097Z + sudo snap refresh lxd
+2023-11-08T16:49:13.1569387Z snap "lxd" has no updates available
+2023-11-08T16:49:13.1589969Z + sudo adduser runner lxd
+2023-11-08T16:49:13.1964753Z Adding user `runner' to group `lxd' ...
+2023-11-08T16:49:13.1990859Z Adding user runner to group lxd
+2023-11-08T16:49:13.2045355Z Done.
+2023-11-08T16:49:13.2065917Z + sudo lxd init --auto
+2023-11-08T16:49:24.9182932Z + pip install --upgrade pip tox codecov
+2023-11-08T16:49:25.6139417Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/site-packages (23.0.1)
+2023-11-08T16:49:25.7398067Z Collecting pip
+2023-11-08T16:49:25.7988374Z   Downloading pip-23.3.1-py3-none-any.whl.metadata (3.5 kB)
+2023-11-08T16:49:25.9088140Z Collecting tox
+2023-11-08T16:49:25.9162919Z   Downloading tox-4.11.3-py3-none-any.whl.metadata (5.0 kB)
+2023-11-08T16:49:25.9379613Z Collecting codecov
+2023-11-08T16:49:25.9450510Z   Downloading codecov-2.1.13-py2.py3-none-any.whl (16 kB)
+2023-11-08T16:49:26.0074552Z Collecting cachetools>=5.3.1 (from tox)
+2023-11-08T16:49:26.0149473Z   Downloading cachetools-5.3.2-py3-none-any.whl.metadata (5.2 kB)
+2023-11-08T16:49:26.0368347Z Collecting chardet>=5.2 (from tox)
+2023-11-08T16:49:26.0441432Z   Downloading chardet-5.2.0-py3-none-any.whl.metadata (3.4 kB)
+2023-11-08T16:49:26.0734385Z Collecting colorama>=0.4.6 (from tox)
+2023-11-08T16:49:26.0810351Z   Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2023-11-08T16:49:26.1183691Z Collecting filelock>=3.12.3 (from tox)
+2023-11-08T16:49:26.1259729Z   Downloading filelock-3.13.1-py3-none-any.whl.metadata (2.8 kB)
+2023-11-08T16:49:26.1592422Z Collecting packaging>=23.1 (from tox)
+2023-11-08T16:49:26.1664225Z   Downloading packaging-23.2-py3-none-any.whl.metadata (3.2 kB)
+2023-11-08T16:49:26.1972949Z Collecting platformdirs>=3.10 (from tox)
+2023-11-08T16:49:26.2048686Z   Downloading platformdirs-3.11.0-py3-none-any.whl.metadata (11 kB)
+2023-11-08T16:49:26.2341821Z Collecting pluggy>=1.3 (from tox)
+2023-11-08T16:49:26.2423586Z   Downloading pluggy-1.3.0-py3-none-any.whl.metadata (4.3 kB)
+2023-11-08T16:49:26.2670936Z Collecting pyproject-api>=1.6.1 (from tox)
+2023-11-08T16:49:26.2830997Z   Downloading pyproject_api-1.6.1-py3-none-any.whl.metadata (2.8 kB)
+2023-11-08T16:49:26.3115832Z Collecting tomli>=2.0.1 (from tox)
+2023-11-08T16:49:26.3199666Z   Downloading tomli-2.0.1-py3-none-any.whl (12 kB)
+2023-11-08T16:49:26.4146544Z Collecting virtualenv>=20.24.3 (from tox)
+2023-11-08T16:49:26.4220546Z   Downloading virtualenv-20.24.6-py3-none-any.whl.metadata (4.5 kB)
+2023-11-08T16:49:26.4710148Z Collecting requests>=2.7.9 (from codecov)
+2023-11-08T16:49:26.4783390Z   Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+2023-11-08T16:49:26.7499593Z Collecting coverage (from codecov)
+2023-11-08T16:49:26.7582873Z   Downloading coverage-7.3.2-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.1 kB)
+2023-11-08T16:49:26.9138439Z Collecting charset-normalizer<4,>=2 (from requests>=2.7.9->codecov)
+2023-11-08T16:49:26.9211440Z   Downloading charset_normalizer-3.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (33 kB)
+2023-11-08T16:49:26.9470563Z Collecting idna<4,>=2.5 (from requests>=2.7.9->codecov)
+2023-11-08T16:49:26.9543883Z   Downloading idna-3.4-py3-none-any.whl (61 kB)
+2023-11-08T16:49:26.9595700Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.5/61.5 kB 19.1 MB/s eta 0:00:00
+2023-11-08T16:49:27.0108043Z Collecting urllib3<3,>=1.21.1 (from requests>=2.7.9->codecov)
+2023-11-08T16:49:27.0180272Z   Downloading urllib3-2.0.7-py3-none-any.whl.metadata (6.6 kB)
+2023-11-08T16:49:27.0475831Z Collecting certifi>=2017.4.17 (from requests>=2.7.9->codecov)
+2023-11-08T16:49:27.0546474Z   Downloading certifi-2023.7.22-py3-none-any.whl.metadata (2.2 kB)
+2023-11-08T16:49:27.1022024Z Collecting distlib<1,>=0.3.7 (from virtualenv>=20.24.3->tox)
+2023-11-08T16:49:27.1098052Z   Downloading distlib-0.3.7-py2.py3-none-any.whl.metadata (5.1 kB)
+2023-11-08T16:49:27.1711013Z Downloading pip-23.3.1-py3-none-any.whl (2.1 MB)
+2023-11-08T16:49:27.2024210Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 72.8 MB/s eta 0:00:00
+2023-11-08T16:49:27.2116701Z Downloading tox-4.11.3-py3-none-any.whl (153 kB)
+2023-11-08T16:49:27.2173595Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 153.8/153.8 kB 39.3 MB/s eta 0:00:00
+2023-11-08T16:49:27.2460771Z Downloading cachetools-5.3.2-py3-none-any.whl (9.3 kB)
+2023-11-08T16:49:27.2564804Z Downloading chardet-5.2.0-py3-none-any.whl (199 kB)
+2023-11-08T16:49:27.2628079Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 199.4/199.4 kB 46.3 MB/s eta 0:00:00
+2023-11-08T16:49:27.2702746Z Downloading filelock-3.13.1-py3-none-any.whl (11 kB)
+2023-11-08T16:49:27.2806402Z Downloading packaging-23.2-py3-none-any.whl (53 kB)
+2023-11-08T16:49:27.2856686Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.0/53.0 kB 14.2 MB/s eta 0:00:00
+2023-11-08T16:49:27.2933023Z Downloading platformdirs-3.11.0-py3-none-any.whl (17 kB)
+2023-11-08T16:49:27.3033542Z Downloading pluggy-1.3.0-py3-none-any.whl (18 kB)
+2023-11-08T16:49:27.3132987Z Downloading pyproject_api-1.6.1-py3-none-any.whl (12 kB)
+2023-11-08T16:49:27.3233666Z Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+2023-11-08T16:49:27.3288059Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 15.0 MB/s eta 0:00:00
+2023-11-08T16:49:27.3360437Z Downloading virtualenv-20.24.6-py3-none-any.whl (3.8 MB)
+2023-11-08T16:49:27.3698171Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 118.4 MB/s eta 0:00:00
+2023-11-08T16:49:27.3842375Z Downloading coverage-7.3.2-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (227 kB)
+2023-11-08T16:49:27.3901978Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.5/227.5 kB 54.7 MB/s eta 0:00:00
+2023-11-08T16:49:27.3976481Z Downloading certifi-2023.7.22-py3-none-any.whl (158 kB)
+2023-11-08T16:49:27.4036207Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 158.3/158.3 kB 38.3 MB/s eta 0:00:00
+2023-11-08T16:49:27.4109576Z Downloading charset_normalizer-3.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (142 kB)
+2023-11-08T16:49:27.4167087Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 142.1/142.1 kB 35.7 MB/s eta 0:00:00
+2023-11-08T16:49:27.4241243Z Downloading distlib-0.3.7-py2.py3-none-any.whl (468 kB)
+2023-11-08T16:49:27.4324024Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 468.9/468.9 kB 71.3 MB/s eta 0:00:00
+2023-11-08T16:49:27.4396749Z Downloading urllib3-2.0.7-py3-none-any.whl (124 kB)
+2023-11-08T16:49:27.4455442Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.2/124.2 kB 30.9 MB/s eta 0:00:00
+2023-11-08T16:49:27.5972744Z Installing collected packages: distlib, urllib3, tomli, pluggy, platformdirs, pip, packaging, idna, filelock, coverage, colorama, charset-normalizer, chardet, certifi, cachetools, virtualenv, requests, pyproject-api, tox, codecov
+2023-11-08T16:49:27.7699424Z   Attempting uninstall: pip
+2023-11-08T16:49:27.7705763Z     Found existing installation: pip 23.0.1
+2023-11-08T16:49:27.8167904Z     Uninstalling pip-23.0.1:
+2023-11-08T16:49:27.8668663Z       Successfully uninstalled pip-23.0.1
+2023-11-08T16:49:29.7573425Z Successfully installed cachetools-5.3.2 certifi-2023.7.22 chardet-5.2.0 charset-normalizer-3.3.2 codecov-2.1.13 colorama-0.4.6 coverage-7.3.2 distlib-0.3.7 filelock-3.13.1 idna-3.4 packaging-23.2 pip-23.3.1 platformdirs-3.11.0 pluggy-1.3.0 pyproject-api-1.6.1 requests-2.31.0 tomli-2.0.1 tox-4.11.3 urllib3-2.0.7 virtualenv-20.24.6
+2023-11-08T16:49:30.0087074Z ##[group]Run tox -e coverage
+2023-11-08T16:49:30.0087485Z [36;1mtox -e coverage[0m
+2023-11-08T16:49:30.0087849Z [36;1mcodecov[0m
+2023-11-08T16:49:30.0133131Z shell: /usr/bin/bash -e {0}
+2023-11-08T16:49:30.0133599Z env:
+2023-11-08T16:49:30.0134006Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:30.0134701Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.13/x64/lib/pkgconfig
+2023-11-08T16:49:30.0135687Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:30.0136246Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:30.0136804Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+2023-11-08T16:49:30.0137447Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.13/x64/lib
+2023-11-08T16:49:30.0137916Z ##[endgroup]
+2023-11-08T16:49:30.9411121Z coverage: install_deps> python -I -m pip install '.[testing]'
+2023-11-08T16:49:36.9196603Z coverage: freeze> python -m pip freeze --all
+2023-11-08T16:49:37.2455371Z coverage: attrs==23.1.0,certifi==2023.7.22,cffi==1.16.0,charset-normalizer==3.3.2,coverage==7.3.2,cryptography==41.0.5,ddt==1.7.0,exceptiongroup==1.1.3,funcsigs==1.0.2,idna==3.4,iniconfig==2.0.0,mock-services==0.3.1,packaging==23.2,pip==23.3.1,pluggy==1.3.0,pycparser==2.21,pylxd @ file:///home/runner/work/pylxd/pylxd,pytest==7.4.3,pytest-cov==2.10.1,python-dateutil==2.8.2,requests==2.31.0,requests-mock==1.1.0,requests-toolbelt==1.0.0,requests-unixsocket==0.3.0,setuptools==68.2.2,six==1.16.0,tomli==2.0.1,urllib3==1.26.18,wheel==0.41.2,ws4py==0.5.1
+2023-11-08T16:49:37.2459307Z coverage: commands[0]> pytest --cov=pylxd pylxd
+2023-11-08T16:49:38.0375693Z ============================= test session starts ==============================
+2023-11-08T16:49:38.0377108Z platform linux -- Python 3.10.13, pytest-7.4.3, pluggy-1.3.0
+2023-11-08T16:49:38.0378297Z cachedir: .tox/coverage/.pytest_cache
+2023-11-08T16:49:38.0379141Z rootdir: /home/runner/work/pylxd/pylxd
+2023-11-08T16:49:38.0379976Z plugins: cov-2.10.1
+2023-11-08T16:49:38.0380710Z collected 248 items
+2023-11-08T16:49:38.0381117Z 
+2023-11-08T16:49:38.1088458Z pylxd/models/tests/test_certificate.py ......                            [  2%]
+2023-11-08T16:49:38.1254306Z pylxd/models/tests/test_cluster.py ..                                    [  3%]
+2023-11-08T16:49:38.1339336Z pylxd/models/tests/test_cluster_certificate.py .                         [  3%]
+2023-11-08T16:49:38.1488530Z pylxd/models/tests/test_cluster_member.py ..                             [  4%]
+2023-11-08T16:49:38.4179860Z pylxd/models/tests/test_image.py .............................           [ 16%]
+2023-11-08T16:49:39.3451351Z pylxd/models/tests/test_instance.py ...............F...FF............... [ 30%]
+2023-11-08T16:49:39.5074904Z .................                                                        [ 37%]
+2023-11-08T16:49:39.7167599Z pylxd/models/tests/test_model.py ...........................             [ 48%]
+2023-11-08T16:49:39.9137309Z pylxd/models/tests/test_network.py .........................             [ 58%]
+2023-11-08T16:49:39.9722241Z pylxd/models/tests/test_operation.py ........                            [ 61%]
+2023-11-08T16:49:40.0685045Z pylxd/models/tests/test_profile.py .............                         [ 66%]
+2023-11-08T16:49:40.1956300Z pylxd/models/tests/test_project.py ............                          [ 71%]
+2023-11-08T16:49:40.3747356Z pylxd/models/tests/test_storage.py .....................                 [ 80%]
+2023-11-08T16:49:40.5579226Z pylxd/tests/test_client.py ............................................. [ 98%]
+2023-11-08T16:49:40.8751450Z ....                                                                     [100%]
+2023-11-08T16:49:40.8752312Z 
+2023-11-08T16:49:40.8752757Z =================================== FAILURES ===================================
+2023-11-08T16:49:40.8760539Z __________________________ TestInstance.test_migrate ___________________________
+2023-11-08T16:49:40.8761542Z 
+2023-11-08T16:49:40.8762710Z self = <pylxd.models.tests.test_instance.TestInstance testMethod=test_migrate>
+2023-11-08T16:49:40.8763891Z 
+2023-11-08T16:49:40.8764431Z     def test_migrate(self):
+2023-11-08T16:49:40.8765326Z         """A instance is migrated."""
+2023-11-08T16:49:40.8766553Z         from pylxd.client import Client
+2023-11-08T16:49:40.8767329Z     
+2023-11-08T16:49:40.8768149Z         client2 = Client(endpoint="http://pylxd2.test")
+2023-11-08T16:49:40.8769606Z         an_instance = models.Instance(self.client, name="an-instance")
+2023-11-08T16:49:40.8780219Z     
+2023-11-08T16:49:40.8780887Z >       an_migrated_instance = an_instance.migrate(client2)
+2023-11-08T16:49:40.8781439Z 
+2023-11-08T16:49:40.8781729Z pylxd/models/tests/test_instance.py:308: 
+2023-11-08T16:49:40.8782711Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2023-11-08T16:49:40.8783697Z pylxd/models/instance.py:608: in migrate
+2023-11-08T16:49:40.8784504Z     res = getattr(new_client, self._endpoint).create(
+2023-11-08T16:49:40.8785354Z pylxd/models/instance.py:340: in create
+2023-11-08T16:49:40.8786350Z     response = client.api[cls._endpoint].post(json=config, target=target)
+2023-11-08T16:49:40.8787282Z pylxd/client.py:227: in post
+2023-11-08T16:49:40.8788139Z     response = self.session.post(self._api_endpoint, *args, **kwargs)
+2023-11-08T16:49:40.8790373Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:637: in post
+2023-11-08T16:49:40.8791643Z     return self.request("POST", url, data=data, json=json, **kwargs)
+2023-11-08T16:49:40.8793029Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:575: in request
+2023-11-08T16:49:40.8794053Z     prep = self.prepare_request(req)
+2023-11-08T16:49:40.8795246Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:486: in prepare_request
+2023-11-08T16:49:40.8796333Z     p.prepare(
+2023-11-08T16:49:40.8797280Z .tox/coverage/lib/python3.10/site-packages/requests/models.py:371: in prepare
+2023-11-08T16:49:40.8798289Z     self.prepare_body(data, files, json)
+2023-11-08T16:49:40.8799470Z .tox/coverage/lib/python3.10/site-packages/requests/models.py:511: in prepare_body
+2023-11-08T16:49:40.8800595Z     body = complexjson.dumps(json, allow_nan=False)
+2023-11-08T16:49:40.8801709Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/__init__.py:238: in dumps
+2023-11-08T16:49:40.8802795Z     **kw).encode(obj)
+2023-11-08T16:49:40.8803949Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:199: in encode
+2023-11-08T16:49:40.8805034Z     chunks = self.iterencode(o, _one_shot=True)
+2023-11-08T16:49:40.8806253Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:257: in iterencode
+2023-11-08T16:49:40.8807278Z     return _iterencode(o, 0)
+2023-11-08T16:49:40.8808031Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2023-11-08T16:49:40.8808625Z 
+2023-11-08T16:49:40.8809138Z self = <json.encoder.JSONEncoder object at 0x7fd38f2a4970>
+2023-11-08T16:49:40.8809929Z o = <object object at 0x7fd393b8a540>
+2023-11-08T16:49:40.8810392Z 
+2023-11-08T16:49:40.8810595Z     def default(self, o):
+2023-11-08T16:49:40.8811523Z         """Implement this method in a subclass such that it returns
+2023-11-08T16:49:40.8812564Z         a serializable object for ``o``, or calls the base implementation
+2023-11-08T16:49:40.8813608Z         (to raise a ``TypeError``).
+2023-11-08T16:49:40.8814181Z     
+2023-11-08T16:49:40.8814991Z         For example, to support arbitrary iterators, you could
+2023-11-08T16:49:40.8815959Z         implement default like this::
+2023-11-08T16:49:40.8816529Z     
+2023-11-08T16:49:40.8816901Z             def default(self, o):
+2023-11-08T16:49:40.8817371Z                 try:
+2023-11-08T16:49:40.8817691Z                     iterable = iter(o)
+2023-11-08T16:49:40.8818106Z                 except TypeError:
+2023-11-08T16:49:40.8818575Z                     pass
+2023-11-08T16:49:40.8818884Z                 else:
+2023-11-08T16:49:40.8819239Z                     return list(iterable)
+2023-11-08T16:49:40.8820030Z                 # Let the base class default method raise the TypeError
+2023-11-08T16:49:40.8820566Z                 return JSONEncoder.default(self, o)
+2023-11-08T16:49:40.8821018Z     
+2023-11-08T16:49:40.8821377Z         """
+2023-11-08T16:49:40.8821832Z >       raise TypeError(f'Object of type {o.__class__.__name__} '
+2023-11-08T16:49:40.8822453Z                         f'is not JSON serializable')
+2023-11-08T16:49:40.8823073Z E       TypeError: Object of type object is not JSON serializable
+2023-11-08T16:49:40.8823439Z 
+2023-11-08T16:49:40.8823816Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:179: TypeError
+2023-11-08T16:49:40.8824541Z ______________________ TestInstance.test_migrate_started _______________________
+2023-11-08T16:49:40.8825016Z 
+2023-11-08T16:49:40.8825355Z self = <pylxd.models.tests.test_instance.TestInstance testMethod=test_migrate_started>
+2023-11-08T16:49:40.8825818Z 
+2023-11-08T16:49:40.8826021Z     def test_migrate_started(self):
+2023-11-08T16:49:40.8826508Z         """A instance is migrated."""
+2023-11-08T16:49:40.8826980Z         from pylxd.client import Client
+2023-11-08T16:49:40.8827406Z     
+2023-11-08T16:49:40.8827779Z         client2 = Client(endpoint="http://pylxd2.test")
+2023-11-08T16:49:40.8828465Z         an_instance = models.Instance.get(self.client, name="an-instance")
+2023-11-08T16:49:40.8829038Z         an_instance.status_code = 103
+2023-11-08T16:49:40.8829422Z     
+2023-11-08T16:49:40.8829824Z >       an_migrated_instance = an_instance.migrate(client2)
+2023-11-08T16:49:40.8830197Z 
+2023-11-08T16:49:40.8830357Z pylxd/models/tests/test_instance.py:362: 
+2023-11-08T16:49:40.8830902Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2023-11-08T16:49:40.8831525Z pylxd/models/instance.py:608: in migrate
+2023-11-08T16:49:40.8831982Z     res = getattr(new_client, self._endpoint).create(
+2023-11-08T16:49:40.8832463Z pylxd/models/instance.py:340: in create
+2023-11-08T16:49:40.8833110Z     response = client.api[cls._endpoint].post(json=config, target=target)
+2023-11-08T16:49:40.8833628Z pylxd/client.py:227: in post
+2023-11-08T16:49:40.8834130Z     response = self.session.post(self._api_endpoint, *args, **kwargs)
+2023-11-08T16:49:40.8834982Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:637: in post
+2023-11-08T16:49:40.8835655Z     return self.request("POST", url, data=data, json=json, **kwargs)
+2023-11-08T16:49:40.8836592Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:575: in request
+2023-11-08T16:49:40.8837308Z     prep = self.prepare_request(req)
+2023-11-08T16:49:40.8837967Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:486: in prepare_request
+2023-11-08T16:49:40.8838609Z     p.prepare(
+2023-11-08T16:49:40.8839244Z .tox/coverage/lib/python3.10/site-packages/requests/models.py:371: in prepare
+2023-11-08T16:49:40.8839861Z     self.prepare_body(data, files, json)
+2023-11-08T16:49:40.8840518Z .tox/coverage/lib/python3.10/site-packages/requests/models.py:511: in prepare_body
+2023-11-08T16:49:40.8841250Z     body = complexjson.dumps(json, allow_nan=False)
+2023-11-08T16:49:40.8841917Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/__init__.py:238: in dumps
+2023-11-08T16:49:40.8842510Z     **kw).encode(obj)
+2023-11-08T16:49:40.8843117Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:199: in encode
+2023-11-08T16:49:40.8843774Z     chunks = self.iterencode(o, _one_shot=True)
+2023-11-08T16:49:40.8844428Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:257: in iterencode
+2023-11-08T16:49:40.8845133Z     return _iterencode(o, 0)
+2023-11-08T16:49:40.8845631Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2023-11-08T16:49:40.8845981Z 
+2023-11-08T16:49:40.8846202Z self = <json.encoder.JSONEncoder object at 0x7fd38efe3b20>
+2023-11-08T16:49:40.8846786Z o = <object object at 0x7fd393b8a540>
+2023-11-08T16:49:40.8847073Z 
+2023-11-08T16:49:40.8847218Z     def default(self, o):
+2023-11-08T16:49:40.8847862Z         """Implement this method in a subclass such that it returns
+2023-11-08T16:49:40.8848502Z         a serializable object for ``o``, or calls the base implementation
+2023-11-08T16:49:40.8849065Z         (to raise a ``TypeError``).
+2023-11-08T16:49:40.8849515Z     
+2023-11-08T16:49:40.8849876Z         For example, to support arbitrary iterators, you could
+2023-11-08T16:49:40.8850420Z         implement default like this::
+2023-11-08T16:49:40.8850864Z     
+2023-11-08T16:49:40.8851150Z             def default(self, o):
+2023-11-08T16:49:40.8851535Z                 try:
+2023-11-08T16:49:40.8851952Z                     iterable = iter(o)
+2023-11-08T16:49:40.8852348Z                 except TypeError:
+2023-11-08T16:49:40.8852731Z                     pass
+2023-11-08T16:49:40.8853148Z                 else:
+2023-11-08T16:49:40.8853496Z                     return list(iterable)
+2023-11-08T16:49:40.8853999Z                 # Let the base class default method raise the TypeError
+2023-11-08T16:49:40.8854610Z                 return JSONEncoder.default(self, o)
+2023-11-08T16:49:40.8855272Z     
+2023-11-08T16:49:40.8855567Z         """
+2023-11-08T16:49:40.8856138Z >       raise TypeError(f'Object of type {o.__class__.__name__} '
+2023-11-08T16:49:40.8856696Z                         f'is not JSON serializable')
+2023-11-08T16:49:40.8857251Z E       TypeError: Object of type object is not JSON serializable
+2023-11-08T16:49:40.8857610Z 
+2023-11-08T16:49:40.8858067Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:179: TypeError
+2023-11-08T16:49:40.8858782Z ______________________ TestInstance.test_migrate_stopped _______________________
+2023-11-08T16:49:40.8859197Z 
+2023-11-08T16:49:40.8859532Z self = <pylxd.models.tests.test_instance.TestInstance testMethod=test_migrate_stopped>
+2023-11-08T16:49:40.8860042Z 
+2023-11-08T16:49:40.8860251Z     def test_migrate_stopped(self):
+2023-11-08T16:49:40.8860676Z         """A instance is migrated."""
+2023-11-08T16:49:40.8861071Z         from pylxd.client import Client
+2023-11-08T16:49:40.8861555Z     
+2023-11-08T16:49:40.8861929Z         client2 = Client(endpoint="http://pylxd2.test")
+2023-11-08T16:49:40.8862553Z         an_instance = models.Instance.get(self.client, name="an-instance")
+2023-11-08T16:49:40.8863311Z         an_instance.status_code = 102
+2023-11-08T16:49:40.8863703Z     
+2023-11-08T16:49:40.8864236Z >       an_migrated_instance = an_instance.migrate(client2)
+2023-11-08T16:49:40.8864589Z 
+2023-11-08T16:49:40.8864818Z pylxd/models/tests/test_instance.py:375: 
+2023-11-08T16:49:40.8865345Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2023-11-08T16:49:40.8865855Z pylxd/models/instance.py:618: in migrate
+2023-11-08T16:49:40.8866414Z     res = getattr(new_client, self._endpoint).create(
+2023-11-08T16:49:40.8866919Z pylxd/models/instance.py:340: in create
+2023-11-08T16:49:40.8867475Z     response = client.api[cls._endpoint].post(json=config, target=target)
+2023-11-08T16:49:40.8868069Z pylxd/client.py:227: in post
+2023-11-08T16:49:40.8868591Z     response = self.session.post(self._api_endpoint, *args, **kwargs)
+2023-11-08T16:49:40.8869369Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:637: in post
+2023-11-08T16:49:40.8870104Z     return self.request("POST", url, data=data, json=json, **kwargs)
+2023-11-08T16:49:40.8870893Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:575: in request
+2023-11-08T16:49:40.8871507Z     prep = self.prepare_request(req)
+2023-11-08T16:49:40.8872221Z .tox/coverage/lib/python3.10/site-packages/requests/sessions.py:486: in prepare_request
+2023-11-08T16:49:40.8872864Z     p.prepare(
+2023-11-08T16:49:40.8873435Z .tox/coverage/lib/python3.10/site-packages/requests/models.py:371: in prepare
+2023-11-08T16:49:40.8874068Z     self.prepare_body(data, files, json)
+2023-11-08T16:49:40.8874762Z .tox/coverage/lib/python3.10/site-packages/requests/models.py:511: in prepare_body
+2023-11-08T16:49:40.8875429Z     body = complexjson.dumps(json, allow_nan=False)
+2023-11-08T16:49:40.8876281Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/__init__.py:238: in dumps
+2023-11-08T16:49:40.8876915Z     **kw).encode(obj)
+2023-11-08T16:49:40.8877470Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:199: in encode
+2023-11-08T16:49:40.8878211Z     chunks = self.iterencode(o, _one_shot=True)
+2023-11-08T16:49:40.8878851Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:257: in iterencode
+2023-11-08T16:49:40.8879486Z     return _iterencode(o, 0)
+2023-11-08T16:49:40.8880349Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2023-11-08T16:49:40.8880711Z 
+2023-11-08T16:49:40.8880943Z self = <json.encoder.JSONEncoder object at 0x7fd38f28b3a0>
+2023-11-08T16:49:40.8881476Z o = <object object at 0x7fd393b8a540>
+2023-11-08T16:49:40.8881730Z 
+2023-11-08T16:49:40.8881961Z     def default(self, o):
+2023-11-08T16:49:40.8882399Z         """Implement this method in a subclass such that it returns
+2023-11-08T16:49:40.8883072Z         a serializable object for ``o``, or calls the base implementation
+2023-11-08T16:49:40.8883690Z         (to raise a ``TypeError``).
+2023-11-08T16:49:40.8884076Z     
+2023-11-08T16:49:40.8884445Z         For example, to support arbitrary iterators, you could
+2023-11-08T16:49:40.8885030Z         implement default like this::
+2023-11-08T16:49:40.8885452Z     
+2023-11-08T16:49:40.8885754Z             def default(self, o):
+2023-11-08T16:49:40.8886198Z                 try:
+2023-11-08T16:49:40.8886562Z                     iterable = iter(o)
+2023-11-08T16:49:40.8886938Z                 except TypeError:
+2023-11-08T16:49:40.8887389Z                     pass
+2023-11-08T16:49:40.8887751Z                 else:
+2023-11-08T16:49:40.8888075Z                     return list(iterable)
+2023-11-08T16:49:40.8888644Z                 # Let the base class default method raise the TypeError
+2023-11-08T16:49:40.8889199Z                 return JSONEncoder.default(self, o)
+2023-11-08T16:49:40.8889596Z     
+2023-11-08T16:49:40.8889937Z         """
+2023-11-08T16:49:40.8890444Z >       raise TypeError(f'Object of type {o.__class__.__name__} '
+2023-11-08T16:49:40.8890995Z                         f'is not JSON serializable')
+2023-11-08T16:49:40.8891608Z E       TypeError: Object of type object is not JSON serializable
+2023-11-08T16:49:40.8891981Z 
+2023-11-08T16:49:40.8892361Z /opt/hostedtoolcache/Python/3.10.13/x64/lib/python3.10/json/encoder.py:179: TypeError
+2023-11-08T16:49:40.8893167Z =============================== warnings summary ===============================
+2023-11-08T16:49:40.8893935Z .tox/coverage/lib/python3.10/site-packages/pytest_cov/plugin.py:233
+2023-11-08T16:49:40.8895709Z   /home/runner/work/pylxd/pylxd/.tox/coverage/lib/python3.10/site-packages/pytest_cov/plugin.py:233: PytestDeprecationWarning: The hookimpl CovPlugin.pytest_configure_node uses old-style configuration options (marks or attributes).
+2023-11-08T16:49:40.8897233Z   Please use the pytest.hookimpl(optionalhook=True) decorator instead
+2023-11-08T16:49:40.8897856Z    to configure the hooks.
+2023-11-08T16:49:40.8898627Z    See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+2023-11-08T16:49:40.8899390Z     def pytest_configure_node(self, node):
+2023-11-08T16:49:40.8899735Z 
+2023-11-08T16:49:40.8900100Z .tox/coverage/lib/python3.10/site-packages/pytest_cov/plugin.py:242
+2023-11-08T16:49:40.8901609Z   /home/runner/work/pylxd/pylxd/.tox/coverage/lib/python3.10/site-packages/pytest_cov/plugin.py:242: PytestDeprecationWarning: The hookimpl CovPlugin.pytest_testnodedown uses old-style configuration options (marks or attributes).
+2023-11-08T16:49:40.8903123Z   Please use the pytest.hookimpl(optionalhook=True) decorator instead
+2023-11-08T16:49:40.8903644Z    to configure the hooks.
+2023-11-08T16:49:40.8904393Z    See https://docs.pytest.org/en/latest/deprecations.html#configuring-hook-specs-impls-using-markers
+2023-11-08T16:49:40.8905221Z     def pytest_testnodedown(self, node, error):
+2023-11-08T16:49:40.8905515Z 
+2023-11-08T16:49:40.8906007Z .tox/coverage/lib/python3.10/site-packages/mock_services/__init__.py:2
+2023-11-08T16:49:40.8907552Z   /home/runner/work/pylxd/pylxd/.tox/coverage/lib/python3.10/site-packages/mock_services/__init__.py:2: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+2023-11-08T16:49:40.8908844Z     import pkg_resources
+2023-11-08T16:49:40.8909054Z 
+2023-11-08T16:49:40.8909422Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2023-11-08T16:49:40.8909833Z 
+2023-11-08T16:49:40.8910125Z ---------- coverage: platform linux, python 3.10.13-final-0 ----------
+2023-11-08T16:49:40.8910784Z Name                                             Stmts   Miss  Cover
+2023-11-08T16:49:40.8911367Z --------------------------------------------------------------------
+2023-11-08T16:49:40.8911941Z pylxd/__init__.py                                    4      0   100%
+2023-11-08T16:49:40.8912563Z pylxd/client.py                                    233     23    90%
+2023-11-08T16:49:40.8913185Z pylxd/exceptions.py                                 22     11    50%
+2023-11-08T16:49:40.8913788Z pylxd/managers.py                                   57      0   100%
+2023-11-08T16:49:40.8914420Z pylxd/models/__init__.py                            12      0   100%
+2023-11-08T16:49:40.8915052Z pylxd/models/_model.py                             138      0   100%
+2023-11-08T16:49:40.8915681Z pylxd/models/certificate.py                         46      0   100%
+2023-11-08T16:49:40.8916342Z pylxd/models/cluster.py                             72      9    88%
+2023-11-08T16:49:40.8916985Z pylxd/models/container.py                            3      0   100%
+2023-11-08T16:49:40.8917602Z pylxd/models/image.py                              113      0   100%
+2023-11-08T16:49:40.8918244Z pylxd/models/instance.py                           321     24    93%
+2023-11-08T16:49:40.8918897Z pylxd/models/network.py                             99      0   100%
+2023-11-08T16:49:40.8919521Z pylxd/models/operation.py                           41      0   100%
+2023-11-08T16:49:40.8920217Z pylxd/models/profile.py                             42      0   100%
+2023-11-08T16:49:40.8920802Z pylxd/models/project.py                             40      2    95%
+2023-11-08T16:49:40.8921421Z pylxd/models/storage_pool.py                       134      0   100%
+2023-11-08T16:49:40.8922277Z pylxd/models/tests/__init__.py                       0      0   100%
+2023-11-08T16:49:40.8922886Z pylxd/models/tests/test_certificate.py              26      0   100%
+2023-11-08T16:49:40.8923518Z pylxd/models/tests/test_cluster.py                  14      0   100%
+2023-11-08T16:49:40.8924234Z pylxd/models/tests/test_cluster_certificate.py      10      0   100%
+2023-11-08T16:49:40.8924845Z pylxd/models/tests/test_cluster_member.py           10      0   100%
+2023-11-08T16:49:40.8925478Z pylxd/models/tests/test_image.py                   159      0   100%
+2023-11-08T16:49:40.8926198Z pylxd/models/tests/test_instance.py                396      6    98%
+2023-11-08T16:49:40.8926797Z pylxd/models/tests/test_model.py                   152      1    99%
+2023-11-08T16:49:40.8927447Z pylxd/models/tests/test_network.py                 158      0   100%
+2023-11-08T16:49:40.8928136Z pylxd/models/tests/test_operation.py                53      0   100%
+2023-11-08T16:49:40.8928765Z pylxd/models/tests/test_profile.py                  66      0   100%
+2023-11-08T16:49:40.8929387Z pylxd/models/tests/test_project.py                  67      0   100%
+2023-11-08T16:49:40.8930092Z pylxd/models/tests/test_storage.py                 159      0   100%
+2023-11-08T16:49:40.8930719Z pylxd/models/virtual_machine.py                      3      0   100%
+2023-11-08T16:49:40.8931309Z pylxd/tests/__init__.py                              0      0   100%
+2023-11-08T16:49:40.8931969Z pylxd/tests/mock_lxd.py                             49      0   100%
+2023-11-08T16:49:40.8932580Z pylxd/tests/test_client.py                         339      0   100%
+2023-11-08T16:49:40.8933284Z pylxd/tests/testing.py                              19      0   100%
+2023-11-08T16:49:40.8933987Z --------------------------------------------------------------------
+2023-11-08T16:49:40.8934510Z TOTAL                                             3057     76    98%
+2023-11-08T16:49:40.8935326Z 
+2023-11-08T16:49:40.8935597Z =========================== short test summary info ============================
+2023-11-08T16:49:40.8936432Z FAILED pylxd/models/tests/test_instance.py::TestInstance::test_migrate - Type...
+2023-11-08T16:49:40.8937234Z FAILED pylxd/models/tests/test_instance.py::TestInstance::test_migrate_started
+2023-11-08T16:49:40.8938000Z FAILED pylxd/models/tests/test_instance.py::TestInstance::test_migrate_stopped
+2023-11-08T16:49:40.8938729Z ================== 3 failed, 245 passed, 3 warnings in 3.32s ===================
+2023-11-08T16:49:40.9983429Z coverage: exit 1 (3.75 seconds) /home/runner/work/pylxd/pylxd> pytest --cov=pylxd pylxd pid=2540
+2023-11-08T16:49:40.9988597Z   coverage: FAIL code 1 (10.33=setup[6.58]+cmd[3.75] seconds)
+2023-11-08T16:49:40.9989506Z   evaluation failed :( (10.82 seconds)
+2023-11-08T16:49:41.0410587Z ##[error]Process completed with exit code 1.
+2023-11-08T16:49:41.0514119Z Post job cleanup.
+2023-11-08T16:49:41.1251308Z [command]/usr/bin/git version
+2023-11-08T16:49:41.1291198Z git version 2.42.0
+2023-11-08T16:49:41.1332767Z Temporarily overriding HOME='/home/runner/work/_temp/b5bb078e-5247-45bc-b249-e37bff7b31d4' before making global git config changes
+2023-11-08T16:49:41.1334615Z Adding repository directory to the temporary git global config as a safe directory
+2023-11-08T16:49:41.1338160Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pylxd/pylxd
+2023-11-08T16:49:41.1372572Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-11-08T16:49:41.1407317Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-11-08T16:49:41.1656912Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-11-08T16:49:41.1676649Z http.https://github.com/.extraheader
+2023-11-08T16:49:41.1687595Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-11-08T16:49:41.1716207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-11-08T16:49:41.2205921Z Cleaning up orphan processes

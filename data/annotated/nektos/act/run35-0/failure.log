@@ -1,0 +1,967 @@
+2023-10-01T02:15:10.5851307Z Requested labels: ubuntu-latest
+2023-10-01T02:15:10.5851567Z Job defined at: nektos/act/.github/workflows/release.yml@refs/tags/v0.2.52
+2023-10-01T02:15:10.5851719Z Waiting for a runner to pick up this job...
+2023-10-01T02:15:10.8264781Z Job is waiting for a hosted runner to come online.
+2023-10-01T02:15:15.5418553Z Job is about to start running on the hosted runner: GitHub Actions 3 (hosted)
+2023-10-01T02:15:18.5472717Z Current runner version: '2.309.0'
+2023-10-01T02:15:18.5515430Z ##[group]Operating System
+2023-10-01T02:15:18.5516784Z Ubuntu
+2023-10-01T02:15:18.5517078Z 22.04.3
+2023-10-01T02:15:18.5517605Z LTS
+2023-10-01T02:15:18.5518171Z ##[endgroup]
+2023-10-01T02:15:18.5518571Z ##[group]Runner Image
+2023-10-01T02:15:18.5519001Z Image: ubuntu-22.04
+2023-10-01T02:15:18.5519394Z Version: 20230924.1.0
+2023-10-01T02:15:18.5520436Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20230924.1/images/linux/Ubuntu2204-Readme.md
+2023-10-01T02:15:18.5521322Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20230924.1
+2023-10-01T02:15:18.5521774Z ##[endgroup]
+2023-10-01T02:15:18.5522158Z ##[group]Runner Image Provisioner
+2023-10-01T02:15:18.5522629Z 2.0.310.1
+2023-10-01T02:15:18.5522975Z ##[endgroup]
+2023-10-01T02:15:18.5524239Z ##[group]GITHUB_TOKEN Permissions
+2023-10-01T02:15:18.5526954Z Actions: write
+2023-10-01T02:15:18.5528751Z Checks: write
+2023-10-01T02:15:18.5529528Z Contents: write
+2023-10-01T02:15:18.5530242Z Deployments: write
+2023-10-01T02:15:18.5530721Z Discussions: write
+2023-10-01T02:15:18.5531170Z Issues: write
+2023-10-01T02:15:18.5531922Z Metadata: read
+2023-10-01T02:15:18.5532614Z Packages: write
+2023-10-01T02:15:18.5533455Z Pages: write
+2023-10-01T02:15:18.5533899Z PullRequests: write
+2023-10-01T02:15:18.5534333Z RepositoryProjects: write
+2023-10-01T02:15:18.5534856Z SecurityEvents: write
+2023-10-01T02:15:18.5535429Z Statuses: write
+2023-10-01T02:15:18.5535887Z ##[endgroup]
+2023-10-01T02:15:18.5540501Z Secret source: Actions
+2023-10-01T02:15:18.5541539Z Prepare workflow directory
+2023-10-01T02:15:18.6487366Z Prepare all required actions
+2023-10-01T02:15:18.6737074Z Getting action download info
+2023-10-01T02:15:18.9907258Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-10-01T02:15:19.7411150Z Download action repository 'actions/setup-go@v4' (SHA:93397bea11091df50f3d7e59dc26a7711a8bcfbe)
+2023-10-01T02:15:20.3307105Z Download action repository 'actions/cache@v3' (SHA:704facf57e6136b1bc63b828d79edcd491f0ee84)
+2023-10-01T02:15:20.9739548Z Download action repository 'goreleaser/goreleaser-action@v5' (SHA:7ec5c2b0c6cdda6e8bbb49444bc797dd33d74dd8)
+2023-10-01T02:15:21.7043567Z Download action repository 'vedantmgoyal2009/winget-releaser@v2' (SHA:1d370507249956659e4ec675a221bd2d0f3fe561)
+2023-10-01T02:15:22.2573058Z Download action repository 'actions/github-script@v6' (SHA:d7906e4ad0b1822421a7e6a35d5ca353c962f410)
+2023-10-01T02:15:22.9212058Z Complete job name: release
+2023-10-01T02:15:23.0485425Z ##[group]Run actions/checkout@v3
+2023-10-01T02:15:23.0485815Z with:
+2023-10-01T02:15:23.0486053Z   fetch-depth: 0
+2023-10-01T02:15:23.0486310Z   repository: nektos/act
+2023-10-01T02:15:23.0486843Z   token: ***
+2023-10-01T02:15:23.0487102Z   ssh-strict: true
+2023-10-01T02:15:23.0487369Z   persist-credentials: true
+2023-10-01T02:15:23.0487885Z   clean: true
+2023-10-01T02:15:23.0488157Z   sparse-checkout-cone-mode: true
+2023-10-01T02:15:23.0488561Z   fetch-tags: false
+2023-10-01T02:15:23.0488892Z   lfs: false
+2023-10-01T02:15:23.0489133Z   submodules: false
+2023-10-01T02:15:23.0489392Z   set-safe-directory: true
+2023-10-01T02:15:23.0489641Z ##[endgroup]
+2023-10-01T02:15:23.4023821Z Syncing repository: nektos/act
+2023-10-01T02:15:23.4028700Z ##[group]Getting Git version info
+2023-10-01T02:15:23.4029292Z Working directory is '/home/runner/work/act/act'
+2023-10-01T02:15:23.4029934Z [command]/usr/bin/git version
+2023-10-01T02:15:23.4112947Z git version 2.42.0
+2023-10-01T02:15:23.4146645Z ##[endgroup]
+2023-10-01T02:15:23.4174833Z Temporarily overriding HOME='/home/runner/work/_temp/162a5ee8-225c-4b9e-980d-44f76ddfa8ef' before making global git config changes
+2023-10-01T02:15:23.4176249Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-01T02:15:23.4182912Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/act/act
+2023-10-01T02:15:23.4242952Z Deleting the contents of '/home/runner/work/act/act'
+2023-10-01T02:15:23.4249836Z ##[group]Initializing the repository
+2023-10-01T02:15:23.4255605Z [command]/usr/bin/git init /home/runner/work/act/act
+2023-10-01T02:15:23.4362384Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-10-01T02:15:23.4365214Z hint: is subject to change. To configure the initial branch name to use in all
+2023-10-01T02:15:23.4366651Z hint: of your new repositories, which will suppress this warning, call:
+2023-10-01T02:15:23.4367322Z hint: 
+2023-10-01T02:15:23.4369283Z hint: 	git config --global init.defaultBranch <name>
+2023-10-01T02:15:23.4369933Z hint: 
+2023-10-01T02:15:23.4371267Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-10-01T02:15:23.4372683Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-10-01T02:15:23.4374059Z hint: 
+2023-10-01T02:15:23.4374827Z hint: 	git branch -m <name>
+2023-10-01T02:15:23.4382165Z Initialized empty Git repository in /home/runner/work/act/act/.git/
+2023-10-01T02:15:23.4394464Z [command]/usr/bin/git remote add origin https://github.com/nektos/act
+2023-10-01T02:15:23.4467657Z ##[endgroup]
+2023-10-01T02:15:23.4468520Z ##[group]Disabling automatic garbage collection
+2023-10-01T02:15:23.4471199Z [command]/usr/bin/git config --local gc.auto 0
+2023-10-01T02:15:23.4526309Z ##[endgroup]
+2023-10-01T02:15:23.4527073Z ##[group]Setting up auth
+2023-10-01T02:15:23.4535624Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-01T02:15:23.4581950Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-01T02:15:23.5332785Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-01T02:15:23.5334253Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-01T02:15:23.5571819Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-10-01T02:15:23.5626624Z ##[endgroup]
+2023-10-01T02:15:23.5628275Z ##[group]Fetching the repository
+2023-10-01T02:15:23.5641599Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --progress --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2023-10-01T02:15:24.1209114Z remote: Enumerating objects: 10751, done.        
+2023-10-01T02:15:24.1311192Z remote: Counting objects:   0% (1/2245)        
+2023-10-01T02:15:24.1311546Z remote: Counting objects:   1% (23/2245)        
+2023-10-01T02:15:24.1311863Z remote: Counting objects:   2% (45/2245)        
+2023-10-01T02:15:24.1316190Z remote: Counting objects:   3% (68/2245)        
+2023-10-01T02:15:24.1316706Z remote: Counting objects:   4% (90/2245)        
+2023-10-01T02:15:24.1317054Z remote: Counting objects:   5% (113/2245)        
+2023-10-01T02:15:24.1317422Z remote: Counting objects:   6% (135/2245)        
+2023-10-01T02:15:24.1317764Z remote: Counting objects:   7% (158/2245)        
+2023-10-01T02:15:24.1318102Z remote: Counting objects:   8% (180/2245)        
+2023-10-01T02:15:24.1318649Z remote: Counting objects:   9% (203/2245)        
+2023-10-01T02:15:24.1319493Z remote: Counting objects:  10% (225/2245)        
+2023-10-01T02:15:24.1320010Z remote: Counting objects:  11% (247/2245)        
+2023-10-01T02:15:24.1320364Z remote: Counting objects:  12% (270/2245)        
+2023-10-01T02:15:24.1320718Z remote: Counting objects:  13% (292/2245)        
+2023-10-01T02:15:24.1326378Z remote: Counting objects:  14% (315/2245)        
+2023-10-01T02:15:24.1326757Z remote: Counting objects:  15% (337/2245)        
+2023-10-01T02:15:24.1327107Z remote: Counting objects:  16% (360/2245)        
+2023-10-01T02:15:24.1327654Z remote: Counting objects:  17% (382/2245)        
+2023-10-01T02:15:24.1328029Z remote: Counting objects:  18% (405/2245)        
+2023-10-01T02:15:24.1328747Z remote: Counting objects:  19% (427/2245)        
+2023-10-01T02:15:24.1329249Z remote: Counting objects:  20% (449/2245)        
+2023-10-01T02:15:24.1329753Z remote: Counting objects:  21% (472/2245)        
+2023-10-01T02:15:24.1330101Z remote: Counting objects:  22% (494/2245)        
+2023-10-01T02:15:24.1330490Z remote: Counting objects:  23% (517/2245)        
+2023-10-01T02:15:24.1330834Z remote: Counting objects:  24% (539/2245)        
+2023-10-01T02:15:24.1331185Z remote: Counting objects:  25% (562/2245)        
+2023-10-01T02:15:24.1331712Z remote: Counting objects:  26% (584/2245)        
+2023-10-01T02:15:24.1332045Z remote: Counting objects:  27% (607/2245)        
+2023-10-01T02:15:24.1332392Z remote: Counting objects:  28% (629/2245)        
+2023-10-01T02:15:24.1332740Z remote: Counting objects:  29% (652/2245)        
+2023-10-01T02:15:24.1333270Z remote: Counting objects:  30% (674/2245)        
+2023-10-01T02:15:24.1333758Z remote: Counting objects:  31% (696/2245)        
+2023-10-01T02:15:24.1334268Z remote: Counting objects:  32% (719/2245)        
+2023-10-01T02:15:24.1334599Z remote: Counting objects:  33% (741/2245)        
+2023-10-01T02:15:24.1334927Z remote: Counting objects:  34% (764/2245)        
+2023-10-01T02:15:24.1335255Z remote: Counting objects:  35% (786/2245)        
+2023-10-01T02:15:24.1335585Z remote: Counting objects:  36% (809/2245)        
+2023-10-01T02:15:24.1335913Z remote: Counting objects:  37% (831/2245)        
+2023-10-01T02:15:24.1336246Z remote: Counting objects:  38% (854/2245)        
+2023-10-01T02:15:24.1336584Z remote: Counting objects:  39% (876/2245)        
+2023-10-01T02:15:24.1336912Z remote: Counting objects:  40% (898/2245)        
+2023-10-01T02:15:24.1337389Z remote: Counting objects:  41% (921/2245)        
+2023-10-01T02:15:24.1337855Z remote: Counting objects:  42% (943/2245)        
+2023-10-01T02:15:24.1338521Z remote: Counting objects:  43% (966/2245)        
+2023-10-01T02:15:24.1338892Z remote: Counting objects:  44% (988/2245)        
+2023-10-01T02:15:24.1339404Z remote: Counting objects:  45% (1011/2245)        
+2023-10-01T02:15:24.1339923Z remote: Counting objects:  46% (1033/2245)        
+2023-10-01T02:15:24.1340259Z remote: Counting objects:  47% (1056/2245)        
+2023-10-01T02:15:24.1340607Z remote: Counting objects:  48% (1078/2245)        
+2023-10-01T02:15:24.1340958Z remote: Counting objects:  49% (1101/2245)        
+2023-10-01T02:15:24.1341313Z remote: Counting objects:  50% (1123/2245)        
+2023-10-01T02:15:24.1341851Z remote: Counting objects:  51% (1145/2245)        
+2023-10-01T02:15:24.1342226Z remote: Counting objects:  52% (1168/2245)        
+2023-10-01T02:15:24.1342571Z remote: Counting objects:  53% (1190/2245)        
+2023-10-01T02:15:24.1342918Z remote: Counting objects:  54% (1213/2245)        
+2023-10-01T02:15:24.1343258Z remote: Counting objects:  55% (1235/2245)        
+2023-10-01T02:15:24.1343584Z remote: Counting objects:  56% (1258/2245)        
+2023-10-01T02:15:24.1346520Z remote: Counting objects:  57% (1280/2245)        
+2023-10-01T02:15:24.1347094Z remote: Counting objects:  58% (1303/2245)        
+2023-10-01T02:15:24.1347422Z remote: Counting objects:  59% (1325/2245)        
+2023-10-01T02:15:24.1347934Z remote: Counting objects:  60% (1347/2245)        
+2023-10-01T02:15:24.1348269Z remote: Counting objects:  61% (1370/2245)        
+2023-10-01T02:15:24.1348756Z remote: Counting objects:  62% (1392/2245)        
+2023-10-01T02:15:24.1349183Z remote: Counting objects:  63% (1415/2245)        
+2023-10-01T02:15:24.1349598Z remote: Counting objects:  64% (1437/2245)        
+2023-10-01T02:15:24.1349923Z remote: Counting objects:  65% (1460/2245)        
+2023-10-01T02:15:24.1350243Z remote: Counting objects:  66% (1482/2245)        
+2023-10-01T02:15:24.1350547Z remote: Counting objects:  67% (1505/2245)        
+2023-10-01T02:15:24.1350872Z remote: Counting objects:  68% (1527/2245)        
+2023-10-01T02:15:24.1351197Z remote: Counting objects:  69% (1550/2245)        
+2023-10-01T02:15:24.1351803Z remote: Counting objects:  70% (1572/2245)        
+2023-10-01T02:15:24.1352127Z remote: Counting objects:  71% (1594/2245)        
+2023-10-01T02:15:24.1352508Z remote: Counting objects:  72% (1617/2245)        
+2023-10-01T02:15:24.1352830Z remote: Counting objects:  73% (1639/2245)        
+2023-10-01T02:15:24.1353246Z remote: Counting objects:  74% (1662/2245)        
+2023-10-01T02:15:24.1353569Z remote: Counting objects:  75% (1684/2245)        
+2023-10-01T02:15:24.1353871Z remote: Counting objects:  76% (1707/2245)        
+2023-10-01T02:15:24.1354305Z remote: Counting objects:  77% (1729/2245)        
+2023-10-01T02:15:24.1354633Z remote: Counting objects:  78% (1752/2245)        
+2023-10-01T02:15:24.1354952Z remote: Counting objects:  79% (1774/2245)        
+2023-10-01T02:15:24.1355274Z remote: Counting objects:  80% (1796/2245)        
+2023-10-01T02:15:24.1355948Z remote: Counting objects:  81% (1819/2245)        
+2023-10-01T02:15:24.1356292Z remote: Counting objects:  82% (1841/2245)        
+2023-10-01T02:15:24.1356642Z remote: Counting objects:  83% (1864/2245)        
+2023-10-01T02:15:24.1356971Z remote: Counting objects:  84% (1886/2245)        
+2023-10-01T02:15:24.1357315Z remote: Counting objects:  85% (1909/2245)        
+2023-10-01T02:15:24.1360060Z remote: Counting objects:  86% (1931/2245)        
+2023-10-01T02:15:24.1360417Z remote: Counting objects:  87% (1954/2245)        
+2023-10-01T02:15:24.1360738Z remote: Counting objects:  88% (1976/2245)        
+2023-10-01T02:15:24.1361082Z remote: Counting objects:  89% (1999/2245)        
+2023-10-01T02:15:24.1361403Z remote: Counting objects:  90% (2021/2245)        
+2023-10-01T02:15:24.1361725Z remote: Counting objects:  91% (2043/2245)        
+2023-10-01T02:15:24.1362043Z remote: Counting objects:  92% (2066/2245)        
+2023-10-01T02:15:24.1362346Z remote: Counting objects:  93% (2088/2245)        
+2023-10-01T02:15:24.1362669Z remote: Counting objects:  94% (2111/2245)        
+2023-10-01T02:15:24.1362997Z remote: Counting objects:  95% (2133/2245)        
+2023-10-01T02:15:24.1363326Z remote: Counting objects:  96% (2156/2245)        
+2023-10-01T02:15:24.1363650Z remote: Counting objects:  97% (2178/2245)        
+2023-10-01T02:15:24.1363972Z remote: Counting objects:  98% (2201/2245)        
+2023-10-01T02:15:24.1364296Z remote: Counting objects:  99% (2223/2245)        
+2023-10-01T02:15:24.1364622Z remote: Counting objects: 100% (2245/2245)        
+2023-10-01T02:15:24.1364968Z remote: Counting objects: 100% (2245/2245), done.        
+2023-10-01T02:15:24.1365547Z remote: Compressing objects:   0% (1/341)        
+2023-10-01T02:15:24.1365922Z remote: Compressing objects:   1% (4/341)        
+2023-10-01T02:15:24.1366256Z remote: Compressing objects:   2% (7/341)        
+2023-10-01T02:15:24.1366595Z remote: Compressing objects:   3% (11/341)        
+2023-10-01T02:15:24.1366934Z remote: Compressing objects:   4% (14/341)        
+2023-10-01T02:15:24.1367267Z remote: Compressing objects:   5% (18/341)        
+2023-10-01T02:15:24.1367784Z remote: Compressing objects:   6% (21/341)        
+2023-10-01T02:15:24.1368133Z remote: Compressing objects:   7% (24/341)        
+2023-10-01T02:15:24.1368456Z remote: Compressing objects:   8% (28/341)        
+2023-10-01T02:15:24.1368787Z remote: Compressing objects:   9% (31/341)        
+2023-10-01T02:15:24.1369136Z remote: Compressing objects:  10% (35/341)        
+2023-10-01T02:15:24.1369475Z remote: Compressing objects:  11% (38/341)        
+2023-10-01T02:15:24.1498270Z remote: Compressing objects:  12% (41/341)        
+2023-10-01T02:15:24.1498700Z remote: Compressing objects:  13% (45/341)        
+2023-10-01T02:15:24.1499050Z remote: Compressing objects:  14% (48/341)        
+2023-10-01T02:15:24.1499410Z remote: Compressing objects:  15% (52/341)        
+2023-10-01T02:15:24.1499768Z remote: Compressing objects:  16% (55/341)        
+2023-10-01T02:15:24.1500122Z remote: Compressing objects:  17% (58/341)        
+2023-10-01T02:15:24.1500473Z remote: Compressing objects:  18% (62/341)        
+2023-10-01T02:15:24.1501174Z remote: Compressing objects:  19% (65/341)        
+2023-10-01T02:15:24.1501530Z remote: Compressing objects:  20% (69/341)        
+2023-10-01T02:15:24.1501880Z remote: Compressing objects:  21% (72/341)        
+2023-10-01T02:15:24.1502209Z remote: Compressing objects:  22% (76/341)        
+2023-10-01T02:15:24.1502619Z remote: Compressing objects:  23% (79/341)        
+2023-10-01T02:15:24.1502971Z remote: Compressing objects:  24% (82/341)        
+2023-10-01T02:15:24.1503322Z remote: Compressing objects:  25% (86/341)        
+2023-10-01T02:15:24.1503678Z remote: Compressing objects:  26% (89/341)        
+2023-10-01T02:15:24.1504025Z remote: Compressing objects:  27% (93/341)        
+2023-10-01T02:15:24.1504370Z remote: Compressing objects:  28% (96/341)        
+2023-10-01T02:15:24.1504713Z remote: Compressing objects:  29% (99/341)        
+2023-10-01T02:15:24.1505065Z remote: Compressing objects:  30% (103/341)        
+2023-10-01T02:15:24.1505407Z remote: Compressing objects:  31% (106/341)        
+2023-10-01T02:15:24.1505770Z remote: Compressing objects:  32% (110/341)        
+2023-10-01T02:15:24.1788054Z remote: Compressing objects:  33% (113/341)        
+2023-10-01T02:15:24.1788742Z remote: Compressing objects:  34% (116/341)        
+2023-10-01T02:15:24.1790958Z remote: Compressing objects:  35% (120/341)        
+2023-10-01T02:15:24.1791368Z remote: Compressing objects:  36% (123/341)        
+2023-10-01T02:15:24.1791742Z remote: Compressing objects:  37% (127/341)        
+2023-10-01T02:15:24.1792134Z remote: Compressing objects:  38% (130/341)        
+2023-10-01T02:15:24.1792503Z remote: Compressing objects:  39% (133/341)        
+2023-10-01T02:15:24.1792847Z remote: Compressing objects:  40% (137/341)        
+2023-10-01T02:15:24.1793210Z remote: Compressing objects:  41% (140/341)        
+2023-10-01T02:15:24.1793574Z remote: Compressing objects:  42% (144/341)        
+2023-10-01T02:15:24.1793934Z remote: Compressing objects:  43% (147/341)        
+2023-10-01T02:15:24.1794293Z remote: Compressing objects:  44% (151/341)        
+2023-10-01T02:15:24.1891024Z remote: Compressing objects:  45% (154/341)        
+2023-10-01T02:15:24.2385907Z remote: Compressing objects:  46% (157/341)        
+2023-10-01T02:15:24.2386333Z remote: Compressing objects:  47% (161/341)        
+2023-10-01T02:15:24.2386708Z remote: Compressing objects:  48% (164/341)        
+2023-10-01T02:15:24.2387241Z remote: Compressing objects:  49% (168/341)        
+2023-10-01T02:15:24.2387599Z remote: Compressing objects:  50% (171/341)        
+2023-10-01T02:15:24.2388373Z remote: Compressing objects:  51% (174/341)        
+2023-10-01T02:15:24.2491703Z remote: Compressing objects:  52% (178/341)        
+2023-10-01T02:15:24.2492119Z remote: Compressing objects:  53% (181/341)        
+2023-10-01T02:15:24.2492496Z remote: Compressing objects:  54% (185/341)        
+2023-10-01T02:15:24.2492864Z remote: Compressing objects:  55% (188/341)        
+2023-10-01T02:15:24.2618473Z remote: Compressing objects:  56% (191/341)        
+2023-10-01T02:15:24.2618934Z remote: Compressing objects:  57% (195/341)        
+2023-10-01T02:15:24.2619315Z remote: Compressing objects:  58% (198/341)        
+2023-10-01T02:15:24.2619682Z remote: Compressing objects:  59% (202/341)        
+2023-10-01T02:15:24.2620051Z remote: Compressing objects:  60% (205/341)        
+2023-10-01T02:15:24.2620415Z remote: Compressing objects:  61% (209/341)        
+2023-10-01T02:15:24.2620761Z remote: Compressing objects:  62% (212/341)        
+2023-10-01T02:15:24.2621124Z remote: Compressing objects:  63% (215/341)        
+2023-10-01T02:15:24.2621509Z remote: Compressing objects:  64% (219/341)        
+2023-10-01T02:15:24.2621880Z remote: Compressing objects:  65% (222/341)        
+2023-10-01T02:15:24.2622245Z remote: Compressing objects:  66% (226/341)        
+2023-10-01T02:15:24.2622609Z remote: Compressing objects:  67% (229/341)        
+2023-10-01T02:15:24.2622977Z remote: Compressing objects:  68% (232/341)        
+2023-10-01T02:15:24.2623339Z remote: Compressing objects:  69% (236/341)        
+2023-10-01T02:15:24.2624188Z remote: Compressing objects:  70% (239/341)        
+2023-10-01T02:15:24.2624534Z remote: Compressing objects:  71% (243/341)        
+2023-10-01T02:15:24.2624894Z remote: Compressing objects:  72% (246/341)        
+2023-10-01T02:15:24.2625259Z remote: Compressing objects:  73% (249/341)        
+2023-10-01T02:15:24.2625618Z remote: Compressing objects:  74% (253/341)        
+2023-10-01T02:15:24.2625975Z remote: Compressing objects:  75% (256/341)        
+2023-10-01T02:15:24.2626337Z remote: Compressing objects:  76% (260/341)        
+2023-10-01T02:15:24.2653288Z remote: Compressing objects:  77% (263/341)        
+2023-10-01T02:15:24.2653704Z remote: Compressing objects:  78% (266/341)        
+2023-10-01T02:15:24.2654061Z remote: Compressing objects:  79% (270/341)        
+2023-10-01T02:15:24.2654427Z remote: Compressing objects:  80% (273/341)        
+2023-10-01T02:15:24.2654796Z remote: Compressing objects:  81% (277/341)        
+2023-10-01T02:15:24.2655159Z remote: Compressing objects:  82% (280/341)        
+2023-10-01T02:15:24.2655542Z remote: Compressing objects:  83% (284/341)        
+2023-10-01T02:15:24.2655903Z remote: Compressing objects:  84% (287/341)        
+2023-10-01T02:15:24.2656258Z remote: Compressing objects:  85% (290/341)        
+2023-10-01T02:15:24.2656616Z remote: Compressing objects:  86% (294/341)        
+2023-10-01T02:15:24.2656973Z remote: Compressing objects:  87% (297/341)        
+2023-10-01T02:15:24.2657318Z remote: Compressing objects:  88% (301/341)        
+2023-10-01T02:15:24.2657696Z remote: Compressing objects:  89% (304/341)        
+2023-10-01T02:15:24.2658109Z remote: Compressing objects:  90% (307/341)        
+2023-10-01T02:15:24.2658475Z remote: Compressing objects:  91% (311/341)        
+2023-10-01T02:15:24.2658822Z remote: Compressing objects:  92% (314/341)        
+2023-10-01T02:15:24.2659182Z remote: Compressing objects:  93% (318/341)        
+2023-10-01T02:15:24.2659542Z remote: Compressing objects:  94% (321/341)        
+2023-10-01T02:15:24.2659916Z remote: Compressing objects:  95% (324/341)        
+2023-10-01T02:15:24.2660274Z remote: Compressing objects:  96% (328/341)        
+2023-10-01T02:15:24.2660634Z remote: Compressing objects:  97% (331/341)        
+2023-10-01T02:15:24.2660990Z remote: Compressing objects:  98% (335/341)        
+2023-10-01T02:15:24.2661351Z remote: Compressing objects:  99% (338/341)        
+2023-10-01T02:15:24.2661706Z remote: Compressing objects: 100% (341/341)        
+2023-10-01T02:15:24.2662069Z remote: Compressing objects: 100% (341/341), done.        
+2023-10-01T02:15:24.3034850Z Receiving objects:   0% (1/10751)
+2023-10-01T02:15:24.3061288Z Receiving objects:   1% (108/10751)
+2023-10-01T02:15:24.3238680Z Receiving objects:   2% (216/10751)
+2023-10-01T02:15:24.3272332Z Receiving objects:   3% (323/10751)
+2023-10-01T02:15:24.3293717Z Receiving objects:   4% (431/10751)
+2023-10-01T02:15:24.3426883Z Receiving objects:   5% (538/10751)
+2023-10-01T02:15:24.3450696Z Receiving objects:   6% (646/10751)
+2023-10-01T02:15:24.3478485Z Receiving objects:   7% (753/10751)
+2023-10-01T02:15:24.3503089Z Receiving objects:   8% (861/10751)
+2023-10-01T02:15:24.3522589Z Receiving objects:   9% (968/10751)
+2023-10-01T02:15:24.3532923Z Receiving objects:  10% (1076/10751)
+2023-10-01T02:15:24.3621321Z Receiving objects:  11% (1183/10751)
+2023-10-01T02:15:24.3645981Z Receiving objects:  12% (1291/10751)
+2023-10-01T02:15:24.3745274Z Receiving objects:  13% (1398/10751)
+2023-10-01T02:15:24.3751345Z Receiving objects:  14% (1506/10751)
+2023-10-01T02:15:24.3758377Z Receiving objects:  15% (1613/10751)
+2023-10-01T02:15:24.3768051Z Receiving objects:  16% (1721/10751)
+2023-10-01T02:15:24.3790373Z Receiving objects:  17% (1828/10751)
+2023-10-01T02:15:24.3798500Z Receiving objects:  18% (1936/10751)
+2023-10-01T02:15:24.3806532Z Receiving objects:  19% (2043/10751)
+2023-10-01T02:15:24.3811867Z Receiving objects:  20% (2151/10751)
+2023-10-01T02:15:24.3820953Z Receiving objects:  21% (2258/10751)
+2023-10-01T02:15:24.3834613Z Receiving objects:  22% (2366/10751)
+2023-10-01T02:15:24.3856724Z Receiving objects:  23% (2473/10751)
+2023-10-01T02:15:24.3868602Z Receiving objects:  24% (2581/10751)
+2023-10-01T02:15:24.3889444Z Receiving objects:  25% (2688/10751)
+2023-10-01T02:15:24.3905166Z Receiving objects:  26% (2796/10751)
+2023-10-01T02:15:24.3911025Z Receiving objects:  27% (2903/10751)
+2023-10-01T02:15:24.3921211Z Receiving objects:  28% (3011/10751)
+2023-10-01T02:15:24.3940349Z Receiving objects:  29% (3118/10751)
+2023-10-01T02:15:24.3952336Z Receiving objects:  30% (3226/10751)
+2023-10-01T02:15:24.3992858Z Receiving objects:  31% (3333/10751)
+2023-10-01T02:15:24.3993521Z Receiving objects:  32% (3441/10751)
+2023-10-01T02:15:24.4001328Z Receiving objects:  33% (3548/10751)
+2023-10-01T02:15:24.4001704Z Receiving objects:  34% (3656/10751)
+2023-10-01T02:15:24.4002964Z Receiving objects:  35% (3763/10751)
+2023-10-01T02:15:24.4003367Z Receiving objects:  36% (3871/10751)
+2023-10-01T02:15:24.4003796Z Receiving objects:  37% (3978/10751)
+2023-10-01T02:15:24.4019999Z Receiving objects:  38% (4086/10751)
+2023-10-01T02:15:24.4107169Z Receiving objects:  39% (4193/10751)
+2023-10-01T02:15:24.4128265Z Receiving objects:  40% (4301/10751)
+2023-10-01T02:15:24.4165629Z Receiving objects:  41% (4408/10751)
+2023-10-01T02:15:24.4222335Z Receiving objects:  42% (4516/10751)
+2023-10-01T02:15:24.4273475Z Receiving objects:  43% (4623/10751)
+2023-10-01T02:15:24.4349275Z Receiving objects:  44% (4731/10751)
+2023-10-01T02:15:24.4421267Z Receiving objects:  45% (4838/10751)
+2023-10-01T02:15:24.4511396Z Receiving objects:  46% (4946/10751)
+2023-10-01T02:15:24.4583141Z Receiving objects:  47% (5053/10751)
+2023-10-01T02:15:24.4730992Z Receiving objects:  48% (5161/10751)
+2023-10-01T02:15:24.4840952Z Receiving objects:  49% (5268/10751)
+2023-10-01T02:15:24.4895266Z Receiving objects:  50% (5376/10751)
+2023-10-01T02:15:24.4968043Z Receiving objects:  51% (5484/10751)
+2023-10-01T02:15:24.4988377Z Receiving objects:  52% (5591/10751)
+2023-10-01T02:15:24.5019279Z Receiving objects:  53% (5699/10751)
+2023-10-01T02:15:24.5119477Z Receiving objects:  54% (5806/10751)
+2023-10-01T02:15:24.5127045Z Receiving objects:  55% (5914/10751)
+2023-10-01T02:15:24.5133003Z Receiving objects:  56% (6021/10751)
+2023-10-01T02:15:24.5138996Z Receiving objects:  57% (6129/10751)
+2023-10-01T02:15:24.5145856Z Receiving objects:  58% (6236/10751)
+2023-10-01T02:15:24.5196497Z Receiving objects:  59% (6344/10751)
+2023-10-01T02:15:24.5211744Z Receiving objects:  60% (6451/10751)
+2023-10-01T02:15:24.5223954Z Receiving objects:  61% (6559/10751)
+2023-10-01T02:15:24.5235166Z Receiving objects:  62% (6666/10751)
+2023-10-01T02:15:24.5303545Z Receiving objects:  63% (6774/10751)
+2023-10-01T02:15:24.5340607Z Receiving objects:  64% (6881/10751)
+2023-10-01T02:15:24.5421384Z Receiving objects:  65% (6989/10751)
+2023-10-01T02:15:24.5497384Z Receiving objects:  66% (7096/10751)
+2023-10-01T02:15:24.5538820Z Receiving objects:  67% (7204/10751)
+2023-10-01T02:15:24.5552691Z Receiving objects:  68% (7311/10751)
+2023-10-01T02:15:24.5560508Z Receiving objects:  69% (7419/10751)
+2023-10-01T02:15:24.5563527Z Receiving objects:  70% (7526/10751)
+2023-10-01T02:15:24.5569779Z Receiving objects:  71% (7634/10751)
+2023-10-01T02:15:24.5576336Z Receiving objects:  72% (7741/10751)
+2023-10-01T02:15:24.5589696Z Receiving objects:  73% (7849/10751)
+2023-10-01T02:15:24.5641372Z Receiving objects:  74% (7956/10751)
+2023-10-01T02:15:24.5713450Z Receiving objects:  75% (8064/10751)
+2023-10-01T02:15:24.5964065Z Receiving objects:  76% (8171/10751)
+2023-10-01T02:15:24.5992631Z Receiving objects:  77% (8279/10751)
+2023-10-01T02:15:24.6740372Z Receiving objects:  78% (8386/10751)
+2023-10-01T02:15:24.6747784Z Receiving objects:  79% (8494/10751)
+2023-10-01T02:15:24.6751228Z Receiving objects:  80% (8601/10751)
+2023-10-01T02:15:24.6753360Z Receiving objects:  81% (8709/10751)
+2023-10-01T02:15:24.6756213Z Receiving objects:  82% (8816/10751)
+2023-10-01T02:15:24.6757030Z Receiving objects:  83% (8924/10751)
+2023-10-01T02:15:24.6757918Z Receiving objects:  84% (9031/10751)
+2023-10-01T02:15:24.6758999Z Receiving objects:  85% (9139/10751)
+2023-10-01T02:15:24.6760018Z Receiving objects:  86% (9246/10751)
+2023-10-01T02:15:24.6774497Z Receiving objects:  87% (9354/10751)
+2023-10-01T02:15:24.6800993Z Receiving objects:  88% (9461/10751)
+2023-10-01T02:15:24.6816765Z Receiving objects:  89% (9569/10751)
+2023-10-01T02:15:24.6827005Z Receiving objects:  90% (9676/10751)
+2023-10-01T02:15:24.6846325Z Receiving objects:  91% (9784/10751)
+2023-10-01T02:15:24.6861884Z Receiving objects:  92% (9891/10751)
+2023-10-01T02:15:24.6881492Z Receiving objects:  93% (9999/10751)
+2023-10-01T02:15:24.6898460Z Receiving objects:  94% (10106/10751)
+2023-10-01T02:15:24.6913600Z Receiving objects:  95% (10214/10751)
+2023-10-01T02:15:24.6956303Z Receiving objects:  96% (10321/10751)
+2023-10-01T02:15:24.6999768Z Receiving objects:  97% (10429/10751)
+2023-10-01T02:15:24.7118260Z Receiving objects:  98% (10536/10751)
+2023-10-01T02:15:24.7235160Z Receiving objects:  99% (10644/10751)
+2023-10-01T02:15:24.7236318Z remote: Total 10751 (delta 2019), reused 1923 (delta 1901), pack-reused 8506        
+2023-10-01T02:15:24.7253289Z Receiving objects: 100% (10751/10751)
+2023-10-01T02:15:24.7254121Z Receiving objects: 100% (10751/10751), 9.26 MiB | 20.30 MiB/s, done.
+2023-10-01T02:15:24.7323023Z Resolving deltas:   0% (0/6251)
+2023-10-01T02:15:24.7339635Z Resolving deltas:   1% (63/6251)
+2023-10-01T02:15:24.7352000Z Resolving deltas:   2% (126/6251)
+2023-10-01T02:15:24.7369990Z Resolving deltas:   3% (188/6251)
+2023-10-01T02:15:24.7392200Z Resolving deltas:   4% (251/6251)
+2023-10-01T02:15:24.7406449Z Resolving deltas:   5% (313/6251)
+2023-10-01T02:15:24.7419619Z Resolving deltas:   6% (376/6251)
+2023-10-01T02:15:24.7436321Z Resolving deltas:   7% (438/6251)
+2023-10-01T02:15:24.7493095Z Resolving deltas:   8% (501/6251)
+2023-10-01T02:15:24.7556369Z Resolving deltas:   9% (563/6251)
+2023-10-01T02:15:24.7806413Z Resolving deltas:  10% (626/6251)
+2023-10-01T02:15:24.8011656Z Resolving deltas:  11% (688/6251)
+2023-10-01T02:15:24.8031344Z Resolving deltas:  12% (751/6251)
+2023-10-01T02:15:24.8065619Z Resolving deltas:  13% (813/6251)
+2023-10-01T02:15:24.8105339Z Resolving deltas:  14% (876/6251)
+2023-10-01T02:15:24.8138287Z Resolving deltas:  15% (938/6251)
+2023-10-01T02:15:24.8163675Z Resolving deltas:  16% (1001/6251)
+2023-10-01T02:15:24.8195467Z Resolving deltas:  17% (1063/6251)
+2023-10-01T02:15:24.8209587Z Resolving deltas:  18% (1126/6251)
+2023-10-01T02:15:24.8221710Z Resolving deltas:  19% (1188/6251)
+2023-10-01T02:15:24.8268943Z Resolving deltas:  20% (1251/6251)
+2023-10-01T02:15:24.8291720Z Resolving deltas:  21% (1313/6251)
+2023-10-01T02:15:24.8296152Z Resolving deltas:  22% (1377/6251)
+2023-10-01T02:15:24.8303375Z Resolving deltas:  23% (1438/6251)
+2023-10-01T02:15:24.8315115Z Resolving deltas:  24% (1501/6251)
+2023-10-01T02:15:24.8330221Z Resolving deltas:  25% (1563/6251)
+2023-10-01T02:15:24.8350699Z Resolving deltas:  26% (1626/6251)
+2023-10-01T02:15:24.8367242Z Resolving deltas:  27% (1688/6251)
+2023-10-01T02:15:24.8383097Z Resolving deltas:  28% (1751/6251)
+2023-10-01T02:15:24.8386956Z Resolving deltas:  29% (1813/6251)
+2023-10-01T02:15:24.8391815Z Resolving deltas:  30% (1876/6251)
+2023-10-01T02:15:24.8401836Z Resolving deltas:  31% (1938/6251)
+2023-10-01T02:15:24.8428441Z Resolving deltas:  32% (2001/6251)
+2023-10-01T02:15:24.8437448Z Resolving deltas:  33% (2063/6251)
+2023-10-01T02:15:24.8454408Z Resolving deltas:  34% (2126/6251)
+2023-10-01T02:15:24.8469891Z Resolving deltas:  35% (2188/6251)
+2023-10-01T02:15:24.8480062Z Resolving deltas:  36% (2251/6251)
+2023-10-01T02:15:24.8486653Z Resolving deltas:  37% (2313/6251)
+2023-10-01T02:15:24.8498492Z Resolving deltas:  38% (2376/6251)
+2023-10-01T02:15:24.8521009Z Resolving deltas:  39% (2438/6251)
+2023-10-01T02:15:24.8549398Z Resolving deltas:  40% (2501/6251)
+2023-10-01T02:15:24.8563644Z Resolving deltas:  41% (2563/6251)
+2023-10-01T02:15:24.8578177Z Resolving deltas:  42% (2626/6251)
+2023-10-01T02:15:24.8599181Z Resolving deltas:  43% (2688/6251)
+2023-10-01T02:15:24.8617337Z Resolving deltas:  44% (2751/6251)
+2023-10-01T02:15:24.8667266Z Resolving deltas:  45% (2813/6251)
+2023-10-01T02:15:24.8679349Z Resolving deltas:  46% (2876/6251)
+2023-10-01T02:15:24.8719981Z Resolving deltas:  47% (2938/6251)
+2023-10-01T02:15:24.8792402Z Resolving deltas:  48% (3001/6251)
+2023-10-01T02:15:24.8851465Z Resolving deltas:  49% (3063/6251)
+2023-10-01T02:15:24.8919522Z Resolving deltas:  50% (3126/6251)
+2023-10-01T02:15:24.9191677Z Resolving deltas:  51% (3189/6251)
+2023-10-01T02:15:24.9287815Z Resolving deltas:  52% (3251/6251)
+2023-10-01T02:15:24.9422494Z Resolving deltas:  53% (3314/6251)
+2023-10-01T02:15:24.9502530Z Resolving deltas:  54% (3376/6251)
+2023-10-01T02:15:24.9731534Z Resolving deltas:  55% (3439/6251)
+2023-10-01T02:15:24.9790591Z Resolving deltas:  56% (3501/6251)
+2023-10-01T02:15:24.9831372Z Resolving deltas:  57% (3564/6251)
+2023-10-01T02:15:24.9858566Z Resolving deltas:  58% (3626/6251)
+2023-10-01T02:15:24.9867525Z Resolving deltas:  59% (3689/6251)
+2023-10-01T02:15:24.9876928Z Resolving deltas:  60% (3751/6251)
+2023-10-01T02:15:24.9965055Z Resolving deltas:  61% (3814/6251)
+2023-10-01T02:15:24.9985864Z Resolving deltas:  62% (3876/6251)
+2023-10-01T02:15:24.9990615Z Resolving deltas:  63% (3939/6251)
+2023-10-01T02:15:25.0000266Z Resolving deltas:  64% (4001/6251)
+2023-10-01T02:15:25.0012073Z Resolving deltas:  65% (4064/6251)
+2023-10-01T02:15:25.0022395Z Resolving deltas:  66% (4126/6251)
+2023-10-01T02:15:25.0060706Z Resolving deltas:  67% (4189/6251)
+2023-10-01T02:15:25.0064287Z Resolving deltas:  68% (4251/6251)
+2023-10-01T02:15:25.0068649Z Resolving deltas:  69% (4314/6251)
+2023-10-01T02:15:25.0074118Z Resolving deltas:  70% (4376/6251)
+2023-10-01T02:15:25.0079914Z Resolving deltas:  71% (4439/6251)
+2023-10-01T02:15:25.0084693Z Resolving deltas:  72% (4501/6251)
+2023-10-01T02:15:25.0089426Z Resolving deltas:  73% (4564/6251)
+2023-10-01T02:15:25.0093984Z Resolving deltas:  74% (4626/6251)
+2023-10-01T02:15:25.0108617Z Resolving deltas:  75% (4689/6251)
+2023-10-01T02:15:25.0117180Z Resolving deltas:  76% (4751/6251)
+2023-10-01T02:15:25.0123043Z Resolving deltas:  77% (4814/6251)
+2023-10-01T02:15:25.0127128Z Resolving deltas:  78% (4876/6251)
+2023-10-01T02:15:25.0131594Z Resolving deltas:  79% (4939/6251)
+2023-10-01T02:15:25.0135827Z Resolving deltas:  80% (5001/6251)
+2023-10-01T02:15:25.0225269Z Resolving deltas:  81% (5064/6251)
+2023-10-01T02:15:25.0265368Z Resolving deltas:  82% (5126/6251)
+2023-10-01T02:15:25.0285737Z Resolving deltas:  83% (5189/6251)
+2023-10-01T02:15:25.0299953Z Resolving deltas:  84% (5251/6251)
+2023-10-01T02:15:25.0338123Z Resolving deltas:  85% (5314/6251)
+2023-10-01T02:15:25.0355505Z Resolving deltas:  86% (5376/6251)
+2023-10-01T02:15:25.0385729Z Resolving deltas:  87% (5439/6251)
+2023-10-01T02:15:25.0413803Z Resolving deltas:  88% (5501/6251)
+2023-10-01T02:15:25.0439505Z Resolving deltas:  89% (5564/6251)
+2023-10-01T02:15:25.0461590Z Resolving deltas:  90% (5626/6251)
+2023-10-01T02:15:25.0491671Z Resolving deltas:  91% (5689/6251)
+2023-10-01T02:15:25.0528792Z Resolving deltas:  92% (5751/6251)
+2023-10-01T02:15:25.0555141Z Resolving deltas:  93% (5814/6251)
+2023-10-01T02:15:25.0575808Z Resolving deltas:  94% (5876/6251)
+2023-10-01T02:15:25.0597914Z Resolving deltas:  95% (5939/6251)
+2023-10-01T02:15:25.0640382Z Resolving deltas:  96% (6001/6251)
+2023-10-01T02:15:25.0709591Z Resolving deltas:  97% (6064/6251)
+2023-10-01T02:15:25.0757381Z Resolving deltas:  98% (6126/6251)
+2023-10-01T02:15:25.0946777Z Resolving deltas:  99% (6189/6251)
+2023-10-01T02:15:25.0947854Z Resolving deltas: 100% (6251/6251)
+2023-10-01T02:15:25.0948823Z Resolving deltas: 100% (6251/6251), done.
+2023-10-01T02:15:25.1600375Z From https://github.com/nektos/act
+2023-10-01T02:15:25.1601904Z  * [new branch]      boltdb-lock-in-handler -> origin/boltdb-lock-in-handler
+2023-10-01T02:15:25.1607971Z  * [new branch]      dependabot/github_actions/actions/checkout-4 -> origin/dependabot/github_actions/actions/checkout-4
+2023-10-01T02:15:25.1609517Z  * [new branch]      feat/podman            -> origin/feat/podman
+2023-10-01T02:15:25.1611664Z  * [new branch]      fix-actionRepository-actionRef-comp -> origin/fix-actionRepository-actionRef-comp
+2023-10-01T02:15:25.1615169Z  * [new branch]      fix-large-image-survey -> origin/fix-large-image-survey
+2023-10-01T02:15:25.1620689Z  * [new branch]      fix-toolcache          -> origin/fix-toolcache
+2023-10-01T02:15:25.1621747Z  * [new branch]      fix/env                -> origin/fix/env
+2023-10-01T02:15:25.1622612Z  * [new branch]      follow_local_action_symlink -> origin/follow_local_action_symlink
+2023-10-01T02:15:25.1623517Z  * [new branch]      local-repository-action-cache -> origin/local-repository-action-cache
+2023-10-01T02:15:25.1624585Z  * [new branch]      master                 -> origin/master
+2023-10-01T02:15:25.1626790Z  * [new branch]      no-pull-no-rebuild     -> origin/no-pull-no-rebuild
+2023-10-01T02:15:25.1638942Z  * [new branch]      path-issues            -> origin/path-issues
+2023-10-01T02:15:25.1639857Z  * [new branch]      refactor/testdata      -> origin/refactor/testdata
+2023-10-01T02:15:25.1640786Z  * [new branch]      run-hash-files-in-container -> origin/run-hash-files-in-container
+2023-10-01T02:15:25.1641894Z  * [new branch]      update-docker-deps     -> origin/update-docker-deps
+2023-10-01T02:15:25.1642789Z  * [new branch]      use-socket-path        -> origin/use-socket-path
+2023-10-01T02:15:25.1643574Z  * [new tag]         v0.0.1                 -> v0.0.1
+2023-10-01T02:15:25.1644189Z  * [new tag]         v0.0.2                 -> v0.0.2
+2023-10-01T02:15:25.1644752Z  * [new tag]         v0.0.3                 -> v0.0.3
+2023-10-01T02:15:25.1645690Z  * [new tag]         v0.0.4                 -> v0.0.4
+2023-10-01T02:15:25.1646302Z  * [new tag]         v0.0.5                 -> v0.0.5
+2023-10-01T02:15:25.1646925Z  * [new tag]         v0.1.0                 -> v0.1.0
+2023-10-01T02:15:25.1656451Z  * [new tag]         v0.1.1                 -> v0.1.1
+2023-10-01T02:15:25.1657507Z  * [new tag]         v0.1.2                 -> v0.1.2
+2023-10-01T02:15:25.1658446Z  * [new tag]         v0.1.3                 -> v0.1.3
+2023-10-01T02:15:25.1659145Z  * [new tag]         v0.2.0                 -> v0.2.0
+2023-10-01T02:15:25.1659826Z  * [new tag]         v0.2.1                 -> v0.2.1
+2023-10-01T02:15:25.1660547Z  * [new tag]         v0.2.10                -> v0.2.10
+2023-10-01T02:15:25.1661206Z  * [new tag]         v0.2.11                -> v0.2.11
+2023-10-01T02:15:25.1661823Z  * [new tag]         v0.2.12                -> v0.2.12
+2023-10-01T02:15:25.1662724Z  * [new tag]         v0.2.13                -> v0.2.13
+2023-10-01T02:15:25.1663675Z  * [new tag]         v0.2.14                -> v0.2.14
+2023-10-01T02:15:25.1664328Z  * [new tag]         v0.2.15                -> v0.2.15
+2023-10-01T02:15:25.1664930Z  * [new tag]         v0.2.16                -> v0.2.16
+2023-10-01T02:15:25.1665531Z  * [new tag]         v0.2.17                -> v0.2.17
+2023-10-01T02:15:25.1666241Z  * [new tag]         v0.2.18                -> v0.2.18
+2023-10-01T02:15:25.1673824Z  * [new tag]         v0.2.19                -> v0.2.19
+2023-10-01T02:15:25.1674614Z  * [new tag]         v0.2.2                 -> v0.2.2
+2023-10-01T02:15:25.1675259Z  * [new tag]         v0.2.20                -> v0.2.20
+2023-10-01T02:15:25.1676043Z  * [new tag]         v0.2.21                -> v0.2.21
+2023-10-01T02:15:25.1676702Z  * [new tag]         v0.2.22                -> v0.2.22
+2023-10-01T02:15:25.1677455Z  * [new tag]         v0.2.23                -> v0.2.23
+2023-10-01T02:15:25.1678071Z  * [new tag]         v0.2.24                -> v0.2.24
+2023-10-01T02:15:25.1678768Z  * [new tag]         v0.2.25                -> v0.2.25
+2023-10-01T02:15:25.1679373Z  * [new tag]         v0.2.26                -> v0.2.26
+2023-10-01T02:15:25.1679946Z  * [new tag]         v0.2.27                -> v0.2.27
+2023-10-01T02:15:25.1680550Z  * [new tag]         v0.2.28                -> v0.2.28
+2023-10-01T02:15:25.1681225Z  * [new tag]         v0.2.29                -> v0.2.29
+2023-10-01T02:15:25.1682135Z  * [new tag]         v0.2.3                 -> v0.2.3
+2023-10-01T02:15:25.1682755Z  * [new tag]         v0.2.30                -> v0.2.30
+2023-10-01T02:15:25.1684597Z  * [new tag]         v0.2.31                -> v0.2.31
+2023-10-01T02:15:25.1685237Z  * [new tag]         v0.2.32                -> v0.2.32
+2023-10-01T02:15:25.1686030Z  * [new tag]         v0.2.33                -> v0.2.33
+2023-10-01T02:15:25.1686691Z  * [new tag]         v0.2.34                -> v0.2.34
+2023-10-01T02:15:25.1687267Z  * [new tag]         v0.2.35                -> v0.2.35
+2023-10-01T02:15:25.1688511Z  * [new tag]         v0.2.36                -> v0.2.36
+2023-10-01T02:15:25.1689246Z  * [new tag]         v0.2.37                -> v0.2.37
+2023-10-01T02:15:25.1689906Z  * [new tag]         v0.2.38                -> v0.2.38
+2023-10-01T02:15:25.1690542Z  * [new tag]         v0.2.39                -> v0.2.39
+2023-10-01T02:15:25.1693836Z  * [new tag]         v0.2.4                 -> v0.2.4
+2023-10-01T02:15:25.1696922Z  * [new tag]         v0.2.40                -> v0.2.40
+2023-10-01T02:15:25.1698295Z  * [new tag]         v0.2.41                -> v0.2.41
+2023-10-01T02:15:25.1700530Z  * [new tag]         v0.2.42                -> v0.2.42
+2023-10-01T02:15:25.1703546Z  * [new tag]         v0.2.43                -> v0.2.43
+2023-10-01T02:15:25.1706264Z  * [new tag]         v0.2.44                -> v0.2.44
+2023-10-01T02:15:25.1707058Z  * [new tag]         v0.2.45                -> v0.2.45
+2023-10-01T02:15:25.1711098Z  * [new tag]         v0.2.46                -> v0.2.46
+2023-10-01T02:15:25.1712119Z  * [new tag]         v0.2.47                -> v0.2.47
+2023-10-01T02:15:25.1713798Z  * [new tag]         v0.2.48                -> v0.2.48
+2023-10-01T02:15:25.1714606Z  * [new tag]         v0.2.49                -> v0.2.49
+2023-10-01T02:15:25.1715863Z  * [new tag]         v0.2.5                 -> v0.2.5
+2023-10-01T02:15:25.1716682Z  * [new tag]         v0.2.50                -> v0.2.50
+2023-10-01T02:15:25.1718097Z  * [new tag]         v0.2.51                -> v0.2.51
+2023-10-01T02:15:25.1718891Z  * [new tag]         v0.2.52                -> v0.2.52
+2023-10-01T02:15:25.1720791Z  * [new tag]         v0.2.6                 -> v0.2.6
+2023-10-01T02:15:25.1722080Z  * [new tag]         v0.2.7                 -> v0.2.7
+2023-10-01T02:15:25.1723645Z  * [new tag]         v0.2.8                 -> v0.2.8
+2023-10-01T02:15:25.1724661Z  * [new tag]         v0.2.9                 -> v0.2.9
+2023-10-01T02:15:25.1770591Z [command]/usr/bin/git tag --list v0.2.52
+2023-10-01T02:15:25.1818967Z v0.2.52
+2023-10-01T02:15:25.1825600Z [command]/usr/bin/git rev-parse refs/tags/v0.2.52
+2023-10-01T02:15:25.1861529Z d690cf18684bdb10e2ab30abb8e105a678f4ec95
+2023-10-01T02:15:25.1872676Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules origin +44ea01c2097eaad1596f4dafd6ec84872bd00402:refs/tags/v0.2.52
+2023-10-01T02:15:25.1975654Z From https://github.com/nektos/act
+2023-10-01T02:15:25.1976648Z  t [tag update]      44ea01c2097eaad1596f4dafd6ec84872bd00402 -> v0.2.52
+2023-10-01T02:15:25.2000564Z ##[endgroup]
+2023-10-01T02:15:25.2001473Z ##[group]Determining the checkout info
+2023-10-01T02:15:25.2002758Z ##[endgroup]
+2023-10-01T02:15:25.2003524Z ##[group]Checking out the ref
+2023-10-01T02:15:25.2020531Z [command]/usr/bin/git checkout --progress --force refs/tags/v0.2.52
+2023-10-01T02:15:25.4909467Z Note: switching to 'refs/tags/v0.2.52'.
+2023-10-01T02:15:25.4929678Z 
+2023-10-01T02:15:25.4931310Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-10-01T02:15:25.4932233Z changes and commit them, and you can discard any commits you make in this
+2023-10-01T02:15:25.4934082Z state without impacting any branches by switching back to a branch.
+2023-10-01T02:15:25.4934789Z 
+2023-10-01T02:15:25.4935687Z If you want to create a new branch to retain commits you create, you may
+2023-10-01T02:15:25.4937037Z do so (now or later) by using -c with the switch command. Example:
+2023-10-01T02:15:25.4937931Z 
+2023-10-01T02:15:25.4938757Z   git switch -c <new-branch-name>
+2023-10-01T02:15:25.4939612Z 
+2023-10-01T02:15:25.4940005Z Or undo this operation with:
+2023-10-01T02:15:25.4940685Z 
+2023-10-01T02:15:25.4941036Z   git switch -
+2023-10-01T02:15:25.4942012Z 
+2023-10-01T02:15:25.4942855Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-10-01T02:15:25.4943777Z 
+2023-10-01T02:15:25.4944609Z HEAD is now at 44ea01c chore: bump VERSION to 0.2.52
+2023-10-01T02:15:25.4950334Z ##[endgroup]
+2023-10-01T02:15:25.4998576Z [command]/usr/bin/git log -1 --format='%H'
+2023-10-01T02:15:25.5033905Z '44ea01c2097eaad1596f4dafd6ec84872bd00402'
+2023-10-01T02:15:25.5444215Z ##[group]Run actions/setup-go@v4
+2023-10-01T02:15:25.5444576Z with:
+2023-10-01T02:15:25.5444931Z   go-version-file: go.mod
+2023-10-01T02:15:25.5445292Z   check-latest: true
+2023-10-01T02:15:25.5445784Z   token: ***
+2023-10-01T02:15:25.5446211Z   cache: true
+2023-10-01T02:15:25.5446555Z ##[endgroup]
+2023-10-01T02:15:25.7410397Z Setup go version spec 1.20
+2023-10-01T02:15:25.7422911Z Attempting to resolve the latest version from the manifest...
+2023-10-01T02:15:26.2860752Z matching 1.20...
+2023-10-01T02:15:26.2936766Z Resolved as '1.20.8'
+2023-10-01T02:15:26.2962956Z Found in cache @ /opt/hostedtoolcache/go/1.20.8/x64
+2023-10-01T02:15:26.2972818Z Added go to the path
+2023-10-01T02:15:26.2979625Z Successfully set up Go version 1.20
+2023-10-01T02:15:26.3837223Z [command]/opt/hostedtoolcache/go/1.20.8/x64/bin/go env GOMODCACHE
+2023-10-01T02:15:26.3884235Z [command]/opt/hostedtoolcache/go/1.20.8/x64/bin/go env GOCACHE
+2023-10-01T02:15:26.3931888Z /home/runner/go/pkg/mod
+2023-10-01T02:15:26.3957025Z /home/runner/.cache/go-build
+2023-10-01T02:15:27.1317280Z Received 5007 of 5007 (100.0%), 0.1 MBs/sec
+2023-10-01T02:15:27.1322587Z Cache Size: ~0 MB (5007 B)
+2023-10-01T02:15:27.1366490Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f5fb039f-ac51-4526-b614-34d3fce97a0e/cache.tzst -P -C /home/runner/work/act/act --use-compress-program unzstd
+2023-10-01T02:15:27.1583953Z Cache restored successfully
+2023-10-01T02:15:27.1592183Z Cache restored from key: setup-go-Linux-ubuntu22-go-1.20.8-384108284298db1ffd5bc243b401f425f69b2aae2fd07c97918d20169e874680
+2023-10-01T02:15:27.1648225Z go version go1.20.8 linux/amd64
+2023-10-01T02:15:27.1649414Z 
+2023-10-01T02:15:27.1649927Z ##[group]go env
+2023-10-01T02:15:27.1812937Z GO111MODULE=""
+2023-10-01T02:15:27.1813631Z GOARCH="amd64"
+2023-10-01T02:15:27.1814393Z GOBIN=""
+2023-10-01T02:15:27.1815266Z GOCACHE="/home/runner/.cache/go-build"
+2023-10-01T02:15:27.1816020Z GOENV="/home/runner/.config/go/env"
+2023-10-01T02:15:27.1816685Z GOEXE=""
+2023-10-01T02:15:27.1817431Z GOEXPERIMENT=""
+2023-10-01T02:15:27.1817985Z GOFLAGS=""
+2023-10-01T02:15:27.1818521Z GOHOSTARCH="amd64"
+2023-10-01T02:15:27.1819084Z GOHOSTOS="linux"
+2023-10-01T02:15:27.1819808Z GOINSECURE=""
+2023-10-01T02:15:27.1820411Z GOMODCACHE="/home/runner/go/pkg/mod"
+2023-10-01T02:15:27.1820964Z GONOPROXY=""
+2023-10-01T02:15:27.1821419Z GONOSUMDB=""
+2023-10-01T02:15:27.1821932Z GOOS="linux"
+2023-10-01T02:15:27.1822437Z GOPATH="/home/runner/go"
+2023-10-01T02:15:27.1822892Z GOPRIVATE=""
+2023-10-01T02:15:27.1823424Z GOPROXY="https://proxy.golang.org,direct"
+2023-10-01T02:15:27.1824091Z GOROOT="/opt/hostedtoolcache/go/1.20.8/x64"
+2023-10-01T02:15:27.1824790Z GOSUMDB="sum.golang.org"
+2023-10-01T02:15:27.1825236Z GOTMPDIR=""
+2023-10-01T02:15:27.1825800Z GOTOOLDIR="/opt/hostedtoolcache/go/1.20.8/x64/pkg/tool/linux_amd64"
+2023-10-01T02:15:27.1826428Z GOVCS=""
+2023-10-01T02:15:27.1826843Z GOVERSION="go1.20.8"
+2023-10-01T02:15:27.1827277Z GCCGO="gccgo"
+2023-10-01T02:15:27.1827690Z GOAMD64="v1"
+2023-10-01T02:15:27.1828240Z AR="ar"
+2023-10-01T02:15:27.1828629Z CC="gcc"
+2023-10-01T02:15:27.1829020Z CXX="g++"
+2023-10-01T02:15:27.1829639Z CGO_ENABLED="1"
+2023-10-01T02:15:27.1830375Z GOMOD="/home/runner/work/act/act/go.mod"
+2023-10-01T02:15:27.1830826Z GOWORK=""
+2023-10-01T02:15:27.1831336Z CGO_CFLAGS="-O2 -g"
+2023-10-01T02:15:27.1831798Z CGO_CPPFLAGS=""
+2023-10-01T02:15:27.1832396Z CGO_CXXFLAGS="-O2 -g"
+2023-10-01T02:15:27.1833264Z CGO_FFLAGS="-O2 -g"
+2023-10-01T02:15:27.1833779Z CGO_LDFLAGS="-O2 -g"
+2023-10-01T02:15:27.1834289Z PKG_CONFIG="pkg-config"
+2023-10-01T02:15:27.1835334Z GOGCCFLAGS="-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -fdebug-prefix-map=/tmp/go-build218260688=/tmp/go-build -gno-record-gcc-switches"
+2023-10-01T02:15:27.1835851Z 
+2023-10-01T02:15:27.1836590Z ##[endgroup]
+2023-10-01T02:15:27.6295578Z ##[group]Run actions/cache@v3
+2023-10-01T02:15:27.6295894Z with:
+2023-10-01T02:15:27.6296288Z   path: ~/go/pkg/mod
+2023-10-01T02:15:27.6296650Z   key: Linux-go-384108284298db1ffd5bc243b401f425f69b2aae2fd07c97918d20169e874680
+2023-10-01T02:15:27.6297198Z   restore-keys: Linux-go-
+
+2023-10-01T02:15:27.6297489Z   enableCrossOsArchive: false
+2023-10-01T02:15:27.6297960Z   fail-on-cache-miss: false
+2023-10-01T02:15:27.6298237Z   lookup-only: false
+2023-10-01T02:15:27.6298495Z ##[endgroup]
+2023-10-01T02:15:28.1427317Z Cache not found for input keys: Linux-go-384108284298db1ffd5bc243b401f425f69b2aae2fd07c97918d20169e874680, Linux-go-
+2023-10-01T02:15:28.1577571Z ##[group]Run goreleaser/goreleaser-action@v5
+2023-10-01T02:15:28.1577910Z with:
+2023-10-01T02:15:28.1578135Z   version: latest
+2023-10-01T02:15:28.1578388Z   args: release --clean
+2023-10-01T02:15:28.1578655Z   distribution: goreleaser
+2023-10-01T02:15:28.1578915Z   workdir: .
+2023-10-01T02:15:28.1579153Z   install-only: false
+2023-10-01T02:15:28.1579404Z env:
+2023-10-01T02:15:28.1579815Z   GITHUB_TOKEN: ***
+2023-10-01T02:15:28.1580061Z ##[endgroup]
+2023-10-01T02:15:28.8483679Z Downloading https://github.com/goreleaser/goreleaser/releases/download/v1.21.2
+2023-10-01T02:15:28.8484138Z /goreleaser_Linux_x86_64.tar.gz
+2023-10-01T02:15:29.5588805Z Extracting GoReleaser
+2023-10-01T02:15:29.5737138Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/6251b9a6-bcbe-42b9-b3f4-08288e1eb30f -f /home/runner/work/_temp/5ab3f70b-173a-4c02-897e-9cfc516b55f3
+2023-10-01T02:15:30.1413687Z GoReleaser latest installed successfully
+2023-10-01T02:15:30.2215541Z [command]/opt/hostedtoolcache/goreleaser-action/1.21.2/x64/goreleaser release --clean
+2023-10-01T02:15:30.2592523Z [1;94m  •[0m [1mstarting release...[0m
+2023-10-01T02:15:30.2601186Z [1;94m  •[0m loading                                          [1;94mpath[0m=.goreleaser.yml
+2023-10-01T02:15:30.2608942Z [1;94m  •[0m [1mloading environment variables[0m
+2023-10-01T02:15:30.2609618Z [1;94m    •[0m using token from [48;2;36;36;36m [0m[38;2;237;86;121;48;2;36;36;36m$GITHUB_TOKEN[0m[48;2;36;36;36m [0m
+2023-10-01T02:15:30.2610146Z [1;94m  •[0m [1mgetting and validating git state[0m
+2023-10-01T02:15:30.5702162Z [1;94m    •[0m git state                                      [1;94mcommit[0m=44ea01c2097eaad1596f4dafd6ec84872bd00402 [1;94mbranch[0m=HEAD [1;94mcurrent_tag[0m=v0.2.52 [1;94mprevious_tag[0m=v0.2.51 [1;94mdirty[0m=false
+2023-10-01T02:15:30.5882603Z [1;94m  •[0m [1mparsing tag[0m
+2023-10-01T02:15:30.5883581Z [1;94m  •[0m [1msetting defaults[0m
+2023-10-01T02:15:30.6016029Z [1;94m  •[0m [1mrunning before hooks[0m
+2023-10-01T02:15:30.6017105Z [1;94m    •[0m running                                        [1;94mhook[0m=go mod tidy
+2023-10-01T02:15:40.6962332Z [1;94m    •[0m [3;2mtook: 10s[0m
+2023-10-01T02:15:40.6963343Z [1;94m  •[0m [1mchecking distribution directory[0m
+2023-10-01T02:15:40.6964159Z [1;94m  •[0m [1mloading go mod information[0m
+2023-10-01T02:15:40.7021179Z [1;94m  •[0m [1mbuild prerequisites[0m
+2023-10-01T02:15:40.7022168Z [1;94m  •[0m [1mwriting effective config file[0m
+2023-10-01T02:15:40.7033379Z [1;94m    •[0m writing                                        [1;94mconfig[0m=dist/config.yaml
+2023-10-01T02:15:40.7033802Z [1;94m  •[0m [1mbuilding binaries[0m
+2023-10-01T02:15:40.7034295Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_darwin_arm64/act
+2023-10-01T02:15:40.7036968Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_darwin_amd64_v1/act
+2023-10-01T02:16:57.6411463Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_linux_amd64_v1/act
+2023-10-01T02:16:57.8456960Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_linux_386/act
+2023-10-01T02:18:11.7443847Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_linux_arm64/act
+2023-10-01T02:18:12.7791379Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_linux_arm_6/act
+2023-10-01T02:19:25.2081021Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_linux_arm_7/act
+2023-10-01T02:19:25.2524455Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_windows_amd64_v1/act.exe
+2023-10-01T02:20:39.9174361Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_windows_386/act.exe
+2023-10-01T02:20:42.4278183Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_windows_arm64/act.exe
+2023-10-01T02:21:54.1494868Z [1;94m    •[0m building                                       [1;94mbinary[0m=dist/act_windows_arm_7/act.exe
+2023-10-01T02:22:32.4076315Z [1;94m    •[0m [3;2mtook: 6m52s[0m
+2023-10-01T02:22:32.4076770Z [1;94m  •[0m [1mgenerating changelog[0m
+2023-10-01T02:22:32.4129051Z [1;94m    •[0m writing                                        [1;94mchangelog[0m=dist/CHANGELOG.md
+2023-10-01T02:22:32.4191739Z [1;94m  •[0m [1marchives[0m
+2023-10-01T02:22:32.4249196Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Darwin_x86_64.tar.gz
+2023-10-01T02:22:32.4250464Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Darwin_arm64.tar.gz
+2023-10-01T02:22:35.0870805Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Linux_x86_64.tar.gz
+2023-10-01T02:22:35.4395341Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Linux_arm64.tar.gz
+2023-10-01T02:22:37.7829098Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Windows_i386.zip
+2023-10-01T02:22:37.8264038Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Windows_arm64.zip
+2023-10-01T02:22:39.7590906Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Windows_armv7.zip
+2023-10-01T02:22:40.0479486Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Linux_i386.tar.gz
+2023-10-01T02:22:41.5715533Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Linux_armv6.tar.gz
+2023-10-01T02:22:41.9371354Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Linux_armv7.tar.gz
+2023-10-01T02:22:43.4225287Z [1;94m    •[0m creating                                       [1;94marchive[0m=dist/act_Windows_x86_64.zip
+2023-10-01T02:22:46.1269583Z [1;94m    •[0m [3;2mtook: 14s[0m
+2023-10-01T02:22:46.1270488Z [1;94m  •[0m [1mcalculating checksums[0m
+2023-10-01T02:22:46.2622486Z [1;94m  •[0m [1mpublishing[0m
+2023-10-01T02:22:46.2623344Z [1;94m    •[0m [1mscm releases[0m
+2023-10-01T02:22:46.2624252Z [1;94m      •[0m creating or updating release                 [1;94mtag[0m=v0.2.52 [1;94mrepo[0m=nektos/act
+2023-10-01T02:22:46.2729961Z [1;94m      •[0m refreshing checksums                         [1;94mfile[0m=checksums.txt
+2023-10-01T02:22:47.2444390Z [1;94m      •[0m release created                              [1;94mname[0m=v0.2.52 [1;94mrelease-id[0m=123231507 [1;94mrequest-id[0m=7C50:6FC5:33822BC:3564DB9:6518D7F6
+2023-10-01T02:22:47.2446218Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Darwin_x86_64.tar.gz [1;94mname[0m=act_Darwin_x86_64.tar.gz
+2023-10-01T02:22:47.2448696Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Darwin_arm64.tar.gz [1;94mname[0m=act_Darwin_arm64.tar.gz
+2023-10-01T02:22:48.2403663Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Linux_x86_64.tar.gz [1;94mname[0m=act_Linux_x86_64.tar.gz
+2023-10-01T02:22:48.5025921Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Linux_arm64.tar.gz [1;94mname[0m=act_Linux_arm64.tar.gz
+2023-10-01T02:22:49.1488719Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Windows_i386.zip [1;94mname[0m=act_Windows_i386.zip
+2023-10-01T02:22:49.4565600Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Windows_arm64.zip [1;94mname[0m=act_Windows_arm64.zip
+2023-10-01T02:22:50.0791887Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Windows_armv7.zip [1;94mname[0m=act_Windows_armv7.zip
+2023-10-01T02:22:50.5291832Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Linux_i386.tar.gz [1;94mname[0m=act_Linux_i386.tar.gz
+2023-10-01T02:22:51.2249404Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Linux_armv6.tar.gz [1;94mname[0m=act_Linux_armv6.tar.gz
+2023-10-01T02:22:51.4667163Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Linux_armv7.tar.gz [1;94mname[0m=act_Linux_armv7.tar.gz
+2023-10-01T02:22:52.3263732Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/act_Windows_x86_64.zip [1;94mname[0m=act_Windows_x86_64.zip
+2023-10-01T02:22:52.4313869Z [1;94m      •[0m uploading to release                         [1;94mfile[0m=dist/checksums.txt [1;94mname[0m=checksums.txt
+2023-10-01T02:22:53.3584544Z [1;94m      •[0m published                                    [1;94murl[0m=https://github.com/nektos/act/releases/tag/v0.2.52
+2023-10-01T02:22:53.3585126Z [1;94m      •[0m [3;2mtook: 7s[0m
+2023-10-01T02:22:53.3585477Z [1;94m  •[0m [3;2mtook: 7s[0m
+2023-10-01T02:22:53.3585855Z [1;94m  •[0m [1mstoring release metadata[0m
+2023-10-01T02:22:53.3590871Z [1;94m    •[0m writing                                        [1;94mfile[0m=dist/artifacts.json
+2023-10-01T02:22:53.3597945Z [1;94m    •[0m writing                                        [1;94mfile[0m=dist/metadata.json
+2023-10-01T02:22:53.3603915Z [1;94m  •[0m [1mannouncing[0m
+2023-10-01T02:22:53.3604666Z [1;94m  •[0m [1mrelease succeeded after 7m23s[0m
+2023-10-01T02:22:53.3605140Z [1;94m  •[0m thanks for using goreleaser!
+2023-10-01T02:22:53.3706814Z ##[group]Artifacts output
+2023-10-01T02:22:53.3719535Z [{"name":"act","path":"dist/act_darwin_arm64/act","goos":"darwin","goarch":"arm64","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":"","ID":"act"}},{"name":"act","path":"dist/act_darwin_amd64_v1/act","goos":"darwin","goarch":"amd64","goamd64":"v1","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":"","ID":"act"}},{"name":"act","path":"dist/act_linux_386/act","goos":"linux","goarch":"386","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":"","ID":"act"}},{"name":"act","path":"dist/act_linux_amd64_v1/act","goos":"linux","goarch":"amd64","goamd64":"v1","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":"","ID":"act"}},{"name":"act","path":"dist/act_linux_arm64/act","goos":"linux","goarch":"arm64","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":"","ID":"act"}},{"name":"act","path":"dist/act_linux_arm_6/act","goos":"linux","goarch":"arm","goarm":"6","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":"","ID":"act"}},{"name":"act","path":"dist/act_linux_arm_7/act","goos":"linux","goarch":"arm","goarm":"7","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":"","ID":"act"}},{"name":"act.exe","path":"dist/act_windows_amd64_v1/act.exe","goos":"windows","goarch":"amd64","goamd64":"v1","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":".exe","ID":"act"}},{"name":"act.exe","path":"dist/act_windows_386/act.exe","goos":"windows","goarch":"386","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":".exe","ID":"act"}},{"name":"act.exe","path":"dist/act_windows_arm64/act.exe","goos":"windows","goarch":"arm64","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":".exe","ID":"act"}},{"name":"act.exe","path":"dist/act_windows_arm_7/act.exe","goos":"windows","goarch":"arm","goarm":"7","internal_type":4,"type":"Binary","extra":{"Binary":"act","Ext":".exe","ID":"act"}},{"name":"act_Darwin_arm64.tar.gz","path":"dist/act_Darwin_arm64.tar.gz","goos":"darwin","goarch":"arm64","internal_type":1,"type":"Archive","extra":{"Binaries":["act"],"Checksum":"sha256:312cf5bcec31231859b447fbf82510688fbf90def894113bdc9fbbd185dbe945","Format":"tar.gz","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Darwin_x86_64.tar.gz","path":"dist/act_Darwin_x86_64.tar.gz","goos":"darwin","goarch":"amd64","goamd64":"v1","internal_type":1,"type":"Archive","extra":{"Binaries":["act"],"Checksum":"sha256:f8e557970db458cf833b41d147e0c83eaa025ad7cc2ad53ca68db9ec16bbbff9","Format":"tar.gz","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Linux_x86_64.tar.gz","path":"dist/act_Linux_x86_64.tar.gz","goos":"linux","goarch":"amd64","goamd64":"v1","internal_type":1,"type":"Archive","extra":{"Binaries":["act"],"Checksum":"sha256:ca91176d519f0ff62ab918d5edddeb0414bc3bb8c056bb0e4b5d7a29df00503f","Format":"tar.gz","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Linux_arm64.tar.gz","path":"dist/act_Linux_arm64.tar.gz","goos":"linux","goarch":"arm64","internal_type":1,"type":"Archive","extra":{"Binaries":["act"],"Checksum":"sha256:c4499e2df08b53920afeadc0dc868e0d7a7b4ca6e31f9bfa1a7d6659e1028732","Format":"tar.gz","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Windows_i386.zip","path":"dist/act_Windows_i386.zip","goos":"windows","goarch":"386","internal_type":1,"type":"Archive","extra":{"Binaries":["act.exe"],"Checksum":"sha256:2ceaa0b66870a0ebba41a5273cb95a5c33a7b5fcfbd924f9f7ab7d663cdda3fb","Format":"zip","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Windows_arm64.zip","path":"dist/act_Windows_arm64.zip","goos":"windows","goarch":"arm64","internal_type":1,"type":"Archive","extra":{"Binaries":["act.exe"],"Checksum":"sha256:fab84828ad0da72a88c9238c0a3ad8da674c32798fef72f94f72911bf03f10e5","Format":"zip","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Windows_armv7.zip","path":"dist/act_Windows_armv7.zip","goos":"windows","goarch":"arm","goarm":"7","internal_type":1,"type":"Archive","extra":{"Binaries":["act.exe"],"Checksum":"sha256:32c0ebcfc2cf354ba9a8f14517ce07532fcea8c77d8aaa4db380399992f6bccc","Format":"zip","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Linux_i386.tar.gz","path":"dist/act_Linux_i386.tar.gz","goos":"linux","goarch":"386","internal_type":1,"type":"Archive","extra":{"Binaries":["act"],"Checksum":"sha256:9dd6326fb8341e8b203936305cad2609081a66b2c6899c0562fcb15d53788cd4","Format":"tar.gz","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Linux_armv6.tar.gz","path":"dist/act_Linux_armv6.tar.gz","goos":"linux","goarch":"arm","goarm":"6","internal_type":1,"type":"Archive","extra":{"Binaries":["act"],"Checksum":"sha256:ee8f0691ed51995f6e07ab2bb88e2c973da1df19dfd1eb0df9795e01758aa93f","Format":"tar.gz","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Linux_armv7.tar.gz","path":"dist/act_Linux_armv7.tar.gz","goos":"linux","goarch":"arm","goarm":"7","internal_type":1,"type":"Archive","extra":{"Binaries":["act"],"Checksum":"sha256:37c975513f63b86b03fef2c8d041fd6615f970332ee99df17ea12ac4a6cbc9ec","Format":"tar.gz","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"act_Windows_x86_64.zip","path":"dist/act_Windows_x86_64.zip","goos":"windows","goarch":"amd64","goamd64":"v1","internal_type":1,"type":"Archive","extra":{"Binaries":["act.exe"],"Checksum":"sha256:768b9e6b9c032f83f5ad0f09422b81cc0cc1c823c650f1d2d506630b88162231","Format":"zip","ID":"default","Replaces":null,"WrappedIn":""}},{"name":"checksums.txt","path":"dist/checksums.txt","internal_type":12,"type":"Checksum","extra":{}}]
+2023-10-01T02:22:53.3740796Z ##[endgroup]
+2023-10-01T02:22:53.3752303Z ##[group]Metadata output
+2023-10-01T02:22:53.3754774Z {"project_name":"act","tag":"v0.2.52","previous_tag":"v0.2.51","version":"0.2.52","commit":"44ea01c2097eaad1596f4dafd6ec84872bd00402","date":"2023-10-01T02:15:30.260274998Z","runtime":{"goos":"linux","goarch":"amd64"}}
+2023-10-01T02:22:53.3759649Z ##[endgroup]
+2023-10-01T02:22:53.3957508Z ##[group]Run vedantmgoyal2009/winget-releaser@v2
+2023-10-01T02:22:53.3957870Z with:
+2023-10-01T02:22:53.3958123Z   identifier: nektos.act
+2023-10-01T02:22:53.3958441Z   installers-regex: _Windows_\w+\.zip$
+2023-10-01T02:22:53.3958911Z   token: ***
+2023-10-01T02:22:53.3959188Z   max-versions-to-keep: 0
+2023-10-01T02:22:53.3959486Z   release-repository: act
+2023-10-01T02:22:53.3959775Z   release-tag: v0.2.52
+2023-10-01T02:22:53.3960060Z   fork-user: nektos
+2023-10-01T02:22:53.3960318Z ##[endgroup]
+2023-10-01T02:22:53.5060005Z ##[group]Installing dependencies for running komac...
+2023-10-01T02:23:00.8471691Z Reading package lists...
+2023-10-01T02:23:01.0732668Z Building dependency tree...
+2023-10-01T02:23:01.0843468Z Reading state information...
+2023-10-01T02:23:01.2272915Z The following additional packages will be installed:
+2023-10-01T02:23:01.2275929Z   libgsf-1-114 libgsf-1-common libmsi0
+2023-10-01T02:23:01.2626846Z The following NEW packages will be installed:
+2023-10-01T02:23:01.2630082Z   libgsf-1-114 libgsf-1-common libmsi0 msitools
+2023-10-01T02:23:01.2930787Z 0 upgraded, 4 newly installed, 0 to remove and 28 not upgraded.
+2023-10-01T02:23:01.2931689Z Need to get 230 kB of archives.
+2023-10-01T02:23:01.2932495Z After this operation, 877 kB of additional disk space will be used.
+2023-10-01T02:23:01.2933778Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [142 B]
+2023-10-01T02:23:01.4355462Z Get:2 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libgsf-1-common all 1.14.47-1build2 [12.9 kB]
+2023-10-01T02:23:01.5197133Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libgsf-1-114 amd64 1.14.47-1build2 [111 kB]
+2023-10-01T02:23:01.6063388Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libmsi0 amd64 0.101+repack-1 [64.4 kB]
+2023-10-01T02:23:01.6908883Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 msitools amd64 0.101+repack-1 [42.0 kB]
+2023-10-01T02:23:02.1396757Z Fetched 230 kB in 0s (544 kB/s)
+2023-10-01T02:23:02.1975941Z Selecting previously unselected package libgsf-1-common.
+2023-10-01T02:23:02.2307054Z (Reading database ... 
+2023-10-01T02:23:02.2307574Z (Reading database ... 5%
+2023-10-01T02:23:02.2308153Z (Reading database ... 10%
+2023-10-01T02:23:02.2308642Z (Reading database ... 15%
+2023-10-01T02:23:02.2309288Z (Reading database ... 20%
+2023-10-01T02:23:02.2310013Z (Reading database ... 25%
+2023-10-01T02:23:02.2310541Z (Reading database ... 30%
+2023-10-01T02:23:02.2311129Z (Reading database ... 35%
+2023-10-01T02:23:02.2311781Z (Reading database ... 40%
+2023-10-01T02:23:02.2312882Z (Reading database ... 45%
+2023-10-01T02:23:02.2313629Z (Reading database ... 50%
+2023-10-01T02:23:02.5488792Z (Reading database ... 55%
+2023-10-01T02:23:03.3332332Z (Reading database ... 60%
+2023-10-01T02:23:03.4366734Z (Reading database ... 65%
+2023-10-01T02:23:03.9264159Z (Reading database ... 70%
+2023-10-01T02:23:05.1163545Z (Reading database ... 75%
+2023-10-01T02:23:06.1703087Z (Reading database ... 80%
+2023-10-01T02:23:07.3864594Z (Reading database ... 85%
+2023-10-01T02:23:08.5247678Z (Reading database ... 90%
+2023-10-01T02:23:09.5155090Z (Reading database ... 95%
+2023-10-01T02:23:09.5156302Z (Reading database ... 100%
+2023-10-01T02:23:09.5157197Z (Reading database ... 225309 files and directories currently installed.)
+2023-10-01T02:23:09.5282356Z Preparing to unpack .../libgsf-1-common_1.14.47-1build2_all.deb ...
+2023-10-01T02:23:09.5315971Z Unpacking libgsf-1-common (1.14.47-1build2) ...
+2023-10-01T02:23:09.5637927Z Selecting previously unselected package libgsf-1-114:amd64.
+2023-10-01T02:23:09.5891300Z Preparing to unpack .../libgsf-1-114_1.14.47-1build2_amd64.deb ...
+2023-10-01T02:23:09.5927296Z Unpacking libgsf-1-114:amd64 (1.14.47-1build2) ...
+2023-10-01T02:23:09.6618816Z Selecting previously unselected package libmsi0:amd64.
+2023-10-01T02:23:09.6869250Z Preparing to unpack .../libmsi0_0.101+repack-1_amd64.deb ...
+2023-10-01T02:23:09.6892857Z Unpacking libmsi0:amd64 (0.101+repack-1) ...
+2023-10-01T02:23:09.7263286Z Selecting previously unselected package msitools.
+2023-10-01T02:23:09.7520843Z Preparing to unpack .../msitools_0.101+repack-1_amd64.deb ...
+2023-10-01T02:23:09.7541881Z Unpacking msitools (0.101+repack-1) ...
+2023-10-01T02:23:09.9514002Z Setting up libgsf-1-common (1.14.47-1build2) ...
+2023-10-01T02:23:09.9574285Z Setting up libgsf-1-114:amd64 (1.14.47-1build2) ...
+2023-10-01T02:23:09.9625287Z Setting up libmsi0:amd64 (0.101+repack-1) ...
+2023-10-01T02:23:09.9675053Z Setting up msitools (0.101+repack-1) ...
+2023-10-01T02:23:09.9725996Z Processing triggers for man-db (2.10.2-1) ...
+2023-10-01T02:23:10.5528877Z Processing triggers for libc-bin (2.35-0ubuntu3.3) ...
+2023-10-01T02:23:11.5522797Z NEEDRESTART-VER: 3.5
+2023-10-01T02:23:12.4700117Z NEEDRESTART-KCUR: 6.2.0-1012-azure
+2023-10-01T02:23:12.4703851Z NEEDRESTART-KEXP: 6.2.0-1012-azure
+2023-10-01T02:23:12.4704767Z NEEDRESTART-KSTA: 1
+2023-10-01T02:23:14.9931394Z ##[endgroup]
+2023-10-01T02:23:21.1350714Z ##[group]Updating manifests and creating pull request...
+2023-10-01T02:23:21.1353900Z Executing command: java -jar komac.jar update --id 'nektos.act' --version 0.2.52 --urls 'https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_arm64.zip,https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_armv7.zip,https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_i386.zip,https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_x86_64.zip' --submit
+2023-10-01T02:23:29.7845991Z CI environment detected! Komac will throw errors instead of prompting on invalid input
+2023-10-01T02:23:32.2166722Z Latest version of nektos.act: 0.2.51
+2023-10-01T02:23:38.5710135Z # Created with WinGet Releaser v2 using Komac v1.11.0
+2023-10-01T02:23:38.5729297Z # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.5.0.schema.json
+2023-10-01T02:23:38.5733071Z 
+2023-10-01T02:23:38.5747083Z PackageIdentifier: nektos.act
+2023-10-01T02:23:38.5752779Z PackageVersion: 0.2.52
+2023-10-01T02:23:38.5757786Z InstallerType: zip
+2023-10-01T02:23:38.5766958Z NestedInstallerType: portable
+2023-10-01T02:23:38.5774001Z NestedInstallerFiles:
+2023-10-01T02:23:38.5778949Z - RelativeFilePath: act.exe
+2023-10-01T02:23:38.5784344Z ReleaseDate: 2023-10-01
+2023-10-01T02:23:38.5807050Z Installers:
+2023-10-01T02:23:38.5811874Z - Architecture: x86
+2023-10-01T02:23:38.5816624Z   InstallerUrl: https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_i386.zip
+2023-10-01T02:23:38.5821319Z   InstallerSha256: 2CEAA0B66870A0EBBA41A5273CB95A5C33A7B5FCFBD924F9F7AB7D663CDDA3FB
+2023-10-01T02:23:38.5826078Z - Architecture: x64
+2023-10-01T02:23:38.5830801Z   InstallerUrl: https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_x86_64.zip
+2023-10-01T02:23:38.5836223Z   InstallerSha256: 768B9E6B9C032F83F5AD0F09422B81CC0CC1C823C650F1D2D506630B88162231
+2023-10-01T02:23:38.5840275Z - Architecture: arm
+2023-10-01T02:23:38.5845520Z   InstallerUrl: https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_armv7.zip
+2023-10-01T02:23:38.5852541Z   InstallerSha256: 32C0EBCFC2CF354BA9A8F14517CE07532FCEA8C77D8AAA4DB380399992F6BCCC
+2023-10-01T02:23:38.5864534Z - Architecture: arm64
+2023-10-01T02:23:38.5870439Z   InstallerUrl: https://github.com/nektos/act/releases/download/v0.2.52/act_Windows_arm64.zip
+2023-10-01T02:23:38.5876684Z   InstallerSha256: FAB84828AD0DA72A88C9238C0A3AD8DA674C32798FEF72F94F72911BF03F10E5
+2023-10-01T02:23:38.5885974Z ManifestType: installer
+2023-10-01T02:23:38.5893971Z ManifestVersion: 1.5.0
+2023-10-01T02:23:38.5897428Z 
+2023-10-01T02:23:38.5904048Z # Created with WinGet Releaser v2 using Komac v1.11.0
+2023-10-01T02:23:38.5913679Z # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.5.0.schema.json
+2023-10-01T02:23:38.5919074Z 
+2023-10-01T02:23:38.5926497Z PackageIdentifier: nektos.act
+2023-10-01T02:23:38.5936828Z PackageVersion: 0.2.52
+2023-10-01T02:23:38.5945620Z PackageLocale: en-US
+2023-10-01T02:23:38.5950608Z Publisher: cplee.org
+2023-10-01T02:23:38.5965837Z PublisherUrl: https://cplee.org
+2023-10-01T02:23:38.5978122Z PublisherSupportUrl: https://github.com/nektos/act#support
+2023-10-01T02:23:38.5992337Z PrivacyUrl: https://cplee.org
+2023-10-01T02:23:38.6004168Z Author: Casey Lee
+2023-10-01T02:23:38.6015441Z PackageName: act
+2023-10-01T02:23:38.6042690Z PackageUrl: https://github.com/nektos/act
+2023-10-01T02:23:38.6047237Z License: MIT
+2023-10-01T02:23:38.6052070Z LicenseUrl: https://github.com/nektos/act/blob/master/LICENSE
+2023-10-01T02:23:38.6057861Z Copyright: Copyright (C) 2019-2023 Casey Lee
+2023-10-01T02:23:38.6067535Z ShortDescription: Run your GitHub Actions locally!
+2023-10-01T02:23:38.6075127Z Tags:
+2023-10-01T02:23:38.6079326Z - act
+2023-10-01T02:23:38.6082870Z - github
+2023-10-01T02:23:38.6087265Z ReleaseNotes: |-
+2023-10-01T02:23:38.6090504Z   Changelog
+2023-10-01T02:23:38.6093928Z   Other
+2023-10-01T02:23:38.6095594Z   - 44ea01c chore: bump VERSION to 0.2.52
+2023-10-01T02:23:38.6098963Z   - 2be4def build(deps): bump github.com/rhysd/actionlint from 1.6.25 to 1.6.26 (#2026)
+2023-10-01T02:23:38.6103247Z   - 3d47885 build(deps): bump megalinter/megalinter from 7.3.0 to 7.4.0 (#2025)
+2023-10-01T02:23:38.6108000Z ReleaseNotesUrl: https://github.com/nektos/act/releases/tag/v0.2.52
+2023-10-01T02:23:38.6111951Z ManifestType: defaultLocale
+2023-10-01T02:23:38.6120810Z ManifestVersion: 1.5.0
+2023-10-01T02:23:38.6123182Z 
+2023-10-01T02:23:38.6131408Z # Created with WinGet Releaser v2 using Komac v1.11.0
+2023-10-01T02:23:38.6136078Z # yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.5.0.schema.json
+2023-10-01T02:23:38.6138810Z 
+2023-10-01T02:23:38.6144652Z PackageIdentifier: nektos.act
+2023-10-01T02:23:38.6148813Z PackageVersion: 0.2.52
+2023-10-01T02:23:38.6153018Z DefaultLocale: en-US
+2023-10-01T02:23:38.6158215Z ManifestType: version
+2023-10-01T02:23:38.6161873Z ManifestVersion: 1.5.0
+2023-10-01T02:23:38.6165419Z 
+2023-10-01T02:23:45.1058573Z Pull request created: https://github.com/microsoft/winget-pkgs/pull/121489
+2023-10-01T02:23:45.5375554Z ##[endgroup]
+2023-10-01T02:23:45.5376424Z ##[group]Cleaning up previous stale branches of merged pull requests on the fork...
+2023-10-01T02:23:45.5377428Z Executing command: java -jar komac.jar branch cleanup --only-merged
+2023-10-01T02:23:47.2682157Z Deleting branches with a merged pull request to Microsoft/winget-pkgs from them
+2023-10-01T02:23:51.1757226Z Deleting nektos.act-0.2.51-7ABCA910688F960A3F3ACECBEEF9E3D9A9F9A8CA because https://github.com/microsoft/winget-pkgs/pull/120595 was merged
+2023-10-01T02:23:52.8843543Z 1 out of 4 total branches were deleted
+2023-10-01T02:23:53.2693835Z ##[endgroup]
+2023-10-01T02:23:54.8671427Z undefined:1
+2023-10-01T02:23:54.8672400Z A server error has occurred
+2023-10-01T02:23:54.8672689Z ^
+2023-10-01T02:23:54.8672827Z 
+2023-10-01T02:23:54.8673431Z SyntaxError: Unexpected token 'A', "A server e"... is not valid JSON
+2023-10-01T02:23:54.8673987Z     at JSON.parse (<anonymous>)
+2023-10-01T02:23:54.8674601Z     at parseJSONFromBytes (node:internal/deps/undici/undici:6662:19)
+2023-10-01T02:23:54.8675097Z     at successSteps (node:internal/deps/undici/undici:6636:27)
+2023-10-01T02:23:54.8675561Z     at node:internal/deps/undici/undici:1236:60
+2023-10-01T02:23:54.8675953Z     at node:internal/process/task_queues:140:7
+2023-10-01T02:23:54.8677160Z     at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+2023-10-01T02:23:54.8677907Z     at AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+2023-10-01T02:23:54.8678669Z     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2023-10-01T02:23:54.8686260Z 
+2023-10-01T02:23:54.8686396Z Node.js v20.5.0
+2023-10-01T02:23:54.8833466Z Post job cleanup.
+2023-10-01T02:23:55.0160316Z [command]/usr/bin/git version
+2023-10-01T02:23:55.0225660Z git version 2.42.0
+2023-10-01T02:23:55.0297364Z Temporarily overriding HOME='/home/runner/work/_temp/57338cce-a33e-43c8-b465-0fb3fd695a94' before making global git config changes
+2023-10-01T02:23:55.0300743Z Adding repository directory to the temporary git global config as a safe directory
+2023-10-01T02:23:55.0307982Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/act/act
+2023-10-01T02:23:55.0368967Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-10-01T02:23:55.0418788Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-10-01T02:23:55.0737864Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-10-01T02:23:55.0775910Z http.https://github.com/.extraheader
+2023-10-01T02:23:55.0803644Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-10-01T02:23:55.0868427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-10-01T02:23:55.1519081Z Cleaning up orphan processes

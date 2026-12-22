@@ -1,0 +1,951 @@
+2023-09-26T06:42:29.6586178Z Requested labels: ubuntu-22.04
+2023-09-26T06:42:29.6586458Z Job defined at: Aiven-Open/pghoard/.github/workflows/build.yml@refs/pull/601/merge
+2023-09-26T06:42:29.6586581Z Waiting for a runner to pick up this job...
+2023-09-26T06:42:30.6481904Z Job is waiting for a hosted runner to come online.
+2023-09-26T06:42:34.4263550Z Job is about to start running on the hosted runner: GitHub Actions 3 (hosted)
+2023-09-26T06:42:37.4194475Z Current runner version: '2.309.0'
+2023-09-26T06:42:37.4236041Z ##[group]Operating System
+2023-09-26T06:42:37.4236671Z Ubuntu
+2023-09-26T06:42:37.4237221Z 22.04.3
+2023-09-26T06:42:37.4237601Z LTS
+2023-09-26T06:42:37.4237929Z ##[endgroup]
+2023-09-26T06:42:37.4238310Z ##[group]Runner Image
+2023-09-26T06:42:37.4238815Z Image: ubuntu-22.04
+2023-09-26T06:42:37.4239164Z Version: 20230917.1.0
+2023-09-26T06:42:37.4239794Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20230917.1/images/linux/Ubuntu2204-Readme.md
+2023-09-26T06:42:37.4240551Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20230917.1
+2023-09-26T06:42:37.4241091Z ##[endgroup]
+2023-09-26T06:42:37.4241545Z ##[group]Runner Image Provisioner
+2023-09-26T06:42:37.4241965Z 2.0.310.1
+2023-09-26T06:42:37.4242341Z ##[endgroup]
+2023-09-26T06:42:37.4243630Z ##[group]GITHUB_TOKEN Permissions
+2023-09-26T06:42:37.4246030Z Actions: read
+2023-09-26T06:42:37.4246815Z Checks: read
+2023-09-26T06:42:37.4247548Z Contents: read
+2023-09-26T06:42:37.4248206Z Deployments: read
+2023-09-26T06:42:37.4248659Z Discussions: read
+2023-09-26T06:42:37.4248981Z Issues: read
+2023-09-26T06:42:37.4249343Z Metadata: read
+2023-09-26T06:42:37.4249808Z Packages: read
+2023-09-26T06:42:37.4250150Z Pages: read
+2023-09-26T06:42:37.4250521Z PullRequests: read
+2023-09-26T06:42:37.4250941Z RepositoryProjects: read
+2023-09-26T06:42:37.4251325Z SecurityEvents: read
+2023-09-26T06:42:37.4251786Z Statuses: read
+2023-09-26T06:42:37.4252186Z ##[endgroup]
+2023-09-26T06:42:37.4256509Z Secret source: Actions
+2023-09-26T06:42:37.4257124Z Prepare workflow directory
+2023-09-26T06:42:37.5333302Z Prepare all required actions
+2023-09-26T06:42:37.5615881Z Getting action download info
+2023-09-26T06:42:37.8041604Z Download action repository 'actions/checkout@v3' (SHA:f43a0e5ff2bd294095638e18286ca9a3d1956744)
+2023-09-26T06:42:38.5702234Z Download action repository 'actions/setup-python@v3' (SHA:3542bca2639a428e1796aaa6a2ffef0c0f575566)
+2023-09-26T06:42:39.4220066Z Complete job name: lint (3.9)
+2023-09-26T06:42:39.5803154Z ##[group]Run actions/checkout@v3
+2023-09-26T06:42:39.5803525Z with:
+2023-09-26T06:42:39.5803796Z   persist-credentials: false
+2023-09-26T06:42:39.5804098Z   repository: Aiven-Open/pghoard
+2023-09-26T06:42:39.5804627Z   token: ***
+2023-09-26T06:42:39.5804893Z   ssh-strict: true
+2023-09-26T06:42:39.5805132Z   clean: true
+2023-09-26T06:42:39.5805381Z   sparse-checkout-cone-mode: true
+2023-09-26T06:42:39.5805655Z   fetch-depth: 1
+2023-09-26T06:42:39.5805892Z   fetch-tags: false
+2023-09-26T06:42:39.5806132Z   lfs: false
+2023-09-26T06:42:39.5806358Z   submodules: false
+2023-09-26T06:42:39.5806611Z   set-safe-directory: true
+2023-09-26T06:42:39.5806854Z ##[endgroup]
+2023-09-26T06:42:39.9501869Z Syncing repository: Aiven-Open/pghoard
+2023-09-26T06:42:39.9504097Z ##[group]Getting Git version info
+2023-09-26T06:42:39.9504844Z Working directory is '/home/runner/work/pghoard/pghoard'
+2023-09-26T06:42:39.9505465Z [command]/usr/bin/git version
+2023-09-26T06:42:39.9628970Z git version 2.42.0
+2023-09-26T06:42:39.9655963Z ##[endgroup]
+2023-09-26T06:42:39.9679023Z Temporarily overriding HOME='/home/runner/work/_temp/70752444-a6a8-4db6-82e9-9b756ade20be' before making global git config changes
+2023-09-26T06:42:39.9681000Z Adding repository directory to the temporary git global config as a safe directory
+2023-09-26T06:42:39.9690702Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pghoard/pghoard
+2023-09-26T06:42:39.9760232Z Deleting the contents of '/home/runner/work/pghoard/pghoard'
+2023-09-26T06:42:39.9767261Z ##[group]Initializing the repository
+2023-09-26T06:42:39.9772847Z [command]/usr/bin/git init /home/runner/work/pghoard/pghoard
+2023-09-26T06:42:39.9902636Z hint: Using 'master' as the name for the initial branch. This default branch name
+2023-09-26T06:42:39.9903843Z hint: is subject to change. To configure the initial branch name to use in all
+2023-09-26T06:42:39.9905387Z hint: of your new repositories, which will suppress this warning, call:
+2023-09-26T06:42:39.9906574Z hint: 
+2023-09-26T06:42:39.9908962Z hint: 	git config --global init.defaultBranch <name>
+2023-09-26T06:42:39.9909639Z hint: 
+2023-09-26T06:42:39.9910929Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2023-09-26T06:42:39.9911822Z hint: 'development'. The just-created branch can be renamed via this command:
+2023-09-26T06:42:39.9913244Z hint: 
+2023-09-26T06:42:39.9913867Z hint: 	git branch -m <name>
+2023-09-26T06:42:39.9922001Z Initialized empty Git repository in /home/runner/work/pghoard/pghoard/.git/
+2023-09-26T06:42:39.9938821Z [command]/usr/bin/git remote add origin https://github.com/Aiven-Open/pghoard
+2023-09-26T06:42:39.9997080Z ##[endgroup]
+2023-09-26T06:42:39.9998100Z ##[group]Disabling automatic garbage collection
+2023-09-26T06:42:40.0002492Z [command]/usr/bin/git config --local gc.auto 0
+2023-09-26T06:42:40.0050584Z ##[endgroup]
+2023-09-26T06:42:40.0051643Z ##[group]Setting up auth
+2023-09-26T06:42:40.0060845Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-09-26T06:42:40.0106870Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-09-26T06:42:40.0628788Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-09-26T06:42:40.0662775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-09-26T06:42:40.0992440Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2023-09-26T06:42:40.1049349Z ##[endgroup]
+2023-09-26T06:42:40.1050789Z ##[group]Fetching the repository
+2023-09-26T06:42:40.1060359Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +a4795ab4b0769516c5d39230fba20353230642c4:refs/remotes/pull/601/merge
+2023-09-26T06:42:40.6938691Z remote: Enumerating objects: 169, done.        
+2023-09-26T06:42:40.6939094Z remote: Counting objects:   0% (1/169)        
+2023-09-26T06:42:40.6939408Z remote: Counting objects:   1% (2/169)        
+2023-09-26T06:42:40.6939724Z remote: Counting objects:   2% (4/169)        
+2023-09-26T06:42:40.6940033Z remote: Counting objects:   3% (6/169)        
+2023-09-26T06:42:40.6940322Z remote: Counting objects:   4% (7/169)        
+2023-09-26T06:42:40.6940625Z remote: Counting objects:   5% (9/169)        
+2023-09-26T06:42:40.6940931Z remote: Counting objects:   6% (11/169)        
+2023-09-26T06:42:40.6941223Z remote: Counting objects:   7% (12/169)        
+2023-09-26T06:42:40.6941524Z remote: Counting objects:   8% (14/169)        
+2023-09-26T06:42:40.6941829Z remote: Counting objects:   9% (16/169)        
+2023-09-26T06:42:40.6942120Z remote: Counting objects:  10% (17/169)        
+2023-09-26T06:42:40.6942449Z remote: Counting objects:  11% (19/169)        
+2023-09-26T06:42:40.6942769Z remote: Counting objects:  12% (21/169)        
+2023-09-26T06:42:40.6943072Z remote: Counting objects:  13% (22/169)        
+2023-09-26T06:42:40.6943359Z remote: Counting objects:  14% (24/169)        
+2023-09-26T06:42:40.6943659Z remote: Counting objects:  15% (26/169)        
+2023-09-26T06:42:40.6943964Z remote: Counting objects:  16% (28/169)        
+2023-09-26T06:42:40.6944432Z remote: Counting objects:  17% (29/169)        
+2023-09-26T06:42:40.6944740Z remote: Counting objects:  18% (31/169)        
+2023-09-26T06:42:40.6945051Z remote: Counting objects:  19% (33/169)        
+2023-09-26T06:42:40.6945339Z remote: Counting objects:  20% (34/169)        
+2023-09-26T06:42:40.6945644Z remote: Counting objects:  21% (36/169)        
+2023-09-26T06:42:40.6946107Z remote: Counting objects:  22% (38/169)        
+2023-09-26T06:42:40.6946389Z remote: Counting objects:  23% (39/169)        
+2023-09-26T06:42:40.6946693Z remote: Counting objects:  24% (41/169)        
+2023-09-26T06:42:40.6947367Z remote: Counting objects:  25% (43/169)        
+2023-09-26T06:42:40.6947856Z remote: Counting objects:  26% (44/169)        
+2023-09-26T06:42:40.6948162Z remote: Counting objects:  27% (46/169)        
+2023-09-26T06:42:40.6948472Z remote: Counting objects:  28% (48/169)        
+2023-09-26T06:42:40.6948773Z remote: Counting objects:  29% (50/169)        
+2023-09-26T06:42:40.6949056Z remote: Counting objects:  30% (51/169)        
+2023-09-26T06:42:40.6949355Z remote: Counting objects:  31% (53/169)        
+2023-09-26T06:42:40.6949654Z remote: Counting objects:  32% (55/169)        
+2023-09-26T06:42:40.6949938Z remote: Counting objects:  33% (56/169)        
+2023-09-26T06:42:40.6950238Z remote: Counting objects:  34% (58/169)        
+2023-09-26T06:42:40.6950537Z remote: Counting objects:  35% (60/169)        
+2023-09-26T06:42:40.6950835Z remote: Counting objects:  36% (61/169)        
+2023-09-26T06:42:40.6951116Z remote: Counting objects:  37% (63/169)        
+2023-09-26T06:42:40.6951429Z remote: Counting objects:  38% (65/169)        
+2023-09-26T06:42:40.6951729Z remote: Counting objects:  39% (66/169)        
+2023-09-26T06:42:40.6952009Z remote: Counting objects:  40% (68/169)        
+2023-09-26T06:42:40.6952303Z remote: Counting objects:  41% (70/169)        
+2023-09-26T06:42:40.6952600Z remote: Counting objects:  42% (71/169)        
+2023-09-26T06:42:40.6952880Z remote: Counting objects:  43% (73/169)        
+2023-09-26T06:42:40.6953174Z remote: Counting objects:  44% (75/169)        
+2023-09-26T06:42:40.6953472Z remote: Counting objects:  45% (77/169)        
+2023-09-26T06:42:40.6953751Z remote: Counting objects:  46% (78/169)        
+2023-09-26T06:42:40.6954046Z remote: Counting objects:  47% (80/169)        
+2023-09-26T06:42:40.6954343Z remote: Counting objects:  48% (82/169)        
+2023-09-26T06:42:40.6954640Z remote: Counting objects:  49% (83/169)        
+2023-09-26T06:42:40.6954923Z remote: Counting objects:  50% (85/169)        
+2023-09-26T06:42:40.6955434Z remote: Counting objects:  51% (87/169)        
+2023-09-26T06:42:40.6955754Z remote: Counting objects:  52% (88/169)        
+2023-09-26T06:42:40.6956035Z remote: Counting objects:  53% (90/169)        
+2023-09-26T06:42:40.6956332Z remote: Counting objects:  54% (92/169)        
+2023-09-26T06:42:40.6956632Z remote: Counting objects:  55% (93/169)        
+2023-09-26T06:42:40.6956913Z remote: Counting objects:  56% (95/169)        
+2023-09-26T06:42:40.6957208Z remote: Counting objects:  57% (97/169)        
+2023-09-26T06:42:40.6957504Z remote: Counting objects:  58% (99/169)        
+2023-09-26T06:42:40.6957970Z remote: Counting objects:  59% (100/169)        
+2023-09-26T06:42:40.6958447Z remote: Counting objects:  60% (102/169)        
+2023-09-26T06:42:40.6958750Z remote: Counting objects:  61% (104/169)        
+2023-09-26T06:42:40.6959053Z remote: Counting objects:  62% (105/169)        
+2023-09-26T06:42:40.6959341Z remote: Counting objects:  63% (107/169)        
+2023-09-26T06:42:40.6959763Z remote: Counting objects:  64% (109/169)        
+2023-09-26T06:42:40.6960082Z remote: Counting objects:  65% (110/169)        
+2023-09-26T06:42:40.6960388Z remote: Counting objects:  66% (112/169)        
+2023-09-26T06:42:40.6960676Z remote: Counting objects:  67% (114/169)        
+2023-09-26T06:42:40.6960977Z remote: Counting objects:  68% (115/169)        
+2023-09-26T06:42:40.6961280Z remote: Counting objects:  69% (117/169)        
+2023-09-26T06:42:40.6961758Z remote: Counting objects:  70% (119/169)        
+2023-09-26T06:42:40.6962139Z remote: Counting objects:  71% (120/169)        
+2023-09-26T06:42:40.6962437Z remote: Counting objects:  72% (122/169)        
+2023-09-26T06:42:40.6962710Z remote: Counting objects:  73% (124/169)        
+2023-09-26T06:42:40.6963005Z remote: Counting objects:  74% (126/169)        
+2023-09-26T06:42:40.6963294Z remote: Counting objects:  75% (127/169)        
+2023-09-26T06:42:40.6963587Z remote: Counting objects:  76% (129/169)        
+2023-09-26T06:42:40.6963865Z remote: Counting objects:  77% (131/169)        
+2023-09-26T06:42:40.6964329Z remote: Counting objects:  78% (132/169)        
+2023-09-26T06:42:40.6964622Z remote: Counting objects:  79% (134/169)        
+2023-09-26T06:42:40.6964896Z remote: Counting objects:  80% (136/169)        
+2023-09-26T06:42:40.6965185Z remote: Counting objects:  81% (137/169)        
+2023-09-26T06:42:40.6965479Z remote: Counting objects:  82% (139/169)        
+2023-09-26T06:42:40.6965750Z remote: Counting objects:  83% (141/169)        
+2023-09-26T06:42:40.6966037Z remote: Counting objects:  84% (142/169)        
+2023-09-26T06:42:40.6966328Z remote: Counting objects:  85% (144/169)        
+2023-09-26T06:42:40.6966601Z remote: Counting objects:  86% (146/169)        
+2023-09-26T06:42:40.6966898Z remote: Counting objects:  87% (148/169)        
+2023-09-26T06:42:40.6967191Z remote: Counting objects:  88% (149/169)        
+2023-09-26T06:42:40.6967483Z remote: Counting objects:  89% (151/169)        
+2023-09-26T06:42:40.7028745Z remote: Counting objects:  90% (153/169)        
+2023-09-26T06:42:40.7029320Z remote: Counting objects:  91% (154/169)        
+2023-09-26T06:42:40.7029759Z remote: Counting objects:  92% (156/169)        
+2023-09-26T06:42:40.7030193Z remote: Counting objects:  93% (158/169)        
+2023-09-26T06:42:40.7030589Z remote: Counting objects:  94% (159/169)        
+2023-09-26T06:42:40.7031002Z remote: Counting objects:  95% (161/169)        
+2023-09-26T06:42:40.7031419Z remote: Counting objects:  96% (163/169)        
+2023-09-26T06:42:40.7031830Z remote: Counting objects:  97% (164/169)        
+2023-09-26T06:42:40.7032218Z remote: Counting objects:  98% (166/169)        
+2023-09-26T06:42:40.7032640Z remote: Counting objects:  99% (168/169)        
+2023-09-26T06:42:40.7033052Z remote: Counting objects: 100% (169/169)        
+2023-09-26T06:42:40.7033412Z remote: Counting objects: 100% (169/169), done.        
+2023-09-26T06:42:40.7033832Z remote: Compressing objects:   0% (1/153)        
+2023-09-26T06:42:40.7064704Z remote: Compressing objects:   1% (2/153)        
+2023-09-26T06:42:40.7066444Z remote: Compressing objects:   2% (4/153)        
+2023-09-26T06:42:40.7067192Z remote: Compressing objects:   3% (5/153)        
+2023-09-26T06:42:40.7068164Z remote: Compressing objects:   4% (7/153)        
+2023-09-26T06:42:40.7068495Z remote: Compressing objects:   5% (8/153)        
+2023-09-26T06:42:40.7068985Z remote: Compressing objects:   6% (10/153)        
+2023-09-26T06:42:40.7069323Z remote: Compressing objects:   7% (11/153)        
+2023-09-26T06:42:40.7069848Z remote: Compressing objects:   8% (13/153)        
+2023-09-26T06:42:40.7070174Z remote: Compressing objects:   9% (14/153)        
+2023-09-26T06:42:40.7070521Z remote: Compressing objects:  10% (16/153)        
+2023-09-26T06:42:40.7070868Z remote: Compressing objects:  11% (17/153)        
+2023-09-26T06:42:40.7071210Z remote: Compressing objects:  12% (19/153)        
+2023-09-26T06:42:40.7071530Z remote: Compressing objects:  13% (20/153)        
+2023-09-26T06:42:40.7071863Z remote: Compressing objects:  14% (22/153)        
+2023-09-26T06:42:40.7072439Z remote: Compressing objects:  15% (23/153)        
+2023-09-26T06:42:40.7072901Z remote: Compressing objects:  16% (25/153)        
+2023-09-26T06:42:40.7074146Z remote: Compressing objects:  17% (27/153)        
+2023-09-26T06:42:40.7074918Z remote: Compressing objects:  18% (28/153)        
+2023-09-26T06:42:40.7075246Z remote: Compressing objects:  19% (30/153)        
+2023-09-26T06:42:40.7075564Z remote: Compressing objects:  20% (31/153)        
+2023-09-26T06:42:40.7075879Z remote: Compressing objects:  21% (33/153)        
+2023-09-26T06:42:40.7076195Z remote: Compressing objects:  22% (34/153)        
+2023-09-26T06:42:40.7077291Z remote: Compressing objects:  23% (36/153)        
+2023-09-26T06:42:40.7077618Z remote: Compressing objects:  24% (37/153)        
+2023-09-26T06:42:40.7077939Z remote: Compressing objects:  25% (39/153)        
+2023-09-26T06:42:40.7078236Z remote: Compressing objects:  26% (40/153)        
+2023-09-26T06:42:40.7078562Z remote: Compressing objects:  27% (42/153)        
+2023-09-26T06:42:40.7079324Z remote: Compressing objects:  28% (43/153)        
+2023-09-26T06:42:40.7079629Z remote: Compressing objects:  29% (45/153)        
+2023-09-26T06:42:40.7079958Z remote: Compressing objects:  30% (46/153)        
+2023-09-26T06:42:40.7080282Z remote: Compressing objects:  31% (48/153)        
+2023-09-26T06:42:40.7080590Z remote: Compressing objects:  32% (49/153)        
+2023-09-26T06:42:40.7080919Z remote: Compressing objects:  33% (51/153)        
+2023-09-26T06:42:40.7081241Z remote: Compressing objects:  34% (53/153)        
+2023-09-26T06:42:40.7081566Z remote: Compressing objects:  35% (54/153)        
+2023-09-26T06:42:40.7081869Z remote: Compressing objects:  36% (56/153)        
+2023-09-26T06:42:40.7084301Z remote: Compressing objects:  37% (57/153)        
+2023-09-26T06:42:40.7085014Z remote: Compressing objects:  38% (59/153)        
+2023-09-26T06:42:40.7094945Z remote: Compressing objects:  39% (60/153)        
+2023-09-26T06:42:40.7095877Z remote: Compressing objects:  40% (62/153)        
+2023-09-26T06:42:40.7205043Z remote: Compressing objects:  41% (63/153)        
+2023-09-26T06:42:40.7205411Z remote: Compressing objects:  42% (65/153)        
+2023-09-26T06:42:40.7205708Z remote: Compressing objects:  43% (66/153)        
+2023-09-26T06:42:40.7206020Z remote: Compressing objects:  44% (68/153)        
+2023-09-26T06:42:40.7206332Z remote: Compressing objects:  45% (69/153)        
+2023-09-26T06:42:40.7206624Z remote: Compressing objects:  46% (71/153)        
+2023-09-26T06:42:40.7206932Z remote: Compressing objects:  47% (72/153)        
+2023-09-26T06:42:40.7207240Z remote: Compressing objects:  48% (74/153)        
+2023-09-26T06:42:40.7207532Z remote: Compressing objects:  49% (75/153)        
+2023-09-26T06:42:40.7207843Z remote: Compressing objects:  50% (77/153)        
+2023-09-26T06:42:40.7208146Z remote: Compressing objects:  51% (79/153)        
+2023-09-26T06:42:40.7208435Z remote: Compressing objects:  52% (80/153)        
+2023-09-26T06:42:40.7209105Z remote: Compressing objects:  53% (82/153)        
+2023-09-26T06:42:40.7209443Z remote: Compressing objects:  54% (83/153)        
+2023-09-26T06:42:40.7209748Z remote: Compressing objects:  55% (85/153)        
+2023-09-26T06:42:40.7210032Z remote: Compressing objects:  56% (86/153)        
+2023-09-26T06:42:40.7210341Z remote: Compressing objects:  57% (88/153)        
+2023-09-26T06:42:40.7210644Z remote: Compressing objects:  58% (89/153)        
+2023-09-26T06:42:40.7210929Z remote: Compressing objects:  59% (91/153)        
+2023-09-26T06:42:40.7211234Z remote: Compressing objects:  60% (92/153)        
+2023-09-26T06:42:40.7211534Z remote: Compressing objects:  61% (94/153)        
+2023-09-26T06:42:40.7211821Z remote: Compressing objects:  62% (95/153)        
+2023-09-26T06:42:40.7212124Z remote: Compressing objects:  63% (97/153)        
+2023-09-26T06:42:40.7212426Z remote: Compressing objects:  64% (98/153)        
+2023-09-26T06:42:40.7212731Z remote: Compressing objects:  65% (100/153)        
+2023-09-26T06:42:40.7213046Z remote: Compressing objects:  66% (101/153)        
+2023-09-26T06:42:40.7213356Z remote: Compressing objects:  67% (103/153)        
+2023-09-26T06:42:40.7213888Z remote: Compressing objects:  68% (105/153)        
+2023-09-26T06:42:40.7214189Z remote: Compressing objects:  69% (106/153)        
+2023-09-26T06:42:40.7214505Z remote: Compressing objects:  70% (108/153)        
+2023-09-26T06:42:40.7214822Z remote: Compressing objects:  71% (109/153)        
+2023-09-26T06:42:40.7215121Z remote: Compressing objects:  72% (111/153)        
+2023-09-26T06:42:40.7215440Z remote: Compressing objects:  73% (112/153)        
+2023-09-26T06:42:40.7215753Z remote: Compressing objects:  74% (114/153)        
+2023-09-26T06:42:40.7216050Z remote: Compressing objects:  75% (115/153)        
+2023-09-26T06:42:40.7216363Z remote: Compressing objects:  76% (117/153)        
+2023-09-26T06:42:40.7216679Z remote: Compressing objects:  77% (118/153)        
+2023-09-26T06:42:40.7217003Z remote: Compressing objects:  78% (120/153)        
+2023-09-26T06:42:40.7217651Z remote: Compressing objects:  79% (121/153)        
+2023-09-26T06:42:40.7217957Z remote: Compressing objects:  80% (123/153)        
+2023-09-26T06:42:40.7218262Z remote: Compressing objects:  81% (124/153)        
+2023-09-26T06:42:40.7218548Z remote: Compressing objects:  82% (126/153)        
+2023-09-26T06:42:40.7218856Z remote: Compressing objects:  83% (127/153)        
+2023-09-26T06:42:40.7219161Z remote: Compressing objects:  84% (129/153)        
+2023-09-26T06:42:40.7219450Z remote: Compressing objects:  85% (131/153)        
+2023-09-26T06:42:40.7219756Z remote: Compressing objects:  86% (132/153)        
+2023-09-26T06:42:40.7220059Z remote: Compressing objects:  87% (134/153)        
+2023-09-26T06:42:40.7220361Z remote: Compressing objects:  88% (135/153)        
+2023-09-26T06:42:40.7220650Z remote: Compressing objects:  89% (137/153)        
+2023-09-26T06:42:40.7220974Z remote: Compressing objects:  90% (138/153)        
+2023-09-26T06:42:40.7221294Z remote: Compressing objects:  91% (140/153)        
+2023-09-26T06:42:40.7221599Z remote: Compressing objects:  92% (141/153)        
+2023-09-26T06:42:40.7221905Z remote: Compressing objects:  93% (143/153)        
+2023-09-26T06:42:40.7222190Z remote: Compressing objects:  94% (144/153)        
+2023-09-26T06:42:40.7222493Z remote: Compressing objects:  95% (146/153)        
+2023-09-26T06:42:40.7222794Z remote: Compressing objects:  96% (147/153)        
+2023-09-26T06:42:40.7223083Z remote: Compressing objects:  97% (149/153)        
+2023-09-26T06:42:40.7223386Z remote: Compressing objects:  98% (150/153)        
+2023-09-26T06:42:40.7223689Z remote: Compressing objects:  99% (152/153)        
+2023-09-26T06:42:40.7223974Z remote: Compressing objects: 100% (153/153)        
+2023-09-26T06:42:40.7224295Z remote: Compressing objects: 100% (153/153), done.        
+2023-09-26T06:42:40.7247716Z Receiving objects:   0% (1/169)
+2023-09-26T06:42:40.7248024Z Receiving objects:   1% (2/169)
+2023-09-26T06:42:40.7248530Z Receiving objects:   2% (4/169)
+2023-09-26T06:42:40.7252035Z Receiving objects:   3% (6/169)
+2023-09-26T06:42:40.7252336Z Receiving objects:   4% (7/169)
+2023-09-26T06:42:40.7252590Z Receiving objects:   5% (9/169)
+2023-09-26T06:42:40.7252859Z Receiving objects:   6% (11/169)
+2023-09-26T06:42:40.7253137Z Receiving objects:   7% (12/169)
+2023-09-26T06:42:40.7253390Z Receiving objects:   8% (14/169)
+2023-09-26T06:42:40.7253655Z Receiving objects:   9% (16/169)
+2023-09-26T06:42:40.7253926Z Receiving objects:  10% (17/169)
+2023-09-26T06:42:40.7254193Z Receiving objects:  11% (19/169)
+2023-09-26T06:42:40.7254464Z Receiving objects:  12% (21/169)
+2023-09-26T06:42:40.7398092Z Receiving objects:  13% (22/169)
+2023-09-26T06:42:40.7418771Z Receiving objects:  14% (24/169)
+2023-09-26T06:42:40.7522269Z Receiving objects:  15% (26/169)
+2023-09-26T06:42:40.7523765Z Receiving objects:  16% (28/169)
+2023-09-26T06:42:40.7524974Z Receiving objects:  17% (29/169)
+2023-09-26T06:42:40.7526447Z Receiving objects:  18% (31/169)
+2023-09-26T06:42:40.7527653Z Receiving objects:  19% (33/169)
+2023-09-26T06:42:40.7528866Z Receiving objects:  20% (34/169)
+2023-09-26T06:42:40.7530148Z Receiving objects:  21% (36/169)
+2023-09-26T06:42:40.7531075Z Receiving objects:  22% (38/169)
+2023-09-26T06:42:40.7532039Z Receiving objects:  23% (39/169)
+2023-09-26T06:42:40.7534092Z Receiving objects:  24% (41/169)
+2023-09-26T06:42:40.7535563Z Receiving objects:  25% (43/169)
+2023-09-26T06:42:40.7540384Z Receiving objects:  26% (44/169)
+2023-09-26T06:42:40.7542214Z Receiving objects:  27% (46/169)
+2023-09-26T06:42:40.7543683Z Receiving objects:  28% (48/169)
+2023-09-26T06:42:40.7545417Z Receiving objects:  29% (50/169)
+2023-09-26T06:42:40.7547468Z Receiving objects:  30% (51/169)
+2023-09-26T06:42:40.7550048Z Receiving objects:  31% (53/169)
+2023-09-26T06:42:40.7551063Z Receiving objects:  32% (55/169)
+2023-09-26T06:42:40.7552488Z Receiving objects:  33% (56/169)
+2023-09-26T06:42:40.7553915Z Receiving objects:  34% (58/169)
+2023-09-26T06:42:40.7554941Z Receiving objects:  35% (60/169)
+2023-09-26T06:42:40.7555820Z Receiving objects:  36% (61/169)
+2023-09-26T06:42:40.7557459Z Receiving objects:  37% (63/169)
+2023-09-26T06:42:40.7715753Z Receiving objects:  38% (65/169)
+2023-09-26T06:42:40.7717124Z Receiving objects:  39% (66/169)
+2023-09-26T06:42:40.7725049Z Receiving objects:  40% (68/169)
+2023-09-26T06:42:40.7728221Z Receiving objects:  41% (70/169)
+2023-09-26T06:42:40.7739874Z Receiving objects:  42% (71/169)
+2023-09-26T06:42:40.7844119Z Receiving objects:  43% (73/169)
+2023-09-26T06:42:40.7847556Z Receiving objects:  44% (75/169)
+2023-09-26T06:42:40.7870156Z Receiving objects:  45% (77/169)
+2023-09-26T06:42:40.7870488Z Receiving objects:  46% (78/169)
+2023-09-26T06:42:40.7870768Z Receiving objects:  47% (80/169)
+2023-09-26T06:42:40.7871020Z Receiving objects:  48% (82/169)
+2023-09-26T06:42:40.7871284Z Receiving objects:  49% (83/169)
+2023-09-26T06:42:40.7871551Z Receiving objects:  50% (85/169)
+2023-09-26T06:42:40.7871801Z Receiving objects:  51% (87/169)
+2023-09-26T06:42:40.7872117Z Receiving objects:  52% (88/169)
+2023-09-26T06:42:40.7872379Z Receiving objects:  53% (90/169)
+2023-09-26T06:42:40.7872622Z Receiving objects:  54% (92/169)
+2023-09-26T06:42:40.7872892Z Receiving objects:  55% (93/169)
+2023-09-26T06:42:40.7879124Z Receiving objects:  56% (95/169)
+2023-09-26T06:42:40.7879441Z Receiving objects:  57% (97/169)
+2023-09-26T06:42:40.7879708Z Receiving objects:  58% (99/169)
+2023-09-26T06:42:40.7879989Z Receiving objects:  59% (100/169)
+2023-09-26T06:42:40.7880274Z Receiving objects:  60% (102/169)
+2023-09-26T06:42:40.7887389Z Receiving objects:  61% (104/169)
+2023-09-26T06:42:40.7892299Z Receiving objects:  62% (105/169)
+2023-09-26T06:42:40.8038501Z Receiving objects:  63% (107/169)
+2023-09-26T06:42:40.8039701Z Receiving objects:  64% (109/169)
+2023-09-26T06:42:40.8040791Z Receiving objects:  65% (110/169)
+2023-09-26T06:42:40.8041428Z Receiving objects:  66% (112/169)
+2023-09-26T06:42:40.8042063Z Receiving objects:  67% (114/169)
+2023-09-26T06:42:40.8042883Z Receiving objects:  68% (115/169)
+2023-09-26T06:42:40.8043210Z Receiving objects:  69% (117/169)
+2023-09-26T06:42:40.8046745Z Receiving objects:  70% (119/169)
+2023-09-26T06:42:40.8064048Z Receiving objects:  71% (120/169)
+2023-09-26T06:42:40.8073795Z Receiving objects:  72% (122/169)
+2023-09-26T06:42:40.8074258Z Receiving objects:  73% (124/169)
+2023-09-26T06:42:40.8074735Z Receiving objects:  74% (126/169)
+2023-09-26T06:42:40.8074996Z Receiving objects:  75% (127/169)
+2023-09-26T06:42:40.8075276Z Receiving objects:  76% (129/169)
+2023-09-26T06:42:40.8075554Z Receiving objects:  77% (131/169)
+2023-09-26T06:42:40.8075812Z Receiving objects:  78% (132/169)
+2023-09-26T06:42:40.8076090Z Receiving objects:  79% (134/169)
+2023-09-26T06:42:40.8076364Z Receiving objects:  80% (136/169)
+2023-09-26T06:42:40.8076638Z Receiving objects:  81% (137/169)
+2023-09-26T06:42:40.8076895Z Receiving objects:  82% (139/169)
+2023-09-26T06:42:40.8077165Z Receiving objects:  83% (141/169)
+2023-09-26T06:42:40.8077449Z Receiving objects:  84% (142/169)
+2023-09-26T06:42:40.8077882Z Receiving objects:  85% (144/169)
+2023-09-26T06:42:40.8080852Z Receiving objects:  86% (146/169)
+2023-09-26T06:42:40.8083671Z Receiving objects:  87% (148/169)
+2023-09-26T06:42:40.8084102Z Receiving objects:  88% (149/169)
+2023-09-26T06:42:40.8084929Z Receiving objects:  89% (151/169)
+2023-09-26T06:42:40.8086466Z Receiving objects:  90% (153/169)
+2023-09-26T06:42:40.8094064Z Receiving objects:  91% (154/169)
+2023-09-26T06:42:40.8094366Z Receiving objects:  92% (156/169)
+2023-09-26T06:42:40.8095764Z Receiving objects:  93% (158/169)
+2023-09-26T06:42:40.8108650Z Receiving objects:  94% (159/169)
+2023-09-26T06:42:40.8108987Z Receiving objects:  95% (161/169)
+2023-09-26T06:42:40.8109267Z Receiving objects:  96% (163/169)
+2023-09-26T06:42:40.8162937Z Receiving objects:  97% (164/169)
+2023-09-26T06:42:40.8163676Z remote: Total 169 (delta 11), reused 86 (delta 10), pack-reused 0        
+2023-09-26T06:42:40.8188417Z Receiving objects:  98% (166/169)
+2023-09-26T06:42:40.8189181Z Receiving objects:  99% (168/169)
+2023-09-26T06:42:40.8189465Z Receiving objects: 100% (169/169)
+2023-09-26T06:42:40.8190325Z Receiving objects: 100% (169/169), 249.31 KiB | 2.60 MiB/s, done.
+2023-09-26T06:42:40.8193088Z Resolving deltas:   0% (0/11)
+2023-09-26T06:42:40.8193679Z Resolving deltas:   9% (1/11)
+2023-09-26T06:42:40.8194208Z Resolving deltas:  18% (2/11)
+2023-09-26T06:42:40.8194508Z Resolving deltas:  27% (3/11)
+2023-09-26T06:42:40.8199147Z Resolving deltas:  36% (4/11)
+2023-09-26T06:42:40.8200621Z Resolving deltas:  45% (5/11)
+2023-09-26T06:42:40.8201656Z Resolving deltas:  54% (6/11)
+2023-09-26T06:42:40.8203642Z Resolving deltas:  63% (7/11)
+2023-09-26T06:42:40.8205184Z Resolving deltas:  72% (8/11)
+2023-09-26T06:42:40.8207947Z Resolving deltas:  81% (9/11)
+2023-09-26T06:42:40.8209069Z Resolving deltas:  90% (10/11)
+2023-09-26T06:42:40.8215227Z Resolving deltas: 100% (11/11)
+2023-09-26T06:42:40.8215816Z Resolving deltas: 100% (11/11), done.
+2023-09-26T06:42:40.8383237Z From https://github.com/Aiven-Open/pghoard
+2023-09-26T06:42:40.8384236Z  * [new ref]         a4795ab4b0769516c5d39230fba20353230642c4 -> pull/601/merge
+2023-09-26T06:42:40.8416413Z ##[endgroup]
+2023-09-26T06:42:40.8417052Z ##[group]Determining the checkout info
+2023-09-26T06:42:40.8432960Z ##[endgroup]
+2023-09-26T06:42:40.8433562Z ##[group]Checking out the ref
+2023-09-26T06:42:40.8434146Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/601/merge
+2023-09-26T06:42:40.8590329Z Note: switching to 'refs/remotes/pull/601/merge'.
+2023-09-26T06:42:40.8629717Z 
+2023-09-26T06:42:40.8630503Z You are in 'detached HEAD' state. You can look around, make experimental
+2023-09-26T06:42:40.8631312Z changes and commit them, and you can discard any commits you make in this
+2023-09-26T06:42:40.8632083Z state without impacting any branches by switching back to a branch.
+2023-09-26T06:42:40.8632438Z 
+2023-09-26T06:42:40.8632746Z If you want to create a new branch to retain commits you create, you may
+2023-09-26T06:42:40.8633846Z do so (now or later) by using -c with the switch command. Example:
+2023-09-26T06:42:40.8634286Z 
+2023-09-26T06:42:40.8634609Z   git switch -c <new-branch-name>
+2023-09-26T06:42:40.8635224Z 
+2023-09-26T06:42:40.8635431Z Or undo this operation with:
+2023-09-26T06:42:40.8635677Z 
+2023-09-26T06:42:40.8635859Z   git switch -
+2023-09-26T06:42:40.8636073Z 
+2023-09-26T06:42:40.8636372Z Turn off this advice by setting config variable advice.detachedHead to false
+2023-09-26T06:42:40.8636716Z 
+2023-09-26T06:42:40.8637052Z HEAD is now at a4795ab Merge f1e4459a51d1260951c0db620e12452fcd6b2d2a into 21bc21446977cadd2ac42e967bbba846d930f9d5
+2023-09-26T06:42:40.8638725Z ##[endgroup]
+2023-09-26T06:42:40.8669509Z [command]/usr/bin/git log -1 --format='%H'
+2023-09-26T06:42:40.8730970Z 'a4795ab4b0769516c5d39230fba20353230642c4'
+2023-09-26T06:42:40.8732074Z ##[group]Removing auth
+2023-09-26T06:42:40.8732709Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-09-26T06:42:40.8764864Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-09-26T06:42:40.9152621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-09-26T06:42:40.9182063Z http.https://github.com/.extraheader
+2023-09-26T06:42:40.9198195Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2023-09-26T06:42:40.9263301Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-09-26T06:42:40.9608439Z ##[endgroup]
+2023-09-26T06:42:40.9990485Z ##[group]Run actions/setup-python@v3
+2023-09-26T06:42:40.9991000Z with:
+2023-09-26T06:42:40.9991428Z   python-version: 3.9
+2023-09-26T06:42:40.9991877Z   token: ***
+2023-09-26T06:42:40.9992111Z ##[endgroup]
+2023-09-26T06:42:41.2298309Z Successfully setup CPython (3.9.18)
+2023-09-26T06:42:41.2511225Z ##[group]Run pip install -r requirements.txt
+2023-09-26T06:42:41.2511704Z [36;1mpip install -r requirements.txt[0m
+2023-09-26T06:42:41.2512077Z [36;1mpip install -r requirements.dev.txt -c constraints.txt[0m
+2023-09-26T06:42:41.2592024Z shell: /usr/bin/bash -e {0}
+2023-09-26T06:42:41.2592297Z env:
+2023-09-26T06:42:41.2592615Z   pythonLocation: /opt/hostedtoolcache/Python/3.9.18/x64
+2023-09-26T06:42:41.2593010Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.9.18/x64/lib
+2023-09-26T06:42:41.2593299Z ##[endgroup]
+2023-09-26T06:42:44.7083866Z Collecting psycopg2 (from -r requirements.txt (line 1))
+2023-09-26T06:42:44.8534530Z   Downloading psycopg2-2.9.7.tar.gz (383 kB)
+2023-09-26T06:42:44.9317187Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 383.5/383.5 kB 5.1 MB/s eta 0:00:00
+2023-09-26T06:42:45.0241228Z   Installing build dependencies: started
+2023-09-26T06:42:47.9188532Z   Installing build dependencies: finished with status 'done'
+2023-09-26T06:42:47.9207602Z   Getting requirements to build wheel: started
+2023-09-26T06:42:48.3112639Z   Getting requirements to build wheel: finished with status 'done'
+2023-09-26T06:42:48.3151074Z   Preparing metadata (pyproject.toml): started
+2023-09-26T06:42:48.6949787Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2023-09-26T06:42:49.0662647Z Collecting pydantic (from -r requirements.txt (line 2))
+2023-09-26T06:42:49.0665633Z   Obtaining dependency information for pydantic from https://files.pythonhosted.org/packages/f9/3e/2c5b1c8c7b0079eea7191f6b5b804d47db433e4e4e229b90455d4af7226d/pydantic-2.4.0-py3-none-any.whl.metadata
+2023-09-26T06:42:49.0818702Z   Downloading pydantic-2.4.0-py3-none-any.whl.metadata (156 kB)
+2023-09-26T06:42:49.1028289Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 156.4/156.4 kB 8.6 MB/s eta 0:00:00
+2023-09-26T06:42:49.1702423Z Collecting python-systemd (from -r requirements.txt (line 3))
+2023-09-26T06:42:49.2004801Z   Downloading python-systemd-0.0.9.tar.gz (13 kB)
+2023-09-26T06:42:49.2164933Z   Installing build dependencies: started
+2023-09-26T06:42:51.5264803Z   Installing build dependencies: finished with status 'done'
+2023-09-26T06:42:51.5277481Z   Getting requirements to build wheel: started
+2023-09-26T06:42:51.7253303Z   Getting requirements to build wheel: finished with status 'done'
+2023-09-26T06:42:51.7293718Z   Preparing metadata (pyproject.toml): started
+2023-09-26T06:42:51.9630647Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2023-09-26T06:42:52.0486465Z Collecting requests (from -r requirements.txt (line 4))
+2023-09-26T06:42:52.0495160Z   Obtaining dependency information for requests from https://files.pythonhosted.org/packages/70/8e/0e2d847013cb52cd35b38c009bb167a1a26b2ce6cd6965bf26b47bc0bf44/requests-2.31.0-py3-none-any.whl.metadata
+2023-09-26T06:42:52.0629657Z   Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+2023-09-26T06:42:52.1743569Z Collecting rohmu>=1.0.7 (from -r requirements.txt (line 5))
+2023-09-26T06:42:52.1746217Z   Obtaining dependency information for rohmu>=1.0.7 from https://files.pythonhosted.org/packages/5f/ac/0cac4c9607719b456b0ab1767010c8bd683ece92ecf2b1a1120a421f358b/rohmu-1.1.3-py3-none-any.whl.metadata
+2023-09-26T06:42:52.1899686Z   Downloading rohmu-1.1.3-py3-none-any.whl.metadata (3.6 kB)
+2023-09-26T06:42:52.2390196Z Collecting annotated-types>=0.4.0 (from pydantic->-r requirements.txt (line 2))
+2023-09-26T06:42:52.2393523Z   Obtaining dependency information for annotated-types>=0.4.0 from https://files.pythonhosted.org/packages/d8/f0/a2ee543a96cc624c35a9086f39b1ed2aa403c6d355dfe47a11ee5c64a164/annotated_types-0.5.0-py3-none-any.whl.metadata
+2023-09-26T06:42:52.2532707Z   Downloading annotated_types-0.5.0-py3-none-any.whl.metadata (11 kB)
+2023-09-26T06:42:53.8971207Z Collecting pydantic-core==2.10.0 (from pydantic->-r requirements.txt (line 2))
+2023-09-26T06:42:53.8974950Z   Obtaining dependency information for pydantic-core==2.10.0 from https://files.pythonhosted.org/packages/44/d2/efcbd5832f5e8fa247af073b29e1d62c14c49a22768fe95e416504e2be11/pydantic_core-2.10.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+2023-09-26T06:42:53.9256833Z   Downloading pydantic_core-2.10.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.5 kB)
+2023-09-26T06:42:53.9767863Z Collecting typing-extensions>=4.6.1 (from pydantic->-r requirements.txt (line 2))
+2023-09-26T06:42:53.9776589Z   Obtaining dependency information for typing-extensions>=4.6.1 from https://files.pythonhosted.org/packages/24/21/7d397a4b7934ff4028987914ac1044d3b7d52712f30e2ac7a2ae5bc86dd0/typing_extensions-4.8.0-py3-none-any.whl.metadata
+2023-09-26T06:42:53.9928834Z   Downloading typing_extensions-4.8.0-py3-none-any.whl.metadata (3.0 kB)
+2023-09-26T06:42:54.2055639Z Collecting charset-normalizer<4,>=2 (from requests->-r requirements.txt (line 4))
+2023-09-26T06:42:54.2058722Z   Obtaining dependency information for charset-normalizer<4,>=2 from https://files.pythonhosted.org/packages/f9/0d/514be8597d7a96243e5467a37d337b9399cec117a513fcf9328405d911c0/charset_normalizer-3.2.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+2023-09-26T06:42:54.2202895Z   Downloading charset_normalizer-3.2.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (31 kB)
+2023-09-26T06:42:54.2611964Z Collecting idna<4,>=2.5 (from requests->-r requirements.txt (line 4))
+2023-09-26T06:42:54.2750187Z   Downloading idna-3.4-py3-none-any.whl (61 kB)
+2023-09-26T06:42:54.2837163Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.5/61.5 kB 11.0 MB/s eta 0:00:00
+2023-09-26T06:42:54.3736535Z Collecting urllib3<3,>=1.21.1 (from requests->-r requirements.txt (line 4))
+2023-09-26T06:42:54.3739600Z   Obtaining dependency information for urllib3<3,>=1.21.1 from https://files.pythonhosted.org/packages/37/dc/399e63f5d1d96bb643404ee830657f4dfcf8503f5ba8fa3c6d465d0c57fe/urllib3-2.0.5-py3-none-any.whl.metadata
+2023-09-26T06:42:54.3875089Z   Downloading urllib3-2.0.5-py3-none-any.whl.metadata (6.6 kB)
+2023-09-26T06:42:54.4429901Z Collecting certifi>=2017.4.17 (from requests->-r requirements.txt (line 4))
+2023-09-26T06:42:54.4437482Z   Obtaining dependency information for certifi>=2017.4.17 from https://files.pythonhosted.org/packages/4c/dd/2234eab22353ffc7d94e8d13177aaa050113286e93e7b40eae01fbf7c3d9/certifi-2023.7.22-py3-none-any.whl.metadata
+2023-09-26T06:42:54.4584681Z   Downloading certifi-2023.7.22-py3-none-any.whl.metadata (2.2 kB)
+2023-09-26T06:42:54.5362444Z Collecting azure-storage-blob>=2.1.0 (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:54.5371023Z   Obtaining dependency information for azure-storage-blob>=2.1.0 from https://files.pythonhosted.org/packages/7c/14/03baf5163186a95469d5f86031bde2bd35f3dec6ed3c8b87c876aa0f68d4/azure_storage_blob-12.18.2-py3-none-any.whl.metadata
+2023-09-26T06:42:54.5534423Z   Downloading azure_storage_blob-12.18.2-py3-none-any.whl.metadata (26 kB)
+2023-09-26T06:42:55.5786177Z Collecting botocore (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:55.5789143Z   Obtaining dependency information for botocore from https://files.pythonhosted.org/packages/e0/94/f737dbe4c87e4fb6aa2110274bb839b0bd0d3d99b05e893b8b4f7ee6e76e/botocore-1.31.54-py3-none-any.whl.metadata
+2023-09-26T06:42:55.5931011Z   Downloading botocore-1.31.54-py3-none-any.whl.metadata (6.0 kB)
+2023-09-26T06:42:56.1332845Z Collecting cryptography (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:56.1335760Z   Obtaining dependency information for cryptography from https://files.pythonhosted.org/packages/eb/4b/f86cc66c632cf0948ca1712aadd255f624deef1cd371ea3bfd30851e188d/cryptography-41.0.4-cp37-abi3-manylinux_2_28_x86_64.whl.metadata
+2023-09-26T06:42:56.1475292Z   Downloading cryptography-41.0.4-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (5.2 kB)
+2023-09-26T06:42:56.3407650Z Collecting google-api-python-client (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:56.3410712Z   Obtaining dependency information for google-api-python-client from https://files.pythonhosted.org/packages/3d/7e/ddf1a1e19e00800005833f5bddd8576d93d22d4a4dda241ae3c8c4aecb1f/google_api_python_client-2.101.0-py2.py3-none-any.whl.metadata
+2023-09-26T06:42:56.3555222Z   Downloading google_api_python_client-2.101.0-py2.py3-none-any.whl.metadata (6.6 kB)
+2023-09-26T06:42:56.4040742Z Collecting httplib2 (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:56.4187279Z   Downloading httplib2-0.22.0-py3-none-any.whl (96 kB)
+2023-09-26T06:42:56.4325302Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.9/96.9 kB 8.7 MB/s eta 0:00:00
+2023-09-26T06:42:56.4747917Z Collecting oauth2client (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:56.4909207Z   Downloading oauth2client-4.1.3-py2.py3-none-any.whl (98 kB)
+2023-09-26T06:42:56.5047679Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 8.6 MB/s eta 0:00:00
+2023-09-26T06:42:56.5877690Z Collecting paramiko (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:56.5888901Z   Obtaining dependency information for paramiko from https://files.pythonhosted.org/packages/bb/8f/3cef65d3fe76e59f320405027d594a0332e44852fef722f0ee4e81e2e7e3/paramiko-3.3.1-py3-none-any.whl.metadata
+2023-09-26T06:42:56.6038188Z   Downloading paramiko-3.3.1-py3-none-any.whl.metadata (4.4 kB)
+2023-09-26T06:42:56.6330877Z Collecting pydantic (from -r requirements.txt (line 2))
+2023-09-26T06:42:56.6337963Z   Obtaining dependency information for pydantic from https://files.pythonhosted.org/packages/02/bd/2c6a34eeffcc437fca7d5c4b6cf7745fcc806842de5fced482d4cdba55f0/pydantic-1.10.12-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+2023-09-26T06:42:56.6484773Z   Downloading pydantic-1.10.12-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (149 kB)
+2023-09-26T06:42:56.6865512Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 149.3/149.3 kB 4.1 MB/s eta 0:00:00
+2023-09-26T06:42:56.7375812Z Collecting python-dateutil (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:56.7536082Z   Downloading python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
+2023-09-26T06:42:56.7827922Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 247.7/247.7 kB 9.5 MB/s eta 0:00:00
+2023-09-26T06:42:56.8472020Z Collecting python-snappy (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:56.8630792Z   Downloading python_snappy-0.6.1-cp39-cp39-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (55 kB)
+2023-09-26T06:42:56.8703809Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.7/55.7 kB 12.1 MB/s eta 0:00:00
+2023-09-26T06:42:57.1137926Z Collecting zstandard (from rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:57.1311241Z   Downloading zstandard-0.21.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.7 MB)
+2023-09-26T06:42:57.3032587Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 16.1 MB/s eta 0:00:00
+2023-09-26T06:42:57.4036728Z Collecting azure-core<2.0.0,>=1.28.0 (from azure-storage-blob>=2.1.0->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:57.4043140Z   Obtaining dependency information for azure-core<2.0.0,>=1.28.0 from https://files.pythonhosted.org/packages/98/3a/d53e2b8a75c448ef45d7ae4b0659eb6c0d48978f25a709e2a39894a48704/azure_core-1.29.4-py3-none-any.whl.metadata
+2023-09-26T06:42:57.4283559Z   Downloading azure_core-1.29.4-py3-none-any.whl.metadata (36 kB)
+2023-09-26T06:42:57.4899913Z Collecting isodate>=0.6.1 (from azure-storage-blob>=2.1.0->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:57.5042507Z   Downloading isodate-0.6.1-py2.py3-none-any.whl (41 kB)
+2023-09-26T06:42:57.5108682Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.7/41.7 kB 10.1 MB/s eta 0:00:00
+2023-09-26T06:42:57.9243034Z Collecting cffi>=1.12 (from cryptography->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:57.9432725Z   Downloading cffi-1.15.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (441 kB)
+2023-09-26T06:42:57.9699200Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 441.2/441.2 kB 19.5 MB/s eta 0:00:00
+2023-09-26T06:42:58.0435143Z Collecting jmespath<2.0.0,>=0.7.1 (from botocore->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.0578033Z   Downloading jmespath-1.0.1-py3-none-any.whl (20 kB)
+2023-09-26T06:42:58.0970192Z Collecting urllib3<3,>=1.21.1 (from requests->-r requirements.txt (line 4))
+2023-09-26T06:42:58.0979541Z   Obtaining dependency information for urllib3<3,>=1.21.1 from https://files.pythonhosted.org/packages/c5/05/c214b32d21c0b465506f95c4f28ccbcba15022e000b043b72b3df7728471/urllib3-1.26.16-py2.py3-none-any.whl.metadata
+2023-09-26T06:42:58.1128369Z   Downloading urllib3-1.26.16-py2.py3-none-any.whl.metadata (48 kB)
+2023-09-26T06:42:58.1197350Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.4/48.4 kB 11.5 MB/s eta 0:00:00
+2023-09-26T06:42:58.1668176Z Collecting six>=1.5 (from python-dateutil->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.1819165Z   Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+2023-09-26T06:42:58.4079158Z Collecting google-auth<3.0.0.dev0,>=1.19.0 (from google-api-python-client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.4083550Z   Obtaining dependency information for google-auth<3.0.0.dev0,>=1.19.0 from https://files.pythonhosted.org/packages/9d/44/5a992cb9d7bf8aaae73bc5adaf721ad08731c9d00c1c17999a8691404b0c/google_auth-2.23.0-py2.py3-none-any.whl.metadata
+2023-09-26T06:42:58.4234949Z   Downloading google_auth-2.23.0-py2.py3-none-any.whl.metadata (4.2 kB)
+2023-09-26T06:42:58.4633537Z Collecting google-auth-httplib2>=0.1.0 (from google-api-python-client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.4635710Z   Obtaining dependency information for google-auth-httplib2>=0.1.0 from https://files.pythonhosted.org/packages/d3/3d/e4991229886c0d522d9552151a43ff7adcc61e026e60ce8bd508387f84cf/google_auth_httplib2-0.1.1-py2.py3-none-any.whl.metadata
+2023-09-26T06:42:58.4768667Z   Downloading google_auth_httplib2-0.1.1-py2.py3-none-any.whl.metadata (2.1 kB)
+2023-09-26T06:42:58.6104996Z Collecting google-api-core!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.0,<3.0.0.dev0,>=1.31.5 (from google-api-python-client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.6114064Z   Obtaining dependency information for google-api-core!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.0,<3.0.0.dev0,>=1.31.5 from https://files.pythonhosted.org/packages/4d/ce/4fd62ea66b3508debc795e475336ce915929765870f0ad52328426ba016e/google_api_core-2.12.0-py3-none-any.whl.metadata
+2023-09-26T06:42:58.6252600Z   Downloading google_api_core-2.12.0-py3-none-any.whl.metadata (2.7 kB)
+2023-09-26T06:42:58.6675400Z Collecting uritemplate<5,>=3.0.1 (from google-api-python-client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.6810128Z   Downloading uritemplate-4.1.1-py2.py3-none-any.whl (10 kB)
+2023-09-26T06:42:58.7955196Z Collecting pyparsing!=3.0.0,!=3.0.1,!=3.0.2,!=3.0.3,<4,>=2.4.2 (from httplib2->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.7961704Z   Obtaining dependency information for pyparsing!=3.0.0,!=3.0.1,!=3.0.2,!=3.0.3,<4,>=2.4.2 from https://files.pythonhosted.org/packages/39/92/8486ede85fcc088f1b3dba4ce92dd29d126fd96b0008ea213167940a2475/pyparsing-3.1.1-py3-none-any.whl.metadata
+2023-09-26T06:42:58.8114352Z   Downloading pyparsing-3.1.1-py3-none-any.whl.metadata (5.1 kB)
+2023-09-26T06:42:58.8949114Z Collecting pyasn1>=0.1.7 (from oauth2client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.9088831Z   Downloading pyasn1-0.5.0-py2.py3-none-any.whl (83 kB)
+2023-09-26T06:42:58.9167797Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 83.9/83.9 kB 16.2 MB/s eta 0:00:00
+2023-09-26T06:42:58.9715013Z Collecting pyasn1-modules>=0.0.5 (from oauth2client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:58.9861803Z   Downloading pyasn1_modules-0.3.0-py2.py3-none-any.whl (181 kB)
+2023-09-26T06:42:58.9964515Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 27.7 MB/s eta 0:00:00
+2023-09-26T06:42:59.0491199Z Collecting rsa>=3.1.4 (from oauth2client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:59.0638453Z   Downloading rsa-4.9-py3-none-any.whl (34 kB)
+2023-09-26T06:42:59.2148885Z Collecting bcrypt>=3.2 (from paramiko->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:59.2314834Z   Downloading bcrypt-4.0.1-cp36-abi3-manylinux_2_28_x86_64.whl (593 kB)
+2023-09-26T06:42:59.2599886Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 593.7/593.7 kB 24.4 MB/s eta 0:00:00
+2023-09-26T06:42:59.4221787Z Collecting pynacl>=1.5 (from paramiko->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:59.4393527Z   Downloading PyNaCl-1.5.0-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl (856 kB)
+2023-09-26T06:42:59.4731375Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 856.7/856.7 kB 28.5 MB/s eta 0:00:00
+2023-09-26T06:42:59.5698083Z Collecting pycparser (from cffi>=1.12->cryptography->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:59.5904879Z   Downloading pycparser-2.21-py2.py3-none-any.whl (118 kB)
+2023-09-26T06:42:59.5988891Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.7/118.7 kB 24.6 MB/s eta 0:00:00
+2023-09-26T06:42:59.6785889Z Collecting googleapis-common-protos<2.0.dev0,>=1.56.2 (from google-api-core!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.0,<3.0.0.dev0,>=1.31.5->google-api-python-client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:42:59.6790293Z   Obtaining dependency information for googleapis-common-protos<2.0.dev0,>=1.56.2 from https://files.pythonhosted.org/packages/a7/bc/416a1ffeba4dcd072bc10523dac9ed97f2e7fc4b760580e2bdbdc1e2afdd/googleapis_common_protos-1.60.0-py2.py3-none-any.whl.metadata
+2023-09-26T06:42:59.6949066Z   Downloading googleapis_common_protos-1.60.0-py2.py3-none-any.whl.metadata (1.5 kB)
+2023-09-26T06:43:00.2731011Z Collecting protobuf!=3.20.0,!=3.20.1,!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<5.0.0.dev0,>=3.19.5 (from google-api-core!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.0,<3.0.0.dev0,>=1.31.5->google-api-python-client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:43:00.2732477Z   Obtaining dependency information for protobuf!=3.20.0,!=3.20.1,!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<5.0.0.dev0,>=3.19.5 from https://files.pythonhosted.org/packages/bb/c3/6a06208ecf0934ecaf509b51c52a6cf688586f54ae81ac65c56124571494/protobuf-4.24.3-cp37-abi3-manylinux2014_x86_64.whl.metadata
+2023-09-26T06:43:00.2871578Z   Downloading protobuf-4.24.3-cp37-abi3-manylinux2014_x86_64.whl.metadata (540 bytes)
+2023-09-26T06:43:00.4122866Z Collecting cachetools<6.0,>=2.0.0 (from google-auth<3.0.0.dev0,>=1.19.0->google-api-python-client->rohmu>=1.0.7->-r requirements.txt (line 5))
+2023-09-26T06:43:00.4132245Z   Obtaining dependency information for cachetools<6.0,>=2.0.0 from https://files.pythonhosted.org/packages/a9/c9/c8a7710f2cedcb1db9224fdd4d8307c9e48cbddc46c18b515fefc0f1abbe/cachetools-5.3.1-py3-none-any.whl.metadata
+2023-09-26T06:43:00.4275821Z   Downloading cachetools-5.3.1-py3-none-any.whl.metadata (5.2 kB)
+2023-09-26T06:43:00.7045149Z Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+2023-09-26T06:43:00.7116265Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 15.7 MB/s eta 0:00:00
+2023-09-26T06:43:00.7269946Z Downloading rohmu-1.1.3-py3-none-any.whl (83 kB)
+2023-09-26T06:43:00.7338842Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 83.6/83.6 kB 21.4 MB/s eta 0:00:00
+2023-09-26T06:43:00.7517864Z Downloading pydantic-1.10.12-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+2023-09-26T06:43:00.8480129Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 34.7 MB/s eta 0:00:00
+2023-09-26T06:43:00.8624312Z Downloading azure_storage_blob-12.18.2-py3-none-any.whl (392 kB)
+2023-09-26T06:43:00.8751170Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 392.9/392.9 kB 44.3 MB/s eta 0:00:00
+2023-09-26T06:43:00.8943539Z Downloading certifi-2023.7.22-py3-none-any.whl (158 kB)
+2023-09-26T06:43:00.9033335Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 158.3/158.3 kB 29.2 MB/s eta 0:00:00
+2023-09-26T06:43:00.9196688Z Downloading charset_normalizer-3.2.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (202 kB)
+2023-09-26T06:43:00.9286743Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 202.1/202.1 kB 37.9 MB/s eta 0:00:00
+2023-09-26T06:43:00.9429044Z Downloading cryptography-41.0.4-cp37-abi3-manylinux_2_28_x86_64.whl (4.4 MB)
+2023-09-26T06:43:01.0413498Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 46.5 MB/s eta 0:00:00
+2023-09-26T06:43:01.0561146Z Downloading typing_extensions-4.8.0-py3-none-any.whl (31 kB)
+2023-09-26T06:43:01.0768231Z Downloading botocore-1.31.54-py3-none-any.whl (11.2 MB)
+2023-09-26T06:43:01.2542207Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 63.1 MB/s eta 0:00:00
+2023-09-26T06:43:01.2687926Z Downloading urllib3-1.26.16-py2.py3-none-any.whl (143 kB)
+2023-09-26T06:43:01.2775888Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.1/143.1 kB 28.9 MB/s eta 0:00:00
+2023-09-26T06:43:01.2963965Z Downloading google_api_python_client-2.101.0-py2.py3-none-any.whl (12.3 MB)
+2023-09-26T06:43:01.4868558Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 62.2 MB/s eta 0:00:00
+2023-09-26T06:43:01.5026033Z Downloading paramiko-3.3.1-py3-none-any.whl (224 kB)
+2023-09-26T06:43:01.5116979Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 224.8/224.8 kB 38.5 MB/s eta 0:00:00
+2023-09-26T06:43:01.5273309Z Downloading azure_core-1.29.4-py3-none-any.whl (192 kB)
+2023-09-26T06:43:01.5358030Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 192.4/192.4 kB 35.3 MB/s eta 0:00:00
+2023-09-26T06:43:01.5503571Z Downloading google_api_core-2.12.0-py3-none-any.whl (121 kB)
+2023-09-26T06:43:01.5585522Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.4/121.4 kB 26.5 MB/s eta 0:00:00
+2023-09-26T06:43:01.5720435Z Downloading google_auth-2.23.0-py2.py3-none-any.whl (181 kB)
+2023-09-26T06:43:01.5802739Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.4/181.4 kB 36.2 MB/s eta 0:00:00
+2023-09-26T06:43:01.5947141Z Downloading google_auth_httplib2-0.1.1-py2.py3-none-any.whl (9.3 kB)
+2023-09-26T06:43:01.6116345Z Downloading pyparsing-3.1.1-py3-none-any.whl (103 kB)
+2023-09-26T06:43:01.6192452Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.1/103.1 kB 23.9 MB/s eta 0:00:00
+2023-09-26T06:43:01.6333997Z Downloading cachetools-5.3.1-py3-none-any.whl (9.3 kB)
+2023-09-26T06:43:01.6503117Z Downloading googleapis_common_protos-1.60.0-py2.py3-none-any.whl (227 kB)
+2023-09-26T06:43:01.6595373Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.6/227.6 kB 41.1 MB/s eta 0:00:00
+2023-09-26T06:43:01.6733928Z Downloading protobuf-4.24.3-cp37-abi3-manylinux2014_x86_64.whl (311 kB)
+2023-09-26T06:43:01.6829639Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 311.6/311.6 kB 47.6 MB/s eta 0:00:00
+2023-09-26T06:43:01.8674404Z Building wheels for collected packages: psycopg2, python-systemd
+2023-09-26T06:43:01.8688175Z   Building wheel for psycopg2 (pyproject.toml): started
+2023-09-26T06:43:13.7825864Z   Building wheel for psycopg2 (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:13.7859310Z   Created wheel for psycopg2: filename=psycopg2-2.9.7-cp39-cp39-linux_x86_64.whl size=510345 sha256=1c7292b6463cf2ec0412fc26b9b1e07fb88a2a17f8c756fcb0283e826e98464c
+2023-09-26T06:43:13.7865538Z   Stored in directory: /home/runner/.cache/pip/wheels/44/ef/34/f88e09ab4edac4762e32d647da652c3f1c74a07987354c7ee5
+2023-09-26T06:43:13.7915712Z   Building wheel for python-systemd (pyproject.toml): started
+2023-09-26T06:43:14.1099042Z   Building wheel for python-systemd (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:14.1116874Z   Created wheel for python-systemd: filename=python_systemd-0.0.9-py3-none-any.whl size=27002 sha256=0a53d1b7a73d948498c7326da016cfac3101deb13b08fbd2ba24faa4ef0adcf1
+2023-09-26T06:43:14.1125413Z   Stored in directory: /home/runner/.cache/pip/wheels/34/96/ec/91b56e1ffd4c18ea93bee1649ceea295591d948e5923f6b2e1
+2023-09-26T06:43:14.1180618Z Successfully built psycopg2 python-systemd
+2023-09-26T06:43:14.3923584Z Installing collected packages: python-systemd, python-snappy, zstandard, urllib3, uritemplate, typing-extensions, six, pyparsing, pycparser, pyasn1, psycopg2, protobuf, jmespath, idna, charset-normalizer, certifi, cachetools, bcrypt, rsa, requests, python-dateutil, pydantic, pyasn1-modules, isodate, httplib2, googleapis-common-protos, cffi, pynacl, oauth2client, google-auth, cryptography, botocore, azure-core, paramiko, google-auth-httplib2, google-api-core, azure-storage-blob, google-api-python-client, rohmu
+2023-09-26T06:43:19.6878771Z Successfully installed azure-core-1.29.4 azure-storage-blob-12.18.2 bcrypt-4.0.1 botocore-1.31.54 cachetools-5.3.1 certifi-2023.7.22 cffi-1.15.1 charset-normalizer-3.2.0 cryptography-41.0.4 google-api-core-2.12.0 google-api-python-client-2.101.0 google-auth-2.23.0 google-auth-httplib2-0.1.1 googleapis-common-protos-1.60.0 httplib2-0.22.0 idna-3.4 isodate-0.6.1 jmespath-1.0.1 oauth2client-4.1.3 paramiko-3.3.1 protobuf-4.24.3 psycopg2-2.9.7 pyasn1-0.5.0 pyasn1-modules-0.3.0 pycparser-2.21 pydantic-1.10.12 pynacl-1.5.0 pyparsing-3.1.1 python-dateutil-2.8.2 python-snappy-0.6.1 python-systemd-0.0.9 requests-2.31.0 rohmu-1.1.3 rsa-4.9 six-1.16.0 typing-extensions-4.8.0 uritemplate-4.1.1 urllib3-1.26.16 zstandard-0.21.0
+2023-09-26T06:43:19.7636629Z 
+2023-09-26T06:43:19.7637950Z [notice] A new release of pip is available: 23.0.1 -> 23.2.1
+2023-09-26T06:43:19.7638870Z [notice] To update, run: pip install --upgrade pip
+2023-09-26T06:43:22.1576305Z Collecting boto3 (from -r requirements.dev.txt (line 2))
+2023-09-26T06:43:22.3024255Z   Downloading boto3-1.26.96-py3-none-any.whl (135 kB)
+2023-09-26T06:43:22.3496307Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.5/135.5 kB 3.0 MB/s eta 0:00:00
+2023-09-26T06:43:22.3983197Z Collecting mock (from -r requirements.dev.txt (line 3))
+2023-09-26T06:43:22.4132291Z   Downloading mock-5.0.1-py3-none-any.whl (30 kB)
+2023-09-26T06:43:22.6878622Z Collecting mypy (from -r requirements.dev.txt (line 4))
+2023-09-26T06:43:22.7021405Z   Downloading mypy-1.1.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.1 MB)
+2023-09-26T06:43:23.2039871Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 30.0 MB/s eta 0:00:00
+2023-09-26T06:43:23.4083908Z Collecting pylint<=2.7.2,>=2.4.3 (from -r requirements.dev.txt (line 5))
+2023-09-26T06:43:23.4250627Z   Downloading pylint-2.7.2-py3-none-any.whl (342 kB)
+2023-09-26T06:43:23.4371200Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 342.9/342.9 kB 43.0 MB/s eta 0:00:00
+2023-09-26T06:43:23.4730743Z Collecting pylint-quotes (from -r requirements.dev.txt (line 6))
+2023-09-26T06:43:23.4873794Z   Downloading pylint_quotes-0.2.1-py2.py3-none-any.whl (7.0 kB)
+2023-09-26T06:43:23.6603592Z Collecting pytest (from -r requirements.dev.txt (line 7))
+2023-09-26T06:43:23.6783634Z   Downloading pytest-7.2.2-py3-none-any.whl (317 kB)
+2023-09-26T06:43:23.6902063Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 317.2/317.2 kB 50.3 MB/s eta 0:00:00
+2023-09-26T06:43:23.7424847Z Collecting pytest-cov (from -r requirements.dev.txt (line 8))
+2023-09-26T06:43:23.7566091Z   Downloading pytest_cov-4.0.0-py3-none-any.whl (21 kB)
+2023-09-26T06:43:23.8253976Z Collecting pytest-mock (from -r requirements.dev.txt (line 9))
+2023-09-26T06:43:23.8402677Z   Downloading pytest_mock-3.10.0-py3-none-any.whl (9.3 kB)
+2023-09-26T06:43:23.8786968Z Collecting pytest-timeout (from -r requirements.dev.txt (line 10))
+2023-09-26T06:43:23.8924502Z   Downloading pytest_timeout-2.1.0-py3-none-any.whl (12 kB)
+2023-09-26T06:43:23.9637430Z Collecting pytest-xdist (from -r requirements.dev.txt (line 11))
+2023-09-26T06:43:23.9792408Z   Downloading pytest_xdist-3.2.1-py3-none-any.whl (41 kB)
+2023-09-26T06:43:23.9860673Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.0/41.0 kB 9.7 MB/s eta 0:00:00
+2023-09-26T06:43:24.0454878Z Collecting yapf==0.30.0 (from -r requirements.dev.txt (line 12))
+2023-09-26T06:43:24.0609104Z   Downloading yapf-0.30.0-py2.py3-none-any.whl (190 kB)
+2023-09-26T06:43:24.0699007Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 190.3/190.3 kB 34.0 MB/s eta 0:00:00
+2023-09-26T06:43:24.1804980Z Collecting isort==5.7.0 (from -r requirements.dev.txt (line 13))
+2023-09-26T06:43:24.2006978Z   Downloading isort-5.7.0-py3-none-any.whl (104 kB)
+2023-09-26T06:43:24.2129961Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.2/104.2 kB 11.1 MB/s eta 0:00:00
+2023-09-26T06:43:25.0534266Z Collecting coverage (from -r requirements.dev.txt (line 14))
+2023-09-26T06:43:25.0692166Z   Downloading coverage-6.5.0-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (212 kB)
+2023-09-26T06:43:25.0786156Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 212.8/212.8 kB 39.2 MB/s eta 0:00:00
+2023-09-26T06:43:25.1283413Z Collecting coveralls (from -r requirements.dev.txt (line 15))
+2023-09-26T06:43:25.1565001Z   Downloading coveralls-3.3.1-py2.py3-none-any.whl (14 kB)
+2023-09-26T06:43:25.2120770Z Collecting freezegun>=1.2 (from -r requirements.dev.txt (line 16))
+2023-09-26T06:43:25.2267396Z   Downloading freezegun-1.2.2-py3-none-any.whl (17 kB)
+2023-09-26T06:43:25.2960546Z Collecting responses (from -r requirements.dev.txt (line 17))
+2023-09-26T06:43:25.3116753Z   Downloading responses-0.23.1-py3-none-any.whl (52 kB)
+2023-09-26T06:43:25.3188251Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.1/52.1 kB 11.2 MB/s eta 0:00:00
+2023-09-26T06:43:25.3866667Z Collecting unify (from -r requirements.dev.txt (line 18))
+2023-09-26T06:43:25.4036985Z   Downloading unify-0.5.tar.gz (4.4 kB)
+2023-09-26T06:43:25.4158628Z   Installing build dependencies: started
+2023-09-26T06:43:27.9957382Z   Installing build dependencies: finished with status 'done'
+2023-09-26T06:43:27.9973745Z   Getting requirements to build wheel: started
+2023-09-26T06:43:28.2330757Z   Getting requirements to build wheel: finished with status 'done'
+2023-09-26T06:43:28.2366911Z   Preparing metadata (pyproject.toml): started
+2023-09-26T06:43:28.4976668Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:28.5682013Z Collecting types-botocore (from -r requirements.dev.txt (line 19))
+2023-09-26T06:43:28.5837301Z   Downloading types_botocore-1.0.2-py3-none-any.whl (5.2 kB)
+2023-09-26T06:43:28.6955180Z Collecting types-httplib2 (from -r requirements.dev.txt (line 20))
+2023-09-26T06:43:28.7116970Z   Downloading types_httplib2-0.21.0.5-py3-none-any.whl (5.1 kB)
+2023-09-26T06:43:28.7612961Z Collecting types-mock (from -r requirements.dev.txt (line 21))
+2023-09-26T06:43:28.7773632Z   Downloading types_mock-5.0.0.5-py3-none-any.whl (5.0 kB)
+2023-09-26T06:43:28.8369732Z Collecting types-paramiko (from -r requirements.dev.txt (line 22))
+2023-09-26T06:43:28.8526592Z   Downloading types_paramiko-3.0.0.4-py3-none-any.whl (31 kB)
+2023-09-26T06:43:28.9172449Z Collecting types-psycopg2 (from -r requirements.dev.txt (line 23))
+2023-09-26T06:43:28.9386936Z   Downloading types_psycopg2-2.9.21.8-py3-none-any.whl (17 kB)
+2023-09-26T06:43:28.9918302Z Collecting types-python-dateutil (from -r requirements.dev.txt (line 24))
+2023-09-26T06:43:29.0076074Z   Downloading types_python_dateutil-2.8.19.10-py3-none-any.whl (9.1 kB)
+2023-09-26T06:43:29.0835971Z Collecting types-requests (from -r requirements.dev.txt (line 25))
+2023-09-26T06:43:29.1158428Z   Downloading types_requests-2.28.11.15-py3-none-any.whl (14 kB)
+2023-09-26T06:43:29.1649952Z Collecting types-six (from -r requirements.dev.txt (line 26))
+2023-09-26T06:43:29.2146531Z   Downloading types_six-1.16.21.7-py3-none-any.whl (14 kB)
+2023-09-26T06:43:30.4380780Z Collecting botocore<1.30.0,>=1.29.96 (from boto3->-r requirements.dev.txt (line 2))
+2023-09-26T06:43:30.4577763Z   Downloading botocore-1.29.96-py3-none-any.whl (10.5 MB)
+2023-09-26T06:43:30.6310542Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.5/10.5 MB 61.7 MB/s eta 0:00:00
+2023-09-26T06:43:30.6911058Z Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages (from boto3->-r requirements.dev.txt (line 2)) (1.0.1)
+2023-09-26T06:43:30.7386591Z Collecting s3transfer<0.7.0,>=0.6.0 (from boto3->-r requirements.dev.txt (line 2))
+2023-09-26T06:43:30.7528324Z   Downloading s3transfer-0.6.0-py3-none-any.whl (79 kB)
+2023-09-26T06:43:30.7595615Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.6/79.6 kB 21.0 MB/s eta 0:00:00
+2023-09-26T06:43:30.8325719Z Collecting typing-extensions>=3.10 (from mypy->-r requirements.dev.txt (line 4))
+2023-09-26T06:43:30.8329334Z   Obtaining dependency information for typing-extensions>=3.10 from https://files.pythonhosted.org/packages/ec/6b/63cc3df74987c36fe26157ee12e09e8f9db4de771e0f3404263117e75b95/typing_extensions-4.7.1-py3-none-any.whl.metadata
+2023-09-26T06:43:30.8478202Z   Downloading typing_extensions-4.7.1-py3-none-any.whl.metadata (3.1 kB)
+2023-09-26T06:43:30.8822856Z Collecting mypy-extensions>=1.0.0 (from mypy->-r requirements.dev.txt (line 4))
+2023-09-26T06:43:30.8962094Z   Downloading mypy_extensions-1.0.0-py3-none-any.whl (4.7 kB)
+2023-09-26T06:43:30.9419537Z Collecting tomli>=1.1.0 (from mypy->-r requirements.dev.txt (line 4))
+2023-09-26T06:43:30.9559873Z   Downloading tomli-2.0.1-py3-none-any.whl (12 kB)
+2023-09-26T06:43:31.0979985Z Collecting astroid<2.6,>=2.5.1 (from pylint<=2.7.2,>=2.4.3->-r requirements.dev.txt (line 5))
+2023-09-26T06:43:31.1199371Z   Downloading astroid-2.5.8-py3-none-any.whl (223 kB)
+2023-09-26T06:43:31.1292382Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.8/223.8 kB 39.5 MB/s eta 0:00:00
+2023-09-26T06:43:31.1892046Z Collecting mccabe<0.7,>=0.6 (from pylint<=2.7.2,>=2.4.3->-r requirements.dev.txt (line 5))
+2023-09-26T06:43:31.2031644Z   Downloading mccabe-0.6.1-py2.py3-none-any.whl (8.6 kB)
+2023-09-26T06:43:31.2422933Z Collecting toml>=0.7.1 (from pylint<=2.7.2,>=2.4.3->-r requirements.dev.txt (line 5))
+2023-09-26T06:43:31.2570587Z   Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+2023-09-26T06:43:31.3577267Z Collecting attrs>=19.2.0 (from pytest->-r requirements.dev.txt (line 7))
+2023-09-26T06:43:31.3719100Z   Downloading attrs-22.2.0-py3-none-any.whl (60 kB)
+2023-09-26T06:43:31.3791928Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.0/60.0 kB 15.5 MB/s eta 0:00:00
+2023-09-26T06:43:31.4121568Z Collecting iniconfig (from pytest->-r requirements.dev.txt (line 7))
+2023-09-26T06:43:31.4266077Z   Downloading iniconfig-2.0.0-py3-none-any.whl (5.9 kB)
+2023-09-26T06:43:31.4907360Z Collecting packaging (from pytest->-r requirements.dev.txt (line 7))
+2023-09-26T06:43:31.5045336Z   Downloading packaging-23.0-py3-none-any.whl (42 kB)
+2023-09-26T06:43:31.5115477Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.7/42.7 kB 9.8 MB/s eta 0:00:00
+2023-09-26T06:43:31.5590632Z Collecting pluggy<2.0,>=0.12 (from pytest->-r requirements.dev.txt (line 7))
+2023-09-26T06:43:31.5731722Z   Downloading pluggy-1.0.0-py2.py3-none-any.whl (13 kB)
+2023-09-26T06:43:31.6186109Z Collecting exceptiongroup>=1.0.0rc8 (from pytest->-r requirements.dev.txt (line 7))
+2023-09-26T06:43:31.6330156Z   Downloading exceptiongroup-1.1.1-py3-none-any.whl (14 kB)
+2023-09-26T06:43:31.7820527Z Collecting execnet>=1.1 (from pytest-xdist->-r requirements.dev.txt (line 11))
+2023-09-26T06:43:31.7973165Z   Downloading execnet-1.9.0-py2.py3-none-any.whl (39 kB)
+2023-09-26T06:43:31.8802970Z Collecting docopt>=0.6.1 (from coveralls->-r requirements.dev.txt (line 15))
+2023-09-26T06:43:31.8943413Z   Downloading docopt-0.6.2.tar.gz (25 kB)
+2023-09-26T06:43:31.9119617Z   Installing build dependencies: started
+2023-09-26T06:43:34.5549466Z   Installing build dependencies: finished with status 'done'
+2023-09-26T06:43:34.5550492Z   Getting requirements to build wheel: started
+2023-09-26T06:43:34.7810977Z   Getting requirements to build wheel: finished with status 'done'
+2023-09-26T06:43:34.7853969Z   Preparing metadata (pyproject.toml): started
+2023-09-26T06:43:35.0352856Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:35.1328792Z Collecting requests>=1.0.0 (from coveralls->-r requirements.dev.txt (line 15))
+2023-09-26T06:43:35.1487893Z   Downloading requests-2.28.2-py3-none-any.whl (62 kB)
+2023-09-26T06:43:35.1566979Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 13.9 MB/s eta 0:00:00
+2023-09-26T06:43:35.1750361Z Requirement already satisfied: python-dateutil>=2.7 in /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages (from freezegun>=1.2->-r requirements.dev.txt (line 16)) (2.8.2)
+2023-09-26T06:43:35.3091914Z Collecting urllib3>=1.25.10 (from responses->-r requirements.dev.txt (line 17))
+2023-09-26T06:43:35.3268263Z   Downloading urllib3-1.26.15-py2.py3-none-any.whl (140 kB)
+2023-09-26T06:43:35.3346639Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.9/140.9 kB 30.7 MB/s eta 0:00:00
+2023-09-26T06:43:35.4615110Z Collecting pyyaml (from responses->-r requirements.dev.txt (line 17))
+2023-09-26T06:43:35.4792569Z   Downloading PyYAML-6.0-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl (661 kB)
+2023-09-26T06:43:35.4954473Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 661.8/661.8 kB 59.6 MB/s eta 0:00:00
+2023-09-26T06:43:35.5513115Z Collecting types-PyYAML (from responses->-r requirements.dev.txt (line 17))
+2023-09-26T06:43:35.5667181Z   Downloading types_PyYAML-6.0.12.8-py3-none-any.whl (14 kB)
+2023-09-26T06:43:35.6050644Z Collecting untokenize (from unify->-r requirements.dev.txt (line 18))
+2023-09-26T06:43:35.6198286Z   Downloading untokenize-0.1.1.tar.gz (3.1 kB)
+2023-09-26T06:43:35.6305638Z   Installing build dependencies: started
+2023-09-26T06:43:38.2917147Z   Installing build dependencies: finished with status 'done'
+2023-09-26T06:43:38.2917806Z   Getting requirements to build wheel: started
+2023-09-26T06:43:38.5029170Z   Getting requirements to build wheel: finished with status 'done'
+2023-09-26T06:43:38.5067886Z   Preparing metadata (pyproject.toml): started
+2023-09-26T06:43:38.7549335Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:39.2781487Z Collecting botocore-stubs (from types-botocore->-r requirements.dev.txt (line 19))
+2023-09-26T06:43:39.2926452Z   Downloading botocore_stubs-1.29.96-py3-none-any.whl (47 kB)
+2023-09-26T06:43:39.2992882Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.9/47.9 kB 11.6 MB/s eta 0:00:00
+2023-09-26T06:43:39.8608832Z Collecting cryptography>=37.0.0 (from types-paramiko->-r requirements.dev.txt (line 22))
+2023-09-26T06:43:39.8786553Z   Downloading cryptography-39.0.2-cp36-abi3-manylinux_2_28_x86_64.whl (4.2 MB)
+2023-09-26T06:43:39.9535306Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 59.1 MB/s eta 0:00:00
+2023-09-26T06:43:40.0360193Z Collecting types-urllib3<1.27 (from types-requests->-r requirements.dev.txt (line 25))
+2023-09-26T06:43:40.0522132Z   Downloading types_urllib3-1.26.25.8-py3-none-any.whl (15 kB)
+2023-09-26T06:43:40.2066623Z Collecting lazy-object-proxy>=1.4.0 (from astroid<2.6,>=2.5.1->pylint<=2.7.2,>=2.4.3->-r requirements.dev.txt (line 5))
+2023-09-26T06:43:40.2207071Z   Downloading lazy_object_proxy-1.9.0-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (62 kB)
+2023-09-26T06:43:40.2275782Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 15.7 MB/s eta 0:00:00
+2023-09-26T06:43:40.4592698Z Collecting wrapt<1.13,>=1.11 (from astroid<2.6,>=2.5.1->pylint<=2.7.2,>=2.4.3->-r requirements.dev.txt (line 5))
+2023-09-26T06:43:40.4744454Z   Downloading wrapt-1.12.1.tar.gz (27 kB)
+2023-09-26T06:43:40.4918713Z   Installing build dependencies: started
+2023-09-26T06:43:43.0526755Z   Installing build dependencies: finished with status 'done'
+2023-09-26T06:43:43.0542433Z   Getting requirements to build wheel: started
+2023-09-26T06:43:43.2756058Z   Getting requirements to build wheel: finished with status 'done'
+2023-09-26T06:43:43.2795363Z   Preparing metadata (pyproject.toml): started
+2023-09-26T06:43:43.5494064Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:43.6682128Z Requirement already satisfied: cffi>=1.12 in /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages (from cryptography>=37.0.0->types-paramiko->-r requirements.dev.txt (line 22)) (1.15.1)
+2023-09-26T06:43:43.7428536Z Requirement already satisfied: six>=1.5 in /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages (from python-dateutil>=2.7->freezegun>=1.2->-r requirements.dev.txt (line 16)) (1.16.0)
+2023-09-26T06:43:43.9380340Z Collecting charset-normalizer<4,>=2 (from requests>=1.0.0->coveralls->-r requirements.dev.txt (line 15))
+2023-09-26T06:43:43.9539103Z   Downloading charset_normalizer-3.1.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (199 kB)
+2023-09-26T06:43:43.9636869Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 199.2/199.2 kB 35.4 MB/s eta 0:00:00
+2023-09-26T06:43:43.9677885Z Requirement already satisfied: idna<4,>=2.5 in /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages (from requests>=1.0.0->coveralls->-r requirements.dev.txt (line 15)) (3.4)
+2023-09-26T06:43:44.0389011Z Collecting certifi>=2017.4.17 (from requests>=1.0.0->coveralls->-r requirements.dev.txt (line 15))
+2023-09-26T06:43:44.0547833Z   Downloading certifi-2022.12.7-py3-none-any.whl (155 kB)
+2023-09-26T06:43:44.0652920Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.3/155.3 kB 26.2 MB/s eta 0:00:00
+2023-09-26T06:43:44.4837576Z Collecting types-awscrt (from botocore-stubs->types-botocore->-r requirements.dev.txt (line 19))
+2023-09-26T06:43:44.5011584Z   Downloading types_awscrt-0.16.13-py3-none-any.whl (16 kB)
+2023-09-26T06:43:44.5883179Z Requirement already satisfied: pycparser in /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages (from cffi>=1.12->cryptography>=37.0.0->types-paramiko->-r requirements.dev.txt (line 22)) (2.21)
+2023-09-26T06:43:44.7049763Z Downloading typing_extensions-4.7.1-py3-none-any.whl (33 kB)
+2023-09-26T06:43:44.7165613Z Building wheels for collected packages: unify, docopt, untokenize, wrapt
+2023-09-26T06:43:44.7180558Z   Building wheel for unify (pyproject.toml): started
+2023-09-26T06:43:45.0086252Z   Building wheel for unify (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:45.0098636Z   Created wheel for unify: filename=unify-0.5-py3-none-any.whl size=5221 sha256=339a535570913438d4e83a32d3e565258559d6683cdd32d1c9aafb99a9dc460f
+2023-09-26T06:43:45.0103030Z   Stored in directory: /home/runner/.cache/pip/wheels/ff/9d/b7/07682a35ad56d282d341e71c9f91caa613868ba3e896a73d5a
+2023-09-26T06:43:45.0150515Z   Building wheel for docopt (pyproject.toml): started
+2023-09-26T06:43:45.3223646Z   Building wheel for docopt (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:45.3237426Z   Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13705 sha256=d1755ca8c75cd66d9abfe21f1a954a6cbc70e159055ac4e71cb4f64abcf61b19
+2023-09-26T06:43:45.3240146Z   Stored in directory: /home/runner/.cache/pip/wheels/70/4a/46/1309fc853b8d395e60bafaf1b6df7845bdd82c95fd59dd8d2b
+2023-09-26T06:43:45.3299964Z   Building wheel for untokenize (pyproject.toml): started
+2023-09-26T06:43:45.6120979Z   Building wheel for untokenize (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:45.6135454Z   Created wheel for untokenize: filename=untokenize-0.1.1-py3-none-any.whl size=2874 sha256=b75e5ba979b4432736509cf1c51f39ca0a5a2c661fa249dadce99263fd0684ab
+2023-09-26T06:43:45.6142531Z   Stored in directory: /home/runner/.cache/pip/wheels/31/4c/9d/061a9c49154494c416f1a16c52fc6566e0bd060f1d8caae435
+2023-09-26T06:43:45.6186624Z   Building wheel for wrapt (pyproject.toml): started
+2023-09-26T06:43:46.7491729Z   Building wheel for wrapt (pyproject.toml): finished with status 'done'
+2023-09-26T06:43:46.7504282Z   Created wheel for wrapt: filename=wrapt-1.12.1-cp39-cp39-linux_x86_64.whl size=72625 sha256=b29d2ba70dd5ab41722ec5c26d588e3bc70887681d1348ead419f0a4de02aea7
+2023-09-26T06:43:46.7506790Z   Stored in directory: /home/runner/.cache/pip/wheels/98/23/68/efe259aaca055e93b08e74fbe512819c69a2155c11ba3c0f10
+2023-09-26T06:43:46.7546385Z Successfully built unify docopt untokenize wrapt
+2023-09-26T06:43:47.2708343Z Installing collected packages: yapf, wrapt, untokenize, types-urllib3, types-six, types-PyYAML, types-python-dateutil, types-psycopg2, types-mock, types-httplib2, mccabe, docopt, urllib3, unify, typing-extensions, types-requests, types-awscrt, tomli, toml, pyyaml, pluggy, packaging, mypy-extensions, mock, lazy-object-proxy, isort, iniconfig, execnet, exceptiongroup, coverage, charset-normalizer, certifi, attrs, requests, pytest, mypy, freezegun, cryptography, botocore-stubs, botocore, astroid, types-paramiko, types-botocore, s3transfer, responses, pytest-xdist, pytest-timeout, pytest-mock, pytest-cov, pylint, coveralls, pylint-quotes, boto3
+2023-09-26T06:43:47.9224392Z   Attempting uninstall: urllib3
+2023-09-26T06:43:47.9253700Z     Found existing installation: urllib3 1.26.16
+2023-09-26T06:43:47.9340307Z     Uninstalling urllib3-1.26.16:
+2023-09-26T06:43:47.9362868Z       Successfully uninstalled urllib3-1.26.16
+2023-09-26T06:43:48.0491912Z   Attempting uninstall: typing-extensions
+2023-09-26T06:43:48.0503495Z     Found existing installation: typing_extensions 4.8.0
+2023-09-26T06:43:48.0533439Z     Uninstalling typing_extensions-4.8.0:
+2023-09-26T06:43:48.1192697Z       Successfully uninstalled typing_extensions-4.8.0
+2023-09-26T06:43:48.7289237Z   Attempting uninstall: charset-normalizer
+2023-09-26T06:43:48.7308919Z     Found existing installation: charset-normalizer 3.2.0
+2023-09-26T06:43:48.7363717Z     Uninstalling charset-normalizer-3.2.0:
+2023-09-26T06:43:48.7385193Z       Successfully uninstalled charset-normalizer-3.2.0
+2023-09-26T06:43:48.7884006Z   Attempting uninstall: certifi
+2023-09-26T06:43:48.7925497Z     Found existing installation: certifi 2023.7.22
+2023-09-26T06:43:48.7969339Z     Uninstalling certifi-2023.7.22:
+2023-09-26T06:43:48.7983489Z       Successfully uninstalled certifi-2023.7.22
+2023-09-26T06:43:48.8615538Z   Attempting uninstall: requests
+2023-09-26T06:43:48.8626628Z     Found existing installation: requests 2.31.0
+2023-09-26T06:43:48.8677708Z     Uninstalling requests-2.31.0:
+2023-09-26T06:43:48.8689798Z       Successfully uninstalled requests-2.31.0
+2023-09-26T06:43:50.9381735Z   Attempting uninstall: cryptography
+2023-09-26T06:43:50.9393092Z     Found existing installation: cryptography 41.0.4
+2023-09-26T06:43:50.9534938Z     Uninstalling cryptography-41.0.4:
+2023-09-26T06:43:50.9563470Z       Successfully uninstalled cryptography-41.0.4
+2023-09-26T06:43:51.3653379Z   Attempting uninstall: botocore
+2023-09-26T06:43:51.3661720Z     Found existing installation: botocore 1.31.54
+2023-09-26T06:43:51.4618488Z     Uninstalling botocore-1.31.54:
+2023-09-26T06:43:51.4952649Z       Successfully uninstalled botocore-1.31.54
+2023-09-26T06:43:53.7202664Z Successfully installed astroid-2.5.8 attrs-22.2.0 boto3-1.26.96 botocore-1.29.96 botocore-stubs-1.29.96 certifi-2022.12.7 charset-normalizer-3.1.0 coverage-6.5.0 coveralls-3.3.1 cryptography-39.0.2 docopt-0.6.2 exceptiongroup-1.1.1 execnet-1.9.0 freezegun-1.2.2 iniconfig-2.0.0 isort-5.7.0 lazy-object-proxy-1.9.0 mccabe-0.6.1 mock-5.0.1 mypy-1.1.1 mypy-extensions-1.0.0 packaging-23.0 pluggy-1.0.0 pylint-2.7.2 pylint-quotes-0.2.1 pytest-7.2.2 pytest-cov-4.0.0 pytest-mock-3.10.0 pytest-timeout-2.1.0 pytest-xdist-3.2.1 pyyaml-6.0 requests-2.28.2 responses-0.23.1 s3transfer-0.6.0 toml-0.10.2 tomli-2.0.1 types-PyYAML-6.0.12.8 types-awscrt-0.16.13 types-botocore-1.0.2 types-httplib2-0.21.0.5 types-mock-5.0.0.5 types-paramiko-3.0.0.4 types-psycopg2-2.9.21.8 types-python-dateutil-2.8.19.10 types-requests-2.28.11.15 types-six-1.16.21.7 types-urllib3-1.26.25.8 typing-extensions-4.7.1 unify-0.5 untokenize-0.1.1 urllib3-1.26.15 wrapt-1.12.1 yapf-0.30.0
+2023-09-26T06:43:53.7970534Z 
+2023-09-26T06:43:53.7971380Z [notice] A new release of pip is available: 23.0.1 -> 23.2.1
+2023-09-26T06:43:53.7971890Z [notice] To update, run: pip install --upgrade pip
+2023-09-26T06:43:54.3054357Z ##[group]Run make lint
+2023-09-26T06:43:54.3054677Z [36;1mmake lint[0m
+2023-09-26T06:43:54.3138003Z shell: /usr/bin/bash -e {0}
+2023-09-26T06:43:54.3138266Z env:
+2023-09-26T06:43:54.3138564Z   pythonLocation: /opt/hostedtoolcache/Python/3.9.18/x64
+2023-09-26T06:43:54.3138962Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.9.18/x64/lib
+2023-09-26T06:43:54.3139424Z ##[endgroup]
+2023-09-26T06:43:54.3288088Z python3 version.py pghoard/version.py
+2023-09-26T06:43:54.3850178Z /home/runner/work/pghoard/pghoard/version.py:9: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+2023-09-26T06:43:54.3850714Z   import imp
+2023-09-26T06:43:54.4003900Z python3 -m pylint --rcfile .pylintrc pghoard/ test/
+2023-09-26T06:44:23.7757061Z 
+2023-09-26T06:44:23.7758303Z ------------------------------------
+2023-09-26T06:44:23.7857670Z Your code has been rated at 10.00/10
+2023-09-26T06:44:23.7857962Z 
+2023-09-26T06:44:28.7109165Z ##[group]Run make mypy
+2023-09-26T06:44:28.7109553Z [36;1mmake mypy[0m
+2023-09-26T06:44:28.7180579Z shell: /usr/bin/bash -e {0}
+2023-09-26T06:44:28.7180852Z env:
+2023-09-26T06:44:28.7181220Z   pythonLocation: /opt/hostedtoolcache/Python/3.9.18/x64
+2023-09-26T06:44:28.7181832Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.9.18/x64/lib
+2023-09-26T06:44:28.7182213Z ##[endgroup]
+2023-09-26T06:44:28.7295625Z python3 -m mypy pghoard/ test/
+2023-09-26T06:44:35.5862166Z pghoard/common.py:371: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+2023-09-26T06:44:37.8206400Z pghoard/compressor.py:124: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+2023-09-26T06:44:37.8982927Z pghoard/walreceiver.py:55: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+2023-09-26T06:44:41.1574587Z pghoard/pghoard.py:100: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+2023-09-26T06:44:41.1576974Z pghoard/pghoard.py:177: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+2023-09-26T06:44:41.4538236Z test/test_common.py:58: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+2023-09-26T06:44:41.5353652Z Success: no issues found in 68 source files
+2023-09-26T06:44:41.5521241Z ##[group]Run make fmt
+2023-09-26T06:44:41.5521698Z [36;1mmake fmt[0m
+2023-09-26T06:44:41.5522286Z [36;1mif [ $(git diff --name-only --diff-filter=ACMR | wc -l ) != 0 ]; then[0m
+2023-09-26T06:44:41.5522826Z [36;1m  echo "Reformatting failed! Please run make fmt on your commits and resubmit!" 1>&2;[0m
+2023-09-26T06:44:41.5523264Z [36;1m  git diff;[0m
+2023-09-26T06:44:41.5523588Z [36;1m  exit 1;[0m
+2023-09-26T06:44:41.5523863Z [36;1mfi[0m
+2023-09-26T06:44:41.5600250Z shell: /usr/bin/bash -e {0}
+2023-09-26T06:44:41.5600624Z env:
+2023-09-26T06:44:41.5600980Z   pythonLocation: /opt/hostedtoolcache/Python/3.9.18/x64
+2023-09-26T06:44:41.5601664Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.9.18/x64/lib
+2023-09-26T06:44:41.5602083Z ##[endgroup]
+2023-09-26T06:44:41.5852609Z unify --quote '"' --recursive --in-place pghoard/ test/
+2023-09-26T06:44:42.4912321Z isort --recursive pghoard/ test/
+2023-09-26T06:44:43.5771881Z /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages/isort/main.py:1133: UserWarning: W0501: The following deprecated CLI flags were used and ignored: --recursive!
+2023-09-26T06:44:43.5772541Z Fixing /home/runner/work/pghoard/pghoard/pghoard/common.py
+2023-09-26T06:44:43.5772978Z Fixing /home/runner/work/pghoard/pghoard/pghoard/walreceiver.py
+2023-09-26T06:44:43.5773391Z Fixing /home/runner/work/pghoard/pghoard/pghoard/webserver.py
+2023-09-26T06:44:43.5773774Z Fixing /home/runner/work/pghoard/pghoard/pghoard/transfer.py
+2023-09-26T06:44:43.5774173Z Fixing /home/runner/work/pghoard/pghoard/pghoard/restore.py
+2023-09-26T06:44:43.5774560Z Fixing /home/runner/work/pghoard/pghoard/pghoard/config.py
+2023-09-26T06:44:43.5774933Z Fixing /home/runner/work/pghoard/pghoard/pghoard/pghoard.py
+2023-09-26T06:44:43.5775494Z Fixing /home/runner/work/pghoard/pghoard/pghoard/receivexlog.py
+2023-09-26T06:44:43.5775893Z Fixing /home/runner/work/pghoard/pghoard/pghoard/archive_cleanup.py
+2023-09-26T06:44:43.5776303Z Fixing /home/runner/work/pghoard/pghoard/pghoard/compressor.py
+2023-09-26T06:44:43.5777512Z Fixing /home/runner/work/pghoard/pghoard/pghoard/basebackup/chunks.py
+2023-09-26T06:44:43.5777999Z Fixing /home/runner/work/pghoard/pghoard/pghoard/basebackup/delta.py
+2023-09-26T06:44:43.5779464Z Fixing /home/runner/work/pghoard/pghoard/pghoard/basebackup/base.py
+2023-09-26T06:44:43.5780062Z Fixing /home/runner/work/pghoard/pghoard/test/test_encryptor.py
+2023-09-26T06:44:43.5780458Z Fixing /home/runner/work/pghoard/pghoard/test/test_pgutil.py
+2023-09-26T06:44:43.5781003Z Fixing /home/runner/work/pghoard/pghoard/test/test_compressor.py
+2023-09-26T06:44:43.5781410Z Fixing /home/runner/work/pghoard/pghoard/test/test_preservation_request.py
+2023-09-26T06:44:43.5781791Z Fixing /home/runner/work/pghoard/pghoard/test/test_restore.py
+2023-09-26T06:44:43.5782165Z Fixing /home/runner/work/pghoard/pghoard/test/test_pghoard.py
+2023-09-26T06:44:43.5782535Z Fixing /home/runner/work/pghoard/pghoard/test/test_common.py
+2023-09-26T06:44:43.5782910Z Fixing /home/runner/work/pghoard/pghoard/test/test_transferagent.py
+2023-09-26T06:44:43.5783327Z Fixing /home/runner/work/pghoard/pghoard/test/basebackup/test_basebackup.py
+2023-09-26T06:44:43.5783747Z Fixing /home/runner/work/pghoard/pghoard/test/basebackup/test_chunks.py
+2023-09-26T06:44:43.5784147Z Fixing /home/runner/work/pghoard/pghoard/test/basebackup/test_delta.py
+2023-09-26T06:44:43.5784813Z   warn(
+2023-09-26T06:44:43.5785885Z /opt/hostedtoolcache/Python/3.9.18/x64/lib/python3.9/site-packages/isort/main.py:1137: UserWarning: W0500: Please see the 5.0.0 Upgrade guide: https://pycqa.github.io/isort/docs/upgrade_guides/5.0.0/
+2023-09-26T06:44:43.5786824Z   warn(
+2023-09-26T06:44:43.6069886Z yapf --parallel --recursive --in-place pghoard/ test/
+2023-09-26T06:44:52.8820872Z Post job cleanup.
+2023-09-26T06:44:53.0969416Z Post job cleanup.
+2023-09-26T06:44:53.2418573Z [command]/usr/bin/git version
+2023-09-26T06:44:53.2494887Z git version 2.42.0
+2023-09-26T06:44:53.2574443Z Temporarily overriding HOME='/home/runner/work/_temp/6c9a83a4-e666-46f9-a32c-7a5eb5be251d' before making global git config changes
+2023-09-26T06:44:53.2576002Z Adding repository directory to the temporary git global config as a safe directory
+2023-09-26T06:44:53.2586112Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pghoard/pghoard
+2023-09-26T06:44:53.2651953Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2023-09-26T06:44:53.2704815Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2023-09-26T06:44:53.3063079Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2023-09-26T06:44:53.3128401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2023-09-26T06:44:53.3830742Z Cleaning up orphan processes
