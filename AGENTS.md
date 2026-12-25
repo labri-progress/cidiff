@@ -31,6 +31,10 @@ build/install/cidiff-shadow/bin/cidiff \
 - `TUI` needs an interactive terminal. To check it from a script, run it in `tmux` and read the screen with `tmux capture-pane -p`.
 - `HTML` writes to `diff.html` by default (option `--output`). That file is not ignored by git, but `output*.html` is.
 
+## Release
+
+Push a tag such as `v0.0.2` on a commit of `main`. The workflow `release.yml` builds and tests it, then publishes `cidiff.jar` and `cidiff.zip` in a GitHub release. The version comes from the tag, and is `dev` in the other builds. A tag with a suffix, such as `v0.0.2-rc1`, makes a pre-release. `.github/release-notes.sh` writes the notes from the `feat` and `fix` commits. Never move or reuse a tag that was released.
+
 ## Architecture
 
 All code is in `org.github.cidiff`. `CiDiff.main` runs a pipeline of three stages, each selected by an option:

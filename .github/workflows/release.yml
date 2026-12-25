@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: [ "v[0-9]*" ]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          # the notes need the previous commits and tags
+          fetch-depth: 0
+      - name: Check that the tag is on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: true
+      - name: Build and test
+        run: ./gradlew build -PreleaseVersion="${GITHUB_REF_NAME#v}"
+      - name: Try the released files
+        run: |
+          mkdir release
+          cp build/libs/cidiff.jar build/distributions/cidiff.zip release
+          unzip -q release/cidiff.zip -d "$RUNNER_TEMP"
+          logs="data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log"
+          test "$("$RUNNER_TEMP/cidiff/bin/cidiff" --version)" = "cidiff ${GITHUB_REF_NAME#v}"
+          "$RUNNER_TEMP/cidiff/bin/cidiff" $logs --client metrics
+          java -jar release/cidiff.jar $logs --client metrics
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .github/release-notes.sh "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+          case "$GITHUB_REF_NAME" in *-*) prerelease=--prerelease ;; *) prerelease= ;; esac
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "CiDiff ${GITHUB_REF_NAME#v}" \
+            --notes-file "$RUNNER_TEMP/notes.md" $prerelease

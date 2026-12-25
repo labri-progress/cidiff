@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -40,6 +42,14 @@ class CommandLineTest {
 		}
 		for (String title : List.of("Input:", "Output:", "Algorithm:", "Commands:"))
 			assertTrue(help.contains(title), title);
+	}
+
+	@Test
+	void showsTheVersion() {
+		StringWriter out = new StringWriter();
+		int code = CiDiff.commandLine().setOut(new PrintWriter(out)).execute("--version");
+		assertEquals(0, code);
+		assertEquals("cidiff dev", out.toString().strip());
 	}
 
 	/** Runs the command in its own process, because it exits. */

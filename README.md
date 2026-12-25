@@ -13,16 +13,19 @@ CiDiff comes from a [research paper](https://doi.org/10.1145/3728966) published 
 
 ## Install
 
-Install JDK 25, then clone and build the repository:
+CiDiff needs Java 25 or later. Download the [latest release](https://github.com/labri-progress/cidiff/releases/latest) and unzip it:
 
 ```bash
-git clone https://github.com/labri-progress/cidiff.git
-cd cidiff
-./gradlew build
-export PATH="$PWD/build/install/cidiff-shadow/bin:$PATH"
+curl -LO https://github.com/labri-progress/cidiff/releases/latest/download/cidiff.zip
+unzip cidiff.zip
+export PATH="$PWD/cidiff/bin:$PATH"
 ```
 
-The last line makes the `cidiff` command available in the current terminal. Add the directory to the `PATH` in your shell configuration to keep it.
+The last line makes the `cidiff` command available in the current terminal. Add the directory to the `PATH` in your shell configuration to keep it. The release also has a single file, `cidiff.jar`, to run with `java -jar cidiff.jar`.
+
+The versions 0.x make no compatibility promise: the options and the reports can change from one to the next.
+
+To build CiDiff from its source code, install JDK 25, clone the repository and run `./gradlew build`. The command is then in `build/install/cidiff-shadow/bin`.
 
 ## Compare logs
 
@@ -46,7 +49,7 @@ The logs are deleted at the end. To keep them, add `--keep DIRECTORY` (or `-k`):
 
 ### From two files
 
-Give the passing log first, then the failing one. This example compares the logs of the screenshots, which come with the repository:
+Give the passing log first, then the failing one. This example compares the logs of the screenshots, which are in the repository:
 
 ```bash
 cidiff data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log

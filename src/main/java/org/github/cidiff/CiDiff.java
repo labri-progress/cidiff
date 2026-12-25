@@ -21,7 +21,7 @@ import java.util.TreeMap;
 import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
 
-@Command(name = "cidiff", subcommands = GitHubCommand.class, sortOptions = false, usageHelpWidth = 100,
+@Command(name = "cidiff", subcommands = GitHubCommand.class, sortOptions = false, usageHelpWidth = 100, versionProvider = CiDiff.Version.class,
 		customSynopsis = {"cidiff PASSING_LOG FAILING_LOG [OPTIONS]", "       cidiff gh [OWNER/REPO | RUN_URL] [OPTIONS]"},
 		description = "Finds why your CI build broke without reading the whole log.",
 		commandListHeading = "%nCommands:%n",
@@ -40,7 +40,19 @@ public final class CiDiff implements Callable<Integer> {
 	@Option(names = {"-h", "--help"}, usageHelp = true, description = "Show this help.")
 	private boolean help;
 
+	@Option(names = {"-V", "--version"}, versionHelp = true, description = "Show the version.")
+	private boolean version;
+
 	private CiDiff() {}
+
+	/** Reads the version that Gradle writes in the jar. */
+	static final class Version implements CommandLine.IVersionProvider {
+		@Override
+		public String[] getVersion() {
+			String version = CiDiff.class.getPackage().getImplementationVersion();
+			return new String[]{"cidiff " + (version == null ? "dev" : version)};
+		}
+	}
 
 	public static void main(String[] args) {
 		int code = execute(args);
