@@ -73,7 +73,7 @@ The CiDiff action explains the failures on the page of the run. Add this job at 
     permissions:
       actions: read
     steps:
-      - uses: labri-progress/cidiff@main
+      - uses: labri-progress/cidiff@v0.1.0
 ```
 
 When one of them fails, the summary of the run shows the lines that explain it the best, with a link to the full comparison. You need to be logged in to GitHub to open it. The action compares up to 5 failed jobs with the last run of the workflow that passed. If there is none, it says so. A problem in CiDiff does not make the job fail.
