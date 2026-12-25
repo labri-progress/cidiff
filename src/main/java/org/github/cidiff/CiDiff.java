@@ -2,6 +2,8 @@ package org.github.cidiff;
 
 import org.github.cidiff.clients.AbstractDiffClient;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
@@ -20,10 +22,25 @@ public final class CiDiff {
 			GitHubLogs.main(Arrays.copyOfRange(args, 1, args.length));
 			return;
 		}
+		if (args.length == 1 || args[0].equals("-o") || args[1].equals("-o")) {
+			fail("Give two logs to compare: cidiff <left_log_path> <right_log_path>");
+			return;
+		}
 		String leftFile = args[0];
 		String rightFile = args[1];
-		Properties properties = parseOptions(args);
-		Options options = Options.from(properties);
+		Options options;
+		try {
+			options = Options.from(parseOptions(args));
+		} catch (IllegalArgumentException e) {
+			fail(e.getMessage());
+			return;
+		}
+		for (String file : new String[]{leftFile, rightFile}) {
+			if (!Files.isReadable(Path.of(file)) || Files.isDirectory(Path.of(file))) {
+				fail("Cannot read the log: " + file);
+				return;
+			}
+		}
 		DiffClient.Type clientType = options.clientType();
 
 		LogDiffer differ = options.algorithm().construct();
@@ -44,6 +61,11 @@ public final class CiDiff {
 		if (client instanceof AbstractDiffClient abstractClient)
 			abstractClient.files = new Pair<>(leftFile, rightFile);
 		client.execute(options);
+	}
+
+	private static void fail(String message) {
+		System.err.println(message);
+		System.exit(1);
 	}
 
 	public static Properties parseOptions(String[] args) {

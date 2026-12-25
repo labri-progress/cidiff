@@ -2,6 +2,7 @@ package org.github.cidiff;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.Properties;
 import java.util.Set;
 
@@ -71,6 +72,19 @@ class OptionsTest {
 		// there is no wrong values for this option
 		Options options = Options.from(properties("client.html.output", "there is no wrong value for this"));
 		assertEquals("there is no wrong value for this", options.htmlOutput());
+	}
+
+	@Test
+	void wrongValuesAreExplained() {
+		Exception unknown = assertThrows(IllegalArgumentException.class, () -> Options.from(properties("parser", "github")));
+		assertEquals("Unknown parser: github. Choose one of " + String.join(", ",
+				Arrays.stream(LogParser.Type.values()).map(Enum::name).toList()), unknown.getMessage());
+		for (String option : new String[]{"client", "differ", "metric"}) {
+			Exception e = assertThrows(IllegalArgumentException.class, () -> Options.from(properties(option, "wrong")));
+			assertTrue(e.getMessage().startsWith("Unknown " + option + ": wrong. Choose one of "), e.getMessage());
+		}
+		Exception number = assertThrows(NumberFormatException.class, () -> Options.from(properties("differ.rewrite_min", "wrong")));
+		assertEquals("Wrong number for differ.rewrite_min: wrong", number.getMessage());
 	}
 
 	private static Properties properties(String key, String value) {

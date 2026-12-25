@@ -10,10 +10,10 @@ import java.util.stream.Collectors;
 
 public final class Options {
 
-	public static final Option<DiffClient.Type> CLIENT = new Option<>("client", "The client to use to view the result: " + names(DiffClient.Type.values()), DiffClient.Type::valueOf);
-	public static final Option<LogDiffer.Algorithm> DIFFER = new Option<>("differ", "The diff algorithm to use: " + names(LogDiffer.Algorithm.values()), LogDiffer.Algorithm::valueOf);
-	public static final Option<LogParser.Type> PARSER = new Option<>("parser", "The parser to use before diffing: " + names(LogParser.Type.values()), LogParser.Type::valueOf);
-	public static final Option<Metric> METRIC = new Option<>("metric", "The string similarity metric to use: " + names(Metric.values()), Metric::valueOf);
+	public static final Option<DiffClient.Type> CLIENT = new Option<>("client", "The client to use to view the result: " + names(DiffClient.Type.values()), oneOf("client", DiffClient.Type.class));
+	public static final Option<LogDiffer.Algorithm> DIFFER = new Option<>("differ", "The diff algorithm to use: " + names(LogDiffer.Algorithm.values()), oneOf("differ", LogDiffer.Algorithm.class));
+	public static final Option<LogParser.Type> PARSER = new Option<>("parser", "The parser to use before diffing: " + names(LogParser.Type.values()), oneOf("parser", LogParser.Type.class));
+	public static final Option<Metric> METRIC = new Option<>("metric", "The string similarity metric to use: " + names(Metric.values()), oneOf("metric", Metric.class));
 	public static final Option<Double> REWRITE_MIN = new Option<>("differ.rewrite_min", "The minimum similarity value to accept two string as modified.", Double::parseDouble);
 	public static final Option<Double> QGRAM_MIN = new Option<>("differ.qgram_min", "The minimum qgram similarity value to accept two token as similar.", Double::parseDouble);
 	public static final Option<Boolean> SKIP_EMPTY_LINES = new Option<>("parser.skip_empty", "If the parser should skip empty lines.", Boolean::parseBoolean);
@@ -51,7 +51,12 @@ public final class Options {
 		Options opt = new Options();
 		for (Option<?> option : opt.map.keySet()) {
 			if (properties.containsKey(option.name)) {
-				opt.map.put(option, option.parse.apply(properties.getProperty(option.name)));
+				String value = properties.getProperty(option.name);
+				try {
+					opt.map.put(option, option.parse.apply(value));
+				} catch (NumberFormatException e) {
+					throw new NumberFormatException("Wrong number for " + option.name + ": " + value);
+				}
 			}
 		}
 		return opt;
@@ -59,6 +64,16 @@ public final class Options {
 
 	public static Set<String> allOptions() {
 		return new Options().map.keySet().stream().map(option -> option.name).collect(Collectors.toSet());
+	}
+
+	private static <E extends Enum<E>> Function<String, E> oneOf(String name, Class<E> type) {
+		return value -> {
+			try {
+				return Enum.valueOf(type, value);
+			} catch (IllegalArgumentException e) {
+				throw new IllegalArgumentException("Unknown " + name + ": " + value + ". Choose one of " + names(type.getEnumConstants()));
+			}
+		};
 	}
 
 	private static String names(Enum<?>[] values) {
