@@ -95,7 +95,7 @@ Run `cidiff --help` or `cidiff gh --help` to list all the options.
 
 ## Dataset
 
-The 100 annotated pairs of logs are in [`data/annotated`](data/annotated). The complete dataset of the paper, with 17,906 pairs, is on [Zenodo](https://doi.org/10.5281/zenodo.15527909).
+The 100 annotated pairs of logs are in [`data/annotated`](data/annotated). The complete dataset of the paper, with 17,906 pairs, is on [Zenodo](https://doi.org/10.5281/zenodo.15527909). The code used in the paper is under the tag [`issta`](https://github.com/labri-progress/cidiff/tree/issta).
 
 ## Citation
 
