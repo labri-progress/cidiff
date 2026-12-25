@@ -41,6 +41,7 @@ All code is in `org.github.cidiff`. `CiDiff.main` runs a pipeline of three stage
 Other important files:
 
 - `clients/tui/`: the terminal client, built on TamboUI. `AlignedLog` (rows, changes) and `Folds` do not depend on the library, `DiffScreen` handles the keys and the drawing. `TuiTest` renders the screen to text, without a terminal.
+- `shortcuts.mustache` (in the resources): the keys of the HTML clients. Keep them aligned with `DiffScreen`, and update `docs/shortcuts.md`.
 - `Options`: every option, with its default value and typed accessor.
 - `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.
 - `LCS`: generic Myers and Hirschberg implementations, adapted from Apache Commons (see `NOTICE`).
