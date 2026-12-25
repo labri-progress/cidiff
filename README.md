@@ -84,7 +84,7 @@ Add `--client` (or `-c`) and one of these names to either command, for example `
 | `f` | open or close all folds |
 | `/` | search |
 
-The error is often near the end of the log. To start there, press `End`, then `A` to go to the last added lines.
+The error is often near the end of the log. To start there, press `A` as soon as the logs are open: it goes to the last added lines.
 
 See [all the shortcuts](docs/shortcuts.md).
 

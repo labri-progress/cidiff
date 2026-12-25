@@ -38,6 +38,8 @@ final class DiffScreen {
 	private final int longestText;
 	/** The current row. */
 	private int cursor;
+	/** Whether a key has moved the current row. Until then, the previous change is searched from the end. */
+	private boolean moved;
 	/** The first displayed item. */
 	private int top;
 	/** The first displayed column. */
@@ -159,12 +161,14 @@ final class DiffScreen {
 		int item = Math.clamp((long) folds.itemOf(cursor) + count, 0, folds.size() - 1);
 		cursorLeft = 0;
 		cursor = folds.rowAt(item);
+		moved = true;
 	}
 
 	/** Moves to a row that may be far away, and shows what is before it. */
 	private void visit(int row) {
 		folds.reveal(row);
 		cursor = row;
+		moved = true;
 		cursorLeft = 0;
 		int item = folds.itemOf(row);
 		if (item < top || item >= top + height)
@@ -181,13 +185,14 @@ final class DiffScreen {
 
 	/** Moves to the closest group of rows in a direction, and tells whether there is one. */
 	private boolean visitGroup(List<Range> groups, int step, String name) {
+		int from = step < 0 && !moved ? log.rows.size() : cursor;
 		int target = -1;
 		for (Range group : groups) {
-			if (step > 0 && group.start() > cursor) {
+			if (step > 0 && group.start() > from) {
 				target = group.start();
 				break;
 			}
-			if (step < 0 && group.start() < cursor)
+			if (step < 0 && group.start() < from)
 				target = group.start();
 		}
 		if (target < 0) {

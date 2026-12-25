@@ -170,6 +170,19 @@ class TuiTest {
 	}
 
 	@Test
+	void startsFromTheEndWhenNothingMoved() {
+		AlignedLog log = withAddedLine(40, 20);
+		DiffScreen screen = screen(log);
+		render(screen, 120, 12);
+		press(screen, "A");
+		assertShows("change 1/1", render(screen, 120, 12));
+
+		screen = screen(log);
+		press(screen, "gA");
+		assertShows("no added line above", render(screen, 120, 12));
+	}
+
+	@Test
 	void visitsOnlyAddedLines() {
 		DiffScreen screen = screen(align(makeLog("a 1", "b", "c 1", "gone", "d"), makeLog("a 2", "b", "c 2", "new", "newer", "d"),
 				"UPDATED:0 UNCHANGED:1 UPDATED:2 DELETED UNCHANGED:5", "UPDATED:0 UNCHANGED:1 UPDATED:2 ADDED ADDED UNCHANGED:4"));
