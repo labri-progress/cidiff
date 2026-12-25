@@ -26,7 +26,7 @@ The buttons at the top of the web page do the same and show the keys. They can a
 
 A change is a group of consecutive changed lines. A new one starts wherever a kind of change begins, for example at the first added line after an updated one. Deleted lines facing added lines are a single change.
 
-"Next" and "previous" start from the current line, which is the same for both logs. Scrolling with the mouse does not move it, but a click does. In the web page, no line is selected at first.
+"Next" and "previous" start from the current line, which is the same for both logs. Scrolling with the mouse does not move it, but a click does. In the web page, no line is selected at first, so "next" starts from the top and "previous" from the end.
 
 ## Display
 

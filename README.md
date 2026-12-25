@@ -84,6 +84,8 @@ Add `--client` (or `-c`) and one of these names to either command, for example `
 | `f` | open or close all folds |
 | `/` | search |
 
+The error is often near the end of the log. To start there, press `End`, then `A` to go to the last added lines.
+
 See [all the shortcuts](docs/shortcuts.md).
 
 The `llm` report explains its own format. It has at most 20,000 characters, or the number given with `--limit`. When there is more to say, it keeps the lines that look the most useful, starting with the added lines around an error message. To let a coding agent look at a failure on GitHub Actions, give it this command. It keeps the logs, so the agent can open them at the line numbers of the report:

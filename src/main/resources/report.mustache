@@ -126,13 +126,19 @@ summary { padding-left: 1ch; color: var(--soft); cursor: pointer; }
 		};
 		scroll(6);
 	}
-	/** Goes to the start or the end of the page, and stays there while the blocks get their real height. */
+	/** Goes to the start or the end of the page, and stays there while the blocks get their real height, until the next action. */
+	let edge;
 	function goToEdge(isEnd, tries = 30) {
 		scrollTo(0, isEnd ? document.documentElement.scrollHeight : 0);
-		if (tries > 0) { requestAnimationFrame(() => goToEdge(isEnd, tries - 1)); }
+		if (tries > 0) { edge = requestAnimationFrame(() => goToEdge(isEnd, tries - 1)); }
+	}
+	for (let action of ["keydown", "pointerdown", "wheel"]) {
+		addEventListener(action, () => cancelAnimationFrame(edge), { capture: true, passive: true });
 	}
 	function go(indexes, step) {
-		visit(step > 0 ? indexes.find(i => i > current) : indexes.findLast(i => i < current));
+		// when no row is selected, the previous one is searched from the end
+		let from = step < 0 && current < 0 ? rows.length : current;
+		visit(step > 0 ? indexes.find(i => i > from) : indexes.findLast(i => i < from));
 	}
 	function reveal(i) {
 		let fold = closedFold(i);
