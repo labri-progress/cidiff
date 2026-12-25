@@ -56,7 +56,7 @@ In a terminal, it opens both logs side by side. When the output goes to a file o
 
 CiDiff removes the colors, and the timestamps that GitHub Actions, GitLab and the Timestamper plugin of Jenkins add at the start of each line. Otherwise almost every line would look different. For another prefix of a fixed length, give its number of characters with `--trim`.
 
-For GitHub Actions, use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
+It also reads the logs saved with `gh run view --log`, and removes the names of the job and of the step. Compare one job at a time, with `gh run view --log --job ID`.
 
 ## Choose the output
 

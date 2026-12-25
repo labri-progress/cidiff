@@ -17,8 +17,8 @@ public final class AutoLogParser implements LogParser {
 
 	private static final String DATE_TIME = "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}";
 	private static final Pattern TIMESTAMP = Pattern.compile("^\uFEFF?(?:"
-			// GitHub Actions
-			+ DATE_TIME + "\\.\\d{7}Z ?"
+			// GitHub Actions, after the names of the job and of the step in the logs of "gh run view --log"
+			+ "(?:[^\t]*\t[^\t]*\t\uFEFF?)?" + DATE_TIME + "\\.\\d{7}Z ?"
 			// GitLab: then the number of the stream, O for the output or E for the errors, and + when the line continues the previous one
 			+ "|" + DATE_TIME + "\\.\\d{6}Z [0-9a-f]{2}[OE][ +]?"
 			// Jenkins, with the Timestamper plugin

@@ -37,6 +37,15 @@ class AutoLogParserTest {
 	}
 
 	@Test
+	void readsTheLogsOfGhRunView() throws IOException {
+		assertEquals(List.of("Runner version", "##[group]Run a\tb", "a\tb\tc"), values("""
+				build (17)\tSet up job\t\uFEFF2021-12-01T13:00:40.1077661Z Runner version
+				build (17)\tUNKNOWN STEP\t2021-12-01T13:00:41.1077661Z ##[group]Run a\tb
+				a\tb\tc
+				"""));
+	}
+
+	@Test
 	void readsGitLabLogs() throws IOException {
 		List<Line> lines = parse("""
 				2026-12-24T08:17:44.918977Z 00O \u001B[0KRunning with gitlab-runner 19.8.0\u001B[0;m
