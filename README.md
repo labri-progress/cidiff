@@ -61,7 +61,7 @@ Choose how to see the result with `-o client`:
 |---|---|
 | `CONSOLE` | prints the added lines (default) |
 | `TUI` | both logs side by side in the terminal |
-| `HTML` | both logs side by side in a web page, as in the screenshot |
+| `HTML` | both logs side by side in a web page, as in the screenshot, with the unchanged parts folded |
 | `FILTERED_HTML` | only the failing log in a web page, with the parts far from a change folded |
 | `SWING` | a desktop window |
 | `METRICS` | the number of lines of each kind |

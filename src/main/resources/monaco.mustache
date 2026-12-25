@@ -92,14 +92,30 @@
 				{type:"{{type}}",line:{{line}}},
 			{{/right-actions}}
 		]
+
+		// fold the rows that are unchanged on both sides, except 3 rows around each change
+		let folds = [];
+		let isUnchanged = row => left_actions[row-1].type == "unchanged" && right_actions[row-1].type == "unchanged";
+		for (let row = 1; row <= left_actions.length; ++row) {
+			if (!isUnchanged(row)) { continue; }
+			let first = row;
+			while (row < left_actions.length && isUnchanged(row+1)) { ++row; }
+			if (first == 1 && row == left_actions.length) { break; } // no change at all, show everything
+			let start = first == 1 ? 1 : first + 3;
+			let end = row == left_actions.length ? row : row - 3;
+			if (end > start) { folds.push({ start, end }); }
+		}
+
 		let left_decoration_selection = null;
 		let right_decoration_selection = null;
 
         require.config({ paths: { 'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.58.0/min/vs' } });
         require(['vs/editor/editor.main'], function () {
+			monaco.languages.register({ id: 'cidiff' });
+			monaco.languages.registerFoldingRangeProvider('cidiff', { provideFoldingRanges: () => folds });
 			monaco.editor.defineTheme('cidiff', {
 				base: 'vs', inherit: true, rules: [],
-				colors: {'editor.selectionBackground': '#64A8FF', 'editor.inactiveSelectionBackground': '#A6CDFF'}
+				colors: {'editor.selectionBackground': '#64A8FF', 'editor.inactiveSelectionBackground': '#A6CDFF', 'editor.foldBackground': '#00000012'}
 			});
 			monaco.editor.setTheme('cidiff');
 			let leftEditor = monaco.editor.create(document.getElementById('left'), {
@@ -110,7 +126,8 @@
                 scrollBeyondLastLine: false,
                 automaticLayout: true,
                 lineNumbers: row => String(ciDiff.leftNumbers[row - 1] || ''),
-                folding: false, // folding one side would break the alignment
+                language: 'cidiff',
+                showFoldingControls: 'always',
                 stickyScroll: { enabled: false },
                 occurrencesHighlight: 'off',
                 unicodeHighlight: { ambiguousCharacters: false, invisibleCharacters: false },
@@ -125,7 +142,8 @@
                 scrollBeyondLastLine: false,
                 automaticLayout: true,
                 lineNumbers: row => String(ciDiff.rightNumbers[row - 1] || ''),
-                folding: false, // folding one side would break the alignment
+                language: 'cidiff',
+                showFoldingControls: 'always',
                 stickyScroll: { enabled: false },
                 occurrencesHighlight: 'off',
                 unicodeHighlight: { ambiguousCharacters: false, invisibleCharacters: false },
@@ -190,18 +208,57 @@
 			let leftDecorations = leftEditor.createDecorationsCollection(mapToDecorations(left_actions, true));
             let rightDecorations = rightEditor.createDecorationsCollection(mapToDecorations(right_actions, false));
 
+            let foldsInProgress = 0;
             leftEditor.onDidScrollChange(e => {
+				if (foldsInProgress > 0) { return; }
 				if (parallelScroll) {
 					rightEditor.setScrollTop(e.scrollTop);
 				}
 				rightEditor.setScrollLeft(e.scrollLeft);
             });
             rightEditor.onDidScrollChange(e => {
+				if (foldsInProgress > 0) { return; }
 				if (parallelScroll) {
 					leftEditor.setScrollTop(e.scrollTop);
 				}
 				leftEditor.setScrollLeft(e.scrollLeft);
             });
+
+			/**
+			 * Repeat on the other editor the folds opened or closed in an editor, to keep the rows aligned
+			 */
+			function syncFolds(editor, other) {
+				// the rows of a closed fold take the height of a single row
+				let isClosed = (e, fold) => e.getTopForLineNumber(fold.end) == e.getTopForLineNumber(fold.start)
+					|| e.getBottomForLineNumber(fold.end) == e.getBottomForLineNumber(fold.start);
+				let known = folds.map(() => false);
+				editor.onDidContentSizeChange(event => {
+					if (!event.contentHeightChanged) { return; }
+					let toClose = [], toOpen = [];
+					folds.forEach((fold, i) => {
+						let closed = isClosed(editor, fold);
+						if (closed == known[i]) { return; }
+						known[i] = closed;
+						if (closed != isClosed(other, fold)) { (closed ? toClose : toOpen).push(fold.start - 1); }
+					});
+					if (toClose.length == 0 && toOpen.length == 0) { return; }
+					// these commands also scroll to the cursor of the other editor, so put the scroll back afterwards
+					let otherTop = other.getScrollTop();
+					++foldsInProgress;
+					Promise.all([
+						toClose.length > 0 && other.getAction('editor.fold').run({ selectionLines: toClose }),
+						toOpen.length > 0 && other.getAction('editor.unfold').run({ selectionLines: toOpen }),
+					]).finally(() => {
+						other.setScrollTop(parallelScroll ? editor.getScrollTop() : otherTop);
+						--foldsInProgress;
+					});
+				});
+			}
+			syncFolds(leftEditor, rightEditor);
+			syncFolds(rightEditor, leftEditor);
+			leftEditor.trigger('cidiff', 'editor.foldAll');
+			rightEditor.trigger('cidiff', 'editor.foldAll');
+
 			function onClick(clickedLine, actions, leftEditor, rightEditor) {
 				if (actions[clickedLine-1].type.includes("moved")) {
 					parallelScroll = false;
