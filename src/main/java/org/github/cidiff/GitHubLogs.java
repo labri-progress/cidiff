@@ -5,14 +5,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * The <code>cidiff gh</code> command. Downloads the log of a failed GitHub Actions job, and the log of the same job in
+ * Finds the logs of the <code>cidiff gh</code> command. Downloads the log of a failed GitHub Actions job, and the log of the same job in
  * the last run that passed before it.
  */
 public final class GitHubLogs {
@@ -60,46 +59,22 @@ public final class GitHubLogs {
 	 * @param attempt    null for the latest attempt
 	 * @param jobId      null when the URL does not contain a job
 	 * @param jobName    null for the first failed job
-	 * @param keep       the directory where the logs stay, or null to delete them at the end
-	 * @param options    the remaining arguments, <code>-o KEY VALUE</code>
 	 */
-	record Request(String repository, String run, String attempt, String jobId, String jobName, String keep, List<String> options) {
+	record Request(String repository, String run, String attempt, String jobId, String jobName) {
 
-		static Request parse(List<String> args) {
-			String repository = null;
-			String run = null;
-			String attempt = null;
-			String jobId = null;
-			String jobName = null;
-			String keep = null;
-			int i = 0;
-			if (i < args.size() && !args.get(i).startsWith("-")) {
-				String target = args.get(i++);
-				Matcher url = RUN_URL.matcher(target);
-				if (url.matches()) {
-					repository = url.group(1);
-					run = url.group(2);
-					attempt = url.group(3);
-					jobId = url.group(4);
-				} else if (REPOSITORY.matcher(target).matches()) {
-					repository = target;
-				} else {
-					throw new Failure("Expected OWNER/REPO or the URL of a GitHub Actions run, got: " + target);
-				}
-			}
-			while (i < args.size() && (args.get(i).equals("--job") || args.get(i).equals("--keep"))) {
-				boolean isJob = args.get(i).equals("--job");
-				if (i + 1 == args.size() || !isJob && args.get(i + 1).startsWith("-"))
-					throw new Failure(isJob ? "--job needs the name of a job" : "--keep needs a directory");
-				if (isJob) {
-					jobName = args.get(i + 1);
-					jobId = null;
-				} else {
-					keep = args.get(i + 1);
-				}
-				i += 2;
-			}
-			return new Request(repository, run, attempt, jobId, jobName, keep, args.subList(i, args.size()));
+		/**
+		 * @param target  the repository or the URL of a run, or null
+		 * @param jobName the name of a job, or null
+		 */
+		static Request parse(String target, String jobName) {
+			if (target == null)
+				return new Request(null, null, null, null, jobName);
+			Matcher url = RUN_URL.matcher(target);
+			if (url.matches())
+				return new Request(url.group(1), url.group(2), url.group(3), jobName == null ? url.group(4) : null, jobName);
+			if (REPOSITORY.matcher(target).matches())
+				return new Request(target, null, null, null, jobName);
+			throw new Failure("Expected OWNER/REPO or the URL of a GitHub Actions run, got: " + target);
 		}
 
 	}
@@ -112,40 +87,6 @@ public final class GitHubLogs {
 			return conclusion.equals("failure") || conclusion.equals("timed_out");
 		}
 
-	}
-
-	/**
-	 * @param args the arguments after <code>gh</code>
-	 */
-	static void main(String[] args) {
-		try {
-			Request request = Request.parse(Arrays.asList(args));
-			boolean terminal = System.console() != null && System.console().isTerminal();
-			List<String> arguments = new ArrayList<>(List.of("pass.log", "fail.log",
-					"-o", "parser", "GITHUB", "-o", "client", terminal ? "TUI" : "CONSOLE"));
-			arguments.addAll(request.options());
-			// reports a wrong option before downloading anything
-			Options.from(CiDiff.parseOptions(arguments.toArray(String[]::new)));
-
-			boolean isKept = request.keep() != null;
-			Path directory = isKept ? Files.createDirectories(Path.of(request.keep())) : Files.createTempDirectory("cidiff");
-			if (!isKept)
-				directory.toFile().deleteOnExit();
-			for (int i = 0; i < 2; i++) {
-				Path log = directory.resolve(arguments.get(i));
-				if (!isKept)
-					log.toFile().deleteOnExit();
-				arguments.set(i, log.toString());
-			}
-			new GitHubLogs(GitHubLogs::runGh).download(request, Path.of(arguments.get(0)), Path.of(arguments.get(1)));
-			CiDiff.main(arguments.toArray(String[]::new));
-		} catch (Failure | IllegalArgumentException e) {
-			System.err.println(e.getMessage());
-			System.exit(1);
-		} catch (IOException e) {
-			System.err.println("Cannot download the logs: " + e.getMessage());
-			System.exit(1);
-		}
 	}
 
 	void download(Request request, Path passLog, Path failLog) throws IOException {
@@ -277,7 +218,7 @@ public final class GitHubLogs {
 		}
 	}
 
-	private static void runGh(Path output, List<String> args) throws IOException {
+	static void runGh(Path output, List<String> args) throws IOException {
 		List<String> command = new ArrayList<>(List.of("gh"));
 		command.addAll(args);
 		Process process;

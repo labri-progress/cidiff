@@ -14,7 +14,7 @@ To measure the speed on the longest logs:
 
 ```bash
 time build/install/cidiff-shadow/bin/cidiff \
-  data/samples/juliac_789/pass.log data/samples/juliac_789/fail.log -o client METRICS
+  data/samples/juliac_789/pass.log data/samples/juliac_789/fail.log --client metrics
 ```
 
 ## Layout

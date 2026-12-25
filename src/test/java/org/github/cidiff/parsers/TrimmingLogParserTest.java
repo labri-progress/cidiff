@@ -5,17 +5,10 @@ import org.github.cidiff.Options;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TrimmingLogParserTest {
-
-	private Properties properties(String key, String value) {
-		Properties properties = new Properties();
-		properties.setProperty(key, value);
-		return properties;
-	}
 
 	@Test
 	void parse() {
@@ -32,7 +25,7 @@ class TrimmingLogParserTest {
 		assertEquals(1, parsed.get(1).index());
 
 		// trim 2 characters
-		Options options1 = new Options().with(Options.DEFAULT_TRIM, 2);
+		Options options1 = Options.parse("--trim", "2");
 		TrimmingLogParser parserTrim2 = new TrimmingLogParser();
 		List<Line> parsed1 = parserTrim2.parse(TrimmingLogParserTest.class.getClassLoader().getResource("test-parser-trim.log").getPath(), options1);
 		assertEquals(2, parsed1.size());
@@ -45,7 +38,7 @@ class TrimmingLogParserTest {
 
 
 		// trim all characters
-		Options options2 = new Options().with(Options.DEFAULT_TRIM, 50);
+		Options options2 = Options.parse("--trim", "50");
 		TrimmingLogParser parserTrim50 = new TrimmingLogParser();
 		List<Line> parsed2 = parserTrim50.parse(TrimmingLogParserTest.class.getClassLoader().getResource("test-parser-trim.log").getPath(), options2);
 		assertEquals(0, parsed2.size());

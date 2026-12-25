@@ -36,7 +36,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 			Action action = actions.left().get(i);
 
 			if (action.type() == Action.Type.UPDATED) {
-				if (options.consoleDisplayUpdated()) {
+				if (options.shows(Options.Shown.UPDATED)) {
 					separateGroups(leftLine.index());
 					String[] leftTokens = Utils.split(action.left());
 					String[] rightTokens = Utils.split(action.right());
@@ -62,7 +62,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 					System.out.println(rightOutput);
 				}
 			} else if (action.type() == Action.Type.UNCHANGED) {
-				if (options.consoleDisplayUnchanged()) {
+				if (options.shows(Options.Shown.UNCHANGED)) {
 					separateGroups(leftLine.index());
 					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
 					String leftOutput = String.format("\t= %s %s", leftLineNumber, action.left().value());
@@ -72,7 +72,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 					System.out.println(rightOutput);
 				}
 			} else if (action.type() == Action.Type.DELETED) {
-				if (options.consoleDisplayDeleted()) {
+				if (options.shows(Options.Shown.DELETED)) {
 					separateGroups(leftLine.index());
 					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
 					String output = String.format("%s\t- %s %s%s", color(RED_FONT), leftLineNumber, action.left().value(), color(NO_COLOR_FONT));
@@ -89,7 +89,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 			Line rightLine = right.get(i);
 			Action action = actions.right().get(i);
 			if (action.type() == Action.Type.ADDED) {
-				if (options.consoleDisplayAdded()) {
+				if (options.shows(Options.Shown.ADDED)) {
 					separateGroups(rightLine.index());
 					String rightlineNumber = String.format(lineFormat, action.right().lineNumber());
 					String output = String.format("%s\t+ %s %s%s", color(GREEN_FONT), rightlineNumber, action.right().value(), color(NO_COLOR_FONT));
@@ -99,13 +99,12 @@ public final class ConsoleClient extends AbstractDiffClient {
 		}
 		if (lastDisplayed < 0) {
 			List<String> shown = new ArrayList<>();
-			if (options.consoleDisplayAdded()) shown.add("added");
-			if (options.consoleDisplayDeleted()) shown.add("deleted");
-			if (options.consoleDisplayUpdated()) shown.add("updated");
-			if (options.consoleDisplayUnchanged()) shown.add("unchanged");
+			if (options.shows(Options.Shown.ADDED)) shown.add("added");
+			if (options.shows(Options.Shown.DELETED)) shown.add("deleted");
+			if (options.shows(Options.Shown.UPDATED)) shown.add("updated");
+			if (options.shows(Options.Shown.UNCHANGED)) shown.add("unchanged");
 			// on the error stream, because the standard output is for the lines
-			System.err.println(shown.isEmpty() ? "No kind of line to show, see the client.console options."
-					: "No " + String.join(" or ", shown) + " lines. Use -o client METRICS to count the other changes.");
+			System.err.println("No " + String.join(" or ", shown) + " lines. Use --client metrics to count the other changes.");
 		}
 	}
 

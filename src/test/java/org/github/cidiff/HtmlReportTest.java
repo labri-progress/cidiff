@@ -21,8 +21,8 @@ class HtmlReportTest {
 		Path newLog = Files.writeString(tempDir.resolve("new.log"), "anchor\n" + line + "\n");
 		Path report = tempDir.resolve("report.html");
 
-		CiDiff.main(new String[]{oldLog.toString(), newLog.toString(), "-o", "differ", "LCS",
-				"-o", "client", client.name(), "-o", "client.html.output", report.toString()});
+		CiDiff.main(new String[]{oldLog.toString(), newLog.toString(), "--differ", "lcs",
+				"--client", client.name(), "--output", report.toString()});
 
 		String html = Files.readString(report);
 		assertTrue(html.contains("base64,d09GMg"), "the woff2 font should be embedded");
@@ -40,8 +40,8 @@ class HtmlReportTest {
 		Path newLog = Files.writeString(tempDir.resolve("new.log"), "first\n\n\nadded\n\nlast\n");
 		Path report = tempDir.resolve("report.html");
 
-		CiDiff.main(new String[]{oldLog.toString(), newLog.toString(), "-o", "differ", "LCS",
-				"-o", "client", client.name(), "-o", "client.html.output", report.toString()});
+		CiDiff.main(new String[]{oldLog.toString(), newLog.toString(), "--differ", "lcs",
+				"--client", client.name(), "--output", report.toString()});
 
 		String html = Files.readString(report);
 		assertTrue(html.contains("rightNumbers: [1,4,6]"));

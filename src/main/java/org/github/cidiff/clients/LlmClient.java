@@ -69,7 +69,7 @@ public final class LlmClient extends AbstractDiffClient {
 		String report = header + "\n" + body(entries, order, order.size());
 		if (limit <= 0 || report.length() <= limit)
 			return report;
-		header += "Shortened to stay under " + limit + " characters, the lines that look the least useful are left out. Change the limit with -o client.llm.limit.\n\n";
+		header += "Shortened to stay under " + limit + " characters, the lines that look the least useful are left out. Change the limit with --limit.\n\n";
 		int fits = 0;
 		int tooLong = order.size();
 		while (tooLong - fits > 1) {

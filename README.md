@@ -40,37 +40,37 @@ It opens both logs side by side in the terminal. When the output is not a termin
 
 ![Terminal interface: the passing log on the left, the failing log with the error in green on the right, and the shortcuts at the bottom](docs/screenshot-tui.png)
 
-CiDiff compares the failed job with the same job in the last run that passed before it, on the same branch or else on the default branch. When several jobs failed, it takes the first one and lists the others. Choose one with `--job NAME`.
+CiDiff compares the failed job with the same job in the last run that passed before it, on the same branch or else on the default branch. When several jobs failed, it takes the first one and lists the others. Choose one with `--job NAME` (or `-j`).
 
-The logs are deleted at the end. To keep them, add `--keep DIRECTORY`: they are written there as `pass.log` and `fail.log`, and replace the files with these names. Place `--job` and `--keep` before the `-o` options.
+The logs are deleted at the end. To keep them, add `--keep DIRECTORY` (or `-k`): they are written there as `pass.log` and `fail.log`, and replace the files with these names.
 
 ### From two files
 
 Give the passing log first, then the failing one. This example compares the logs of the screenshots, which come with the repository:
 
 ```bash
-cidiff data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log -o parser GITHUB
+cidiff data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log --parser github
 ```
 
 It prints the 18 added lines, out of 570 in the failing log.
 
-**For GitHub Actions logs, always add `-o parser GITHUB`.** It removes the timestamp at the start of each line. With the default parser, the timestamps make almost every line look different. Use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
+**For GitHub Actions logs, always add `--parser github` (or `-p github`).** It removes the timestamp at the start of each line. With the default parser, the timestamps make almost every line look different. Use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
 
 ## Choose the output
 
-Add `-o client` and one of these names to either command, for example `-o client HTML`:
+Add `--client` (or `-c`) and one of these names to either command, for example `--client html`:
 
 | Client | Result |
 |---|---|
-| `CONSOLE` | prints the added lines (default for two files) |
-| `TUI` | both logs side by side in the terminal (default for `cidiff gh`) |
-| `HTML` | both logs side by side in a web page, as in the first screenshot |
-| `FILTERED_HTML` | only the failing log in a web page, folded except around the added lines |
-| `METRICS` | the number of lines of each kind |
-| `LLM` | a short report for a language model, with some context around the changes |
-| `JSON_V1` | a [report for scripts](docs/json-report.md) |
+| `console` | prints the added lines, or other kinds with `--show added,deleted` (default for two files) |
+| `tui` | both logs side by side in the terminal (default for `cidiff gh`) |
+| `html` | both logs side by side in a web page, as in the first screenshot |
+| `filtered_html` | only the failing log in a web page, folded except around the added lines |
+| `metrics` | the number of lines of each kind |
+| `llm` | a short report for a language model, with some context around the changes |
+| `json_v1` | a [report for scripts](docs/json-report.md) |
 
-`TUI` and `HTML` fold the long unchanged parts. The terminal and the web pages share these shortcuts, where uppercase goes to the previous one:
+`tui` and `html` fold the long unchanged parts. The terminal and the web pages share these shortcuts, where uppercase goes to the previous one:
 
 | Key | Action |
 |---|---|
@@ -82,15 +82,15 @@ Add `-o client` and one of these names to either command, for example `-o client
 
 See [all the shortcuts](docs/shortcuts.md).
 
-The `LLM` report explains its own format. It has at most 20,000 characters, or the number given with `-o client.llm.limit`. When there is more to say, it keeps the lines that look the most useful, starting with the added lines around an error message. To let a coding agent look at a failure on GitHub Actions, give it this command. It keeps the logs, so the agent can open them at the line numbers of the report:
+The `llm` report explains its own format. It has at most 20,000 characters, or the number given with `--limit`. When there is more to say, it keeps the lines that look the most useful, starting with the added lines around an error message. To let a coding agent look at a failure on GitHub Actions, give it this command. It keeps the logs, so the agent can open them at the line numbers of the report:
 
 ```bash
-cidiff gh --keep /tmp/cidiff -o client LLM
+cidiff gh --keep /tmp/cidiff --client llm
 ```
 
-The web pages are written to `diff.html`, or to the path given with `-o client.html.output`. They need an internet connection to load the editor that displays the logs.
+The web pages are written to `diff.html`, or to the path given with `--output` (or `-o`). They need an internet connection to load the editor that displays the logs.
 
-Run `cidiff` without arguments to list all the options.
+Run `cidiff --help` or `cidiff gh --help` to list all the options.
 
 ## Dataset
 

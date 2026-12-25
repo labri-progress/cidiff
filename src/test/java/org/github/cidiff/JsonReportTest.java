@@ -28,7 +28,7 @@ class JsonReportTest {
 				"anchor\n2021-10-19T13:45:43.6326799Z \n\nnew message\nend\n");
 
 		String output = capture(() -> CiDiff.main(new String[]{oldLog.toString(), newLog.toString(),
-				"-o", "parser", "GITHUB", "-o", "differ", "LCS", "-o", "client", "JSON_V1"}));
+				"--parser", "github", "--differ", "lcs", "--client", "json_v1"}));
 
 		assertEquals("""
 				{"schema_version":1,"changes":[{"type":"DELETED","old_line":3,"new_line":null},{"type":"ADDED","old_line":null,"new_line":4}]}""", output);
@@ -40,7 +40,7 @@ class JsonReportTest {
 		Path newLog = Files.writeString(tempDir.resolve("new.log"), "anchor\r\nstep 1\rstep 2\r\n\nnew one\rnew two\nend");
 
 		String output = capture(() -> CiDiff.main(new String[]{oldLog.toString(), newLog.toString(),
-				"-o", "differ", "LCS", "-o", "client", "JSON_V1"}));
+				"--differ", "lcs", "--client", "json_v1"}));
 
 		assertEquals("""
 				{"schema_version":1,"changes":[{"type":"ADDED","old_line":null,"new_line":4}]}""", output);

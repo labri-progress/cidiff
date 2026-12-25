@@ -21,15 +21,15 @@ CI runs `./gradlew build` and then the installed CLI on one pair of logs, on pus
 ```bash
 build/install/cidiff-shadow/bin/cidiff \
   data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log \
-  -o parser GITHUB -o client METRICS
+  --parser github --client metrics
 ```
 
-- Run it without arguments to list the options and their defaults.
+- Run it with `--help` to list the options and their defaults.
 - `JSON_V1` is the format for automation, described in `docs/json-report.md`. It reports line numbers of the original files. The older `JSON` client reports parsed indexes.
-- `LLM` is a short report for language models, limited by `client.llm.limit`. It uses the `AlignedLog` of the TUI.
+- `LLM` is a short report for language models, limited by `--limit`. It uses the `AlignedLog` of the TUI.
 - The `METRICS` client is the quickest way to see the effect of an algorithm change.
 - `TUI` needs an interactive terminal. To check it from a script, run it in `tmux` and read the screen with `tmux capture-pane -p`.
-- `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `client.html.output`). That file is not ignored by git, but `output*.html` is.
+- `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `--output`). That file is not ignored by git, but `output*.html` is.
 
 ## Architecture
 
@@ -43,11 +43,12 @@ Other important files:
 
 - `clients/tui/`: the terminal client, built on TamboUI. `AlignedLog` (rows, changes) and `Folds` do not depend on the library, `DiffScreen` handles the keys and the drawing. `TuiTest` renders the screen to text, without a terminal.
 - `shortcuts.mustache` (in the resources): the keys of the HTML clients. Keep them aligned with `DiffScreen`, and update `docs/shortcuts.md`.
-- `Options`: every option, with its default value and typed accessor.
+- `CiDiff` and `GitHubCommand`: the commands `cidiff` and `cidiff gh`, declared with picocli. Both share `Options`.
+- `Options`: every shared option, with its default value and typed accessor.
 - `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.
 - `LCS`: generic Myers and Hirschberg implementations, adapted from Apache Commons (see `NOTICE`).
 - `Utils.alignLines`: pads both sides so that matching lines face each other.
-- `GitHubLogs`: the `cidiff gh` command. It finds and downloads the two logs with the `gh` command line tool, then calls `CiDiff.main`. `GitHubLogsTest` replaces `gh` with fixed answers, so also try the command on a real repository after a change. Its messages go to the error stream, because the standard output is for the report.
+- `GitHubLogs`: finds and downloads the two logs of `cidiff gh` with the `gh` command line tool. `GitHubLogsTest` replaces `gh` with fixed answers, so also try the command on a real repository after a change. Its messages go to the error stream, because the standard output is for the report.
 
 Dependabot opens grouped update pull requests every month (`.github/dependabot.yml`). CI does not check licenses, or the TUI in a real terminal, so check them by hand before merging.
 
@@ -55,7 +56,7 @@ When you add or update a dependency, check its license. The build copies the lic
 
 To add a parser, differ, client or metric, implement it and register it in the matching enum (`LogParser.Type`, `LogDiffer.Algorithm`, `DiffClient.Type`, `Metric`). The help text lists the values of these enums automatically.
 
-To add an option, declare the constant in `Options`, put its default in the constructor and add an accessor. An option without a default is rejected by the command line. Cover it in `OptionsTest`.
+To add an option, declare a field with `@Option` in `Options`, with its default as initial value, and add an accessor. Its `order` chooses its group in the help. If only one parser or client uses it, reject it with the others in `rejectIgnored`. Cover it in `OptionsTest`.
 
 ## Pitfalls
 
@@ -74,7 +75,7 @@ Tests use JUnit 5. For differs, build inputs with `TestHelpers.makeLog` and chec
 
 ## Data
 
-- `data/annotated/`: 100 pairs of logs (`success.log`, `failure.log`) with annotated error lines, from the paper. After a change of an algorithm, run `./gradlew -q evaluate` to see its precision and recall, and add `--args="-o KEY VALUE"` to compare other options. `EvaluationTest` fails when the default options become less accurate than in the paper. The line numbers follow a special rule, described in its `README.md`.
+- `data/annotated/`: 100 pairs of logs (`success.log`, `failure.log`) with annotated error lines, from the paper. After a change of an algorithm, run `./gradlew -q evaluate` to see its precision and recall, and add options such as `--args="--differ lcs"` to compare other options. `EvaluationTest` fails when the default options become less accurate than in the paper. The line numbers follow a special rule, described in its `README.md`.
 - `data/samples/`: a few difficult pairs (`pass.log`, `fail.log`) to try CiDiff.
 
 Do not edit, reformat or regenerate these files unless asked. Some logs are large, so search them rather than reading them whole.

@@ -1,7 +1,7 @@
 # JSON report
 
 ```bash
-cidiff pass.log fail.log -o parser GITHUB -o client JSON_V1
+cidiff pass.log fail.log --parser github --client json_v1
 ```
 
 The command writes one JSON object to stdout:

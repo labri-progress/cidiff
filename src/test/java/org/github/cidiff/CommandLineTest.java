@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CommandLineTest {
 
@@ -18,11 +19,26 @@ class CommandLineTest {
 	void explainsWrongArguments(@TempDir Path tempDir) throws Exception {
 		String log = Files.writeString(tempDir.resolve("a.log"), "a\n").toString();
 		String missing = tempDir.resolve("missing.log").toString();
-		assertFails("Give two logs to compare: cidiff <left_log_path> <right_log_path>", log);
-		assertFails("Give two logs to compare: cidiff <left_log_path> <right_log_path>", log, "-o", "client", "TUI");
+		String help = "\nRun cidiff --help to list the options.";
+		assertFails("Give two logs to compare: cidiff PASSING_LOG FAILING_LOG" + help, log);
+		assertFails("Give two logs to compare: cidiff PASSING_LOG FAILING_LOG" + help, log, "--client", "tui");
 		assertFails("Cannot read the log: " + missing, log, missing);
 		assertFails("Cannot read the log: " + tempDir, tempDir.toString(), log);
-		assertFails("Illegal option: nope", log, log, "-o", "nope", "1");
+		assertFails("--output only works with --client html or filtered_html" + help, log, log, "--output", "report.html");
+		assertFails("--trim only works with --parser trimming" + help, log, log, "--trim", "3", "-p", "github");
+		assertFails("Write gh first, then its options: cidiff gh [OWNER/REPO | RUN_URL] [OPTIONS]\nRun cidiff gh --help to list the options.",
+				"--client", "html", "gh");
+	}
+
+	@Test
+	void helpListsAllValues() {
+		String help = CiDiff.commandLine().getUsageMessage();
+		for (Enum<?>[] values : new Enum<?>[][]{DiffClient.Type.values(), LogDiffer.Algorithm.values(), LogParser.Type.values(), Metric.values()}) {
+			for (Enum<?> value : values)
+				assertTrue(help.contains(value.name()), value.name());
+		}
+		for (String title : List.of("Input:", "Output:", "Algorithm:", "Commands:"))
+			assertTrue(help.contains(title), title);
 	}
 
 	/** Runs the command in its own process, because it exits. */
@@ -32,7 +48,7 @@ class CommandLineTest {
 		command.addAll(List.of(args));
 		Process process = new ProcessBuilder(command).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
 		String error = new String(process.getErrorStream().readAllBytes(), StandardCharsets.UTF_8);
-		assertEquals(message, error.strip());
+		assertEquals(message, error.strip().replace(System.lineSeparator(), "\n"));
 		assertEquals(1, process.waitFor());
 	}
 }

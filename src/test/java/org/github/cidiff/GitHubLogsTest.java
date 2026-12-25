@@ -3,6 +3,8 @@ package org.github.cidiff;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import picocli.CommandLine;
+import picocli.CommandLine.ParameterException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,6 +12,7 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -53,8 +56,19 @@ class GitHubLogsTest {
 	private String download(String... args) throws IOException {
 		Path pass = directory.resolve("pass.log");
 		Path fail = directory.resolve("fail.log");
-		new GitHubLogs(this::run).download(GitHubLogs.Request.parse(List.of(args)), pass, fail);
+		new GitHubLogs(this::run).download(request(args), pass, fail);
 		return Files.readString(pass) + ", " + Files.readString(fail);
+	}
+
+	private static GitHubCommand parse(String... args) {
+		CommandLine command = CiDiff.commandLine();
+		command.parseArgs(Stream.concat(Stream.of("gh"), Stream.of(args)).toArray(String[]::new));
+		return command.getSubcommands().get("gh").getCommand();
+	}
+
+	private static GitHubLogs.Request request(String... args) {
+		GitHubCommand command = parse(args);
+		return GitHubLogs.Request.parse(command.target, command.job);
 	}
 
 	private String failure(String... args) {
@@ -127,19 +141,23 @@ class GitHubLogsTest {
 
 	@Test
 	void parsesTheArguments() {
-		assertEquals(List.of("-o", "client", "HTML"), GitHubLogs.Request.parse(List.of("o/r", "--job", "test", "-o", "client", "HTML")).options());
-		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("pass.log")));
-		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("--job")));
-		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("--keep")));
-		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("--keep", "-o", "client", "HTML")));
-		assertNull(GitHubLogs.Request.parse(List.of("--job", "test")).keep());
-		for (List<String> args : List.of(List.of("--job", "test", "--keep", "logs", "-o", "client", "LLM"),
-				List.of("--keep", "logs", "--job", "test", "-o", "client", "LLM"))) {
-			GitHubLogs.Request request = GitHubLogs.Request.parse(args);
-			assertEquals("test", request.jobName());
-			assertEquals("logs", request.keep());
-			assertEquals(List.of("-o", "client", "LLM"), request.options());
+		assertThrows(GitHubLogs.Failure.class, () -> request("pass.log"));
+		assertThrows(ParameterException.class, () -> parse("--job"));
+		assertThrows(ParameterException.class, () -> parse("--keep"));
+		assertThrows(ParameterException.class, () -> parse("--keep", "--client", "html"));
+		assertEquals("20", request(URL + "20/job/201").run());
+		assertEquals("201", request(URL + "20/job/201").jobId());
+		assertNull(request(URL + "20/job/201", "--job", "test").jobId());
+		for (String[] args : new String[][]{{"o/r", "--job", "test", "--keep", "logs", "--client", "llm"}, {"-c", "LLM", "-k", "logs", "-j", "test", "o/r"}}) {
+			GitHubCommand command = parse(args);
+			assertEquals("o/r", command.target);
+			assertEquals("test", command.job);
+			assertEquals(Path.of("logs"), command.keep);
+			assertEquals(DiffClient.Type.LLM, command.options.clientType());
+			assertEquals(LogParser.Type.GITHUB, command.options.parser());
 		}
+		assertNull(parse().keep);
+		assertEquals(LogParser.Type.DRAIN, parse("-p", "drain").options.parser());
 	}
 
 }

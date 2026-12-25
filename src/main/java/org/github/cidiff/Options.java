@@ -1,203 +1,158 @@
 package org.github.cidiff;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Properties;
-import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import picocli.CommandLine;
+import picocli.CommandLine.Option;
+import picocli.CommandLine.ParameterException;
+import picocli.CommandLine.ParseResult;
 
+import java.util.EnumSet;
+import java.util.Set;
+
+/**
+ * The options shared by the commands. The initial value of a field is the default value of its option.
+ */
 public final class Options {
 
-	public static final Option<DiffClient.Type> CLIENT = new Option<>("client", "The client to use to view the result: " + names(DiffClient.Type.values()), oneOf("client", DiffClient.Type.class));
-	public static final Option<LogDiffer.Algorithm> DIFFER = new Option<>("differ", "The diff algorithm to use: " + names(LogDiffer.Algorithm.values()), oneOf("differ", LogDiffer.Algorithm.class));
-	public static final Option<LogParser.Type> PARSER = new Option<>("parser", "The parser to use before diffing: " + names(LogParser.Type.values()), oneOf("parser", LogParser.Type.class));
-	public static final Option<Metric> METRIC = new Option<>("metric", "The string similarity metric to use: " + names(Metric.values()), oneOf("metric", Metric.class));
-	public static final Option<Double> REWRITE_MIN = new Option<>("differ.rewrite_min", "The minimum similarity value to accept two string as modified.", Double::parseDouble);
-	public static final Option<Double> QGRAM_MIN = new Option<>("differ.qgram_min", "The minimum qgram similarity value to accept two token as similar.", Double::parseDouble);
-	public static final Option<Boolean> SKIP_EMPTY_LINES = new Option<>("parser.skip_empty", "If the parser should skip empty lines.", Boolean::parseBoolean);
-	public static final Option<Boolean> MERGE_ADJACENT_SEEDS = new Option<>("differ.seed.merge_seeds", "If the seed-and-extends algorithm should merge adjacent seeds.", Boolean::parseBoolean);
-	public static final Option<Boolean> SECOND_SEARCH = new Option<>("differ.seed.second_search", "If the seed-and-extends algorithm should search unique lines a second time.", Boolean::parseBoolean);
-	public static final Option<Integer> DEFAULT_TRIM = new Option<>("parser.trimming.trim", "The amount of character to remove at the start of each lines with the TRIMMING parser", Integer::parseInt);
-	public static final Option<Boolean> DISPLAY_UPDATED = new Option<>("client.console.updated", "If the updated lines should be shown", Boolean::parseBoolean);
-	public static final Option<Boolean> DISPLAY_UNCHANGED = new Option<>("client.console.unchanged", "If the unchanged lines should be shown", Boolean::parseBoolean);
-	public static final Option<Boolean> DISPLAY_ADDED = new Option<>("client.console.added", "If the added lines should be shown", Boolean::parseBoolean);
-	public static final Option<Boolean> DISPLAY_DELETED = new Option<>("client.console.deleted", "If the deleted lines should be shown", Boolean::parseBoolean);
-	public static final Option<String> OUTPUT_PATH = new Option<>("client.html.output", "The path to write the html file to", str -> str);
-	public static final Option<Integer> LLM_LIMIT = new Option<>("client.llm.limit", "The maximum number of characters of the report for LLMs, or 0 for no limit", Integer::parseInt);
+	/** The place of the options in the help, see {@link CiDiff}. */
+	static final int INPUT = 100;
+	static final int OUTPUT = 200;
+	static final int ALGORITHM = 300;
 
-	private final Map<Option<?>, Object> map;
+	/** The kinds of lines that the console client can print. */
+	public enum Shown { ADDED, DELETED, UPDATED, UNCHANGED }
 
-	public Options() {
-		map = new HashMap<>();
-		this.map.put(CLIENT, DiffClient.Type.CONSOLE);
-		this.map.put(DIFFER, LogDiffer.Algorithm.SEED);
-		this.map.put(PARSER, LogParser.Type.TRIMMING);
-		this.map.put(METRIC, Metric.LOGSIM);
-		this.map.put(REWRITE_MIN, 0.5);
-		this.map.put(QGRAM_MIN, 0.6);
-		this.map.put(SKIP_EMPTY_LINES, true);
-		this.map.put(MERGE_ADJACENT_SEEDS, true);
-		this.map.put(SECOND_SEARCH, true);
-		this.map.put(DEFAULT_TRIM, 0);
-		this.map.put(DISPLAY_UPDATED, false);
-		this.map.put(DISPLAY_UNCHANGED, false);
-		this.map.put(DISPLAY_ADDED, true);
-		this.map.put(DISPLAY_DELETED, false);
-		this.map.put(OUTPUT_PATH, "diff.html");
-		this.map.put(LLM_LIMIT, 20_000);
+	@Option(names = {"-p", "--parser"}, order = INPUT, paramLabel = "NAME",
+			description = "How to read the logs: ${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE}). Use GITHUB for the logs of GitHub Actions.")
+	private LogParser.Type parser = LogParser.Type.TRIMMING;
+
+	@Option(names = "--trim", order = INPUT + 1, paramLabel = "N",
+			description = "Number of characters to ignore at the start of each line, with the TRIMMING parser (default: ${DEFAULT-VALUE}).")
+	private int trim = 0;
+
+	@Option(names = "--keep-empty-lines", order = INPUT + 2, description = "Also compare the empty lines.")
+	private boolean keepEmptyLines = false;
+
+	@Option(names = {"-c", "--client"}, order = OUTPUT, paramLabel = "NAME",
+			description = "How to show the result: ${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE}).")
+	private DiffClient.Type client = DiffClient.Type.CONSOLE;
+
+	@Option(names = {"-o", "--output"}, order = OUTPUT + 1, paramLabel = "FILE",
+			description = "The file to write, with the HTML and FILTERED_HTML clients (default: ${DEFAULT-VALUE}).")
+	private String output = "diff.html";
+
+	@Option(names = "--show", order = OUTPUT + 2, paramLabel = "KIND", split = ",",
+			description = "The lines to print with the CONSOLE client, separated by commas: ${COMPLETION-CANDIDATES} (default: ADDED).")
+	private Set<Shown> shown = EnumSet.of(Shown.ADDED);
+
+	@Option(names = "--limit", order = OUTPUT + 3, paramLabel = "N",
+			description = "Maximum number of characters with the LLM client, or 0 for no limit (default: ${DEFAULT-VALUE}).")
+	private int limit = 20_000;
+
+	@Option(names = "--differ", order = ALGORITHM, paramLabel = "NAME",
+			description = "The diff algorithm: ${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE}).")
+	private LogDiffer.Algorithm differ = LogDiffer.Algorithm.SEED;
+
+	@Option(names = "--metric", order = ALGORITHM + 1, paramLabel = "NAME",
+			description = "The similarity of two lines: ${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE}).")
+	private Metric metric = Metric.LOGSIM;
+
+	@Option(names = "--rewrite-min", order = ALGORITHM + 2, paramLabel = "X",
+			description = "Minimum similarity of two lines to see them as updated (default: ${DEFAULT-VALUE}).")
+	private double rewriteMin = 0.5;
+
+	@Option(names = "--qgram-min", order = ALGORITHM + 3, paramLabel = "X",
+			description = "Minimum q-gram similarity of two tokens to see them as similar (default: ${DEFAULT-VALUE}).")
+	private double qGramMin = 0.6;
+
+	@Option(names = "--no-merge-seeds", order = ALGORITHM + 4, description = "Do not merge the adjacent seeds, with the SEED algorithm.")
+	private boolean noMergeSeeds = false;
+
+	@Option(names = "--no-second-search", order = ALGORITHM + 5,
+			description = "Do not search unique lines a second time, with the SEED algorithm.")
+	private boolean noSecondSearch = false;
+
+	public Options() {}
+
+	/** Options with other default values than the usual ones. */
+	Options(LogParser.Type parser, DiffClient.Type client) {
+		this.parser = parser;
+		this.client = client;
 	}
 
-	public static Options from(Properties properties) {
-		Options opt = new Options();
-		for (Option<?> option : opt.map.keySet()) {
-			if (properties.containsKey(option.name)) {
-				String value = properties.getProperty(option.name);
-				try {
-					opt.map.put(option, option.parse.apply(value));
-				} catch (NumberFormatException e) {
-					throw new NumberFormatException("Wrong number for " + option.name + ": " + value);
-				}
-			}
-		}
-		return opt;
+	/** Reads options written as on the command line. */
+	public static Options parse(String... args) {
+		return new Options().with(args);
 	}
 
-	public static Set<String> allOptions() {
-		return new Options().map.keySet().stream().map(option -> option.name).collect(Collectors.toSet());
-	}
-
-	private static <E extends Enum<E>> Function<String, E> oneOf(String name, Class<E> type) {
-		return value -> {
-			try {
-				return Enum.valueOf(type, value);
-			} catch (IllegalArgumentException e) {
-				throw new IllegalArgumentException("Unknown " + name + ": " + value + ". Choose one of " + names(type.getEnumConstants()));
-			}
-		};
-	}
-
-	private static String names(Enum<?>[] values) {
-		return Arrays.stream(values).map(Enum::name).collect(Collectors.joining(", "));
-	}
-
-	public static String getDescription() {
-		StringBuilder description = new StringBuilder("""
-				CiDiff - find why your CI build broke without reading the whole log
-
-				Usage:    cidiff <left_log_path> <right_log_path> [-o <flag> <value>]...
-				          cidiff gh [<owner/repo> | <run_url>] [--job <name>] [--keep <directory>] [-o <flag> <value>]...
-
-				The gh command compares the latest failed job on GitHub Actions with the last time it passed.
-				Without argument, it looks at the current branch first, then at all the branches of the repository.
-				It needs the GitHub command line tool, and sets the parser to GITHUB and the client to TUI
-				(CONSOLE when the output is not a terminal). The logs are deleted at the end, unless --keep gives
-				a directory for them.
-
-				Flags:
-				""");
-		Options options = new Options();
-		int max = options.map.keySet().stream().mapToInt(opt -> opt.name.length()).max().orElse(0);
-		for (Option<?> option : options.map.keySet()) {
-			description.append("  ").append(option.name)
-					.append(" ".repeat(max - option.name.length() + 1))
-					.append(option.description)
-					.append(" (default: ").append(options.get(option)).append(")\n");
-		}
-		return description.toString();
-	}
-
-	public <T> Options with(Option<T> option, T value) {
-		this.map.put(option, value);
+	/** Changes the given options, written as on the command line. */
+	Options with(String... args) {
+		CiDiff.configure(new CommandLine(this)).parseArgs(args);
 		return this;
 	}
 
-	@SuppressWarnings("unchecked")
-	public <T> T get(Option<T> option) {
-		return (T) this.map.get(option);
+	/** Rejects the options that the chosen parser or client would ignore. */
+	void rejectIgnored(CommandLine command) {
+		ParseResult result = command.getParseResult();
+		if (result.hasMatchedOption("--trim") && parser != LogParser.Type.TRIMMING)
+			throw new ParameterException(command, "--trim only works with --parser trimming");
+		if (result.hasMatchedOption("--output") && client != DiffClient.Type.HTML && client != DiffClient.Type.FILTERED_HTML)
+			throw new ParameterException(command, "--output only works with --client html or filtered_html");
+		if (result.hasMatchedOption("--show") && client != DiffClient.Type.CONSOLE)
+			throw new ParameterException(command, "--show only works with --client console");
+		if (result.hasMatchedOption("--limit") && client != DiffClient.Type.LLM)
+			throw new ParameterException(command, "--limit only works with --client llm");
 	}
 
 	public DiffClient.Type clientType() {
-		return this.get(CLIENT);
+		return client;
 	}
 
 	public LogDiffer.Algorithm algorithm() {
-		return this.get(DIFFER);
+		return differ;
 	}
 
 	public LogParser.Type parser() {
-		return this.get(PARSER);
+		return parser;
 	}
 
 	public Metric metric() {
-		return this.get(METRIC);
+		return metric;
 	}
 
 	public double rewriteMin() {
-		return this.get(REWRITE_MIN);
+		return rewriteMin;
 	}
 
 	public double qGramMin() {
-		return this.get(QGRAM_MIN);
+		return qGramMin;
 	}
 
 	public boolean mergeAdjacentLines() {
-		return this.get(MERGE_ADJACENT_SEEDS);
+		return !noMergeSeeds;
 	}
 
 	public boolean secondSearch() {
-		return this.get(SECOND_SEARCH);
+		return !noSecondSearch;
 	}
 
 	public boolean skipEmptyLines() {
-		return this.get(SKIP_EMPTY_LINES);
+		return !keepEmptyLines;
 	}
 
 	public int parserDefaultTrim() {
-		return this.get(DEFAULT_TRIM);
+		return trim;
 	}
 
-	public boolean consoleDisplayUpdated() {
-		return this.get(DISPLAY_UPDATED);
-	}
-
-	public boolean consoleDisplayUnchanged() {
-		return this.get(DISPLAY_UNCHANGED);
-	}
-
-	public boolean consoleDisplayAdded() {
-		return this.get(DISPLAY_ADDED);
-	}
-
-	public boolean consoleDisplayDeleted() {
-		return this.get(DISPLAY_DELETED);
+	public boolean shows(Shown kind) {
+		return shown.contains(kind);
 	}
 
 	public String htmlOutput() {
-		return this.get(OUTPUT_PATH);
+		return output;
 	}
 
 	public int llmLimit() {
-		return this.get(LLM_LIMIT);
-	}
-
-	public static final class Option<T> {
-
-		private final String name;
-		private final String description;
-		private final Function<String, T> parse;
-
-		public Option(String name, String description, Function<String, T> parse) {
-			this.parse = parse;
-			this.name = name;
-			this.description = description;
-		}
-
-		public String name() {
-			return name;
-		}
-
+		return limit;
 	}
 
 }

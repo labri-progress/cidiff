@@ -22,7 +22,7 @@ class ConsoleClientTest {
 		// the blank lines are skipped by the parser but they count in the file
 		Path oldLog = Files.writeString(tempDir.resolve("old.log"), "first\n\ngone\nlast\n");
 		Path newLog = Files.writeString(tempDir.resolve("new.log"), "first\n" + "\n".repeat(8) + "added\nlast\n");
-		String text = run(oldLog, newLog, "-o", "client.console.deleted", "true", "-o", "client.console.unchanged", "true");
+		String text = run(oldLog, newLog, "--show", "added,deleted,unchanged");
 		assertTrue(text.contains("+ 10 added"), text);
 		assertTrue(text.contains("- 03 gone"), text);
 		assertTrue(text.contains("= 04 last") && text.contains("  11 last"), text);
@@ -55,7 +55,7 @@ class ConsoleClientTest {
 		PrintStream original = System.out;
 		System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
 		try {
-			CiDiff.main(Stream.concat(Stream.of(oldLog.toString(), newLog.toString(), "-o", "differ", "LCS", "-o", "client", "CONSOLE"),
+			CiDiff.main(Stream.concat(Stream.of(oldLog.toString(), newLog.toString(), "--differ", "lcs", "--client", "console"),
 					Stream.of(options)).toArray(String[]::new));
 		} finally {
 			System.setOut(original);

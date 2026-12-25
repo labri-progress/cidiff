@@ -7,7 +7,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Properties;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
@@ -30,20 +29,15 @@ public final class Evaluation {
 
 	/** Compares the default options to the ones given on the command line, if any. */
 	public static void main(String[] args) throws IOException {
-		print("default", run(options(new Properties())));
+		print("default", run(options()));
 		if (args.length > 0) {
-			// the parser of the options skips the paths of the logs
-			String[] all = Stream.concat(Stream.of("", ""), Stream.of(args)).toArray(String[]::new);
-			print(String.join(" ", args), run(options(CiDiff.parseOptions(all))));
+			print(String.join(" ", args), run(options(args)));
 		}
 	}
 
 	/** The annotations are indexes of lines without timestamp, so the default parser cannot be used. */
-	static Options options(Properties properties) {
-		Properties all = new Properties();
-		all.setProperty(Options.PARSER.name(), LogParser.Type.GITHUB.name());
-		all.putAll(properties);
-		return Options.from(all);
+	static Options options(String... args) {
+		return new Options(LogParser.Type.GITHUB, DiffClient.Type.METRICS).with(args);
 	}
 
 	static Result run(Options options) throws IOException {

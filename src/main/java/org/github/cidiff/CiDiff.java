@@ -1,94 +1,126 @@
 package org.github.cidiff;
 
 import org.github.cidiff.clients.AbstractDiffClient;
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Help;
+import picocli.CommandLine.Mixin;
+import picocli.CommandLine.Model.CommandSpec;
+import picocli.CommandLine.Model.OptionSpec;
+import picocli.CommandLine.Option;
+import picocli.CommandLine.ParameterException;
+import picocli.CommandLine.Parameters;
+import picocli.CommandLine.Spec;
+import picocli.CommandLine.UnmatchedArgumentException;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Properties;
-import java.util.Set;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.Callable;
+import java.util.stream.Collectors;
 
-public final class CiDiff {
+@Command(name = "cidiff", subcommands = GitHubCommand.class, sortOptions = false, usageHelpWidth = 100,
+		customSynopsis = {"cidiff PASSING_LOG FAILING_LOG [OPTIONS]", "       cidiff gh [OWNER/REPO | RUN_URL] [OPTIONS]"},
+		description = "Finds why your CI build broke without reading the whole log.",
+		commandListHeading = "%nCommands:%n",
+		footer = {"", "The names can be written in lowercase, for example: cidiff pass.log fail.log -p github -c html"})
+public final class CiDiff implements Callable<Integer> {
+
+	@Spec
+	private CommandSpec spec;
+
+	@Parameters(arity = "0..2", paramLabel = "LOG", description = "The passing log, then the failing one.")
+	private List<String> logs = List.of();
+
+	@Mixin
+	private Options options;
+
+	@Option(names = {"-h", "--help"}, usageHelp = true, description = "Show this help.")
+	private boolean help;
 
 	private CiDiff() {}
 
 	public static void main(String[] args) {
-		if (args.length == 0 || Arrays.stream(args).anyMatch(arg -> arg.equals("-h") || arg.equals("--help"))) {
-			System.out.println(Options.getDescription());
-			return;
+		int code = execute(args);
+		// the tests call this method, and exiting would stop them
+		if (code != 0)
+			System.exit(code);
+	}
+
+	static int execute(String... args) {
+		CommandLine command = commandLine();
+		if (args.length == 0) {
+			command.usage(System.out);
+			return 0;
 		}
-		if (args[0].equals("gh")) {
-			GitHubLogs.main(Arrays.copyOfRange(args, 1, args.length));
-			return;
-		}
-		if (args.length == 1 || args[0].equals("-o") || args[1].equals("-o")) {
-			fail("Give two logs to compare: cidiff <left_log_path> <right_log_path>");
-			return;
-		}
-		String leftFile = args[0];
-		String rightFile = args[1];
-		Options options;
-		try {
-			options = Options.from(parseOptions(args));
-		} catch (IllegalArgumentException e) {
-			fail(e.getMessage());
-			return;
-		}
-		for (String file : new String[]{leftFile, rightFile}) {
+		return command.execute(args);
+	}
+
+	static CommandLine commandLine() {
+		return configure(new CommandLine(new CiDiff()));
+	}
+
+	/** Applies the same settings to a command and its subcommands. */
+	static CommandLine configure(CommandLine command) {
+		command.setCaseInsensitiveEnumValuesAllowed(true);
+		// a file can start with @
+		command.setExpandAtFiles(false);
+		command.setParameterExceptionHandler((e, args) -> {
+			System.err.println(e.getMessage());
+			UnmatchedArgumentException.printSuggestions(e, e.getCommandLine().getErr());
+			System.err.println("Run " + e.getCommandLine().getCommandSpec().qualifiedName() + " --help to list the options.");
+			return 1;
+		});
+		groupOptions(command);
+		command.getSubcommands().values().forEach(CiDiff::groupOptions);
+		return command;
+	}
+
+	/** Lists the options under a title for each group. */
+	private static void groupOptions(CommandLine command) {
+		command.getHelpSectionMap().put(CommandLine.Model.UsageMessageSpec.SECTION_KEY_OPTION_LIST, CiDiff::optionList);
+	}
+
+	private static String optionList(Help help) {
+		Map<Integer, String> titles = Map.of(0, "General", Options.INPUT, "Input", Options.OUTPUT, "Output", Options.ALGORITHM, "Algorithm");
+		// the options that do not belong to a group have no order, which is -1
+		Map<Integer, List<OptionSpec>> groups = help.commandSpec().options().stream()
+				.collect(Collectors.groupingBy(option -> Math.max(0, option.order()) / 100 * 100, TreeMap::new, Collectors.toList()));
+		StringBuilder text = new StringBuilder();
+		groups.forEach((group, options) -> {
+			options.sort((a, b) -> Integer.compare(a.order(), b.order()));
+			text.append(System.lineSeparator()).append(titles.get(group)).append(":").append(System.lineSeparator())
+					.append(help.optionListExcludingGroups(options));
+		});
+		return text.toString();
+	}
+
+	@Override
+	public Integer call() {
+		if (logs.size() != 2)
+			throw new ParameterException(spec.commandLine(), "Give two logs to compare: cidiff PASSING_LOG FAILING_LOG");
+		options.rejectIgnored(spec.commandLine());
+		for (String file : logs) {
 			if (!Files.isReadable(Path.of(file)) || Files.isDirectory(Path.of(file))) {
-				fail("Cannot read the log: " + file);
-				return;
+				System.err.println("Cannot read the log: " + file);
+				return 1;
 			}
 		}
-		DiffClient.Type clientType = options.clientType();
+		run(logs.get(0), logs.get(1), options);
+		return 0;
+	}
 
-		LogDiffer differ = options.algorithm().construct();
-//		var processor = DiffProcessor.get(Options.getInstance().getPostProcessor());
+	/** Compares two logs and shows the result. */
+	static void run(String leftFile, String rightFile, Options options) {
 		LogParser parser = options.parser().construct();
 		Pair<List<Line>> lines = parser.parse(leftFile, rightFile, options);
-		List<Line> leftLines = lines.left();
-		List<Line> rightLines = lines.right();
-
-//		for (LogFilter.Type type : Options.getInstance().getFilters()) {
-//			LogFilter filter = LogFilter.get(type);
-//			filter.filter(leftLines);
-//			filter.filter(rightLines);
-//		}
-		Pair<List<Action>> actions = differ.diff(leftLines, rightLines, options);
-//		processor.process(lines, actions);
-		DiffClient client = clientType.construct(new Pair<>(leftLines, rightLines), actions);
+		LogDiffer differ = options.algorithm().construct();
+		Pair<List<Action>> actions = differ.diff(lines.left(), lines.right(), options);
+		DiffClient client = options.clientType().construct(lines, actions);
 		if (client instanceof AbstractDiffClient abstractClient)
 			abstractClient.files = new Pair<>(leftFile, rightFile);
 		client.execute(options);
-	}
-
-	private static void fail(String message) {
-		System.err.println(message);
-		System.exit(1);
-	}
-
-	public static Properties parseOptions(String[] args) {
-		final Set<String> allOptions = Options.allOptions();
-		final Properties options = new Properties();
-		if (args.length > 2) {
-			if ((args.length - 2) % 3 != 0) {
-				System.out.println(Arrays.toString(args));
-				throw new IllegalArgumentException("Wrong number of arguments " + args.length);
-			}
-			for (int i = 2; i < args.length; i = i + 3) {
-				final String option = args[i];
-				if (!"-o".equals(option))
-					throw new IllegalArgumentException("Illegal option flag: " + option);
-
-				final String key = args[i + 1];
-				if (!allOptions.contains(key))
-					throw new IllegalArgumentException("Illegal option: " + key);
-
-				final String value = args[i + 2];
-				options.setProperty(key, value);
-			}
-		}
-		return options;
 	}
 }

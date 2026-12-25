@@ -13,7 +13,7 @@ These 100 pairs of GitHub Actions logs were used in the accuracy study of [What 
 The `line` column is not the line number in the file. It starts at 0 and skips the lines that are blank once their timestamp is removed. It is the index reported by the `JSON` client of CiDiff with the `GITHUB` parser and the default options:
 
 ```bash
-cidiff success.log failure.log -o parser GITHUB -o client JSON
+cidiff success.log failure.log --parser github --client json
 ```
 
 The `right` value of the `ADDED` actions can be compared directly to `line`. On these pairs, the added lines have a mean precision of 0.47 and a mean recall of 0.91, as in the paper.
@@ -23,7 +23,7 @@ The `right` value of the `ADDED` actions can be compared directly to `line`. On 
 This command measures the precision and the recall of the default options, then of the given ones:
 
 ```bash
-./gradlew -q evaluate --args="-o differ LCS"
+./gradlew -q evaluate --args="--differ lcs"
 ```
 
 `EvaluationTest` fails when the default options become less accurate than in the paper.

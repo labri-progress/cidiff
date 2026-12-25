@@ -1,6 +1,6 @@
 # Shortcuts
 
-The terminal interface (`-o client TUI`) and the web pages (`-o client HTML` and `-o client FILTERED_HTML`) share most of their shortcuts. Lowercase goes to the next one and uppercase to the previous one.
+The terminal interface (`--client tui`) and the web pages (`--client html` and `--client filtered_html`) share most of their shortcuts. Lowercase goes to the next one and uppercase to the previous one.
 
 | Key | Terminal | Web pages |
 |---|---|---|

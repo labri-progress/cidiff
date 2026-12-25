@@ -15,6 +15,7 @@ dependencies {
 	implementation 'org.apache.commons:commons-text:1.15.0'
 	implementation 'com.github.mpkorstanje:simmetrics-core:4.1.1'
 	implementation 'com.github.spullara.mustache.java:compiler:0.9.14'
+	implementation 'info.picocli:picocli:4.7.7'
 	implementation 'dev.tamboui:tamboui-tui:0.7.0'
 	// talks to the terminal through the foreign function API of the JDK, without a native library
 	runtimeOnly 'dev.tamboui:tamboui-panama-backend:0.7.0'
@@ -37,7 +38,7 @@ test {
 
 tasks.register('evaluate', JavaExec) {
 	group = 'verification'
-	description = 'Measures the accuracy on the annotated logs. Use --args="-o KEY VALUE" to compare other options.'
+	description = 'Measures the accuracy on the annotated logs. Use --args="--differ lcs" to compare other options.'
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = 'org.github.cidiff.Evaluation'
 }
