@@ -46,8 +46,18 @@ public final class LlmClient extends AbstractDiffClient {
 	/** How much a line helps to explain a failure, from the most useful to the least. */
 	private enum Rank { FAILURE, ADDED, ADDED_CONTEXT, REPEATED, DELETED, DELETED_CONTEXT, UPDATED, HIDDEN }
 
-	/** What is printed for a line of a log. A row has two of them when a deleted line faces an added one. */
-	private record Entry(Kind kind, String text) {}
+	/**
+	 * What is printed for a line of a log. A row has two of them when a deleted line faces an added one.
+	 *
+	 * @param isNewFailure whether an updated line became the message of a failure, such as a test that passed before
+	 */
+	private record Entry(Kind kind, String text, boolean isNewFailure) {
+
+		Entry(Kind kind, String text) {
+			this(kind, text, false);
+		}
+
+	}
 
 	public LlmClient(Pair<List<Line>> lines, Pair<List<Action>> actions) {
 		super(lines, actions);
@@ -82,6 +92,33 @@ public final class LlmClient extends AbstractDiffClient {
 		return header + body(entries, order, fits);
 	}
 
+	/**
+	 * The lines of the failing log that explain the failure the best, or its last added lines when none stands out.
+	 * Each one starts with its line number, and "..." replaces the lines between them.
+	 */
+	public List<String> failureLines(int max) {
+		AlignedLog log = new AlignedLog(lines, actions);
+		List<Entry> entries = entries(log);
+		Rank[] ranks = ranks(entries);
+		Rank best = Arrays.asList(ranks).contains(Rank.FAILURE) ? Rank.FAILURE : Rank.ADDED;
+		List<Integer> shown = order(ranks).stream().filter(i -> ranks[i] == best).limit(max).sorted().toList();
+		Map<Integer, String> texts = new HashMap<>();
+		for (int row = 0; row < log.rows.size(); row++) {
+			if (log.hasLine(row, Side.RIGHT))
+				texts.put(log.lineNumber(row, Side.RIGHT), line(log, row, Side.RIGHT));
+		}
+		List<String> failure = new ArrayList<>();
+		int last = -1;
+		for (int i : shown) {
+			if (last >= 0 && i > last + 1)
+				failure.add("...");
+			String text = entries.get(i).text;
+			failure.add(texts.get(Integer.parseInt(text.substring(2, text.indexOf(' ', 2)))));
+			last = i;
+		}
+		return failure;
+	}
+
 	private String header(AlignedLog log) {
 		return "CI log diff: " + (files == null ? "right log" : files.right()) + " (failing) compared with "
 				+ (files == null ? "left log" : files.left()) + " (passing)\n"
@@ -110,7 +147,7 @@ public final class LlmClient extends AbstractDiffClient {
 			added.clear();
 			switch (log.type(row, Side.RIGHT)) {
 				case UNCHANGED -> entries.add(new Entry(Kind.UNCHANGED, "  " + line(log, row, Side.RIGHT)));
-				case UPDATED -> entries.add(new Entry(Kind.UPDATED, "~ " + log.lineNumber(row, Side.RIGHT) + " " + shorten(updated(log, row))));
+				case UPDATED -> entries.add(new Entry(Kind.UPDATED, "~ " + log.lineNumber(row, Side.RIGHT) + " " + shorten(updated(log, row)), isNewFailure(log, row)));
 				case MOVED_UNCHANGED, MOVED_UPDATED -> entries.add(new Entry(Kind.MOVED, "> " + log.lineNumber(row, Side.RIGHT)
 						+ " (was " + log.lineNumber(log.matchingRow(row, Side.RIGHT), Side.LEFT) + ") " + shorten(updated(log, row))));
 				default -> { }  // the old place of a moved line, which is shown at its new place
@@ -145,6 +182,13 @@ public final class LlmClient extends AbstractDiffClient {
 			return text;
 		int end = Character.isHighSurrogate(text.charAt(MAX_LINE_LENGTH - 1)) ? MAX_LINE_LENGTH - 1 : MAX_LINE_LENGTH;
 		return text.substring(0, end) + "... (" + (text.length() - end) + " more characters)";
+	}
+
+	/** Tells whether the new words of an updated line are about a failure, when its old text was not. */
+	private static boolean isNewFailure(AlignedLog log, int row) {
+		String text = log.text(row, Side.RIGHT);
+		return !FAILURE.matcher(log.text(log.matchingRow(row, Side.RIGHT), Side.LEFT)).find()
+				&& log.changedWords(row, Side.RIGHT).stream().anyMatch(word -> FAILURE.matcher(text.substring(word.start(), word.end())).find());
 	}
 
 	/** The new text of a line, with what changed written {old => new}. */
@@ -249,7 +293,10 @@ public final class LlmClient extends AbstractDiffClient {
 			}
 		}
 		for (int i = 0; i < size; i++) {
-			if (ranks[i] != Rank.HIDDEN && entries.get(i).kind == Kind.ADDED && !isNoise[i] && FAILURE.matcher(message(entries.get(i))).find()) {
+			Entry entry = entries.get(i);
+			if (entry.isNewFailure)
+				raise(ranks, i, Rank.FAILURE);
+			if (entry.isNewFailure || entry.kind == Kind.ADDED && !isNoise[i] && FAILURE.matcher(message(entry)).find()) {
 				for (int j = Math.max(0, i - LINES_BEFORE_FAILURE); j <= Math.min(size - 1, i + LINES_AFTER_FAILURE); j++) {
 					if (entries.get(j).kind == Kind.ADDED)
 						raise(ranks, j, Rank.FAILURE);

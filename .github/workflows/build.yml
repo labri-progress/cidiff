@@ -34,3 +34,18 @@ jobs:
           build/install/cidiff-shadow/bin/cidiff
           data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log
           --client metrics
+
+  explain:
+    needs: [build]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # the action of this commit, built from its source
+      - uses: ./

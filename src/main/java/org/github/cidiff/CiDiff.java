@@ -21,7 +21,7 @@ import java.util.TreeMap;
 import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
 
-@Command(name = "cidiff", subcommands = GitHubCommand.class, sortOptions = false, usageHelpWidth = 100, versionProvider = CiDiff.Version.class,
+@Command(name = "cidiff", subcommands = {GitHubCommand.class, ActionCommand.class}, sortOptions = false, usageHelpWidth = 100, versionProvider = CiDiff.Version.class,
 		customSynopsis = {"cidiff PASSING_LOG FAILING_LOG [OPTIONS]", "       cidiff gh [OWNER/REPO | RUN_URL] [OPTIONS]"},
 		description = "Finds why your CI build broke without reading the whole log.",
 		commandListHeading = "%nCommands:%n",
@@ -126,13 +126,23 @@ public final class CiDiff implements Callable<Integer> {
 
 	/** Compares two logs and shows the result. */
 	static void run(String leftFile, String rightFile, Options options) {
+		Comparison comparison = compare(leftFile, rightFile, options);
+		show(options.clientType().construct(comparison.lines(), comparison.actions()), new Pair<>(leftFile, rightFile), options);
+	}
+
+	record Comparison(Pair<List<Line>> lines, Pair<List<Action>> actions) {}
+
+	static Comparison compare(String leftFile, String rightFile, Options options) {
 		LogParser parser = options.parser().construct();
 		Pair<List<Line>> lines = parser.parse(leftFile, rightFile, options);
 		LogDiffer differ = options.algorithm().construct();
-		Pair<List<Action>> actions = differ.diff(lines.left(), lines.right(), options);
-		DiffClient client = options.clientType().construct(lines, actions);
+		return new Comparison(lines, differ.diff(lines.left(), lines.right(), options));
+	}
+
+	/** @param names how to call the two logs */
+	static void show(DiffClient client, Pair<String> names, Options options) {
 		if (client instanceof AbstractDiffClient abstractClient)
-			abstractClient.files = new Pair<>(leftFile, rightFile);
+			abstractClient.files = names;
 		client.execute(options);
 	}
 }

@@ -89,7 +89,15 @@ public final class GitHubLogs {
 
 	}
 
-	void download(Request request, Path passLog, Path failLog) throws IOException {
+	/** The runs that were compared. */
+	record Runs(Run passed, Run failed) {}
+
+	/** Lists the failed jobs of the run of a request. */
+	List<Job> failedJobs(Request request) throws IOException {
+		return jobs("repos/" + request.repository() + "/actions/runs/" + request.run() + "/jobs").stream().filter(Job::failed).toList();
+	}
+
+	Runs download(Request request, Path passLog, Path failLog) throws IOException {
 		List<String> view = new ArrayList<>(List.of("repo", "view"));
 		if (request.repository() != null)
 			view.add(request.repository());
@@ -111,6 +119,7 @@ public final class GitHubLogs {
 		System.err.println("Failed: " + failedRun.url() + " (" + failedRun.branch() + ", " + failedRun.createdAt() + ")");
 		downloadLog(actions, passedJob, passedRun, passLog);
 		downloadLog(actions, failedJob, failedRun, failLog);
+		return new Runs(passedRun, failedRun);
 	}
 
 	private Run failedRun(String actions, Request request) throws IOException {

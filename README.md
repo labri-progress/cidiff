@@ -61,6 +61,28 @@ CiDiff removes the colors, and the timestamps that GitHub Actions, GitLab and th
 
 It also reads the logs saved with `gh run view --log`, and removes the names of the job and of the step. Compare one job at a time, with `gh run view --log --job ID`.
 
+### In your GitHub workflows
+
+The CiDiff action explains the failures on the page of the run. Add this job at the end of a workflow, and list the jobs to watch in `needs`:
+
+```yaml
+  cidiff:
+    needs: [build, test]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - uses: labri-progress/cidiff@main
+```
+
+When one of them fails, the summary of the run shows the lines that explain it the best, with a link to the full comparison. You need to be logged in to GitHub to open it. The action compares up to 5 failed jobs with the last run of the workflow that passed. If there is none, it says so. A problem in CiDiff does not make the job fail.
+
+| Option | Effect |
+|---|---|
+| `job` | compare only the job with this name |
+| `retention-days` | how many days to keep the comparisons (default: the setting of the repository) |
+
 ## Choose the output
 
 Add `--client` (or `-c`) and one of these names to either command, for example `--client html`:

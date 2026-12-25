@@ -56,6 +56,7 @@ Other important files:
 - `clients/tui/`: the terminal client, built on TamboUI. `AlignedLog` (rows, changes) and `Folds` do not depend on the library, `DiffScreen` handles the keys and the drawing. `TuiTest` renders the screen to text, without a terminal.
 - `CiDiff` and `GitHubCommand`: the commands `cidiff` and `cidiff gh`, declared with picocli. Both share `Options`.
 - `HtmlClient` and `report.mustache`: the web page. The lines and the folds are plain HTML from `AlignedLog` and `Folds`. The page must load nothing and stay readable without scripts, so its script only adds the shortcuts, the buttons, the search and the overview. The browser skips the blocks of rows that are off screen and only estimates their height, so check the jumps on a large log after a change, in Firefox, Chrome and Safari. Keep the shared keys aligned with `DiffScreen`, and update `docs/shortcuts.md`.
+- `action.yml` and `ActionCommand`: the GitHub action, which runs the hidden command `cidiff action`. The logic is in Java, with tests. The action downloads the jar of its version, or builds it from source for a branch or a commit. `actionlint` does not check `action.yml`, so try a change on a branch with a job that fails. It must never make the job of a project fail. Its summary uses the ranking of `LlmClient`.
 - `Options`: every shared option, with its default value and typed accessor.
 - `AutoLogParser`: the default parser. It tries the timestamp formats of the CI services on every line, so add a new format there. It must read the annotated failing logs like the `GITHUB` parser, apart from the terminal codes, because the annotations are indexes of lines. A test checks it.
 - `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.
@@ -77,7 +78,7 @@ To add an option, declare a field with `@Option` in `Options`, with its default 
 - `Line.index()` is the position in the parsed list. Differs use it to index their action arrays. It is not the line number in the file when blank lines are skipped, which is the default. Use `Line.lineNumber()` (starting at 1) to refer to the original file, and pass it to the `Line` constructor when writing a parser.
 - Each side must have exactly one action per line, in line order. `ADDED` actions have a null `left` and `DELETED` actions have a null `right`.
 - `HASH` does not mark moved lines: its unchanged and updated lines can be out of order. `Utils.alignLines` expects them in order, so the side by side clients can face lines that do not match.
-- `Utils.alignLines` changes the index of the lines it receives.
+- `Utils.alignLines` changes the index of the lines it receives, and `AlignedLog` calls it. Compare the logs again for each client.
 - The `DRAINSIM` metric relies on the static `Drain.INSTANCE`, which only the `DRAIN` parser sets. Without it, every similarity is 0.
 - The `GITHUB` parser only strips timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/samples/cidiff_11`, from `gh run view --log`) need the `AUTO` parser, otherwise almost nothing matches.
 - Parse the two logs to compare with `LogParser.parse(left, right, options)`. The `DRAIN` parser needs both to find the same templates in each log.

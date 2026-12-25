@@ -1,0 +1,118 @@
+name: CiDiff
+description: Shows why a job failed, by comparing its log with the last run that passed.
+author: LaBRI
+branding:
+  icon: git-pull-request
+  color: green
+
+inputs:
+  job:
+    description: The name of the only job to compare. By default, all the failed jobs of the run, up to 5.
+    default: ''
+  retention-days:
+    description: How many days to keep the reports. By default, the setting of the repository.
+    default: '0'
+  token:
+    description: The token that reads the logs. It needs the permission to read the actions.
+    default: ${{ github.token }}
+
+# No step can make the job fail, because a problem of CiDiff is not a problem of the project.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      continue-on-error: true
+      with:
+        distribution: temurin
+        java-version: '25'
+    - name: Compare the logs
+      id: compare
+      continue-on-error: true
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        JOB: ${{ inputs.job }}
+        ACTION_REF: ${{ github.action_ref }}
+        ACTION_PATH: ${{ github.action_path }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        OUTPUT: ${{ runner.temp }}/cidiff
+      run: |
+        mkdir -p "$OUTPUT"
+        if [[ "$ACTION_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+          jar="$OUTPUT/cidiff.jar"
+          curl -sSfL --retry 3 -o "$jar" "https://github.com/labri-progress/cidiff/releases/download/$ACTION_REF/cidiff.jar"
+        else
+          # a branch or a commit has no released file
+          (cd "$ACTION_PATH" && ./gradlew -q shadowJar)
+          jar="$ACTION_PATH/build/libs/cidiff.jar"
+        fi
+        java -jar "$jar" action "$RUN_URL" --job "$JOB" --attempt "$GITHUB_RUN_ATTEMPT" --directory "$OUTPUT"
+        for report in "$OUTPUT"/report-*/*.html; do
+          if [ -f "$report" ]; then
+            echo "$(basename "$(dirname "$report")")=$report" >> "$GITHUB_OUTPUT"
+          fi
+        done
+    - uses: actions/upload-artifact@v7
+      id: upload-1
+      if: steps.compare.outputs.report-1 != ''
+      continue-on-error: true
+      with:
+        path: ${{ steps.compare.outputs.report-1 }}
+        archive: false
+        retention-days: ${{ inputs.retention-days }}
+    - uses: actions/upload-artifact@v7
+      id: upload-2
+      if: steps.compare.outputs.report-2 != ''
+      continue-on-error: true
+      with:
+        path: ${{ steps.compare.outputs.report-2 }}
+        archive: false
+        retention-days: ${{ inputs.retention-days }}
+    - uses: actions/upload-artifact@v7
+      id: upload-3
+      if: steps.compare.outputs.report-3 != ''
+      continue-on-error: true
+      with:
+        path: ${{ steps.compare.outputs.report-3 }}
+        archive: false
+        retention-days: ${{ inputs.retention-days }}
+    - uses: actions/upload-artifact@v7
+      id: upload-4
+      if: steps.compare.outputs.report-4 != ''
+      continue-on-error: true
+      with:
+        path: ${{ steps.compare.outputs.report-4 }}
+        archive: false
+        retention-days: ${{ inputs.retention-days }}
+    - uses: actions/upload-artifact@v7
+      id: upload-5
+      if: steps.compare.outputs.report-5 != ''
+      continue-on-error: true
+      with:
+        path: ${{ steps.compare.outputs.report-5 }}
+        archive: false
+        retention-days: ${{ inputs.retention-days }}
+    - name: Write the summary
+      continue-on-error: true
+      shell: bash
+      env:
+        SUMMARY: ${{ runner.temp }}/cidiff/summary.md
+        URL_1: ${{ steps.upload-1.outputs.artifact-url }}
+        URL_2: ${{ steps.upload-2.outputs.artifact-url }}
+        URL_3: ${{ steps.upload-3.outputs.artifact-url }}
+        URL_4: ${{ steps.upload-4.outputs.artifact-url }}
+        URL_5: ${{ steps.upload-5.outputs.artifact-url }}
+      run: |
+        if [ ! -f "$SUMMARY" ]; then
+          echo "CiDiff could not compare the logs. The log of this job explains why." >> "$GITHUB_STEP_SUMMARY"
+          exit
+        fi
+        for number in 1 2 3 4 5; do
+          url="URL_$number"
+          if [ -n "${!url}" ]; then
+            sed -i "s|(CIDIFF_REPORT_$number)\*\*$|(${!url})**|" "$SUMMARY"
+          else
+            sed -i "/^\*\*\[.*(CIDIFF_REPORT_$number)\*\*$/d" "$SUMMARY"
+          fi
+        done
+        cat "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
