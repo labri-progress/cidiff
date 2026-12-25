@@ -17,9 +17,9 @@ import java.util.regex.Pattern;
 /**
  * Two logs side by side, one row per line, where the matching lines are on the same row.
  */
-final class AlignedLog {
+public final class AlignedLog {
 
-	enum Side {
+	public enum Side {
 		LEFT, RIGHT;
 
 		Side other() {
@@ -28,14 +28,14 @@ final class AlignedLog {
 	}
 
 	/** Offsets of the lines in each log, or -1 when there is no line on a side. */
-	record Row(int left, int right) {
+	public record Row(int left, int right) {
 		int line(Side side) {
 			return side == Side.LEFT ? left : right;
 		}
 	}
 
 	/** Consecutive rows or characters, without the end. */
-	record Range(int start, int end) {
+	public record Range(int start, int end) {
 		boolean contains(int position) {
 			return start <= position && position < end;
 		}
@@ -50,7 +50,7 @@ final class AlignedLog {
 	private static final Pattern ESCAPE_SEQUENCES = Pattern.compile("\u001B(\\[[0-?]*[ -/]*[@-~]|\\][^\u0007\u001B]*(\u0007|\u001B\\\\)?|[ -/]*[0-~])");
 	private static final Pattern WORD = Pattern.compile("\\S+");
 
-	final List<Row> rows = new ArrayList<>();
+	public final List<Row> rows = new ArrayList<>();
 	/** The groups of consecutive changed rows. A new one starts where a kind of change begins, for example at the first added line. */
 	final List<Range> hunks;
 	/** The groups of consecutive added lines, which may be parts of the changes. */
@@ -77,7 +77,7 @@ final class AlignedLog {
 	}
 
 	/** Reads everything it needs from the lines before aligning them, because it changes their index. */
-	AlignedLog(Pair<List<Line>> lines, Pair<List<Action>> actions) {
+	public AlignedLog(Pair<List<Line>> lines, Pair<List<Action>> actions) {
 		logs = Pair.of(Log.of(lines.left(), actions.left(), Side.LEFT), Log.of(lines.right(), actions.right(), Side.RIGHT));
 		Pair<List<Line>> aligned = Utils.alignLines(lines, actions).left();
 		int left = 0;
@@ -144,16 +144,16 @@ final class AlignedLog {
 		return log(side).texts.length;
 	}
 
-	boolean hasLine(int row, Side side) {
+	public boolean hasLine(int row, Side side) {
 		return rows.get(row).line(side) >= 0;
 	}
 
 	/** The text of a line, with only printable characters, or an empty string when there is no line. */
-	String text(int row, Side side) {
+	public String text(int row, Side side) {
 		return hasLine(row, side) ? log(side).texts[rows.get(row).line(side)] : "";
 	}
 
-	int lineNumber(int row, Side side) {
+	public int lineNumber(int row, Side side) {
 		return log(side).lineNumbers[rows.get(row).line(side)];
 	}
 
@@ -164,7 +164,7 @@ final class AlignedLog {
 	}
 
 	/** The type of the action on a line, or {@code NONE} when there is no line. */
-	Action.Type type(int row, Side side) {
+	public Action.Type type(int row, Side side) {
 		return hasLine(row, side) ? log(side).types[rows.get(row).line(side)] : Action.Type.NONE;
 	}
 
@@ -173,18 +173,18 @@ final class AlignedLog {
 				.anyMatch(side -> !type(row, side).isIn(Action.Type.UNCHANGED, Action.Type.NONE));
 	}
 
-	long count(Side side, Action.Type... types) {
+	public long count(Side side, Action.Type... types) {
 		return Arrays.stream(log(side).types).filter(type -> type.isIn(types)).count();
 	}
 
 	/** The row of the line matching this one on the other side, or -1. */
-	int matchingRow(int row, Side side) {
+	public int matchingRow(int row, Side side) {
 		int match = hasLine(row, side) ? log(side).matches[rows.get(row).line(side)] : -1;
 		return match < 0 ? -1 : log(side.other()).rows[match];
 	}
 
 	/** The words of an updated line that are not in the matching line. */
-	List<Range> changedWords(int row, Side side) {
+	public List<Range> changedWords(int row, Side side) {
 		int match = matchingRow(row, side);
 		if (match < 0 || !type(row, side).isIn(Action.Type.UPDATED, Action.Type.MOVED_UPDATED))
 			return List.of();

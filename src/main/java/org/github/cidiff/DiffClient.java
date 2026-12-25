@@ -4,6 +4,7 @@ import org.github.cidiff.clients.ConsoleClient;
 import org.github.cidiff.clients.FilteredHtmlClient;
 import org.github.cidiff.clients.JsonClient;
 import org.github.cidiff.clients.JsonReportClient;
+import org.github.cidiff.clients.LlmClient;
 import org.github.cidiff.clients.MetricsClient;
 import org.github.cidiff.clients.HtmlClient;
 import org.github.cidiff.clients.tui.TuiClient;
@@ -21,6 +22,7 @@ public interface DiffClient {
 		JSON_V1(JsonReportClient::new),
 		CONSOLE(ConsoleClient::new),
 		TUI(TuiClient::new),
+		LLM(LlmClient::new),
 		METRICS(MetricsClient::new),
 		HTML(HtmlClient::new),
 		FILTERED_HTML(FilteredHtmlClient::new);

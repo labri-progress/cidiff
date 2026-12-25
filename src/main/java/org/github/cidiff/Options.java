@@ -25,6 +25,7 @@ public final class Options {
 	public static final Option<Boolean> DISPLAY_ADDED = new Option<>("client.console.added", "If the added lines should be shown", Boolean::parseBoolean);
 	public static final Option<Boolean> DISPLAY_DELETED = new Option<>("client.console.deleted", "If the deleted lines should be shown", Boolean::parseBoolean);
 	public static final Option<String> OUTPUT_PATH = new Option<>("client.html.output", "The path to write the html file to", str -> str);
+	public static final Option<Integer> LLM_LIMIT = new Option<>("client.llm.limit", "The maximum number of characters of the report for LLMs, or 0 for no limit", Integer::parseInt);
 
 	private final Map<Option<?>, Object> map;
 
@@ -45,6 +46,7 @@ public final class Options {
 		this.map.put(DISPLAY_ADDED, true);
 		this.map.put(DISPLAY_DELETED, false);
 		this.map.put(OUTPUT_PATH, "diff.html");
+		this.map.put(LLM_LIMIT, 20_000);
 	}
 
 	public static Options from(Properties properties) {
@@ -173,6 +175,10 @@ public final class Options {
 
 	public String htmlOutput() {
 		return this.get(OUTPUT_PATH);
+	}
+
+	public int llmLimit() {
+		return this.get(LLM_LIMIT);
 	}
 
 	public static final class Option<T> {

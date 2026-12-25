@@ -65,6 +65,7 @@ Add `-o client` and one of these names to either command, for example `-o client
 | `HTML` | both logs side by side in a web page, as in the first screenshot |
 | `FILTERED_HTML` | only the failing log in a web page, folded except around the added lines |
 | `METRICS` | the number of lines of each kind |
+| `LLM` | a short report for a language model, with some context around the changes |
 | `JSON_V1` | a [report for scripts](docs/json-report.md) |
 
 `TUI` and `HTML` fold the long unchanged parts. The terminal and the web pages share these shortcuts, where uppercase goes to the previous one:
@@ -78,6 +79,12 @@ Add `-o client` and one of these names to either command, for example `-o client
 | `/` | search |
 
 See [all the shortcuts](docs/shortcuts.md).
+
+The `LLM` report explains its own format. It has at most 20,000 characters, or the number given with `-o client.llm.limit`. When there is more to say, it keeps the lines that look the most useful, starting with the added lines around an error message. To let a coding agent look at a failure on GitHub Actions, give it this command:
+
+```bash
+cidiff gh -o client LLM
+```
 
 The web pages are written to `diff.html`, or to the path given with `-o client.html.output`. They need an internet connection to load the editor that displays the logs.
 

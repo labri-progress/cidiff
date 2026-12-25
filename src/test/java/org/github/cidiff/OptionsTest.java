@@ -25,6 +25,7 @@ class OptionsTest {
 		assertEquals(true, opt.consoleDisplayAdded());
 		assertEquals(false, opt.consoleDisplayDeleted());
 		assertEquals("diff.html", opt.htmlOutput());
+		assertEquals(20_000, opt.llmLimit());
 		// check custom properties with good values
 		Properties properties = new Properties();
 		properties.setProperty("client", "HTML");
@@ -38,6 +39,7 @@ class OptionsTest {
 		properties.setProperty("client.console.added", "false");
 		properties.setProperty("client.console.deleted", "false");
 		properties.setProperty("client.html.output", "report.html");
+		properties.setProperty("client.llm.limit", "500");
 		Options fromProperties = Options.from(properties);
 		assertEquals(DiffClient.Type.HTML, fromProperties.clientType());
 		assertEquals(LogDiffer.Algorithm.SEED, fromProperties.algorithm());
@@ -50,6 +52,7 @@ class OptionsTest {
 		assertEquals(false, fromProperties.consoleDisplayAdded());
 		assertEquals(false, fromProperties.consoleDisplayDeleted());
 		assertEquals("report.html", fromProperties.htmlOutput());
+		assertEquals(500, fromProperties.llmLimit());
 		// check custom properties with wrong values throws errors
 		assertThrows(IllegalArgumentException.class, () ->Options.from(properties("client", "wrong")));
 		assertThrows(IllegalArgumentException.class, () ->Options.from(properties("differ", "wrong")));
@@ -109,6 +112,7 @@ class OptionsTest {
 		assertTrue(allOptions.contains("client.console.added"));
 		assertTrue(allOptions.contains("client.console.deleted"));
 		assertTrue(allOptions.contains("client.html.output"));
+		assertTrue(allOptions.contains("client.llm.limit"));
 		assertFalse(allOptions.contains("random name that should not be present"));
 	}
 
