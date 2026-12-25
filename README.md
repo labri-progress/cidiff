@@ -77,6 +77,8 @@ Run `cidiff` without arguments to list all the options.
 cidiff pass.log fail.log -o parser GITHUB -o client TUI
 ```
 
+![Terminal interface: the passing log on the left, the failing log with the error in green on the right, and the shortcuts at the bottom](docs/screenshot-tui.png)
+
 It shows both logs side by side and folds the long unchanged parts. Added lines are marked with `+`, deleted lines with `-`, updated lines with `~` and moved lines with `>`. When the terminal has fewer than 100 columns, it shows one log at a time.
 
 | Key | Action |
