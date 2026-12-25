@@ -134,6 +134,8 @@
             unicodeHighlight: {ambiguousCharacters: false, invisibleCharacters: false},
             //wordWrap: "on"
         });
+        // otherwise the search shortcut opens the search of the browser, which only sees the visible lines
+        rightEditor.focus();
         // monaco measures the characters at creation, when the font may not be loaded yet
         document.fonts.load('12px "JetBrains Mono"').then(() => monaco.editor.remeasureFonts());
         rightEditor.trigger('fold', 'editor.foldAll')
