@@ -25,7 +25,8 @@ class HtmlReportTest {
 	void loadsNothing(@TempDir Path tempDir) throws IOException {
 		String html = report(tempDir, "a\n", "a\nb\n");
 		assertTrue(html.contains("base64,d09GMg"), "the woff2 font should be embedded");
-		assertFalse(Pattern.compile("(src|href)=\"(?!#)|@import|url\\(\"?(?!\"?data:)").matcher(html).find());
+		assertTrue(html.contains("<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:"), "the icon should be embedded");
+		assertFalse(Pattern.compile("(src|href)=\"(?!#|data:)|@import|url\\(\"?(?!\"?data:)").matcher(html).find());
 	}
 
 	@Test
