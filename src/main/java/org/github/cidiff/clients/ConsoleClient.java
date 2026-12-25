@@ -6,6 +6,7 @@ import org.github.cidiff.Options;
 import org.github.cidiff.Pair;
 import org.github.cidiff.Utils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -46,8 +47,8 @@ public final class ConsoleClient extends AbstractDiffClient {
 							leftValue.append(leftTokens[k]);
 							rightValue.append(rightTokens[k]);
 						} else {
-							leftValue.append(BOLD_FONT + leftTokens[k] + REGULAR_FONT);
-							rightValue.append(BOLD_FONT + rightTokens[k] + REGULAR_FONT);
+							leftValue.append(color(BOLD_FONT) + leftTokens[k] + color(REGULAR_FONT));
+							rightValue.append(color(BOLD_FONT) + rightTokens[k] + color(REGULAR_FONT));
 						}
 						leftValue.append(" ");
 						rightValue.append(" ");
@@ -74,7 +75,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 				if (options.consoleDisplayDeleted()) {
 					separateGroups(leftLine.index());
 					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
-					String output = String.format("%s\t- %s %s%s", RED_FONT, leftLineNumber, action.left().value(), NO_COLOR_FONT);
+					String output = String.format("%s\t- %s %s%s", color(RED_FONT), leftLineNumber, action.left().value(), color(NO_COLOR_FONT));
 					System.out.println(output);
 				}
 			}
@@ -91,11 +92,30 @@ public final class ConsoleClient extends AbstractDiffClient {
 				if (options.consoleDisplayAdded()) {
 					separateGroups(rightLine.index());
 					String rightlineNumber = String.format(lineFormat, action.right().lineNumber());
-					String output = String.format("%s\t+ %s %s%s", GREEN_FONT, rightlineNumber, action.right().value(), NO_COLOR_FONT);
+					String output = String.format("%s\t+ %s %s%s", color(GREEN_FONT), rightlineNumber, action.right().value(), color(NO_COLOR_FONT));
 					System.out.println(output);
 				}
 			}
 		}
+		if (lastDisplayed < 0) {
+			List<String> shown = new ArrayList<>();
+			if (options.consoleDisplayAdded()) shown.add("added");
+			if (options.consoleDisplayDeleted()) shown.add("deleted");
+			if (options.consoleDisplayUpdated()) shown.add("updated");
+			if (options.consoleDisplayUnchanged()) shown.add("unchanged");
+			// on the error stream, because the standard output is for the lines
+			System.err.println(shown.isEmpty() ? "No kind of line to show, see the client.console options."
+					: "No " + String.join(" or ", shown) + " lines. Use -o client METRICS to count the other changes.");
+		}
+	}
+
+	/** The codes are only for a terminal: they are noise in a file or for another program. */
+	private static String color(String code) {
+		return isTerminal() ? code : "";
+	}
+
+	private static boolean isTerminal() {
+		return System.console() != null && System.console().isTerminal();
 	}
 
 	/** Prints a blank line before a line that does not follow the last printed one. */

@@ -32,8 +32,22 @@ class ConsoleClientTest {
 	void separatesGroupsWithABlankLine(@TempDir Path tempDir) throws IOException {
 		Path oldLog = Files.writeString(tempDir.resolve("old.log"), "first\nlast\n");
 		Path newLog = Files.writeString(tempDir.resolve("new.log"), "one\ntwo\nfirst\nthree\nlast\n");
-		String text = run(oldLog, newLog).replaceAll("\u001B\\[[0-9;]*m", "").replace(System.lineSeparator(), "\n");
+		String text = run(oldLog, newLog).replace(System.lineSeparator(), "\n");
 		assertEquals("\t+ 1 one\n\t+ 2 two\n\n\t+ 4 three\n", text);
+	}
+
+	@Test
+	void explainsAnEmptyResult(@TempDir Path tempDir) throws IOException {
+		Path log = Files.writeString(tempDir.resolve("same.log"), "first\nlast\n");
+		ByteArrayOutputStream errors = new ByteArrayOutputStream();
+		PrintStream original = System.err;
+		System.setErr(new PrintStream(errors, true, StandardCharsets.UTF_8));
+		try {
+			assertEquals("", run(log, log));
+		} finally {
+			System.setErr(original);
+		}
+		assertTrue(errors.toString(StandardCharsets.UTF_8).startsWith("No added lines."), errors.toString(StandardCharsets.UTF_8));
 	}
 
 	private static String run(Path oldLog, Path newLog, String... options) {
