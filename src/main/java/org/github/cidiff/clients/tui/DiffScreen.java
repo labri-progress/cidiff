@@ -80,21 +80,25 @@ final class DiffScreen {
 			return false;
 		if (log.rows.isEmpty())
 			return true;
-		if (key.isChar('n'))
+		if (key.isChar('c'))
 			visitGroup(log.hunks, 1, "change");
-		else if (key.isChar('p'))
+		else if (key.isChar('C'))
 			visitGroup(log.hunks, -1, "change");
 		else if (key.isChar('a'))
-			visitAddition(1);
+			visitGroup(log.additions, 1, Side.RIGHT, "added line");
 		else if (key.isChar('A'))
-			visitAddition(-1);
+			visitGroup(log.additions, -1, Side.RIGHT, "added line");
+		else if (key.isChar('d'))
+			visitGroup(log.deletions, 1, Side.LEFT, "deleted line");
+		else if (key.isChar('D'))
+			visitGroup(log.deletions, -1, Side.LEFT, "deleted line");
 		else if (key.isChar('m'))
 			followMove();
 		else if (key.isChar('/'))
 			input = new StringBuilder();
-		else if (key.isChar('N'))
+		else if (key.isChar('s'))
 			visitMatch(1);
-		else if (key.isChar('P'))
+		else if (key.isChar('S'))
 			visitMatch(-1);
 		else if (key.isKey(KeyCode.ESCAPE))
 			search = null;
@@ -169,9 +173,10 @@ final class DiffScreen {
 			side = side.other();
 	}
 
-	private void visitAddition(int step) {
-		if (visitGroup(log.additions, step, "added line"))
-			side = Side.RIGHT;
+	/** Moves to the closest group of lines that are only on one side, and shows this side. */
+	private void visitGroup(List<Range> groups, int step, Side only, String name) {
+		if (visitGroup(groups, step, name))
+			side = only;
 	}
 
 	/** Moves to the closest group of rows in a direction, and tells whether there is one. */
@@ -401,9 +406,9 @@ final class DiffScreen {
 				+ " -" + log.count(Side.LEFT, Action.Type.DELETED)
 				+ " ~" + log.count(Side.LEFT, Action.Type.UPDATED)
 				+ " >" + log.count(Side.LEFT, Action.Type.MOVED_UNCHANGED, Action.Type.MOVED_UPDATED));
-		String matchKeys = search == null ? "" : "  N/P match";
-		parts.add(split ? "q quit  n/p change  a/A added  m move  enter/f unfold  / search" + matchKeys
-				: "q quit  n/p change  a/A added  tab side" + matchKeys);
+		String matchKeys = search == null ? "" : "  s/S result";
+		parts.add(split ? "q quit  c/C change  a/A added  d/D deleted  m move  enter/f unfold  / search" + matchKeys
+				: "q quit  c/C change  a/A added  d/D deleted  tab side" + matchKeys);
 		return String.join("  |  ", parts);
 	}
 

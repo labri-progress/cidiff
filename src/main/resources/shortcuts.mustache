@@ -1,0 +1,88 @@
+/**
+ * Add the shortcuts of the terminal interface to the editors of a report
+ *
+ * @param editors - the editors, one per side
+ * @param {(row: number) => string[]} getTypes - the types of the actions on a row, on each side
+ * @param folds - the parts of the log that can be folded
+ * @param options - what depends on the report:
+ *   hasLine(editor, row) tells if there is a line and not padding, onVisit(editor, row) is called after a jump,
+ *   followMove(editor, row) goes to the other side of a moved line
+ */
+function addShortcuts(editors, getTypes, folds, { hasLine = () => true, onVisit = () => {}, followMove } = {}) {
+	const HORIZONTAL_STEP = 8;
+	let rowCount = editors[0].getModel().getLineCount();
+	let rows = Array.from({ length: rowCount }, (_, i) => i + 1);
+	let kinds = rows.map(row => getTypes(row).filter(type => type != "unchanged").map(type => type.replace(/^moved.*/, "moved")));
+	// the rows where a kind of change begins, even in the middle of other changes
+	let starts = isIn => rows.filter(row => kinds[row - 1].some(kind => isIn(kind) && !kinds[row - 2]?.includes(kind)));
+	let changes = starts(() => true);
+	let additions = starts(kind => kind == "added");
+	let left = editors[0]; // the only side with deleted lines
+	let right = editors.at(-1); // the only side with added lines
+	let other = editor => editors.find(e => e != editor);
+
+	function visit(editor, row) {
+		if (!hasLine(editor, row)) { editor = other(editor); }
+		// show the first changed word of an updated line
+		let words = editor.getLineDecorations(row).filter(d => d.options.className?.includes("updated") && !d.options.isWholeLine);
+		let position = { lineNumber: row, column: Math.min(...words.map(d => d.range.startColumn), editor.getModel().getLineMaxColumn(row)) };
+		if (words.length == 0) { position.column = 1; }
+		onVisit(editor, row);
+		editor.focus();
+		editor.setPosition(position);
+		editor.revealPositionInCenterIfOutsideViewport(position);
+	}
+	function visitGroup(editor, groups, step, destination = editor) {
+		let current = editor.getPosition().lineNumber;
+		let target = step > 0 ? groups.find(row => row > current) : groups.findLast(row => row < current);
+		if (target) { visit(destination, target); }
+	}
+	function toggleAllFolds(editor) {
+		let isClosed = fold => editor.getBottomForLineNumber(fold.end) == editor.getBottomForLineNumber(fold.start);
+		editor.trigger("cidiff", folds.some(isClosed) ? "editor.unfoldAll" : "editor.foldAll");
+	}
+	function scrollSideways(editor, step) {
+		let width = editor.getOption(monaco.editor.EditorOption.fontInfo).typicalHalfwidthCharacterWidth;
+		editor.setScrollLeft(editor.getScrollLeft() + step * HORIZONTAL_STEP * width);
+	}
+	let run = command => editor => editor.trigger("cidiff", command);
+
+	let shortcuts = {
+		"c": editor => visitGroup(editor, changes, 1),
+		"C": editor => visitGroup(editor, changes, -1),
+		"a": editor => visitGroup(editor, additions, 1, right),
+		"A": editor => visitGroup(editor, additions, -1, right),
+		"Enter": run("editor.toggleFold"),
+		"f": toggleAllFolds,
+		"/": run("actions.find"),
+		"s": run("editor.action.nextMatchFindAction"),
+		"S": run("editor.action.previousMatchFindAction"),
+		"j": run("cursorDown"),
+		"k": run("cursorUp"),
+		"h": editor => scrollSideways(editor, -1),
+		"l": editor => scrollSideways(editor, 1),
+		" ": run("cursorPageDown"),
+		"g": run("cursorTop"),
+		"G": run("cursorBottom"),
+	};
+	if (editors.length > 1) {
+		let deletions = starts(kind => kind == "deleted");
+		shortcuts["d"] = editor => visitGroup(editor, deletions, 1, left);
+		shortcuts["D"] = editor => visitGroup(editor, deletions, -1, left);
+		shortcuts["Tab"] = editor => other(editor).focus();
+		shortcuts["m"] = editor => followMove(editor, editor.getPosition().lineNumber);
+	}
+	// a click on a scrollbar takes the focus away, and the shortcuts would stop working
+	let last = right;
+	editors.forEach(editor => editor.onDidFocusEditorWidget(() => last = editor));
+	document.addEventListener("pointerup", () => setTimeout(() => {
+		if (document.activeElement == document.body) { last.focus(); }
+	}), true);
+	editors.forEach(editor => editor.onKeyDown(event => {
+		let key = event.browserEvent.key;
+		if (event.ctrlKey || event.metaKey || event.altKey || (event.shiftKey && key.length > 1 && key != "Tab") || !Object.hasOwn(shortcuts, key)) { return; }
+		event.preventDefault();
+		event.stopPropagation();
+		shortcuts[key](editor);
+	}));
+}

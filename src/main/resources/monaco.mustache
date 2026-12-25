@@ -20,6 +20,8 @@
 			width: 100%;
 			min-width: 0; /* let the editors shrink with the window */
 			height: 100%;
+			box-sizing: border-box;
+			border-top: 3px solid transparent;
 		}
 
         /* transparent, because the lines are drawn over the selected text */
@@ -38,6 +40,8 @@
 		.none {
 			background-color: #64B5F6;
 		}
+		/* the log that receives the shortcuts */
+		.column.active { border-top-color: #1976D2; }
 		.selected { box-shadow: inset 0 0 0 1px #1976D2; }
 
     </style>
@@ -70,6 +74,7 @@
         };
     </script>
     <script>
+{{>shortcuts.mustache}}
         function getColor(type) {
             switch (type) {
                 case "updated": return "#FFF59D";
@@ -130,6 +135,7 @@
                 showFoldingControls: 'always',
                 stickyScroll: { enabled: false },
                 occurrencesHighlight: 'off',
+                find: { addExtraSpaceOnTop: false }, // this space on one side would break the alignment
                 unicodeHighlight: { ambiguousCharacters: false, invisibleCharacters: false },
                 //wordWrap: "on"
             });
@@ -146,11 +152,10 @@
                 showFoldingControls: 'always',
                 stickyScroll: { enabled: false },
                 occurrencesHighlight: 'off',
+                find: { addExtraSpaceOnTop: false }, // this space on one side would break the alignment
                 unicodeHighlight: { ambiguousCharacters: false, invisibleCharacters: false },
                 //wordWrap: "on"
             });
-            // otherwise the search shortcut opens the search of the browser, which only sees the visible lines
-            rightEditor.focus();
             // monaco measures the characters at creation, when the font may not be loaded yet
             document.fonts.load('12px "JetBrains Mono"').then(() => monaco.editor.remeasureFonts());
 
@@ -260,6 +265,7 @@
 			rightEditor.trigger('cidiff', 'editor.foldAll');
 
 			function onClick(clickedLine, actions, leftEditor, rightEditor) {
+				if (!clickedLine) { return; } // the click is not on a line
 				if (actions[clickedLine-1].type.includes("moved")) {
 					parallelScroll = false;
 					let topLeft = leftEditor.getTopForLineNumber(clickedLine);
@@ -270,14 +276,58 @@
 					parallelScroll = true;
 					rightEditor.setScrollTop(leftEditor.getScrollTop());
 				}
+				activeEditor = leftEditor;
+				showCurrentRow();
+			}
+
+			let otherEditor = editor => editor == leftEditor ? rightEditor : leftEditor;
+			let activeEditor = rightEditor;
+			/**
+			 * Outline the current row on both sides. The cursor of the other editor follows, so there is a single current row.
+			 */
+			function showCurrentRow() {
+				let row = activeEditor.getPosition().lineNumber;
+				let action = (activeEditor == leftEditor ? left_actions : right_actions)[row-1];
+				// after a click on a moved line, it faces its other side
+				let otherRow = !parallelScroll && action.type.includes("moved") ? action.line + 1 : row;
 				let decoration = line => ({ range: new monaco.Range(line, 1, line, 1), options: { isWholeLine: true, className: "selected" }})
+				let isLeft = activeEditor == leftEditor;
 				left_decoration_selection?.clear();
 				right_decoration_selection?.clear();
-				left_decoration_selection = leftEditor.createDecorationsCollection([ decoration(clickedLine) ])
-				right_decoration_selection = rightEditor.createDecorationsCollection([ decoration(actions[clickedLine-1].line+1) ])
+				left_decoration_selection = leftEditor.createDecorationsCollection([ decoration(isLeft ? row : otherRow) ]);
+				right_decoration_selection = rightEditor.createDecorationsCollection([ decoration(isLeft ? otherRow : row) ]);
+				otherEditor(activeEditor).setPosition({ lineNumber: otherRow, column: 1 });
 			}
-			leftEditor.onMouseDown(event => onClick(event.target.position.lineNumber, left_actions, leftEditor, rightEditor));
-			rightEditor.onMouseDown(event => onClick(event.target.position.lineNumber, right_actions, rightEditor, leftEditor));
+			for (let editor of [leftEditor, rightEditor]) {
+				editor.onDidChangeCursorPosition(() => { if (editor == activeEditor) { showCurrentRow(); } });
+				editor.onDidFocusEditorWidget(() => {
+					activeEditor = editor;
+					document.getElementById('left').classList.toggle('active', editor == leftEditor);
+					document.getElementById('right').classList.toggle('active', editor == rightEditor);
+					showCurrentRow();
+				});
+			}
+			leftEditor.onMouseDown(event => onClick(event.target.position?.lineNumber, left_actions, leftEditor, rightEditor));
+			rightEditor.onMouseDown(event => onClick(event.target.position?.lineNumber, right_actions, rightEditor, leftEditor));
+
+			let hasLine = (editor, row) => (editor == leftEditor ? ciDiff.leftNumbers : ciDiff.rightNumbers)[row-1] > 0;
+			addShortcuts([leftEditor, rightEditor], row => [left_actions[row-1].type, right_actions[row-1].type], folds, {
+				hasLine,
+				onVisit: (editor, row) => {
+					parallelScroll = true;
+					otherEditor(editor).setScrollTop(editor.getScrollTop());
+				},
+				followMove: (editor, row) => {
+					// the line may only be on the other side
+					let from = hasLine(editor, row) ? editor : otherEditor(editor);
+					let actions = from == leftEditor ? left_actions : right_actions;
+					if (!actions[row-1].type.includes("moved")) { return; }
+					onClick(row, actions, from, otherEditor(from));
+					otherEditor(from).focus();
+				},
+			});
+			// otherwise the shortcuts do not work before a click in a log
+			rightEditor.focus();
 
         });
     </script>

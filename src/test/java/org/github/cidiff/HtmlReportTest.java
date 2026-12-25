@@ -26,6 +26,7 @@ class HtmlReportTest {
 
 		String html = Files.readString(report);
 		assertTrue(html.contains("base64,d09GMg"), "the woff2 font should be embedded");
+		assertTrue(html.contains("function addShortcuts("), "the shortcuts should be included");
 		String added = client == DiffClient.Type.HTML ? "{type:\"added\",line:1}" : "{type: \"added\", left:-1, right:1}";
 		assertTrue(html.contains(added));
 		assertTrue(html.contains("text\\t\\\"quoted\\\" \\\\ \\u003c!-- \\u003cscript> \\u003c\\/script> \\u4E16\\u754C"));

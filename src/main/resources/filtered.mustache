@@ -72,6 +72,7 @@
     };
 </script>
 <script>
+{{>shortcuts.mustache}}
     function getColor(type) {
         switch (type) {
             case "updated": return "#FFF59D";
@@ -193,6 +194,7 @@
         }
 
         let rightDecorations = rightEditor.createDecorationsCollection(mapToDecorations(right_actions));
+        addShortcuts([rightEditor], row => [right_actions[row - 1].type], folds);
 
     });
 </script>

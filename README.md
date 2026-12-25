@@ -81,17 +81,27 @@ It shows both logs side by side and folds the long unchanged parts. Added lines 
 
 | Key | Action |
 |---|---|
-| `n` / `p` | next / previous change |
+| `c` / `C` | next / previous change: a line or group of lines of the same kind |
 | `a` / `A` | next / previous group of added lines |
+| `d` / `D` | next / previous group of deleted lines |
 | `m` | other side of a moved line |
 | `Enter` | open or close the fold at the current line |
 | `f` | open or close all folds |
 | `/` | search, ignoring case |
-| `N` / `P` | next / previous search result |
+| `s` / `S` | next / previous search result |
 | `Esc` | clear the search |
 | arrows, `Page Up`, `Page Down`, `Home`, `End` | move around (also `h` `j` `k` `l`, `Space`, `g`, `G`) |
 | `Tab` | switch between the logs in a narrow terminal |
 | `q` | quit |
+
+### Web page shortcuts
+
+The `HTML` and `FILTERED_HTML` pages have the same shortcuts as the terminal interface, except:
+
+- `s` and `S` also open the search box, and the search only looks at the current log.
+- `Home` and `End` go to the start and the end of the line. Use `g` and `G` for the log.
+- `Tab` goes to the other log in `HTML`, where a blue line marks the log in use. `Tab`, `d` and `m` do nothing special in `FILTERED_HTML`, which only shows the failing log.
+- There is no `q`. Close the page instead.
 
 ### JSON report
 

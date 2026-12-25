@@ -151,14 +151,22 @@ class TuiTest {
 		DiffScreen screen = screen(withAddedLine(200, 100));
 		press(screen, "f");
 		assertHides("the added one", render(screen, 120, 12));
-		press(screen, "n");
+		press(screen, "c");
 		String text = render(screen, 120, 12);
 		assertShows("the added one", text);
 		assertShows("change 1/1", text);
-		press(screen, "n");
+		press(screen, "c");
 		assertShows("no change below", render(screen, 120, 12));
-		press(screen, "Gp");
+		press(screen, "GC");
 		assertShows("change 1/1", render(screen, 120, 12));
+	}
+
+	@Test
+	void startsAChangeWhereAKindBegins() {
+		AlignedLog log = align(makeLog("a 1", "gone", "gone too", "gone last", "m", "b"), makeLog("a 2", "new", "b", "m"),
+				"UPDATED:0 DELETED DELETED DELETED MOVED_UNCHANGED:3 UNCHANGED:2", "UPDATED:0 ADDED UNCHANGED:5 MOVED_UNCHANGED:4");
+		// the added line faces a deleted one, and the deleted lines go on after it
+		assertEquals(List.of(new Range(0, 1), new Range(1, 4), new Range(4, 5), new Range(6, 7)), log.hunks);
 	}
 
 	@Test
@@ -166,14 +174,46 @@ class TuiTest {
 		DiffScreen screen = screen(align(makeLog("a 1", "b", "c 1", "gone", "d"), makeLog("a 2", "b", "c 2", "new", "newer", "d"),
 				"UPDATED:0 UNCHANGED:1 UPDATED:2 DELETED UNCHANGED:5", "UPDATED:0 UNCHANGED:1 UPDATED:2 ADDED ADDED UNCHANGED:4"));
 		press(screen, "a");
-		// the added lines are in the second change, after an updated line
-		assertShows("change 2/2", render(screen, 120, 12));
+		// the added lines are right after an updated line
+		assertShows("change 3/3", render(screen, 120, 12));
 		press(screen, "a");
 		assertShows("no added line below", render(screen, 120, 12));
 		press(screen, "GA");
 		assertHides("no added line", render(screen, 120, 12));
 		press(screen, "A");
 		assertShows("no added line above", render(screen, 120, 12));
+	}
+
+	@Test
+	void visitsOnlyDeletedLines() {
+		DiffScreen screen = screen(align(makeLog("a 1", "b", "gone", "c", "lost"), makeLog("a 2", "b", "c"),
+				"UPDATED:0 UNCHANGED:1 DELETED UNCHANGED:2 DELETED", "UPDATED:0 UNCHANGED:1 UNCHANGED:3"));
+		press(screen, "d");
+		assertShows("change 2/3", render(screen, 120, 12));
+		press(screen, "d");
+		assertShows("change 3/3", render(screen, 120, 12));
+		press(screen, "d");
+		assertShows("no deleted line below", render(screen, 120, 12));
+		press(screen, "D");
+		assertShows("change 2/3", render(screen, 120, 12));
+		// a narrow terminal shows the log with the deleted lines
+		assertShows("pass.log", render(screen, 60, 10));
+	}
+
+	@Test
+	void visitsSearchResultsInBothDirections() {
+		DiffScreen screen = screen(align(makeLog("x 1", "a", "x 2", "x 3"), makeLog("x 1", "a", "x 2", "new", "x 3"),
+				"UNCHANGED:0 UNCHANGED:1 UNCHANGED:2 UNCHANGED:4", "UNCHANGED:0 UNCHANGED:1 UNCHANGED:2 ADDED UNCHANGED:3"));
+		press(screen, "s");
+		assertShows("nothing to search", render(screen, 120, 12));
+		press(screen, "/new\n");
+		assertShows("change 1/1", render(screen, 120, 12));
+		press(screen, "/x\ns");
+		assertHides("change 1/1", render(screen, 120, 12));
+		press(screen, "C");
+		assertShows("no change above", render(screen, 120, 12));
+		press(screen, "SC");
+		assertShows("change 1/1", render(screen, 120, 12));
 	}
 
 	@Test
@@ -239,7 +279,7 @@ class TuiTest {
 		DiffScreen screen = screen(align(makeLog("a", start + " old"), makeLog("a", start + " new"),
 				"UNCHANGED:0 UPDATED:1", "UNCHANGED:0 UPDATED:1"));
 		assertHides("new", render(screen, 120, 10));
-		press(screen, "n");
+		press(screen, "c");
 		String text = render(screen, 120, 10);
 		assertShows("new", text);
 		assertShows("old", text);
@@ -254,7 +294,7 @@ class TuiTest {
 				screen(align(makeLog(), makeLog(), "", "")),
 				screen(align(makeLog(), makeLog("a"), "", "ADDED")),
 				screen(align(makeLog(wide), makeLog(wide), "UNCHANGED:0 UNCHANGED:1", "UNCHANGED:0 UNCHANGED:1")))) {
-			press(screen, "npmfNPGg/a\nlh \n");
+			press(screen, "cCaAdDmfsSGg/a\nsSlh \n");
 			for (int width = 0; width < 130; width++)
 				for (int height = 0; height < 6; height++)
 					render(screen, width, height);

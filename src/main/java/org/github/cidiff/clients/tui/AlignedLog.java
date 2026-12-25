@@ -7,7 +7,9 @@ import org.github.cidiff.Utils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.IntPredicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -49,10 +51,12 @@ final class AlignedLog {
 	private static final Pattern WORD = Pattern.compile("\\S+");
 
 	final List<Row> rows = new ArrayList<>();
-	/** The groups of consecutive changed rows. */
+	/** The groups of consecutive changed rows. A new one starts where a kind of change begins, for example at the first added line. */
 	final List<Range> hunks;
 	/** The groups of consecutive added lines, which may be parts of the changes. */
 	final List<Range> additions;
+	/** The groups of consecutive deleted lines, which may be parts of the changes. */
+	final List<Range> deletions;
 	private final Pair<Log> logs;
 
 	/** What is shown of a log. The arrays are indexed by the offset of the line. */
@@ -88,8 +92,33 @@ final class AlignedLog {
 				logs.right().rows[right] = row;
 			rows.add(new Row(hasLeft ? left++ : -1, hasRight ? right++ : -1));
 		}
-		hunks = groups(this::isChanged);
+		hunks = hunks();
 		additions = groups(row -> type(row, Side.RIGHT) == Action.Type.ADDED);
+		deletions = groups(row -> type(row, Side.LEFT) == Action.Type.DELETED);
+	}
+
+	private List<Range> hunks() {
+		List<Range> hunks = new ArrayList<>();
+		for (Range group : groups(this::isChanged)) {
+			int start = group.start();
+			for (int row = start + 1; row < group.end(); row++) {
+				if (!kinds(row - 1).containsAll(kinds(row))) {
+					hunks.add(new Range(start, row));
+					start = row;
+				}
+			}
+			hunks.add(new Range(start, group.end()));
+		}
+		return hunks;
+	}
+
+	/** The kinds of change on a row, which can have a deleted line facing an added one. */
+	private Set<Action.Type> kinds(int row) {
+		Set<Action.Type> kinds = EnumSet.of(type(row, Side.LEFT), type(row, Side.RIGHT));
+		kinds.removeAll(EnumSet.of(Action.Type.UNCHANGED, Action.Type.NONE));
+		if (kinds.remove(Action.Type.MOVED_UPDATED))
+			kinds.add(Action.Type.MOVED_UNCHANGED);
+		return kinds;
 	}
 
 	private List<Range> groups(IntPredicate isIn) {
