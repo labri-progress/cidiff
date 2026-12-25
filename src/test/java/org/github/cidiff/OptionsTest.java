@@ -17,7 +17,7 @@ class OptionsTest {
 			// the tests may run in a terminal
 			assertTrue(Set.of(DiffClient.Type.CONSOLE, DiffClient.Type.TUI).contains(options.clientType()));
 			assertEquals(LogDiffer.Algorithm.SEED, options.algorithm());
-			assertEquals(LogParser.Type.TRIMMING, options.parser());
+			assertEquals(LogParser.Type.AUTO, options.parser());
 			assertEquals(Metric.LOGSIM, options.metric());
 			assertEquals(0.5, options.rewriteMin());
 			assertEquals(0.6, options.qGramMin());
@@ -57,7 +57,8 @@ class OptionsTest {
 	}
 
 	@Test
-	void selectsTheClientOfTheOption() {
+	void selectsTheParserAndTheClientOfTheOption() {
+		assertEquals(LogParser.Type.TRIMMING, Options.parse("--trim", "3").parser());
 		assertEquals(DiffClient.Type.HTML, Options.parse("-o", "report.html").clientType());
 		assertEquals(DiffClient.Type.FILTERED_HTML, Options.parse("-o", "report.html", "-c", "filtered_html").clientType());
 		assertEquals(DiffClient.Type.CONSOLE, Options.parse("--show", "deleted").clientType());

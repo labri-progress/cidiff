@@ -35,9 +35,9 @@ public final class Evaluation {
 		}
 	}
 
-	/** The annotations are indexes of lines without timestamp, so the default parser cannot be used. */
+	/** The annotations are indexes of lines without timestamp, so the parser has to remove them. */
 	static Options options(String... args) {
-		return new Options(LogParser.Type.GITHUB).with(args);
+		return Options.parse(args);
 	}
 
 	static Result run(Options options) throws IOException {

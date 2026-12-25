@@ -49,12 +49,14 @@ The logs are deleted at the end. To keep them, add `--keep DIRECTORY` (or `-k`):
 Give the passing log first, then the failing one. This example compares the logs of the screenshots, which come with the repository:
 
 ```bash
-cidiff data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log --parser github
+cidiff data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log
 ```
 
 In a terminal, it opens both logs side by side. When the output goes to a file or another program, it prints the 18 added lines, out of 570 in the failing log.
 
-**For GitHub Actions logs, always add `--parser github` (or `-p github`).** It removes the timestamp at the start of each line. With the default parser, the timestamps make almost every line look different. Use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
+CiDiff removes the colors, and the timestamps that GitHub Actions, GitLab and the Timestamper plugin of Jenkins add at the start of each line. Otherwise almost every line would look different. For another prefix of a fixed length, give its number of characters with `--trim`.
+
+For GitHub Actions, use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
 
 ## Choose the output
 

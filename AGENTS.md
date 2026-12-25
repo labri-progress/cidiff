@@ -21,7 +21,7 @@ CI runs `./gradlew build` and then the installed CLI on one pair of logs, on pus
 ```bash
 build/install/cidiff-shadow/bin/cidiff \
   data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log \
-  --parser github --client metrics
+  --client metrics
 ```
 
 - Run it with `--help` to list the options and their defaults.
@@ -45,6 +45,7 @@ Other important files:
 - `shortcuts.mustache` (in the resources): the keys of the HTML clients. Keep them aligned with `DiffScreen`, and update `docs/shortcuts.md`.
 - `CiDiff` and `GitHubCommand`: the commands `cidiff` and `cidiff gh`, declared with picocli. Both share `Options`.
 - `Options`: every shared option, with its default value and typed accessor.
+- `AutoLogParser`: the default parser. It tries the timestamp formats of the CI services on every line, so add a new format there. It must read the annotated failing logs like the `GITHUB` parser, apart from the terminal codes, because the annotations are indexes of lines. A test checks it.
 - `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.
 - `LCS`: generic Myers and Hirschberg implementations, adapted from Apache Commons (see `NOTICE`).
 - `Utils.alignLines`: pads both sides so that matching lines face each other.
@@ -66,7 +67,7 @@ To add an option, declare a field with `@Option` in `Options`, with its default 
 - `HASH` does not mark moved lines: its unchanged and updated lines can be out of order. `Utils.alignLines` expects them in order, so the side by side clients can face lines that do not match.
 - `Utils.alignLines` changes the index of the lines it receives.
 - The `DRAINSIM` metric relies on the static `Drain.INSTANCE`, which only the `DRAIN` parser sets. Without it, every similarity is 0.
-- The `GITHUB` parser only strips timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/samples/cidiff_11`) are not cleaned, so almost nothing matches.
+- The `AUTO` and `GITHUB` parsers only strip timestamps at the very start of a line. Logs with job and step columns before the timestamp (such as `data/samples/cidiff_11`) are not cleaned, so almost nothing matches.
 - Parse the two logs to compare with `LogParser.parse(left, right, options)`. The `DRAIN` parser needs both to find the same templates in each log.
 
 ## Tests

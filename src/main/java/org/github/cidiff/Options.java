@@ -22,18 +22,19 @@ public final class Options {
 	/** The kinds of lines that the console client can print. */
 	public enum Shown { ADDED, DELETED, UPDATED, UNCHANGED }
 
+	// the options without an initial value are null when they are not on the command line, see parser() and clientType()
+
 	@Option(names = {"-p", "--parser"}, order = INPUT, paramLabel = "NAME",
-			description = "How to read the logs: ${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE}). Use GITHUB for the logs of GitHub Actions.")
-	private LogParser.Type parser = LogParser.Type.TRIMMING;
+			description = "How to read the logs: ${COMPLETION-CANDIDATES} (default: AUTO). AUTO removes the colors, "
+					+ "and the timestamps of GitHub Actions, GitLab and Jenkins.")
+	private LogParser.Type parser;
 
 	@Option(names = "--trim", order = INPUT + 1, paramLabel = "N",
-			description = "Number of characters to ignore at the start of each line, with the TRIMMING parser (default: ${DEFAULT-VALUE}).")
-	private int trim = 0;
+			description = "Number of characters to ignore at the start of each line, with the TRIMMING parser (default: 0). Selects the TRIMMING parser.")
+	private Integer trim;
 
 	@Option(names = "--keep-empty-lines", order = INPUT + 2, description = "Also compare the empty lines.")
 	private boolean keepEmptyLines = false;
-
-	// these four are null when they are not on the command line, see clientType()
 
 	@Option(names = {"-c", "--client"}, order = OUTPUT, paramLabel = "NAME",
 			description = "How to show the result: ${COMPLETION-CANDIDATES} (default: TUI in a terminal, CONSOLE otherwise).")
@@ -78,11 +79,6 @@ public final class Options {
 
 	public Options() {}
 
-	/** Options with another default parser than the usual one. */
-	Options(LogParser.Type parser) {
-		this.parser = parser;
-	}
-
 	/** Reads options written as on the command line. */
 	public static Options parse(String... args) {
 		return new Options().with(args);
@@ -97,7 +93,7 @@ public final class Options {
 	/** Rejects the options that the chosen parser or client would ignore. */
 	void rejectIgnored(CommandLine command) {
 		DiffClient.Type client = clientType();
-		if (command.getParseResult().hasMatchedOption("--trim") && parser != LogParser.Type.TRIMMING)
+		if (trim != null && parser() != LogParser.Type.TRIMMING)
 			throw new ParameterException(command, "--trim only works with --parser trimming");
 		if (output != null && client != DiffClient.Type.HTML && client != DiffClient.Type.FILTERED_HTML)
 			throw new ParameterException(command, "--output only works with --client html or filtered_html");
@@ -124,8 +120,11 @@ public final class Options {
 		return differ;
 	}
 
+	/** The given parser, else the one that uses the given options. */
 	public LogParser.Type parser() {
-		return parser;
+		if (parser != null)
+			return parser;
+		return trim != null ? LogParser.Type.TRIMMING : LogParser.Type.AUTO;
 	}
 
 	public Metric metric() {
@@ -153,7 +152,7 @@ public final class Options {
 	}
 
 	public int parserDefaultTrim() {
-		return trim;
+		return trim == null ? 0 : trim;
 	}
 
 	public boolean shows(Shown kind) {

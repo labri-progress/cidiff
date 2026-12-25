@@ -39,7 +39,7 @@ final class GitHubCommand implements Callable<Integer> {
 	Path keep;
 
 	@Mixin
-	Options options = new Options(LogParser.Type.GITHUB);
+	Options options;
 
 	@Option(names = {"-h", "--help"}, usageHelp = true, description = "Show this help.")
 	private boolean help;

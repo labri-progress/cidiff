@@ -1,5 +1,6 @@
 package org.github.cidiff;
 
+import org.github.cidiff.parsers.AutoLogParser;
 import org.github.cidiff.parsers.DrainParser;
 import org.github.cidiff.parsers.GithubLogParser;
 import org.github.cidiff.parsers.TrimmingLogParser;
@@ -21,6 +22,7 @@ public interface LogParser {
 	}
 
 	enum Type {
+		AUTO(AutoLogParser::new),
 		TRIMMING(TrimmingLogParser::new),
 		GITHUB(GithubLogParser::new),
 		DRAIN(() -> {

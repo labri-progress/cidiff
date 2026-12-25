@@ -154,7 +154,7 @@ class GitHubLogsTest {
 			assertEquals("test", command.job);
 			assertEquals(Path.of("logs"), command.keep);
 			assertEquals(DiffClient.Type.LLM, command.options.clientType());
-			assertEquals(LogParser.Type.GITHUB, command.options.parser());
+			assertEquals(LogParser.Type.AUTO, command.options.parser());
 		}
 		assertNull(parse().keep);
 		assertEquals(LogParser.Type.DRAIN, parse("-p", "drain").options.parser());
