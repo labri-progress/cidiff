@@ -40,7 +40,9 @@ It opens both logs side by side in the terminal. When the output is not a termin
 
 ![Terminal interface: the passing log on the left, the failing log with the error in green on the right, and the shortcuts at the bottom](docs/screenshot-tui.png)
 
-CiDiff compares the failed job with the same job in the last run that passed before it, on the same branch or else on the default branch. When several jobs failed, it takes the first one and lists the others. Choose one with `--job NAME`, placed before the `-o` options.
+CiDiff compares the failed job with the same job in the last run that passed before it, on the same branch or else on the default branch. When several jobs failed, it takes the first one and lists the others. Choose one with `--job NAME`.
+
+The logs are deleted at the end. To keep them, add `--keep DIRECTORY`: they are written there as `pass.log` and `fail.log`, and replace the files with these names. Place `--job` and `--keep` before the `-o` options.
 
 ### From two files
 
@@ -80,10 +82,10 @@ Add `-o client` and one of these names to either command, for example `-o client
 
 See [all the shortcuts](docs/shortcuts.md).
 
-The `LLM` report explains its own format. It has at most 20,000 characters, or the number given with `-o client.llm.limit`. When there is more to say, it keeps the lines that look the most useful, starting with the added lines around an error message. To let a coding agent look at a failure on GitHub Actions, give it this command:
+The `LLM` report explains its own format. It has at most 20,000 characters, or the number given with `-o client.llm.limit`. When there is more to say, it keeps the lines that look the most useful, starting with the added lines around an error message. To let a coding agent look at a failure on GitHub Actions, give it this command. It keeps the logs, so the agent can open them at the line numbers of the report:
 
 ```bash
-cidiff gh -o client LLM
+cidiff gh --keep /tmp/cidiff -o client LLM
 ```
 
 The web pages are written to `diff.html`, or to the path given with `-o client.html.output`. They need an internet connection to load the editor that displays the logs.

@@ -60,9 +60,10 @@ public final class GitHubLogs {
 	 * @param attempt    null for the latest attempt
 	 * @param jobId      null when the URL does not contain a job
 	 * @param jobName    null for the first failed job
+	 * @param keep       the directory where the logs stay, or null to delete them at the end
 	 * @param options    the remaining arguments, <code>-o KEY VALUE</code>
 	 */
-	record Request(String repository, String run, String attempt, String jobId, String jobName, List<String> options) {
+	record Request(String repository, String run, String attempt, String jobId, String jobName, String keep, List<String> options) {
 
 		static Request parse(List<String> args) {
 			String repository = null;
@@ -70,6 +71,7 @@ public final class GitHubLogs {
 			String attempt = null;
 			String jobId = null;
 			String jobName = null;
+			String keep = null;
 			int i = 0;
 			if (i < args.size() && !args.get(i).startsWith("-")) {
 				String target = args.get(i++);
@@ -85,14 +87,19 @@ public final class GitHubLogs {
 					throw new Failure("Expected OWNER/REPO or the URL of a GitHub Actions run, got: " + target);
 				}
 			}
-			if (i < args.size() && args.get(i).equals("--job")) {
-				if (i + 1 == args.size())
-					throw new Failure("--job needs the name of a job");
-				jobName = args.get(i + 1);
-				jobId = null;
+			while (i < args.size() && (args.get(i).equals("--job") || args.get(i).equals("--keep"))) {
+				boolean isJob = args.get(i).equals("--job");
+				if (i + 1 == args.size() || !isJob && args.get(i + 1).startsWith("-"))
+					throw new Failure(isJob ? "--job needs the name of a job" : "--keep needs a directory");
+				if (isJob) {
+					jobName = args.get(i + 1);
+					jobId = null;
+				} else {
+					keep = args.get(i + 1);
+				}
 				i += 2;
 			}
-			return new Request(repository, run, attempt, jobId, jobName, args.subList(i, args.size()));
+			return new Request(repository, run, attempt, jobId, jobName, keep, args.subList(i, args.size()));
 		}
 
 	}
@@ -120,11 +127,14 @@ public final class GitHubLogs {
 			// reports a wrong option before downloading anything
 			Options.from(CiDiff.parseOptions(arguments.toArray(String[]::new)));
 
-			Path directory = Files.createTempDirectory("cidiff");
-			directory.toFile().deleteOnExit();
+			boolean isKept = request.keep() != null;
+			Path directory = isKept ? Files.createDirectories(Path.of(request.keep())) : Files.createTempDirectory("cidiff");
+			if (!isKept)
+				directory.toFile().deleteOnExit();
 			for (int i = 0; i < 2; i++) {
 				Path log = directory.resolve(arguments.get(i));
-				log.toFile().deleteOnExit();
+				if (!isKept)
+					log.toFile().deleteOnExit();
 				arguments.set(i, log.toString());
 			}
 			new GitHubLogs(GitHubLogs::runGh).download(request, Path.of(arguments.get(0)), Path.of(arguments.get(1)));

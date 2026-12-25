@@ -130,6 +130,16 @@ class GitHubLogsTest {
 		assertEquals(List.of("-o", "client", "HTML"), GitHubLogs.Request.parse(List.of("o/r", "--job", "test", "-o", "client", "HTML")).options());
 		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("pass.log")));
 		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("--job")));
+		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("--keep")));
+		assertThrows(GitHubLogs.Failure.class, () -> GitHubLogs.Request.parse(List.of("--keep", "-o", "client", "HTML")));
+		assertNull(GitHubLogs.Request.parse(List.of("--job", "test")).keep());
+		for (List<String> args : List.of(List.of("--job", "test", "--keep", "logs", "-o", "client", "LLM"),
+				List.of("--keep", "logs", "--job", "test", "-o", "client", "LLM"))) {
+			GitHubLogs.Request request = GitHubLogs.Request.parse(args);
+			assertEquals("test", request.jobName());
+			assertEquals("logs", request.keep());
+			assertEquals(List.of("-o", "client", "LLM"), request.options());
+		}
 	}
 
 }
