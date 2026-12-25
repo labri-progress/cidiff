@@ -42,10 +42,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       actions: read
-      contents: read
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      # the action of this commit, built from its source
-      - uses: ./
+      # a released version, because the one of this commit cannot be built when the failure is a compilation error
+      - uses: labri-progress/cidiff@v0.1.0
