@@ -18,6 +18,7 @@
 		}
 		.column {
 			width: 100%;
+			min-width: 0; /* let the editors shrink with the window */
 			height: 100%;
 		}
 
@@ -63,6 +64,9 @@
                     "{{{.}}}",
                 {{/right-lines}}
             ],
+            // line numbers in the original files, 0 for the padding lines
+            leftNumbers: [{{left-numbers}}],
+            rightNumbers: [{{right-numbers}}],
         };
     </script>
     <script>
@@ -103,7 +107,13 @@
                 minimap: { enabled: false },
                 readOnly: true,
                 fontFamily: '"JetBrains Mono", monospace',
-				scrollBeyondLastLine: false,
+                scrollBeyondLastLine: false,
+                automaticLayout: true,
+                lineNumbers: row => String(ciDiff.leftNumbers[row - 1] || ''),
+                folding: false, // folding one side would break the alignment
+                stickyScroll: { enabled: false },
+                occurrencesHighlight: 'off',
+                unicodeHighlight: { ambiguousCharacters: false, invisibleCharacters: false },
                 //wordWrap: "on"
             });
 
@@ -112,7 +122,13 @@
                 minimap: { enabled: false },
                 readOnly: true,
                 fontFamily: '"JetBrains Mono", monospace',
-				scrollBeyondLastLine: false,
+                scrollBeyondLastLine: false,
+                automaticLayout: true,
+                lineNumbers: row => String(ciDiff.rightNumbers[row - 1] || ''),
+                folding: false, // folding one side would break the alignment
+                stickyScroll: { enabled: false },
+                occurrencesHighlight: 'off',
+                unicodeHighlight: { ambiguousCharacters: false, invisibleCharacters: false },
                 //wordWrap: "on"
             });
             // monaco measures the characters at creation, when the font may not be loaded yet

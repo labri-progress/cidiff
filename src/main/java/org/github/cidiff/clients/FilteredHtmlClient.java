@@ -19,6 +19,7 @@ public class FilteredHtmlClient extends AbstractDiffClient {
 		HtmlClient.writeReport("filtered.mustache", options, Map.of(
 				"left-lines", HtmlClient.scriptLines(this.lines.left()),
 				"right-lines", HtmlClient.scriptLines(this.lines.right()),
+				"right-numbers", HtmlClient.lineNumbers(this.lines.right()),
 				"right-actions", this.actions.right().stream().map(A::from).toList()
 		));
 	}

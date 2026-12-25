@@ -67,6 +67,8 @@
             {{/right-lines}}
 
         ],
+        // line numbers in the original file
+        rightNumbers: [{{right-numbers}}],
     };
 </script>
 <script>
@@ -126,6 +128,10 @@
             scrollBeyondLastLine: false,
             language: "cidiff",
             automaticLayout: true,
+            lineNumbers: row => String(ciDiff.rightNumbers[row - 1] || ''),
+            stickyScroll: {enabled: false},
+            occurrencesHighlight: 'off',
+            unicodeHighlight: {ambiguousCharacters: false, invisibleCharacters: false},
             //wordWrap: "on"
         });
         // monaco measures the characters at creation, when the font may not be loaded yet

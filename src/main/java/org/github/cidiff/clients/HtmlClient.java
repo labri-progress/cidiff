@@ -19,6 +19,7 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class HtmlClient extends AbstractDiffClient {
 
@@ -34,6 +35,8 @@ public class HtmlClient extends AbstractDiffClient {
 		writeReport("monaco.mustache", options, Map.of(
 				"left-lines", scriptLines(this.lines.left()),
 				"right-lines", scriptLines(this.lines.right()),
+				"left-numbers", lineNumbers(this.lines.left()),
+				"right-numbers", lineNumbers(this.lines.right()),
 				"left-actions", this.actions.left().stream().map(a -> A.from(a, true)).toList(),
 				"right-actions", this.actions.right().stream().map(a -> A.from(a, false)).toList()
 		));
@@ -62,6 +65,13 @@ public class HtmlClient extends AbstractDiffClient {
 		// '<' is hidden from the HTML parser, otherwise a log containing "<!-- <script>" breaks the page
 		return lines.stream().map(Line::value).map(StringEscapeUtils::escapeJson)
 				.map(line -> line.replace("<", "\\u003c")).toList();
+	}
+
+	/**
+	 * List the line numbers in the original file, separated by commas. Padding lines have the number 0.
+	 */
+	static String lineNumbers(List<Line> lines) {
+		return lines.stream().map(line -> String.valueOf(line.lineNumber())).collect(Collectors.joining(","));
 	}
 
 	private record A(String type, int line) {

@@ -55,7 +55,7 @@ public final class Utils {
 	private static class PaddingLine extends Line {
 
 		private PaddingLine(int index) {
-			super(index, "");
+			super(index, 0, "", "");  // 0 because the line is not in the file
 		}
 
 		@Override
