@@ -156,7 +156,7 @@ class TuiTest {
 		assertShows("the added one", text);
 		assertShows("change 1/1", text);
 		press(screen, "c");
-		assertShows("no change below", render(screen, 120, 12));
+		assertShows("continuing from the start", render(screen, 120, 12));
 		press(screen, "GC");
 		assertShows("change 1/1", render(screen, 120, 12));
 	}
@@ -170,16 +170,23 @@ class TuiTest {
 	}
 
 	@Test
-	void startsFromTheEndWhenNothingMoved() {
-		AlignedLog log = withAddedLine(40, 20);
-		DiffScreen screen = screen(log);
-		render(screen, 120, 12);
-		press(screen, "A");
-		assertShows("change 1/1", render(screen, 120, 12));
-
-		screen = screen(log);
-		press(screen, "gA");
-		assertShows("no added line above", render(screen, 120, 12));
+	void goesRoundTheChanges() {
+		DiffScreen screen = screen(align(makeLog("a 1", "b", "c 1", "d", "e 1"), makeLog("a 2", "b", "c 2", "d", "e 2"),
+				"UPDATED:0 UNCHANGED:1 UPDATED:2 UNCHANGED:3 UPDATED:4", "UPDATED:0 UNCHANGED:1 UPDATED:2 UNCHANGED:3 UPDATED:4"));
+		press(screen, "C");
+		String text = render(screen, 160, 12);
+		assertShows("change 3/3", text);
+		assertShows("continuing from the end", text);
+		press(screen, "c");
+		text = render(screen, 160, 12);
+		assertShows("change 1/3", text);
+		assertShows("continuing from the start", text);
+		press(screen, "c");
+		text = render(screen, 160, 12);
+		assertShows("change 2/3", text);
+		assertHides("continuing", text);
+		press(screen, "a");
+		assertShows("no added line", render(screen, 160, 12));
 	}
 
 	@Test
@@ -190,11 +197,9 @@ class TuiTest {
 		// the added lines are right after an updated line
 		assertShows("change 3/3", render(screen, 120, 12));
 		press(screen, "a");
-		assertShows("no added line below", render(screen, 120, 12));
+		assertShows("change 3/3", render(screen, 120, 12));
 		press(screen, "GA");
-		assertHides("no added line", render(screen, 120, 12));
-		press(screen, "A");
-		assertShows("no added line above", render(screen, 120, 12));
+		assertShows("change 3/3", render(screen, 120, 12));
 	}
 
 	@Test
@@ -206,7 +211,9 @@ class TuiTest {
 		press(screen, "d");
 		assertShows("change 3/3", render(screen, 120, 12));
 		press(screen, "d");
-		assertShows("no deleted line below", render(screen, 120, 12));
+		assertShows("change 2/3", render(screen, 120, 12));
+		press(screen, "D");
+		assertShows("change 3/3", render(screen, 120, 12));
 		press(screen, "D");
 		assertShows("change 2/3", render(screen, 120, 12));
 		// a narrow terminal shows the log with the deleted lines
@@ -224,8 +231,6 @@ class TuiTest {
 		press(screen, "/x\ns");
 		assertHides("change 1/1", render(screen, 120, 12));
 		press(screen, "C");
-		assertShows("no change above", render(screen, 120, 12));
-		press(screen, "SC");
 		assertShows("change 1/1", render(screen, 120, 12));
 	}
 

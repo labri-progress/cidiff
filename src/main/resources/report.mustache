@@ -64,6 +64,7 @@ summary { padding-left: 1ch; color: var(--soft); cursor: pointer; }
 #overview { position: fixed; top: 0; right: 0; width: 12px; height: 100vh; background: var(--back); cursor: pointer; }
 #search { font: inherit; width: 21ch; }
 #results.empty { visibility: hidden; }
+#change { display: inline-block; }
 #position { display: inline-block; min-width: 15ch; }
 [hidden] { display: none; }
 </style>
@@ -71,7 +72,7 @@ summary { padding-left: 1ch; color: var(--soft); cursor: pointer; }
 <body>
 <header>
 	<nav>
-		<span class="group change" hidden>Changes<button data-kind="change" data-step="1" title="Next change (c)" hidden>↓<kbd>c</kbd></button><button data-kind="change" data-step="-1" title="Previous change (C)" hidden>↑<kbd>C</kbd></button></span>
+		<span class="group change" hidden><span id="change"></span><button data-kind="change" data-step="1" title="Next change (c)" hidden>↓<kbd>c</kbd></button><button data-kind="change" data-step="-1" title="Previous change (C)" hidden>↑<kbd>C</kbd></button></span>
 		<span class="group added">{{added}} added<button data-kind="added" data-step="1" title="Next added lines (a)" hidden>↓<kbd>a</kbd></button><button data-kind="added" data-step="-1" title="Previous added lines (A)" hidden>↑<kbd>A</kbd></button></span>
 		<span class="group deleted">{{deleted}} deleted<button data-kind="deleted" data-step="1" title="Next deleted lines (d)" hidden>↓<kbd>d</kbd></button><button data-kind="deleted" data-step="-1" title="Previous deleted lines (D)" hidden>↑<kbd>D</kbd></button></span>
 		<span class="group updated">{{updated}} updated<button data-kind="updated" data-step="1" title="Next updated lines" hidden>↓</button><button data-kind="updated" data-step="-1" title="Previous updated lines" hidden>↑</button></span>
@@ -107,6 +108,7 @@ summary { padding-left: 1ch; color: var(--soft); cursor: pointer; }
 		current = i;
 		visible(i).classList.add("current");
 		showPosition();
+		showChange();
 		document.getElementById("side").disabled = !rows[i].querySelector("a");
 	}
 	function visit(i) {
@@ -137,9 +139,8 @@ summary { padding-left: 1ch; color: var(--soft); cursor: pointer; }
 		addEventListener(action, () => cancelAnimationFrame(edge), { capture: true, passive: true });
 	}
 	function go(indexes, step) {
-		// when no row is selected, the previous one is searched from the end
-		let from = step < 0 && current < 0 ? rows.length : current;
-		visit(step > 0 ? indexes.find(i => i > from) : indexes.findLast(i => i < from));
+		// after the last one comes the first one, and the other way round
+		visit(step > 0 ? indexes.find(i => i > current) ?? indexes[0] : indexes.findLast(i => i < current) ?? indexes.at(-1));
 	}
 	function reveal(i) {
 		let fold = closedFold(i);
@@ -151,6 +152,18 @@ summary { padding-left: 1ch; color: var(--soft); cursor: pointer; }
 		return [...all].filter(i => !all.has(i - 1));
 	};
 	const stops = { change: marked("c"), added: marked("a"), deleted: marked("d"), updated: starts("updated"), moved: starts("moved") };
+	/** Tells which change is selected, which also shows when the first one comes after the last one. */
+	function showChange() {
+		let count = stops.change.length;
+		let isChange = rows[current]?.querySelector("pre[class]");
+		document.getElementById("change").textContent = isChange
+			? `Change ${stops.change.findLastIndex(i => i <= current) + 1}/${count}` : count == 1 ? "1 change" : `${count} changes`;
+	}
+	// the buttons must not move under the mouse
+	let widest = document.getElementById("change");
+	widest.textContent = `Change ${stops.change.length}/${stops.change.length}`;
+	widest.style.minWidth = Math.ceil(widest.getBoundingClientRect().width) + 2 + "px";
+	showChange();
 	for (let button of document.querySelectorAll("nav button")) {
 		let { kind, step, key } = button.dataset;
 		if (kind) { button.disabled = stops[kind].length == 0; }
