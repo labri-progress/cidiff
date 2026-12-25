@@ -58,11 +58,6 @@ public final class Utils {
 			super(index, 0, "", "");  // 0 because the line is not in the file
 		}
 
-		@Override
-		public String displayValue() {
-			return " ";
-		}
-
 	}
 
 	/**

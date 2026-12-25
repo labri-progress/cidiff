@@ -24,8 +24,6 @@ public final class Options {
 	public static final Option<Boolean> DISPLAY_UNCHANGED = new Option<>("client.console.unchanged", "If the unchanged lines should be shown", Boolean::parseBoolean);
 	public static final Option<Boolean> DISPLAY_ADDED = new Option<>("client.console.added", "If the added lines should be shown", Boolean::parseBoolean);
 	public static final Option<Boolean> DISPLAY_DELETED = new Option<>("client.console.deleted", "If the deleted lines should be shown", Boolean::parseBoolean);
-	public static final Option<Boolean> DISPLAY_SKIPPED_NOTICE = new Option<>("client.swing.skipped_notice", "If a notice line should be added when some are removed with a filter", Boolean::parseBoolean);
-	public static final Option<String> DISPLAY_COLUMNS = new Option<>("client.swing.columns", "If \"left\" or \"right\", will display only the corresponding column", str -> str);
 	public static final Option<String> OUTPUT_PATH = new Option<>("client.html.output", "The path to write the html file to", str -> str);
 
 	private final Map<Option<?>, Object> map;
@@ -46,8 +44,6 @@ public final class Options {
 		this.map.put(DISPLAY_UNCHANGED, false);
 		this.map.put(DISPLAY_ADDED, true);
 		this.map.put(DISPLAY_DELETED, false);
-		this.map.put(DISPLAY_SKIPPED_NOTICE, true);
-		this.map.put(DISPLAY_COLUMNS, "");
 		this.map.put(OUTPUT_PATH, "diff.html");
 	}
 
@@ -158,14 +154,6 @@ public final class Options {
 
 	public boolean consoleDisplayDeleted() {
 		return this.get(DISPLAY_DELETED);
-	}
-
-	public boolean swingDisplaySkippedNotice() {
-		return this.get(DISPLAY_SKIPPED_NOTICE);
-	}
-
-	public String swingColumns() {
-		return this.get(DISPLAY_COLUMNS);
 	}
 
 	public String htmlOutput() {

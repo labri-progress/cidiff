@@ -6,7 +6,6 @@ import org.github.cidiff.clients.JsonClient;
 import org.github.cidiff.clients.JsonReportClient;
 import org.github.cidiff.clients.MetricsClient;
 import org.github.cidiff.clients.HtmlClient;
-import org.github.cidiff.clients.SwingClient;
 import org.github.cidiff.clients.tui.TuiClient;
 
 import java.util.List;
@@ -18,7 +17,6 @@ public interface DiffClient {
 	void execute(Options options);
 
 	enum Type {
-		SWING(SwingClient::new),
 		JSON(JsonClient::new),
 		JSON_V1(JsonReportClient::new),
 		CONSOLE(ConsoleClient::new),

@@ -23,11 +23,10 @@ class OptionsTest {
 		assertEquals(false, opt.consoleDisplayUnchanged());
 		assertEquals(true, opt.consoleDisplayAdded());
 		assertEquals(false, opt.consoleDisplayDeleted());
-		assertEquals(true, opt.swingDisplaySkippedNotice());
-		assertEquals("", opt.swingColumns());
+		assertEquals("diff.html", opt.htmlOutput());
 		// check custom properties with good values
 		Properties properties = new Properties();
-		properties.setProperty("client", "SWING");
+		properties.setProperty("client", "HTML");
 		properties.setProperty("differ", "SEED");
 		properties.setProperty("parser", "GITHUB");
 		properties.setProperty("differ.rewrite_min", "0.6");
@@ -37,10 +36,9 @@ class OptionsTest {
 		properties.setProperty("client.console.unchanged", "true");
 		properties.setProperty("client.console.added", "false");
 		properties.setProperty("client.console.deleted", "false");
-		properties.setProperty("client.swing.skipped_notice", "false");
-		properties.setProperty("client.swing.columns", "left");
+		properties.setProperty("client.html.output", "report.html");
 		Options fromProperties = Options.from(properties);
-		assertEquals(DiffClient.Type.SWING, fromProperties.clientType());
+		assertEquals(DiffClient.Type.HTML, fromProperties.clientType());
 		assertEquals(LogDiffer.Algorithm.SEED, fromProperties.algorithm());
 		assertEquals(LogParser.Type.GITHUB, fromProperties.parser());
 		assertEquals(0.6, fromProperties.rewriteMin());
@@ -50,8 +48,7 @@ class OptionsTest {
 		assertEquals(true, fromProperties.consoleDisplayUnchanged());
 		assertEquals(false, fromProperties.consoleDisplayAdded());
 		assertEquals(false, fromProperties.consoleDisplayDeleted());
-		assertEquals(false, fromProperties.swingDisplaySkippedNotice());
-		assertEquals("left", fromProperties.swingColumns());
+		assertEquals("report.html", fromProperties.htmlOutput());
 		// check custom properties with wrong values throws errors
 		assertThrows(IllegalArgumentException.class, () ->Options.from(properties("client", "wrong")));
 		assertThrows(IllegalArgumentException.class, () ->Options.from(properties("differ", "wrong")));
@@ -65,17 +62,15 @@ class OptionsTest {
 		wrongProperties.setProperty("client.console.unchanged", "wrong");
 		wrongProperties.setProperty("client.console.added", "wrong");
 		wrongProperties.setProperty("client.console.deleted", "wrong");
-		wrongProperties.setProperty("client.swing.skipped_notice", "wrong");
 		Options fromWrongProperties = Options.from(wrongProperties);
 		assertEquals(false, fromWrongProperties.skipEmptyLines());
 		assertEquals(false, fromWrongProperties.consoleDisplayUpdated());
 		assertEquals(false, fromWrongProperties.consoleDisplayUnchanged());
 		assertEquals(false, fromWrongProperties.consoleDisplayAdded());
 		assertEquals(false, fromWrongProperties.consoleDisplayDeleted());
-		assertEquals(false, fromWrongProperties.swingDisplaySkippedNotice());
 		// there is no wrong values for this option
-		Options options = Options.from(properties("client.swing.columns", "there is no wrong value for this"));
-		assertEquals("there is no wrong value for this", options.swingColumns());
+		Options options = Options.from(properties("client.html.output", "there is no wrong value for this"));
+		assertEquals("there is no wrong value for this", options.htmlOutput());
 	}
 
 	private static Properties properties(String key, String value) {
@@ -99,8 +94,7 @@ class OptionsTest {
 		assertTrue(allOptions.contains("client.console.unchanged"));
 		assertTrue(allOptions.contains("client.console.added"));
 		assertTrue(allOptions.contains("client.console.deleted"));
-		assertTrue(allOptions.contains("client.swing.skipped_notice"));
-		assertTrue(allOptions.contains("client.swing.columns"));
+		assertTrue(allOptions.contains("client.html.output"));
 		assertFalse(allOptions.contains("random name that should not be present"));
 	}
 

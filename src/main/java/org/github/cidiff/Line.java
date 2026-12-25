@@ -87,10 +87,6 @@ public class Line {
 		return this.raw.isEmpty() && this.value.isEmpty() && this.hash == 0;
 	}
 
-	public String displayValue() {
-		return this.lineNumber + " " + this.value.replace("\\t", "    ");
-	}
-
 	/**
 	 * @return the current zero-based offset used by the matcher or display
 	 */

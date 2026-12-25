@@ -64,7 +64,6 @@ Add `-o client` and one of these names to either command, for example `-o client
 | `TUI` | both logs side by side in the terminal (default for `cidiff gh`) |
 | `HTML` | both logs side by side in a web page, as in the first screenshot |
 | `FILTERED_HTML` | only the failing log in a web page, folded except around the added lines |
-| `SWING` | a desktop window |
 | `METRICS` | the number of lines of each kind |
 | `JSON_V1` | a [report for scripts](docs/json-report.md) |
 

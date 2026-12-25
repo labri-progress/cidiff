@@ -28,7 +28,7 @@ build/install/cidiff-shadow/bin/cidiff \
 - `JSON_V1` is the format for automation, described in `docs/json-report.md`. It reports line numbers of the original files. The older `JSON` client reports parsed indexes.
 - The `METRICS` client is the quickest way to see the effect of an algorithm change.
 - `TUI` needs an interactive terminal. To check it from a script, run it in `tmux` and read the screen with `tmux capture-pane -p`.
-- `SWING` opens a window. `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `client.html.output`). That file is not ignored by git, but `output*.html` is.
+- `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `client.html.output`). That file is not ignored by git, but `output*.html` is.
 
 ## Architecture
 
