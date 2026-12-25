@@ -88,7 +88,7 @@ public class Line {
 	}
 
 	public String displayValue() {
-		return this.index + " " + this.value.replace("\\t", "    ");
+		return this.lineNumber + " " + this.value.replace("\\t", "    ");
 	}
 
 	/**

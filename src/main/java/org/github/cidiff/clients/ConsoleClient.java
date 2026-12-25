@@ -17,6 +17,9 @@ public final class ConsoleClient extends AbstractDiffClient {
 	static final String BOLD_FONT = "\033[0;1m";
 	static final String REGULAR_FONT = "\033[0m";
 
+	/** The index of the last printed line, or -1. */
+	private int lastDisplayed = -1;
+
 	public ConsoleClient(Pair<List<Line>> lines, Pair<List<Action>> actions) {
 		super(lines, actions);
 	}
@@ -26,7 +29,6 @@ public final class ConsoleClient extends AbstractDiffClient {
 		int maxLineNumber = Stream.of(lines.left(), lines.right()).flatMap(List::stream).mapToInt(Line::lineNumber).max().orElse(0);
 		int maxLineNumberSize = Integer.toString(maxLineNumber).length();
 		String lineFormat = "%0" + maxLineNumberSize + "d";
-		int lastDisplayed = 0;
 		List<Line> left = lines.left();
 		for (int i = 0; i < left.size(); i++) {
 			Line leftLine = left.get(i);
@@ -34,12 +36,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 
 			if (action.type() == Action.Type.UPDATED) {
 				if (options.consoleDisplayUpdated()) {
-					boolean newLine = lastDisplayed != 0 && lastDisplayed != leftLine.index();
-					if (newLine) {
-						System.out.println();
-					}
-
-					lastDisplayed = leftLine.index();
+					separateGroups(leftLine.index());
 					String[] leftTokens = Utils.split(action.left());
 					String[] rightTokens = Utils.split(action.right());
 					StringBuilder leftValue = new StringBuilder();
@@ -65,12 +62,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 				}
 			} else if (action.type() == Action.Type.UNCHANGED) {
 				if (options.consoleDisplayUnchanged()) {
-					boolean newLine = lastDisplayed != 0 && lastDisplayed != leftLine.index();
-					if (newLine) {
-						System.out.println();
-					}
-
-					lastDisplayed = leftLine.index();
+					separateGroups(leftLine.index());
 					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
 					String leftOutput = String.format("\t= %s %s", leftLineNumber, action.left().value());
 					System.out.println(leftOutput);
@@ -80,12 +72,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 				}
 			} else if (action.type() == Action.Type.DELETED) {
 				if (options.consoleDisplayDeleted()) {
-					boolean newLine = lastDisplayed != 0 && lastDisplayed != leftLine.index();
-					if (newLine) {
-						System.out.println();
-					}
-
-					lastDisplayed = leftLine.index();
+					separateGroups(leftLine.index());
 					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
 					String output = String.format("%s\t- %s %s%s", RED_FONT, leftLineNumber, action.left().value(), NO_COLOR_FONT);
 					System.out.println(output);
@@ -93,24 +80,29 @@ public final class ConsoleClient extends AbstractDiffClient {
 			}
 		}
 
-		lastDisplayed = 0;
+		if (lastDisplayed >= 0) {
+			lastDisplayed = Integer.MAX_VALUE;  // the lines of the other log are another group
+		}
 		List<Line> right = lines.right();
 		for (int i = 0; i < right.size(); i++) {
 			Line rightLine = right.get(i);
 			Action action = actions.right().get(i);
 			if (action.type() == Action.Type.ADDED) {
 				if (options.consoleDisplayAdded()) {
-					boolean newLine = lastDisplayed == 0 || lastDisplayed != rightLine.index();
-					if (newLine) {
-						System.out.println();
-					}
-
-					lastDisplayed = rightLine.index();
+					separateGroups(rightLine.index());
 					String rightlineNumber = String.format(lineFormat, action.right().lineNumber());
 					String output = String.format("%s\t+ %s %s%s", GREEN_FONT, rightlineNumber, action.right().value(), NO_COLOR_FONT);
 					System.out.println(output);
 				}
 			}
 		}
+	}
+
+	/** Prints a blank line before a line that does not follow the last printed one. */
+	private void separateGroups(int index) {
+		if (lastDisplayed >= 0 && lastDisplayed != index - 1) {
+			System.out.println();
+		}
+		lastDisplayed = index;
 	}
 }

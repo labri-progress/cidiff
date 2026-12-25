@@ -60,7 +60,7 @@ public final class Utils {
 
 		@Override
 		public String displayValue() {
-			return "" + this.index();
+			return " ";
 		}
 
 	}

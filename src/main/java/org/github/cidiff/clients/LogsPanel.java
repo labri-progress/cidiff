@@ -235,8 +235,8 @@ public class LogsPanel extends JPanel {
 			}
 
 			final Action action = cellActions.get(index);
-			int l = action.left() == null ? -1 : action.left().index();
-			int r = action.right() == null ? -1 : action.right().index();
+			int l = action.left() == null ? 0 : action.left().lineNumber();
+			int r = action.right() == null ? 0 : action.right().lineNumber();
 
 			setToolTipText(String.format("%s %d - %d - %.2f %d", action.type(), l, r, action.sim(), logLine.hash()));
 
@@ -268,7 +268,7 @@ public class LogsPanel extends JPanel {
 			final String[] tokens = line.value().strip().split("\\s+");
 			final String[] otherTokens = otherText.strip().split("\\s+");
 			final StringBuilder b = new StringBuilder();
-			b.append("<html>" + (line.index() < 0 ? "" : line.index()) + "&nbsp;");
+			b.append("<html>" + (line.lineNumber() == 0 ? "" : line.lineNumber()) + "&nbsp;");
 			if (!line.value().strip().equals(line.value())) {
 				// if there was leading whitespaces, add them back to preserve the indentation
 				b.append(line.value().split("\\w+")[0].replaceAll("\\t", "&nbsp;".repeat(4)));
