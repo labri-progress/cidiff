@@ -24,7 +24,7 @@ class CommandLineTest {
 		assertFails("Give two logs to compare: cidiff PASSING_LOG FAILING_LOG" + help, log, "--client", "tui");
 		assertFails("Cannot read the log: " + missing, log, missing);
 		assertFails("Cannot read the log: " + tempDir, tempDir.toString(), log);
-		assertFails("--output only works with --client html or filtered_html" + help, log, log, "--output", "report.html", "-c", "tui");
+		assertFails("--output only works with --client html" + help, log, log, "--output", "report.html", "-c", "tui");
 		assertFails("--show only works with --client console" + help, log, log, "--show", "deleted", "--output", "report.html");
 		assertFails("--trim only works with --parser trimming" + help, log, log, "--trim", "3", "-p", "github");
 		assertFails("Write gh first, then its options: cidiff gh [OWNER/REPO | RUN_URL] [OPTIONS]\nRun cidiff gh --help to list the options.",

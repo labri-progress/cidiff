@@ -52,11 +52,11 @@ public final class AlignedLog {
 
 	public final List<Row> rows = new ArrayList<>();
 	/** The groups of consecutive changed rows. A new one starts where a kind of change begins, for example at the first added line. */
-	final List<Range> hunks;
+	public final List<Range> hunks;
 	/** The groups of consecutive added lines, which may be parts of the changes. */
-	final List<Range> additions;
+	public final List<Range> additions;
 	/** The groups of consecutive deleted lines, which may be parts of the changes. */
-	final List<Range> deletions;
+	public final List<Range> deletions;
 	private final Pair<Log> logs;
 
 	/** What is shown of a log. The arrays are indexed by the offset of the line. */

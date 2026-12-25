@@ -10,7 +10,7 @@ import java.util.List;
  * Hides the long unchanged parts of the logs. What is displayed is a list of items, which are either a row or a
  * closed fold. A closed fold is identified by its first row.
  */
-final class Folds {
+public final class Folds {
 
 	/** Unchanged rows kept around the changes. */
 	static final int CONTEXT = 3;
@@ -23,7 +23,7 @@ final class Folds {
 	/** The first row of each displayed item, in order. */
 	private int[] items;
 
-	Folds(int rowCount, List<Range> hunks) {
+	public Folds(int rowCount, List<Range> hunks) {
 		this.rowCount = rowCount;
 		int start = 0;
 		for (Range hunk : hunks) {
@@ -55,11 +55,11 @@ final class Folds {
 	}
 
 	/** The number of displayed items. */
-	int size() {
+	public int size() {
 		return items.length;
 	}
 
-	int rowAt(int item) {
+	public int rowAt(int item) {
 		return items[item];
 	}
 
@@ -70,7 +70,7 @@ final class Folds {
 	}
 
 	/** The closed fold hiding a row, or null. */
-	Range closedAt(int row) {
+	public Range closedAt(int row) {
 		int fold = indexOf(row);
 		return fold < 0 || open[fold] ? null : folds.get(fold);
 	}

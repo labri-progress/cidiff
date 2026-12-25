@@ -1,51 +1,54 @@
 package org.github.cidiff;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class HtmlReportTest {
 
-	@ParameterizedTest
-	@EnumSource(value = DiffClient.Type.class, names = {"HTML", "FILTERED_HTML"})
-	void rendersActionsAndEscapesLogTextForInlineScripts(DiffClient.Type client, @TempDir Path tempDir) throws IOException {
-		String line = "text\t\"quoted\" \\ <!-- <script> </script> 世界";
-		Path oldLog = Files.writeString(tempDir.resolve("old.log"), "anchor\n");
-		Path newLog = Files.writeString(tempDir.resolve("new.log"), "anchor\n" + line + "\n");
-		Path report = tempDir.resolve("report.html");
-
-		CiDiff.main(new String[]{oldLog.toString(), newLog.toString(), "--differ", "lcs",
-				"--client", client.name(), "--output", report.toString()});
-
-		String html = Files.readString(report);
-		assertTrue(html.contains("base64,d09GMg"), "the woff2 font should be embedded");
-		assertTrue(html.contains("function addShortcuts("), "the shortcuts should be included");
-		String added = client == DiffClient.Type.HTML ? "{type:\"added\",line:1}" : "{type: \"added\", left:-1, right:1}";
-		assertTrue(html.contains(added));
-		assertTrue(html.contains("text\\t\\\"quoted\\\" \\\\ \\u003c!-- \\u003cscript> \\u003c\\/script> \\u4E16\\u754C"));
-		assertFalse(html.contains(line));
+	private static String report(Path directory, String left, String right) throws IOException {
+		Path report = directory.resolve("report.html");
+		CiDiff.main(new String[]{Files.writeString(directory.resolve("old.log"), left).toString(),
+				Files.writeString(directory.resolve("new.log"), right).toString(), "-c", "html", "-o", report.toString()});
+		return Files.readString(report);
 	}
 
-	@ParameterizedTest
-	@EnumSource(value = DiffClient.Type.class, names = {"HTML", "FILTERED_HTML"})
-	void showsTheLineNumbersOfTheOriginalFiles(DiffClient.Type client, @TempDir Path tempDir) throws IOException {
-		Path oldLog = Files.writeString(tempDir.resolve("old.log"), "first\nlast\n");
-		Path newLog = Files.writeString(tempDir.resolve("new.log"), "first\n\n\nadded\n\nlast\n");
-		Path report = tempDir.resolve("report.html");
+	@Test
+	void loadsNothing(@TempDir Path tempDir) throws IOException {
+		String html = report(tempDir, "a\n", "a\nb\n");
+		assertTrue(html.contains("base64,d09GMg"), "the woff2 font should be embedded");
+		assertFalse(Pattern.compile("(src|href)=\"(?!#)|@import|url\\(\"?(?!\"?data:)").matcher(html).find());
+	}
 
-		CiDiff.main(new String[]{oldLog.toString(), newLog.toString(), "--differ", "lcs",
-				"--client", client.name(), "--output", report.toString()});
+	@Test
+	void hasTheLinesInHtml(@TempDir Path tempDir) throws IOException {
+		String same = "same\n".repeat(20);
+		String html = report(tempDir, same + "took 10 s to build\nend\n", same + "took 12 s to build\n\n<script>alert(1)</script> &amp;\nend\n");
+		assertTrue(html.contains("<details><summary>17 unchanged lines</summary>"), html);
+		assertTrue(html.contains("<i>21</i><pre class=\"updated\">took <mark>10</mark> s to build</pre><i>21</i><pre class=\"updated\">took <mark>12</mark> s to build</pre>"));
+		assertTrue(html.contains("<i></i><pre class=\"none\"></pre><i>23</i><pre class=\"added\">&lt;script&gt;alert(1)&lt;/script&gt; &amp;amp;</pre>"));
+		assertFalse(html.contains("<script>alert"));
+	}
 
-		String html = Files.readString(report);
-		assertTrue(html.contains("rightNumbers: [1,4,6]"));
-		if (client == DiffClient.Type.HTML)
-			assertTrue(html.contains("leftNumbers: [1,0,2]"), "the padding line should have no number");
+	@Test
+	void shortensVeryLongLines(@TempDir Path tempDir) throws IOException {
+		String html = report(tempDir, "a\n", "a\n" + "x".repeat(5_010) + "\n");
+		assertTrue(html.contains("x".repeat(5_000) + "<em> ... 10 more characters</em></pre>"));
+	}
+
+	@Test
+	void linksTheSidesOfAMovedLine(@TempDir Path tempDir) throws IOException {
+		String html = report(tempDir, "a unique moved line\none\ntwo\nthree\n", "one\ntwo\nthree\na unique moved line\n");
+		Matcher link = Pattern.compile("<div class=\"r[ cad]*\" id=\"(r\\d+)\"><i><a href=\"#(r\\d+)\"").matcher(html);
+		assertTrue(link.find(), html);
+		assertTrue(html.contains("id=\"" + link.group(2) + "\""));
 	}
 }

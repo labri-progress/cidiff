@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>CiDiff</title>
+<style>
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("data:font/woff2;base64,{{{font}}}") format("woff2");
+}
+:root {
+	color-scheme: light dark;
+	--back: #fff; --text: #1f2328; --soft: #6e7781; --bar: #dce0e5; --quiet: #f3f4f6; --current: #1976d2;
+	--added: #a5d6a7; --deleted: #ef9a9a; --updated: #fff59d; --moved: #ce93d8; --found: #ffb74d;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--back: #16181d; --text: #d9dce1; --soft: #8b929c; --bar: #3a4049; --quiet: #1f2228; --current: #64b5f6;
+		--added: #245c2b; --deleted: #7a2a2a; --updated: #6b5e12; --moved: #5d2f68; --found: #a85d00;
+	}
+}
+body { margin: 0 12px 40vh 0; background: var(--back); color: var(--text); font: 12px/18px "JetBrains Mono", ui-monospace, monospace; }
+header { position: sticky; top: 0; z-index: 1; background: var(--bar); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 1.5ch; padding: 6px 1ch; }
+.group { padding: 2px 1ch; border-radius: 4px; white-space: nowrap; }
+.group.change { background: var(--back); }
+.group.updated { background: var(--updated); }
+button { margin-left: 3px; padding: 1px 6px; border: 1px solid var(--soft); border-radius: 3px; background: var(--back); color: inherit; font: inherit; cursor: pointer; }
+.group button:first-of-type { margin-left: 1ch; }
+button:hover:enabled { border-color: var(--current); color: var(--current); }
+button:disabled { opacity: 0.4; cursor: default; }
+kbd { margin-left: 0.5ch; color: var(--soft); font: inherit; }
+/* the names are above the text of their log */
+header nav, header div span { font: 12px/20px system-ui, sans-serif; }
+header div span { justify-self: start; padding: 4px 12px 4px 8px; border-radius: 7px 7px 0 0; background: var(--back); font-size: 13px; }
+header div span:first-child { grid-column: 2; }
+header div span:last-child { grid-column: 4; }
+/* tabs in another font, so that the names do not look like a line of the logs */
+header div { padding-top: 2px; color: var(--soft); overflow-wrap: anywhere; }
+header strong { color: var(--text); }
+header b { margin-right: 0.5ch; padding: 1px 8px; border-radius: 9px; color: #fff; white-space: nowrap; }
+header div span:first-child b { background: #1a7f37; }
+header div span:last-child b { background: #cf222e; }
+.r, header div { display: grid; grid-template-columns: 7ch minmax(0, 1fr) 7ch minmax(0, 1fr); }
+.r i { padding-right: 1ch; color: var(--soft); font-style: normal; text-align: right; user-select: none; }
+.r a { color: inherit; }
+pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 18px; }
+.added { background: var(--added); }
+.deleted { background: var(--deleted); }
+.moved { background: var(--moved); }
+/* there is no line, or nothing new */
+.none, summary { background: var(--quiet); }
+mark { background: var(--updated); color: inherit; }
+em { color: var(--soft); }
+section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+summary { padding-left: 1ch; color: var(--soft); cursor: pointer; }
+.r, summary { scroll-margin-top: var(--header, 60px); }
+.current { outline: 1px solid var(--current); outline-offset: -1px; }
+/* selects the text of one log at a time */
+.only-left .r pre:last-child, .only-right .r pre:nth-child(2) { user-select: none; }
+::highlight(found) { background: var(--found); }
+#overview { position: fixed; top: 0; right: 0; width: 12px; height: 100vh; background: var(--back); cursor: pointer; }
+#search { font: inherit; width: 21ch; }
+#results.empty { visibility: hidden; }
+#position { display: inline-block; min-width: 15ch; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+	<nav>
+		<span class="group change" hidden>Changes<button data-kind="change" data-step="1" title="Next change (c)" hidden>↓<kbd>c</kbd></button><button data-kind="change" data-step="-1" title="Previous change (C)" hidden>↑<kbd>C</kbd></button></span>
+		<span class="group added">{{added}} added<button data-kind="added" data-step="1" title="Next added lines (a)" hidden>↓<kbd>a</kbd></button><button data-kind="added" data-step="-1" title="Previous added lines (A)" hidden>↑<kbd>A</kbd></button></span>
+		<span class="group deleted">{{deleted}} deleted<button data-kind="deleted" data-step="1" title="Next deleted lines (d)" hidden>↓<kbd>d</kbd></button><button data-kind="deleted" data-step="-1" title="Previous deleted lines (D)" hidden>↑<kbd>D</kbd></button></span>
+		<span class="group updated">{{updated}} updated<button data-kind="updated" data-step="1" title="Next updated lines" hidden>↓</button><button data-kind="updated" data-step="-1" title="Previous updated lines" hidden>↑</button></span>
+		<span class="group moved">{{moved}} moved<button data-kind="moved" data-step="1" title="Next moved lines" hidden>↓</button><button data-kind="moved" data-step="-1" title="Previous moved lines" hidden>↑</button><button id="side" data-key="m" title="Go to the other side of the current moved line (m)" hidden>other side<kbd>m</kbd></button></span>
+		<button id="folds" data-key="f" title="Open or close all the folds (f)" hidden><span>open all folds</span><kbd>f</kbd></button>
+		<span id="find" hidden><input id="search" type="search" placeholder="search ( / )" title="Search in both logs (/)">
+		<span id="results"><button id="next" title="Next result (s, or Enter in the search box)">↓<kbd>s</kbd></button><button id="previous" title="Previous result (S, or Shift+Enter in the search box)">↑<kbd>S</kbd></button>
+		<span id="position"></span></span></span>
+	</nav>
+	<div><span><b>✓ Passing</b> {{left-directory}}<strong>{{left-name}}</strong></span><span><b>✗ Failing</b> {{right-directory}}<strong>{{right-name}}</strong></span></div>
+</header>
+<main>
+{{{rows}}}</main>
+<script>
+{
+	const rows = [...document.querySelectorAll(".r")];
+	const folds = [...document.querySelectorAll("details")];
+	const header = document.querySelector("header");
+	const search = document.getElementById("search");
+	rows.forEach((row, i) => row.index = i);
+	folds.forEach(fold => { let all = fold.querySelectorAll(".r"); fold.first = all[0].index; fold.last = all[all.length - 1].index; });
+	let current = -1; // no row is selected before the first action
+	let found = [];
+	document.querySelectorAll("nav [hidden]").forEach(element => element.hidden = false);
+	new ResizeObserver(() => document.documentElement.style.setProperty("--header", header.offsetHeight + "px")).observe(header);
+
+	const closedFold = i => { let fold = rows[i]?.closest("details"); return fold && !fold.open ? fold : null; };
+	/** What is visible of a row, which is the title of the fold when it is closed */
+	const visible = i => closedFold(i)?.firstElementChild ?? rows[i];
+
+	function select(i) {
+		document.querySelector(".current")?.classList.remove("current");
+		current = i;
+		visible(i).classList.add("current");
+		showPosition();
+		document.getElementById("side").disabled = !rows[i].querySelector("a");
+	}
+	function visit(i) {
+		let block = "center";
+		if (i === undefined || !rows[i]) { return; }
+		select(i);
+		let isOutside = () => {
+			let box = visible(i).getBoundingClientRect();
+			// a very long line does not fit, so show its beginning
+			if (box.height > innerHeight - header.offsetHeight) { block = "start"; return box.top < header.offsetHeight || box.top > innerHeight / 2; }
+			return box.top < header.offsetHeight || box.bottom > innerHeight;
+		};
+		// the blocks only get their real height once they are drawn, which can push the row away
+		let scroll = tries => {
+			if (current != i || tries == 0) { return; }
+			if (isOutside()) { visible(i).scrollIntoView({ block }); }
+			requestAnimationFrame(() => scroll(tries - 1));
+		};
+		scroll(6);
+	}
+	/** Goes to the start or the end of the page, and stays there while the blocks get their real height. */
+	function goToEdge(isEnd, tries = 30) {
+		scrollTo(0, isEnd ? document.documentElement.scrollHeight : 0);
+		if (tries > 0) { requestAnimationFrame(() => goToEdge(isEnd, tries - 1)); }
+	}
+	function go(indexes, step) {
+		visit(step > 0 ? indexes.find(i => i > current) : indexes.findLast(i => i < current));
+	}
+	function reveal(i) {
+		let fold = closedFold(i);
+		if (fold) { fold.open = true; }
+	}
+	const marked = name => rows.filter(row => row.classList.contains(name)).map(row => row.index);
+	const starts = kind => {
+		let all = new Set(Array.from(document.querySelectorAll("main ." + kind), cell => cell.parentElement.index));
+		return [...all].filter(i => !all.has(i - 1));
+	};
+	const stops = { change: marked("c"), added: marked("a"), deleted: marked("d"), updated: starts("updated"), moved: starts("moved") };
+	for (let button of document.querySelectorAll("nav button")) {
+		let { kind, step, key } = button.dataset;
+		if (kind) { button.disabled = stops[kind].length == 0; }
+		button.addEventListener("click", () => {
+			button.blur();
+			if (kind) { go(stops[kind], Number(step)); }
+			if (key) { shortcuts[key](); }
+		});
+	}
+	const showFolds = () => {
+		document.getElementById("folds").disabled = folds.length == 0;
+		document.querySelector("#folds span").textContent = folds.some(fold => !fold.open) ? "open all folds" : "close all folds";
+	};
+
+	function find() {
+		let text = search.value.toLowerCase();
+		let ranges = [];
+		found = [];
+		if (text) {
+			for (let row of rows) {
+				if (!row.textContent.toLowerCase().includes(text)) { continue; }
+				let isFound = false;
+				for (let cell of row.querySelectorAll("pre")) {
+					let content = cell.textContent.toLowerCase();
+					let nodes = [], length = 0;
+					for (let at = content.indexOf(text); at >= 0; at = content.indexOf(text, at + text.length)) {
+						if (nodes.length == 0) {
+							let walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+							while (walker.nextNode()) { nodes.push([walker.currentNode, length]); length += walker.currentNode.length; }
+						}
+						isFound = true;
+						let place = offset => { let [node, start] = nodes.findLast(([, start]) => start <= offset); return [node, Math.min(offset - start, node.length)]; };
+						let range = new StaticRange({ startContainer: place(at)[0], startOffset: place(at)[1],
+							endContainer: place(at + text.length - 1)[0], endOffset: place(at + text.length - 1)[1] + 1 });
+						ranges.push(range);
+					}
+				}
+				if (isFound) { found.push(row.index); }
+			}
+		}
+		if (window.Highlight) { CSS.highlights.set("found", new Highlight(...ranges.slice(0, 10000))); }
+		document.getElementById("results").classList.toggle("empty", !text);
+		document.getElementById("next").disabled = document.getElementById("previous").disabled = found.length == 0;
+		showPosition();
+	}
+	function showPosition() {
+		let position = found.indexOf(current) + 1;
+		document.getElementById("position").textContent = (position > 0 ? position + " of " : "") + found.length + (found.length == 1 ? " line" : " lines");
+	}
+	function visitFound(step) {
+		let i = step > 0 ? found.find(i => i > current) ?? found[0] : found.findLast(i => i < current) ?? found.at(-1);
+		if (i !== undefined) { reveal(i); visit(i); }
+	}
+	let waiting;
+	search.addEventListener("input", () => { clearTimeout(waiting); waiting = setTimeout(find, 200); });
+	search.addEventListener("keydown", event => {
+		event.stopPropagation();
+		if (event.key == "Enter") { clearTimeout(waiting); find(); visitFound(event.shiftKey ? -1 : 1); }
+		// the first time it only leaves the box, so that the other shortcuts work on the results
+		if (event.key == "Escape") { event.preventDefault(); search.blur(); }
+	});
+	document.getElementById("next").addEventListener("click", () => visitFound(1));
+	document.getElementById("previous").addEventListener("click", () => visitFound(-1));
+
+	const shortcuts = {
+		"c": () => go(stops.change, 1), "C": () => go(stops.change, -1),
+		"a": () => go(stops.added, 1), "A": () => go(stops.added, -1),
+		"d": () => go(stops.deleted, 1), "D": () => go(stops.deleted, -1),
+		"m": () => rows[current]?.querySelector("a")?.click(),
+		"f": () => { let open = folds.some(fold => !fold.open); folds.forEach(fold => fold.open = open); requestAnimationFrame(() => visit(current)); },
+		"/": () => { search.focus(); search.select(); },
+		"s": () => visitFound(1), "S": () => visitFound(-1),
+		"Escape": () => { search.value = ""; find(); },
+		"Home": () => goToEdge(false), "End": () => goToEdge(true),
+	};
+	document.addEventListener("keydown", event => {
+		if (event.ctrlKey || event.metaKey || event.altKey || !Object.hasOwn(shortcuts, event.key)) { return; }
+		event.preventDefault();
+		shortcuts[event.key]();
+	});
+	folds.forEach(fold => fold.addEventListener("toggle", () => {
+		showFolds();
+		if (fold.first <= current && current <= fold.last) { select(fold.open ? current : fold.first); }
+	}));
+	document.querySelector("main").addEventListener("click", event => {
+		let link = event.target.closest("a");
+		if (link) { event.preventDefault(); visit(document.querySelector(link.getAttribute("href")).index); return; }
+		let row = event.target.closest(".r");
+		if (row) { select(row.index); }
+		let fold = event.target.closest("summary")?.parentElement;
+		if (fold) { select(fold.first); }
+	});
+	document.addEventListener("mousedown", event => {
+		let cell = event.target.closest(".r pre");
+		document.body.className = cell ? (cell == cell.parentElement.lastElementChild ? "only-right" : "only-left") : "";
+	});
+
+	// the changes of the whole log, at their place in the lines and not in the page, which depends on the folds
+	const overview = document.createElement("canvas");
+	overview.id = "overview";
+	document.body.append(overview);
+	function draw() {
+		overview.width = 12;
+		overview.height = innerHeight;
+		let context = overview.getContext("2d");
+		let style = getComputedStyle(document.documentElement);
+		let height = Math.max(2, innerHeight / rows.length);
+		for (let kind of ["updated", "moved", "deleted", "added"]) {
+			context.fillStyle = style.getPropertyValue("--" + kind);
+			let [x, width] = kind == "deleted" ? [0, 6] : kind == "added" ? [6, 6] : [0, 12];
+			for (let cell of document.querySelectorAll("main ." + kind)) {
+				context.fillRect(x, cell.parentElement.index / rows.length * innerHeight, width, height);
+			}
+		}
+	}
+	overview.addEventListener("click", event => visit(Math.floor(event.clientY / innerHeight * rows.length)));
+	addEventListener("resize", draw);
+	matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+	draw();
+	showFolds();
+	find();
+	document.getElementById("side").disabled = true;
+}
+</script>
+</body>
+</html>

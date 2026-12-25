@@ -1,7 +1,6 @@
 package org.github.cidiff;
 
 import org.github.cidiff.clients.ConsoleClient;
-import org.github.cidiff.clients.FilteredHtmlClient;
 import org.github.cidiff.clients.JsonClient;
 import org.github.cidiff.clients.JsonReportClient;
 import org.github.cidiff.clients.LlmClient;
@@ -24,8 +23,7 @@ public interface DiffClient {
 		TUI(TuiClient::new),
 		LLM(LlmClient::new),
 		METRICS(MetricsClient::new),
-		HTML(HtmlClient::new),
-		FILTERED_HTML(FilteredHtmlClient::new);
+		HTML(HtmlClient::new);
 
 		private final BiFunction<Pair<List<Line>>, Pair<List<Action>>, DiffClient> constructor;
 

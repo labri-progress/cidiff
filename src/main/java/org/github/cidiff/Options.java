@@ -41,7 +41,7 @@ public final class Options {
 	private DiffClient.Type client;
 
 	@Option(names = {"-o", "--output"}, order = OUTPUT + 1, paramLabel = "FILE",
-			description = "The file to write, with the HTML and FILTERED_HTML clients (default: " + DEFAULT_OUTPUT + "). Selects the HTML client.")
+			description = "The file to write, with the HTML client (default: " + DEFAULT_OUTPUT + "). Selects the HTML client.")
 	private String output;
 
 	@Option(names = "--show", order = OUTPUT + 2, paramLabel = "KIND", split = ",",
@@ -95,8 +95,8 @@ public final class Options {
 		DiffClient.Type client = clientType();
 		if (trim != null && parser() != LogParser.Type.TRIMMING)
 			throw new ParameterException(command, "--trim only works with --parser trimming");
-		if (output != null && client != DiffClient.Type.HTML && client != DiffClient.Type.FILTERED_HTML)
-			throw new ParameterException(command, "--output only works with --client html or filtered_html");
+		if (output != null && client != DiffClient.Type.HTML)
+			throw new ParameterException(command, "--output only works with --client html");
 		if (shown != null && client != DiffClient.Type.CONSOLE)
 			throw new ParameterException(command, "--show only works with --client console");
 		if (limit != null && client != DiffClient.Type.LLM)

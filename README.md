@@ -67,12 +67,11 @@ Add `--client` (or `-c`) and one of these names to either command, for example `
 | `console` | prints the added lines, or other kinds with `--show added,deleted` (default outside a terminal) |
 | `tui` | both logs side by side in the terminal (default in a terminal) |
 | `html` | both logs side by side in a web page, as in the first screenshot |
-| `filtered_html` | only the failing log in a web page, folded except around the added lines |
 | `metrics` | the number of lines of each kind |
 | `llm` | a short report for a language model, with some context around the changes |
 | `json_v1` | a [report for scripts](docs/json-report.md) |
 
-`tui` and `html` fold the long unchanged parts. The terminal and the web pages share these shortcuts, where uppercase goes to the previous one:
+`tui` and `html` fold the long unchanged parts. The terminal and the web page share these shortcuts, where uppercase goes to the previous one:
 
 | Key | Action |
 |---|---|
@@ -90,7 +89,7 @@ The `llm` report explains its own format. It has at most 20,000 characters, or t
 cidiff gh --keep /tmp/cidiff --client llm
 ```
 
-The web pages are written to `diff.html`, or to the path given with `--output` (or `-o`). This option alone is enough to get a web page: `cidiff pass.log fail.log -o report.html`. The pages need an internet connection to load the editor that displays the logs.
+The web page is written to `diff.html`, or to the path given with `--output` (or `-o`). This option alone is enough to get it: `cidiff pass.log fail.log -o report.html`. The page is a single file that needs no internet connection, so you can keep it or send it to someone. It cuts the lines after 5,000 characters.
 
 Run `cidiff --help` or `cidiff gh --help` to list all the options.
 

@@ -29,7 +29,7 @@ build/install/cidiff-shadow/bin/cidiff \
 - `LLM` is a short report for language models, limited by `--limit`. It uses the `AlignedLog` of the TUI.
 - The `METRICS` client is the quickest way to see the effect of an algorithm change.
 - `TUI` needs an interactive terminal. To check it from a script, run it in `tmux` and read the screen with `tmux capture-pane -p`.
-- `HTML` and `FILTERED_HTML` write to `diff.html` by default (option `--output`). That file is not ignored by git, but `output*.html` is.
+- `HTML` writes to `diff.html` by default (option `--output`). That file is not ignored by git, but `output*.html` is.
 
 ## Architecture
 
@@ -37,13 +37,13 @@ All code is in `org.github.cidiff`. `CiDiff.main` runs a pipeline of three stage
 
 1. `LogParser` (`parsers/`) turns a file into a `List<Line>`.
 2. `LogDiffer` (`differs/`) turns two lists of lines into a `Pair<List<Action>>`, one list per side. `SEED` is the default algorithm.
-3. `DiffClient` (`clients/`) displays the result. The HTML clients use the Mustache templates in `src/main/resources`.
+3. `DiffClient` (`clients/`) displays the result. The `HTML` client uses the Mustache template `report.mustache` in `src/main/resources`.
 
 Other important files:
 
 - `clients/tui/`: the terminal client, built on TamboUI. `AlignedLog` (rows, changes) and `Folds` do not depend on the library, `DiffScreen` handles the keys and the drawing. `TuiTest` renders the screen to text, without a terminal.
-- `shortcuts.mustache` (in the resources): the keys of the HTML clients. Keep them aligned with `DiffScreen`, and update `docs/shortcuts.md`.
 - `CiDiff` and `GitHubCommand`: the commands `cidiff` and `cidiff gh`, declared with picocli. Both share `Options`.
+- `HtmlClient` and `report.mustache`: the web page. The lines and the folds are plain HTML from `AlignedLog` and `Folds`. The page must load nothing and stay readable without scripts, so its script only adds the shortcuts, the buttons, the search and the overview. The browser skips the blocks of rows that are off screen and only estimates their height, so check the jumps on a large log after a change, in Firefox, Chrome and Safari. Keep the shared keys aligned with `DiffScreen`, and update `docs/shortcuts.md`.
 - `Options`: every shared option, with its default value and typed accessor.
 - `AutoLogParser`: the default parser. It tries the timestamp formats of the CI services on every line, so add a new format there. It must read the annotated failing logs like the `GITHUB` parser, apart from the terminal codes, because the annotations are indexes of lines. A test checks it.
 - `Metric`: line similarity functions used by the differs. `LOGSIM` is the default.

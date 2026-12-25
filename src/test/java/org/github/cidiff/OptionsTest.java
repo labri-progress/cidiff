@@ -60,15 +60,14 @@ class OptionsTest {
 	void selectsTheParserAndTheClientOfTheOption() {
 		assertEquals(LogParser.Type.TRIMMING, Options.parse("--trim", "3").parser());
 		assertEquals(DiffClient.Type.HTML, Options.parse("-o", "report.html").clientType());
-		assertEquals(DiffClient.Type.FILTERED_HTML, Options.parse("-o", "report.html", "-c", "filtered_html").clientType());
 		assertEquals(DiffClient.Type.CONSOLE, Options.parse("--show", "deleted").clientType());
 		assertEquals(DiffClient.Type.LLM, Options.parse("--limit", "0").clientType());
 	}
 
 	@Test
 	void readsShortNames() {
-		Options options = Options.parse("-c", "FILTERED_HTML", "-p", "GITHUB", "-o", "report.html");
-		assertEquals(DiffClient.Type.FILTERED_HTML, options.clientType());
+		Options options = Options.parse("-c", "HTML", "-p", "GITHUB", "-o", "report.html");
+		assertEquals(DiffClient.Type.HTML, options.clientType());
 		assertEquals(LogParser.Type.GITHUB, options.parser());
 		assertEquals("report.html", options.htmlOutput());
 	}
