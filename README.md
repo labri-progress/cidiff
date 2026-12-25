@@ -115,21 +115,21 @@ If you use CiDiff in an academic work, we would love if you cite the following a
 
 ```bibtex
 @article{10.1145/3728966,
-author = {Hubner, Nicolas and Falleri, Jean-R{\'e}my and Uricaru, Raluca and Degueule, Thomas and Durieux, Thomas},
-title = {What Happened in This Pipeline? Diffing Build Logs with CiDiff},
-year = {2025},
-issue_date = {July 2025},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-volume = {2},
-number = {ISSTA},
-url = {https://doi.org/10.1145/3728966},
-doi = {10.1145/3728966},
-journal = {Proc. ACM Softw. Eng.},
-month = jun,
-articleno = {ISSTA089},
-numpages = {22},
-keywords = {Continuous integration, Build logs, Log differencing}
+  author = {Hubner, Nicolas and Falleri, Jean-R{\'e}my and Uricaru, Raluca and Degueule, Thomas and Durieux, Thomas},
+  title = {What Happened in This Pipeline? Diffing Build Logs with CiDiff},
+  year = {2025},
+  issue_date = {July 2025},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {2},
+  number = {ISSTA},
+  url = {https://doi.org/10.1145/3728966},
+  doi = {10.1145/3728966},
+  journal = {Proc. ACM Softw. Eng.},
+  month = jun,
+  articleno = {ISSTA089},
+  numpages = {22},
+  keywords = {Continuous integration, Build logs, Log differencing}
 }
 ```
 
