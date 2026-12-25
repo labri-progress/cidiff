@@ -3,9 +3,7 @@ package org.github.cidiff;
 import picocli.CommandLine;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.ParameterException;
-import picocli.CommandLine.ParseResult;
 
-import java.util.EnumSet;
 import java.util.Set;
 
 /**
@@ -17,6 +15,9 @@ public final class Options {
 	static final int INPUT = 100;
 	static final int OUTPUT = 200;
 	static final int ALGORITHM = 300;
+
+	private static final String DEFAULT_OUTPUT = "diff.html";
+	private static final int DEFAULT_LIMIT = 20_000;
 
 	/** The kinds of lines that the console client can print. */
 	public enum Shown { ADDED, DELETED, UPDATED, UNCHANGED }
@@ -32,21 +33,25 @@ public final class Options {
 	@Option(names = "--keep-empty-lines", order = INPUT + 2, description = "Also compare the empty lines.")
 	private boolean keepEmptyLines = false;
 
+	// these four are null when they are not on the command line, see clientType()
+
 	@Option(names = {"-c", "--client"}, order = OUTPUT, paramLabel = "NAME",
-			description = "How to show the result: ${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE}).")
-	private DiffClient.Type client = DiffClient.Type.CONSOLE;
+			description = "How to show the result: ${COMPLETION-CANDIDATES} (default: TUI in a terminal, CONSOLE otherwise).")
+	private DiffClient.Type client;
 
 	@Option(names = {"-o", "--output"}, order = OUTPUT + 1, paramLabel = "FILE",
-			description = "The file to write, with the HTML and FILTERED_HTML clients (default: ${DEFAULT-VALUE}).")
-	private String output = "diff.html";
+			description = "The file to write, with the HTML and FILTERED_HTML clients (default: " + DEFAULT_OUTPUT + "). Selects the HTML client.")
+	private String output;
 
 	@Option(names = "--show", order = OUTPUT + 2, paramLabel = "KIND", split = ",",
-			description = "The lines to print with the CONSOLE client, separated by commas: ${COMPLETION-CANDIDATES} (default: ADDED).")
-	private Set<Shown> shown = EnumSet.of(Shown.ADDED);
+			description = "The lines to print with the CONSOLE client, separated by commas: ${COMPLETION-CANDIDATES} (default: ADDED). "
+					+ "Selects the CONSOLE client.")
+	private Set<Shown> shown;
 
 	@Option(names = "--limit", order = OUTPUT + 3, paramLabel = "N",
-			description = "Maximum number of characters with the LLM client, or 0 for no limit (default: ${DEFAULT-VALUE}).")
-	private int limit = 20_000;
+			description = "Maximum number of characters with the LLM client, or 0 for no limit (default: " + DEFAULT_LIMIT + "). "
+					+ "Selects the LLM client.")
+	private Integer limit;
 
 	@Option(names = "--differ", order = ALGORITHM, paramLabel = "NAME",
 			description = "The diff algorithm: ${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE}).")
@@ -73,10 +78,9 @@ public final class Options {
 
 	public Options() {}
 
-	/** Options with other default values than the usual ones. */
-	Options(LogParser.Type parser, DiffClient.Type client) {
+	/** Options with another default parser than the usual one. */
+	Options(LogParser.Type parser) {
 		this.parser = parser;
-		this.client = client;
 	}
 
 	/** Reads options written as on the command line. */
@@ -92,19 +96,28 @@ public final class Options {
 
 	/** Rejects the options that the chosen parser or client would ignore. */
 	void rejectIgnored(CommandLine command) {
-		ParseResult result = command.getParseResult();
-		if (result.hasMatchedOption("--trim") && parser != LogParser.Type.TRIMMING)
+		DiffClient.Type client = clientType();
+		if (command.getParseResult().hasMatchedOption("--trim") && parser != LogParser.Type.TRIMMING)
 			throw new ParameterException(command, "--trim only works with --parser trimming");
-		if (result.hasMatchedOption("--output") && client != DiffClient.Type.HTML && client != DiffClient.Type.FILTERED_HTML)
+		if (output != null && client != DiffClient.Type.HTML && client != DiffClient.Type.FILTERED_HTML)
 			throw new ParameterException(command, "--output only works with --client html or filtered_html");
-		if (result.hasMatchedOption("--show") && client != DiffClient.Type.CONSOLE)
+		if (shown != null && client != DiffClient.Type.CONSOLE)
 			throw new ParameterException(command, "--show only works with --client console");
-		if (result.hasMatchedOption("--limit") && client != DiffClient.Type.LLM)
+		if (limit != null && client != DiffClient.Type.LLM)
 			throw new ParameterException(command, "--limit only works with --client llm");
 	}
 
+	/** The given client, else the one that uses the given options, else the best one for the terminal or for a file. */
 	public DiffClient.Type clientType() {
-		return client;
+		if (client != null)
+			return client;
+		if (output != null)
+			return DiffClient.Type.HTML;
+		if (shown != null)
+			return DiffClient.Type.CONSOLE;
+		if (limit != null)
+			return DiffClient.Type.LLM;
+		return System.console() != null && System.console().isTerminal() ? DiffClient.Type.TUI : DiffClient.Type.CONSOLE;
 	}
 
 	public LogDiffer.Algorithm algorithm() {
@@ -144,15 +157,15 @@ public final class Options {
 	}
 
 	public boolean shows(Shown kind) {
-		return shown.contains(kind);
+		return shown == null ? kind == Shown.ADDED : shown.contains(kind);
 	}
 
 	public String htmlOutput() {
-		return output;
+		return output == null ? DEFAULT_OUTPUT : output;
 	}
 
 	public int llmLimit() {
-		return limit;
+		return limit == null ? DEFAULT_LIMIT : limit;
 	}
 
 }

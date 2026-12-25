@@ -52,7 +52,7 @@ Give the passing log first, then the failing one. This example compares the logs
 cidiff data/samples/cidiff_75/pass.log data/samples/cidiff_75/fail.log --parser github
 ```
 
-It prints the 18 added lines, out of 570 in the failing log.
+In a terminal, it opens both logs side by side. When the output goes to a file or another program, it prints the 18 added lines, out of 570 in the failing log.
 
 **For GitHub Actions logs, always add `--parser github` (or `-p github`).** It removes the timestamp at the start of each line. With the default parser, the timestamps make almost every line look different. Use the raw log of a job: `gh run view --log` adds the job and step names before the timestamp, which CiDiff does not remove.
 
@@ -62,8 +62,8 @@ Add `--client` (or `-c`) and one of these names to either command, for example `
 
 | Client | Result |
 |---|---|
-| `console` | prints the added lines, or other kinds with `--show added,deleted` (default for two files) |
-| `tui` | both logs side by side in the terminal (default for `cidiff gh`) |
+| `console` | prints the added lines, or other kinds with `--show added,deleted` (default outside a terminal) |
+| `tui` | both logs side by side in the terminal (default in a terminal) |
 | `html` | both logs side by side in a web page, as in the first screenshot |
 | `filtered_html` | only the failing log in a web page, folded except around the added lines |
 | `metrics` | the number of lines of each kind |
@@ -88,7 +88,7 @@ The `llm` report explains its own format. It has at most 20,000 characters, or t
 cidiff gh --keep /tmp/cidiff --client llm
 ```
 
-The web pages are written to `diff.html`, or to the path given with `--output` (or `-o`). They need an internet connection to load the editor that displays the logs.
+The web pages are written to `diff.html`, or to the path given with `--output` (or `-o`). This option alone is enough to get a web page: `cidiff pass.log fail.log -o report.html`. The pages need an internet connection to load the editor that displays the logs.
 
 Run `cidiff --help` or `cidiff gh --help` to list all the options.
 

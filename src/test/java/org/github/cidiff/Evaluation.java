@@ -37,7 +37,7 @@ public final class Evaluation {
 
 	/** The annotations are indexes of lines without timestamp, so the default parser cannot be used. */
 	static Options options(String... args) {
-		return new Options(LogParser.Type.GITHUB, DiffClient.Type.METRICS).with(args);
+		return new Options(LogParser.Type.GITHUB).with(args);
 	}
 
 	static Result run(Options options) throws IOException {

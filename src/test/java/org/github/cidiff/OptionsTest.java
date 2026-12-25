@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import picocli.CommandLine.ParameterException;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,7 +14,8 @@ class OptionsTest {
 	@Test
 	void hasDefaultValues() {
 		for (Options options : List.of(new Options(), Options.parse())) {
-			assertEquals(DiffClient.Type.CONSOLE, options.clientType());
+			// the tests may run in a terminal
+			assertTrue(Set.of(DiffClient.Type.CONSOLE, DiffClient.Type.TUI).contains(options.clientType()));
 			assertEquals(LogDiffer.Algorithm.SEED, options.algorithm());
 			assertEquals(LogParser.Type.TRIMMING, options.parser());
 			assertEquals(Metric.LOGSIM, options.metric());
@@ -52,6 +54,14 @@ class OptionsTest {
 		assertTrue(options.shows(Shown.UPDATED));
 		assertEquals("report.html", options.htmlOutput());
 		assertEquals(500, options.llmLimit());
+	}
+
+	@Test
+	void selectsTheClientOfTheOption() {
+		assertEquals(DiffClient.Type.HTML, Options.parse("-o", "report.html").clientType());
+		assertEquals(DiffClient.Type.FILTERED_HTML, Options.parse("-o", "report.html", "-c", "filtered_html").clientType());
+		assertEquals(DiffClient.Type.CONSOLE, Options.parse("--show", "deleted").clientType());
+		assertEquals(DiffClient.Type.LLM, Options.parse("--limit", "0").clientType());
 	}
 
 	@Test

@@ -39,8 +39,7 @@ final class GitHubCommand implements Callable<Integer> {
 	Path keep;
 
 	@Mixin
-	Options options = new Options(LogParser.Type.GITHUB,
-			System.console() != null && System.console().isTerminal() ? DiffClient.Type.TUI : DiffClient.Type.CONSOLE);
+	Options options = new Options(LogParser.Type.GITHUB);
 
 	@Option(names = {"-h", "--help"}, usageHelp = true, description = "Show this help.")
 	private boolean help;
