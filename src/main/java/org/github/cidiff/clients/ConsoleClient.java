@@ -7,6 +7,7 @@ import org.github.cidiff.Pair;
 import org.github.cidiff.Utils;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 public final class ConsoleClient extends AbstractDiffClient {
 
@@ -22,7 +23,8 @@ public final class ConsoleClient extends AbstractDiffClient {
 
 	@Override
 	public void execute(Options options) {
-		int maxLineNumberSize = Integer.toString(Math.max(lines.left().size(), lines.right().size())).length();
+		int maxLineNumber = Stream.of(lines.left(), lines.right()).flatMap(List::stream).mapToInt(Line::lineNumber).max().orElse(0);
+		int maxLineNumberSize = Integer.toString(maxLineNumber).length();
 		String lineFormat = "%0" + maxLineNumberSize + "d";
 		int lastDisplayed = 0;
 		List<Line> left = lines.left();
@@ -54,10 +56,10 @@ public final class ConsoleClient extends AbstractDiffClient {
 						rightValue.append(" ");
 					}
 
-					String leftLineNumber = String.format(lineFormat, action.left().index());
+					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
 					String leftOutput = String.format("\t> %s %s", leftLineNumber, leftValue);
 					System.out.println(leftOutput);
-					String rightLineNumber = String.format(lineFormat, action.right().index());
+					String rightLineNumber = String.format(lineFormat, action.right().lineNumber());
 					String rightOutput = String.format("\t  %s %s", rightLineNumber, rightValue);
 					System.out.println(rightOutput);
 				}
@@ -69,10 +71,10 @@ public final class ConsoleClient extends AbstractDiffClient {
 					}
 
 					lastDisplayed = leftLine.index();
-					String leftLineNumber = String.format(lineFormat, action.left().index());
+					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
 					String leftOutput = String.format("\t= %s %s", leftLineNumber, action.left().value());
 					System.out.println(leftOutput);
-					String rightLineNumber = String.format(lineFormat, action.right().index());
+					String rightLineNumber = String.format(lineFormat, action.right().lineNumber());
 					String rightOutput = String.format("\t  %s %s", rightLineNumber, action.right().value());
 					System.out.println(rightOutput);
 				}
@@ -84,7 +86,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 					}
 
 					lastDisplayed = leftLine.index();
-					String leftLineNumber = String.format(lineFormat, action.left().index());
+					String leftLineNumber = String.format(lineFormat, action.left().lineNumber());
 					String output = String.format("%s\t- %s %s%s", RED_FONT, leftLineNumber, action.left().value(), NO_COLOR_FONT);
 					System.out.println(output);
 				}
@@ -104,7 +106,7 @@ public final class ConsoleClient extends AbstractDiffClient {
 					}
 
 					lastDisplayed = rightLine.index();
-					String rightlineNumber = String.format(lineFormat, action.right().index());
+					String rightlineNumber = String.format(lineFormat, action.right().lineNumber());
 					String output = String.format("%s\t+ %s %s%s", GREEN_FONT, rightlineNumber, action.right().value(), NO_COLOR_FONT);
 					System.out.println(output);
 				}
