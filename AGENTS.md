@@ -33,7 +33,15 @@ build/install/cidiff-shadow/bin/cidiff \
 
 ## Release
 
-Push a tag such as `v0.0.2` on a commit of `main`. The workflow `release.yml` builds and tests it, then publishes `cidiff.jar` and `cidiff.zip` in a GitHub release. The version comes from the tag, and is `dev` in the other builds. A tag with a suffix, such as `v0.0.2-rc1`, makes a pre-release. `.github/release-notes.sh` writes the notes from the `feat` and `fix` commits. Never move or reuse a tag that was released.
+Release only when a maintainer asks for it, and agree on the version first. The versions 0.x make no compatibility promise. Then:
+
+1. Check that `main` is up to date and that CI passed on its last commit.
+2. Preview the notes with `.github/release-notes.sh v0.0.2`. They list the `feat`, `fix` and breaking commits since the previous version.
+3. Push the tag: `git tag v0.0.2 && git push origin v0.0.2`. The workflow `release.yml` builds and tests the commit, then publishes `cidiff.jar` and `cidiff.zip` in a GitHub release.
+4. Download both files from `https://github.com/labri-progress/cidiff/releases/latest/download/`, and check `--version` and a comparison.
+5. If the notes need an introduction, change them with `gh release edit`.
+
+The version comes from the tag, and is `dev` in the other builds. The names of the files must not change, because the README links to them. After a change of the workflow or of the packaging, try it first with a tag such as `v0.0.2-rc1`, which makes a pre-release, then delete it with `gh release delete v0.0.2-rc1 --cleanup-tag`. Never move or reuse the tag of a published version.
 
 ## Architecture
 
